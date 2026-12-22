@@ -119,6 +119,9 @@ const thumbnailSchema = z.object({
   blurDataURL: z.string().optional(),
 });
 
+/** Miniaturas de una colección en un idioma: una por pieza. */
+const pieceThumbnails = z.partialRecord(z.enum(PIECE_IDS), thumbnailSchema);
+
 export const collectionManifestSchema = z
   .object({
     /** Identificador en minúsculas con guiones. Igual al nombre de la carpeta. */
@@ -156,8 +159,13 @@ export const collectionManifestSchema = z
         }),
       )
       .min(1),
-    /** Miniaturas para el catálogo, una por pieza. */
-    thumbnails: z.partialRecord(z.enum(PIECE_IDS), thumbnailSchema),
+    /** Miniaturas para el catálogo: una por pieza, en cada idioma de la plataforma. */
+    thumbnails: z.object(
+      Object.fromEntries(locales.map((locale) => [locale, pieceThumbnails])) as Record<
+        Locale,
+        typeof pieceThumbnails
+      >,
+    ),
   })
   .superRefine((manifest, ctx) => {
     if (!manifest.palettes.some((palette) => palette.id === manifest.defaultPalette)) {

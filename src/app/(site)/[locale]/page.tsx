@@ -62,7 +62,7 @@ export default async function HomePage() {
 
         <div className="relative mx-auto flex w-full max-w-[460px] justify-center">
           {collections.slice(0, 2).map((manifest, index) => {
-            const thumbnail = manifest.thumbnails.invitation;
+            const thumbnail = manifest.thumbnails[locale].invitation;
             return (
               <PhoneFrame
                 key={manifest.slug}
@@ -166,9 +166,9 @@ export default async function HomePage() {
                   piece: tPieces('invitation'),
                   collection: featured.name[locale],
                 }),
-                poster: featured.thumbnails.invitation
+                poster: featured.thumbnails[locale].invitation
                   ? {
-                      ...featured.thumbnails.invitation,
+                      ...featured.thumbnails[locale].invitation,
                       alt: tCollections('thumbnailAlt', {
                         piece: tPieces('invitation'),
                         collection: featured.name[locale],

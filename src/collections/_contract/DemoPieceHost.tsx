@@ -104,7 +104,12 @@ export function DemoPieceHost({
 }: DemoPieceHostProps) {
   const hash = useSyncExternalStore(subscribeToHash, readHash, () => '');
   const search = useSyncExternalStore(noopSubscribe, readSearch, () => '');
-  const sampleGuest = guests.find((candidate) => candidate.id === hash) ?? guests[0];
+  // Sin `#id`, el invitado de ejemplo es el primero que habla el idioma de la
+  // página: la demo en inglés saluda a "The Millers", no a "Familia Rodríguez".
+  const sampleGuest =
+    guests.find((candidate) => candidate.id === hash) ??
+    guests.find((candidate) => (candidate.locale ?? data.primaryLocale) === initialLocale) ??
+    guests[0];
 
   // El idioma elegido con el botón manda; si no, el del invitado de ejemplo.
   const [chosenLocale, setChosenLocale] = useState<Locale | null>(null);

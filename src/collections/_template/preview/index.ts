@@ -1,13 +1,10 @@
 import type { CollectionManifest } from '../../_contract/types';
 
 /**
- * Miniaturas para el catálogo, una por pieza.
+ * Miniaturas para el catálogo: una por pieza, en cada idioma.
  *
- * Se generan con `npm run collections:previews -- <slug>` (toma una captura de
- * cada pieza de la demo y la guarda aquí). Después impórtalas así:
- *
- *   import invitation from './invitation.jpg';
- *   import site from './site.jpg';
- *   export const thumbnails = { invitation, site };
+ * Se generan con `npm run collections:previews -- <slug>`, que toma una captura
+ * de cada pieza de la demo en cada idioma, la guarda aquí como
+ * `<pieza>.<idioma>.jpg` y reescribe este archivo.
  */
-export const thumbnails: CollectionManifest['thumbnails'] = {};
+export const thumbnails: CollectionManifest['thumbnails'] = { en: {}, es: {} };

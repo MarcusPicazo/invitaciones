@@ -27,7 +27,7 @@ export async function CollectionCard({
   const tTypes = await getTranslations('EventTypes');
   const tPieces = await getTranslations('Pieces');
   const name = manifest.name[locale];
-  const thumbnail = manifest.thumbnails.invitation;
+  const thumbnail = manifest.thumbnails[locale].invitation;
   const [dark, , accent] = manifest.palettes[0]?.swatches ?? [];
 
   return (

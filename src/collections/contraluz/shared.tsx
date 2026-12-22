@@ -312,10 +312,10 @@ export function Bar({ data, locale, t, label, onLocaleChange, menu, reducedMotio
             className="ctz-pill"
             lang={next}
             data-switch-locale={next}
-            aria-label={t('common.switchLanguage')}
             onClick={() => onLocaleChange(next)}
           >
             {next.toUpperCase()}
+            <span className="ctz-sr"> · {t('common.switchLanguage')}</span>
           </button>
         ) : null}
         {menu ? (

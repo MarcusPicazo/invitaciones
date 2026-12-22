@@ -56,7 +56,7 @@ async function Collection({ params }: Pick<Props, 'params'>) {
   const name = manifest.name[locale];
 
   const items = DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => {
-    const thumbnail = manifest.thumbnails[piece];
+    const thumbnail = manifest.thumbnails[locale][piece];
     return {
       id: piece,
       label: tPieces(piece),

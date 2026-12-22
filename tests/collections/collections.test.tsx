@@ -112,8 +112,13 @@ describe.each(folders)('colección %s', (folder) => {
     }
     if (registered) {
       expect(registry[folder as keyof typeof registry].manifest).toBe(manifest);
-      for (const piece of manifest.pieces) {
-        expect(manifest.thumbnails[piece], `falta la miniatura de "${piece}"`).toBeDefined();
+      for (const locale of locales) {
+        for (const piece of manifest.pieces) {
+          expect(
+            manifest.thumbnails[locale][piece],
+            `falta la miniatura de "${piece}" en "${locale}"`,
+          ).toBeDefined();
+        }
       }
     }
   });
