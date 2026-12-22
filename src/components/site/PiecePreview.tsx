@@ -1,6 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useId, useState } from 'react';
+
+import { PhoneFrame } from './PhoneFrame';
 
 export interface PiecePreviewItem {
   id: string;
@@ -10,12 +13,15 @@ export interface PiecePreviewItem {
   src: string;
   /** Título accesible del marco. */
   frameTitle: string;
+  /** Miniatura que se muestra antes de abrir la demo. */
+  poster?: { src: string; width: number; height: number; blurDataURL?: string; alt: string };
 }
 
 interface PiecePreviewProps {
   items: PiecePreviewItem[];
   /** Texto accesible del grupo de pestañas. */
   tabsLabel: string;
+  playLabel: string;
   openLabel: string;
 }
 
@@ -24,13 +30,16 @@ interface PiecePreviewProps {
  *
  * Muestra la pieza real (la misma página de `/demo/...`) en un `iframe`: así la
  * pieza cree que está a pantalla completa y se mueve igual que en un celular.
- * Solo se carga una pieza a la vez.
+ * La demo se carga hasta que la persona la pide: antes solo se ve la miniatura,
+ * para no gastar datos ni frenar la página.
  */
-export function PiecePreview({ items, tabsLabel, openLabel }: PiecePreviewProps) {
+export function PiecePreview({ items, tabsLabel, playLabel, openLabel }: PiecePreviewProps) {
   const [activeId, setActiveId] = useState(items[0]?.id);
+  const [opened, setOpened] = useState<readonly string[]>([]);
   const baseId = useId();
   const active = items.find((item) => item.id === activeId) ?? items[0];
   if (!active) return null;
+  const isOpen = opened.includes(active.id);
 
   return (
     <div className="flex flex-col items-center gap-6">
@@ -66,22 +75,51 @@ export function PiecePreview({ items, tabsLabel, openLabel }: PiecePreviewProps)
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={items.length > 1 ? `${baseId}-tab-${active.id}` : undefined}
-        className="border-line bg-ink-2 w-full max-w-[390px] overflow-hidden rounded-[2.75rem] border-[10px] shadow-2xl"
+        className="w-full max-w-[360px]"
       >
-        <iframe
-          key={active.id}
-          src={active.src}
-          title={active.frameTitle}
-          loading="lazy"
-          className="block aspect-[9/19] w-full border-0"
-        />
+        <PhoneFrame>
+          {isOpen ? (
+            <iframe
+              key={active.id}
+              src={active.src}
+              title={active.frameTitle}
+              className="absolute inset-0 size-full border-0"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setOpened((current) => [...current, active.id])}
+              className="group absolute inset-0 size-full cursor-pointer"
+            >
+              {active.poster ? (
+                <Image
+                  src={active.poster.src}
+                  width={active.poster.width}
+                  height={active.poster.height}
+                  alt={active.poster.alt}
+                  sizes="360px"
+                  placeholder={active.poster.blurDataURL ? 'blur' : 'empty'}
+                  blurDataURL={active.poster.blurDataURL}
+                  className="absolute inset-0 size-full object-cover object-top"
+                />
+              ) : null}
+              <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" />
+              <span className="bg-paper text-ink label-caps absolute bottom-8 left-1/2 inline-flex min-h-12 -translate-x-1/2 items-center gap-3 rounded-full px-6 whitespace-nowrap shadow-xl transition-transform group-hover:scale-105">
+                <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true">
+                  <path d="M0 0v14l12-7z" fill="currentColor" />
+                </svg>
+                {playLabel}
+              </span>
+            </button>
+          )}
+        </PhoneFrame>
       </div>
 
       <a
         href={active.src}
         target="_blank"
         rel="noopener"
-        className="label-caps border-line text-paper hover:border-gold hover:text-gold-2 inline-flex min-h-11 items-center rounded-full border px-6 transition-colors"
+        className="label-caps text-muted hover:text-gold-2 inline-flex min-h-11 items-center underline underline-offset-4 transition-colors"
       >
         {openLabel}
       </a>
