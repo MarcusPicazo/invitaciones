@@ -1,0 +1,192 @@
+{
+  "common": {
+    "switchLanguage": "Switch to English",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "menuLabel": "Menú del evento",
+    "sectionsLabel": "Secciones",
+    "piecesLabel": "Piezas del evento",
+    "toTop": "Volver al inicio",
+    "and": "&",
+    "dateDots": "{day}.{month}.{year}",
+    "openMap": "Abrir el mapa",
+    "sample": "Datos de muestra · personas y lugares ficticios"
+  },
+  "types": {
+    "wedding": "Nos casamos",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces 16",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "pieces": {
+    "invitation": "Invitación",
+    "site": "Evento",
+    "album": "Álbum"
+  },
+  "menu": {
+    "story": "Historia",
+    "schedule": "Itinerario",
+    "venues": "Lugares",
+    "dressCode": "Vestimenta",
+    "lodging": "Hospedaje",
+    "gifts": "Regalos",
+    "notes": "Preguntas"
+  },
+  "intro": {
+    "for": "Una invitación para",
+    "you": "Ti",
+    "open": "Toca para abrir"
+  },
+  "invitation": {
+    "personal": "Invitación personal",
+    "dear": "Con mucho cariño:",
+    "greeting": "{name}:",
+    "guestFallback": "Invitado especial",
+    "messageFallback": {
+      "one": "Nos encantaría que nos acompañes. Guardamos un lugar con este nombre:",
+      "other": "Nos encantaría que nos acompañen. Guardamos un lugar con este nombre:"
+    },
+    "seats": {
+      "one": "{count} lugar reservado en tu honor",
+      "other": "{count} lugares reservados en su honor"
+    },
+    "note": "Una nota para ti",
+    "essentialsKicker": "Para la agenda",
+    "essentialsTitle": "Lo *esencial*",
+    "date": "Fecha",
+    "dressCode": "Vestimenta",
+    "nextKicker": "Todo lo demás",
+    "siteLink": "El día, hora por hora",
+    "albumLink": "El álbum compartido",
+    "closing": {
+      "one": "Te esperamos",
+      "other": "Los esperamos"
+    }
+  },
+  "countdown": {
+    "kicker": "Faltan",
+    "done": "Hoy es el día",
+    "label": "Cuenta regresiva para la boda",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "until": {
+      "one": "para la {time} del {date}.",
+      "other": "para las {time} del {date}."
+    },
+    "untilPlace": {
+      "one": "para la {time} del {date}, hora de {place}.",
+      "other": "para las {time} del {date}, hora de {place}."
+    }
+  },
+  "venues": {
+    "kicker": "Dónde",
+    "title": {
+      "one": "El *lugar*",
+      "other": "Los *lugares*"
+    },
+    "ceremony": "Ceremonia",
+    "religious": "Ceremonia religiosa",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "art": {
+      "religious": "Ilustración: silueta de una capilla entre pinos, a contraluz",
+      "civil": "Ilustración: un arco entre árboles frente al sol",
+      "reception": "Ilustración: silueta de una hacienda con arcos, a contraluz",
+      "other": "Ilustración: el sol sobre el agua, entre cerros"
+    }
+  },
+  "rsvp": {
+    "kicker": "Confirma tu asistencia",
+    "kickerDeadline": "Confirma antes del {date}",
+    "title": {
+      "one": "¿Nos *acompañas*?",
+      "other": "¿Nos *acompañan*?"
+    },
+    "attendance": "Asistencia",
+    "yes": {
+      "one": "Asistiré",
+      "other": "Asistiremos"
+    },
+    "no": {
+      "one": "No podré",
+      "other": "No podremos"
+    },
+    "passes": "Pases a usar",
+    "of": "de {max}",
+    "fewer": "Quitar un pase",
+    "more": "Agregar un pase",
+    "diet": "Restricciones alimentarias",
+    "dietPlaceholder": "Vegetariano, sin gluten, alergias…",
+    "message": "Mensaje para los novios",
+    "messagePlaceholder": "Unas palabras para {names}",
+    "choose": "Elige una opción de asistencia para continuar.",
+    "send": "Enviar confirmación",
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "demoNote": "Demo: tu respuesta se guarda solo en este dispositivo y no se envía a ningún lado.",
+    "doneKickerYes": "Confirmado · {date}",
+    "doneKickerNo": "Respuesta recibida",
+    "doneYes": {
+      "one": "Ahí estaré",
+      "other": "Ahí estaremos"
+    },
+    "doneNo": {
+      "one": "Te vamos a extrañar",
+      "other": "Los vamos a extrañar"
+    },
+    "name": "Nombre",
+    "seats": "Lugares",
+    "seatsOf": "{used} de {max}",
+    "dietShort": "Alimentación",
+    "siteLink": "Ver la página del evento",
+    "edit": "Cambiar mi respuesta",
+    "quote": "“{text}”"
+  },
+  "story": {
+    "kicker": "Nuestra historia",
+    "title": "Cómo llegamos *hasta aquí*"
+  },
+  "schedule": {
+    "title": "El día, *hora por hora*",
+    "region": "Itinerario, desplazable en horizontal",
+    "hint": "Sigue deslizando: el día avanza",
+    "secret": "Ver la sorpresa"
+  },
+  "dressCode": {
+    "kicker": "Código de vestimenta",
+    "title": "Cómo *vestir*",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Mejor evitar",
+    "artDress": "Ilustración: figura con vestido largo frente al sol",
+    "artSuit": "Ilustración: figura con traje frente al sol"
+  },
+  "lodging": {
+    "kicker": "Dónde dormir",
+    "title": "Para *quedarse*",
+    "code": "Código {code}",
+    "open": "Ver",
+    "openLabel": "Ver {name}"
+  },
+  "gifts": {
+    "kicker": "Mesa de regalos",
+    "title": "Ideas de *regalo*",
+    "registry": "Lista de regalos",
+    "cash": "Efectivo",
+    "transfer": "Transferencia",
+    "other": "Otra opción"
+  },
+  "notes": {
+    "kicker": "Antes de preguntar",
+    "title": "Preguntas *frecuentes*"
+  },
+  "site": {
+    "invitationLink": "Ir a la invitación",
+    "albumLink": "Abrir el álbum",
+    "closing": "Nos vemos pronto"
+  }
+}

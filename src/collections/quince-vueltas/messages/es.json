@@ -1,0 +1,257 @@
+{
+  "common": {
+    "language": "Idioma",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "openMap": "Abrir en Maps",
+    "sample": "Datos de muestra",
+    "backToTop": "Volver arriba"
+  },
+  "occasion": {
+    "quince": {
+      "mark": "XV",
+      "of": "de quince",
+      "tagline": "Mis XV años",
+      "laps": "Quince vueltas *al sol.*",
+      "today": "¡Hoy es *la vuelta quince!*",
+      "ticket": {
+        "one": "Tu lugar quedó apartado. Guarda este pase: es tu entrada a la vuelta quince.",
+        "other": "Sus {count} lugares quedaron apartados. Guarden este pase: es su entrada a la vuelta quince."
+      },
+      "lap": "vuelta quince",
+      "sub": "mis quince",
+      "honoree": "La festejada",
+      "honoreeShort": "Festejada",
+      "honoreeTitle": "La *festejada.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "mark": "16",
+      "of": "de dieciséis",
+      "tagline": "Mi Sweet 16",
+      "laps": "Dieciséis vueltas *al sol.*",
+      "today": "¡Hoy es *la vuelta dieciséis!*",
+      "ticket": {
+        "one": "Tu lugar quedó apartado. Guarda este pase: es tu entrada a la vuelta dieciséis.",
+        "other": "Sus {count} lugares quedaron apartados. Guarden este pase: es su entrada a la vuelta dieciséis."
+      },
+      "lap": "vuelta dieciséis",
+      "sub": "mi Sweet 16",
+      "honoree": "La festejada",
+      "honoreeShort": "Festejada",
+      "honoreeTitle": "La *festejada.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    }
+  },
+  "nav": {
+    "pieces": "Piezas",
+    "sections": "Secciones",
+    "menu": "Menú",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "invitation": "Invitación",
+    "site": "El evento",
+    "album": "Álbum",
+    "albumLong": "Álbum compartido",
+    "short": {
+      "court": "Corte",
+      "schedule": "Itinerario",
+      "venues": "Lugares",
+      "dress": "Vestimenta",
+      "gifts": "Regalos",
+      "music": "Playlist",
+      "notes": "Dudas",
+      "lodging": "Hospedaje"
+    },
+    "long": {
+      "court": "Corte de honor",
+      "schedule": "Itinerario",
+      "venues": "Lugares",
+      "dress": "Vestimenta",
+      "gifts": "Regalos",
+      "music": "Playlist",
+      "notes": "Dudas",
+      "lodging": "Hospedaje"
+    }
+  },
+  "intro": {
+    "lap": "Vuelta al sol",
+    "tap": "Toca para abrir"
+  },
+  "hero": {
+    "invited": "Estás invitado",
+    "for": "Esta invitación es para",
+    "passes": {
+      "one": "pase",
+      "other": "pases"
+    },
+    "drag": "Arrastra los anillos"
+  },
+  "manifesto": {
+    "signature": "— {name}",
+    "blessing": {
+      "parents": {
+        "one": "Con la bendición de {parents}.",
+        "other": "Con la bendición de mis padres, {parents}."
+      },
+      "godparents": "Con la bendición de mis padrinos, {godparents}.",
+      "both": {
+        "one": "Con la bendición de {parents}, y de mis padrinos, {godparents}.",
+        "other": "Con la bendición de mis padres, {parents}, y de mis padrinos, {godparents}."
+      }
+    }
+  },
+  "countdown": {
+    "label": "Cuenta regresiva",
+    "sub": "para la última vuelta",
+    "days": {
+      "one": "día",
+      "other": "días"
+    },
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos"
+  },
+  "essentials": {
+    "label": "Lo esencial",
+    "count": {
+      "1": "Una cosa que saber",
+      "2": "Dos cosas que saber",
+      "3": "Tres cosas que saber",
+      "4": "Cuatro cosas que saber",
+      "5": "Cinco cosas que saber",
+      "6": "Seis cosas que saber",
+      "7": "Siete cosas que saber",
+      "8": "Ocho cosas que saber",
+      "other": "Lo que hay que saber"
+    },
+    "date": "La fecha",
+    "religious": "La misa",
+    "civil": "La ceremonia",
+    "reception": "La fiesta",
+    "other": "El lugar",
+    "dress": "Vestimenta",
+    "siteLink": "Ver el evento completo"
+  },
+  "venues": {
+    "label": "Lugares",
+    "religious": "Misa",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar"
+  },
+  "rsvp": {
+    "label": "Confirma tu asistencia",
+    "deadline": "Antes del {date}",
+    "title": "¿Giras *conmigo?*",
+    "answer": "Tu respuesta",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "Pases que usarán",
+    "fewer": "Un pase menos",
+    "more": "Un pase más",
+    "of": "de {count}",
+    "message": "Un mensaje para {name}",
+    "messagePlaceholder": "Escríbele algo que quiera guardar",
+    "diet": "Restricciones alimentarias",
+    "chips": {
+      "vegetarian": "Vegetariano",
+      "vegan": "Vegano",
+      "glutenFree": "Sin gluten",
+      "dairyFree": "Sin lácteos",
+      "nuts": "Alergia a nueces"
+    },
+    "dietOther": "Otra restricción",
+    "dietOtherPlaceholder": "Otra (opcional)",
+    "send": "Confirmar asistencia",
+    "sendNo": "Enviar respuesta",
+    "sending": "Enviando…",
+    "choose": "Elige una respuesta para continuar.",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó."
+  },
+  "done": {
+    "yesTitle": "¡Nos vemos en la pista!",
+    "noTitle": "Te vamos a extrañar",
+    "noText": "Gracias por avisar. {name} recibirá tu mensaje y te guardará un pedazo de pastel.",
+    "pass": "Pase de pista",
+    "passes": "Pases",
+    "passesValue": "{used} de {total}",
+    "notAttending": "No asistirá",
+    "when": "Cuándo",
+    "diet": "Alimentación",
+    "noDiet": "Sin restricciones",
+    "stampYes": "CONFIRMADO · {mark} · CONFIRMADO · {mark} ·",
+    "stampNo": "RECIBIDO · {mark} · RECIBIDO · {mark} ·",
+    "siteLink": "Ver el evento",
+    "edit": "Cambiar mi respuesta"
+  },
+  "footer": {
+    "seeYou": "Nos vemos el",
+    "demoInvitation": "La confirmación de esta demo se guarda solo en este dispositivo.",
+    "demoSite": "Personas, lugares y mesa de regalos son ficticios."
+  },
+  "site": {
+    "kicker": "El evento"
+  },
+  "story": {
+    "side": "Lado A",
+    "rpm": "33⅓ RPM"
+  },
+  "court": {
+    "label": "Familia y corte de honor",
+    "hint": "Sigue bajando",
+    "parent": "Padres",
+    "godparent": "Padrinos"
+  },
+  "schedule": {
+    "label": "Itinerario",
+    "title": "El *itinerario.*",
+    "secret": "Clasificado.",
+    "reveal": "Dímelo ya",
+    "hide": "Mejor guárdalo"
+  },
+  "dress": {
+    "label": "Código de vestimenta",
+    "title": "Cómo *vestir.*",
+    "yes": "Sí, por favor",
+    "no": "Mejor no"
+  },
+  "gifts": {
+    "label": "Regalos",
+    "title": "Mesa de *regalos.*",
+    "rain": "Hacer llover sobres",
+    "tap": "Toca el sobre",
+    "thanks": "Gracias",
+    "link": "Ver detalles"
+  },
+  "music": {
+    "label": "Playlist sugerida",
+    "side": "Lado B",
+    "title": "La *música.*",
+    "playlistLink": "Abrir la playlist",
+    "trackLink": "Escuchar la canción",
+    "track": "B{number}"
+  },
+  "notes": {
+    "label": "Preguntas frecuentes",
+    "sub": "Antes de que preguntes"
+  },
+  "cta": {
+    "kicker": "Solo falta una cosa",
+    "title": "Di que *vienes.*",
+    "invitation": "Abrir mi invitación"
+  },
+  "lodging": {
+    "label": "Hospedaje",
+    "code": "Código de reserva",
+    "book": "Reservar"
+  },
+  "closing": {
+    "title": "Nos vemos *en la pista.*"
+  }
+}

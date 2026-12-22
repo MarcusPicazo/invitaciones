@@ -1,0 +1,257 @@
+{
+  "common": {
+    "language": "Language",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "openMap": "Open in Maps",
+    "sample": "Sample data",
+    "backToTop": "Back to top"
+  },
+  "occasion": {
+    "quince": {
+      "mark": "XV",
+      "of": "of fifteen",
+      "tagline": "My quinceañera",
+      "laps": "Fifteen laps *around the sun.*",
+      "today": "Today is *lap fifteen!*",
+      "ticket": {
+        "one": "Your seat is saved. Keep this pass: it is your ticket to lap fifteen.",
+        "other": "Your {count} seats are saved. Keep this pass: it is your ticket to lap fifteen."
+      },
+      "lap": "lap fifteen",
+      "sub": "my quince",
+      "honoree": "The quinceañera",
+      "honoreeShort": "Quinceañera",
+      "honoreeTitle": "The *quinceañera.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "mark": "16",
+      "of": "of sixteen",
+      "tagline": "My Sweet 16",
+      "laps": "Sixteen laps *around the sun.*",
+      "today": "Today is *lap sixteen!*",
+      "ticket": {
+        "one": "Your seat is saved. Keep this pass: it is your ticket to lap sixteen.",
+        "other": "Your {count} seats are saved. Keep this pass: it is your ticket to lap sixteen."
+      },
+      "lap": "lap sixteen",
+      "sub": "my Sweet 16",
+      "honoree": "The birthday girl",
+      "honoreeShort": "Birthday girl",
+      "honoreeTitle": "The *birthday girl.*",
+      "escort": "Escort",
+      "lady": "Court of honor"
+    }
+  },
+  "nav": {
+    "pieces": "Pieces",
+    "sections": "Sections",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "invitation": "Invitation",
+    "site": "The event",
+    "album": "Album",
+    "albumLong": "Shared album",
+    "short": {
+      "court": "Court",
+      "schedule": "Schedule",
+      "venues": "Venues",
+      "dress": "Dress code",
+      "gifts": "Gifts",
+      "music": "Playlist",
+      "notes": "FAQ",
+      "lodging": "Lodging"
+    },
+    "long": {
+      "court": "Court of honor",
+      "schedule": "Schedule",
+      "venues": "Venues",
+      "dress": "Dress code",
+      "gifts": "Gifts",
+      "music": "Playlist",
+      "notes": "Questions",
+      "lodging": "Lodging"
+    }
+  },
+  "intro": {
+    "lap": "Lap around the sun",
+    "tap": "Tap to open"
+  },
+  "hero": {
+    "invited": "You are invited",
+    "for": "This invitation is for",
+    "passes": {
+      "one": "pass",
+      "other": "passes"
+    },
+    "drag": "Drag the rings"
+  },
+  "manifesto": {
+    "signature": "— {name}",
+    "blessing": {
+      "parents": {
+        "one": "With the blessing of {parents}.",
+        "other": "With the blessing of my parents, {parents}."
+      },
+      "godparents": "With the blessing of my godparents, {godparents}.",
+      "both": {
+        "one": "With the blessing of {parents}, and my godparents, {godparents}.",
+        "other": "With the blessing of my parents, {parents}, and my godparents, {godparents}."
+      }
+    }
+  },
+  "countdown": {
+    "label": "Countdown",
+    "sub": "until the last lap",
+    "days": {
+      "one": "day",
+      "other": "days"
+    },
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
+  },
+  "essentials": {
+    "label": "The essentials",
+    "count": {
+      "1": "One thing to know",
+      "2": "Two things to know",
+      "3": "Three things to know",
+      "4": "Four things to know",
+      "5": "Five things to know",
+      "6": "Six things to know",
+      "7": "Seven things to know",
+      "8": "Eight things to know",
+      "other": "What you need to know"
+    },
+    "date": "The date",
+    "religious": "The mass",
+    "civil": "The ceremony",
+    "reception": "The party",
+    "other": "The venue",
+    "dress": "Dress code",
+    "siteLink": "See the full event"
+  },
+  "venues": {
+    "label": "Venues",
+    "religious": "Mass",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue"
+  },
+  "rsvp": {
+    "label": "RSVP",
+    "deadline": "Before {date}",
+    "title": "Are you *spinning with me?*",
+    "answer": "Your answer",
+    "yes": "I'll be there",
+    "no": "I can't make it",
+    "passes": "Passes you will use",
+    "fewer": "One pass fewer",
+    "more": "One more pass",
+    "of": "of {count}",
+    "message": "A message for {name}",
+    "messagePlaceholder": "Write something she will want to keep",
+    "diet": "Dietary restrictions",
+    "chips": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "glutenFree": "Gluten-free",
+      "dairyFree": "Dairy-free",
+      "nuts": "Nut allergy"
+    },
+    "dietOther": "Other restriction",
+    "dietOtherPlaceholder": "Other (optional)",
+    "send": "Confirm attendance",
+    "sendNo": "Send my answer",
+    "sending": "Sending…",
+    "choose": "Choose an answer to continue.",
+    "error": "We couldn't send it. Please try again.",
+    "closed": "The RSVP date has passed."
+  },
+  "done": {
+    "yesTitle": "See you on the dance floor!",
+    "noTitle": "We will miss you",
+    "noText": "Thank you for letting us know. {name} will get your message and save you a slice of cake.",
+    "pass": "Dance-floor pass",
+    "passes": "Passes",
+    "passesValue": "{used} of {total}",
+    "notAttending": "Not attending",
+    "when": "When",
+    "diet": "Dietary",
+    "noDiet": "No restrictions",
+    "stampYes": "CONFIRMED · {mark} · CONFIRMED · {mark} ·",
+    "stampNo": "RECEIVED · {mark} · RECEIVED · {mark} ·",
+    "siteLink": "See the event",
+    "edit": "Change my answer"
+  },
+  "footer": {
+    "seeYou": "See you on",
+    "demoInvitation": "The confirmation in this demo is saved only on this device.",
+    "demoSite": "People, places and registry are fictional."
+  },
+  "site": {
+    "kicker": "The event"
+  },
+  "story": {
+    "side": "Side A",
+    "rpm": "33⅓ RPM"
+  },
+  "court": {
+    "label": "Family and court of honor",
+    "hint": "Keep scrolling",
+    "parent": "Parents",
+    "godparent": "Godparents"
+  },
+  "schedule": {
+    "label": "Schedule",
+    "title": "The *schedule.*",
+    "secret": "Classified.",
+    "reveal": "Tell me now",
+    "hide": "Keep it secret"
+  },
+  "dress": {
+    "label": "Dress code",
+    "title": "What to *wear.*",
+    "yes": "Yes, please",
+    "no": "Better not"
+  },
+  "gifts": {
+    "label": "Gifts",
+    "title": "Gift *registry.*",
+    "rain": "Make it rain envelopes",
+    "tap": "Tap the envelope",
+    "thanks": "Thank you",
+    "link": "See details"
+  },
+  "music": {
+    "label": "Suggested playlist",
+    "side": "Side B",
+    "title": "The *music.*",
+    "playlistLink": "Open the playlist",
+    "trackLink": "Play the song",
+    "track": "B{number}"
+  },
+  "notes": {
+    "label": "Frequently asked",
+    "sub": "Before you ask"
+  },
+  "cta": {
+    "kicker": "Only one thing left",
+    "title": "Say you're *coming.*",
+    "invitation": "Open my invitation"
+  },
+  "lodging": {
+    "label": "Lodging",
+    "code": "Booking code",
+    "book": "Book"
+  },
+  "closing": {
+    "title": "See you *on the dance floor.*"
+  }
+}

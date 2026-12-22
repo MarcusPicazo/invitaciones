@@ -1,0 +1,21 @@
+/*
+ * Base mínima para las piezas a pantalla completa (/demo, /e, /i, /a, /vivo).
+ * Aquí no hay Tailwind: cada colección trae sus propios estilos en `theme.css`,
+ * limitados a su clase raíz `.cl-<slug>`.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}

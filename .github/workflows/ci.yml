@@ -1,0 +1,71 @@
+name: Revisión automática
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    name: Estilo, tipos, pruebas y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Estilo de código (ESLint)
+        run: npm run lint
+
+      - name: Formato (Prettier)
+        run: npm run format:check
+
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+
+      - name: Pruebas unitarias (Vitest)
+        run: npm run test
+
+      - name: Verificar colecciones
+        run: npm run collections:check
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Instalar navegador para pruebas
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas de flujo completo (Playwright)
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_SKIP_BUILD: '1'
+
+      - name: Rendimiento y accesibilidad en celular (Lighthouse)
+        run: npm run lighthouse
+
+      - name: Guardar reporte de Playwright si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+            reports/
+          retention-days: 7

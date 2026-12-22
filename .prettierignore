@@ -1,0 +1,17 @@
+# Las demos originales no se tocan
+/referencias/
+
+# Generados
+/.next/
+/out/
+/coverage/
+/test-results/
+/playwright-report/
+/reports/
+/node_modules/
+package-lock.json
+next-env.d.ts
+/src/lib/supabase/database.types.ts
+
+# Bloque que Next.js reescribe solo
+AGENTS.md

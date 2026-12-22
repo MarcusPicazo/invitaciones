@@ -1,0 +1,855 @@
+/*
+ * Contraluz · invitación personal.
+ *
+ * La apertura (amanecer → el sol inunda la pantalla → se encoge hasta ser el
+ * "lente" de la portada) es una sola línea de tiempo hecha con CSS: arranca en
+ * el primer pintado y termina sola aunque JavaScript no llegue. Mientras dura,
+ * la raíz lleva `data-intro="play"`.
+ */
+
+.cl-contraluz[data-piece='invitation'] {
+  /* Medidas que comparten la portada, el sol de la apertura y su inundación. */
+  --ctz-hero-h: max(100svh, 600px);
+  --ctz-lens-r: max(110px, min(36vw, calc(var(--ctz-hero-h) * 0.3), 300px));
+  --ctz-lens-y: calc(var(--ctz-hero-h) * 0.46);
+  --ctz-sun: min(62vw, 46vh, 420px);
+  --ctz-sun-at: 50% calc(50% + var(--ctz-sun) * 0.26);
+
+  /* ── Apertura: amanecer a contraluz ─────────────────────────────────────── */
+
+  .ctz-intro {
+    position: fixed;
+    z-index: 250;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--ctz-ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ctz-intro-top {
+    position: absolute;
+    top: max(22px, env(safe-area-inset-top));
+    right: var(--ctz-pad);
+    left: var(--ctz-pad);
+    color: var(--ctz-mist2);
+    text-align: center;
+  }
+
+  .ctz-intro-sky {
+    position: relative;
+    flex: 0 0 50%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ctz-intro-sun {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: var(--ctz-sun);
+    aspect-ratio: 1;
+    margin-left: calc(var(--ctz-sun) / -2);
+    border-radius: 50%;
+    background: var(--ctz-sol);
+    transform: translateY(76%);
+  }
+
+  .ctz-intro-line {
+    width: 100%;
+    height: 1px;
+    background: var(--ctz-mist);
+    opacity: 0.5;
+  }
+
+  .ctz-intro-lake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 1.6vh, 14px);
+    width: 100%;
+    padding-top: clamp(10px, 2vh, 18px);
+
+    i {
+      display: block;
+      width: calc(var(--ctz-sun) * (0.92 - var(--i) * 0.156));
+      height: clamp(3px, 0.7vh, 6px);
+      background: var(--ctz-sol);
+      opacity: calc(1 - var(--i) * 0.145);
+    }
+  }
+
+  .ctz-intro-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 0 var(--ctz-pad) max(clamp(22px, 5vh, 48px), env(safe-area-inset-bottom));
+    text-align: center;
+
+    .ctz-mono {
+      color: var(--ctz-mist2);
+    }
+  }
+
+  .ctz-intro-name {
+    margin-bottom: 14px;
+    font-family: var(--ctz-serif);
+    font-size: calc(clamp(40px, 11vw, 92px) * var(--ctz-fit, 1));
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .ctz-flood {
+    position: fixed;
+    z-index: 260;
+    inset: 0;
+    background: var(--ctz-sol);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  &[data-intro='play'] {
+    /* Reloj de la apertura: no pinta nada; al terminar, React retira la apertura. */
+    animation: ctz-in-clock 6.75s linear both;
+
+    .ctz-intro {
+      animation: ctz-in-bye 0.01s linear 4.12s forwards;
+    }
+
+    .ctz-intro-line {
+      animation: ctz-in-line 1.3s cubic-bezier(0.87, 0, 0.13, 1) both;
+    }
+
+    .ctz-intro-sun {
+      animation: ctz-in-sun 2.6s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
+    }
+
+    .ctz-intro-lake i {
+      animation: ctz-in-bar 1.4s var(--ctz-expo) calc(0.7s + var(--i) * 0.09s) both;
+    }
+
+    .ctz-intro-top {
+      --ctz-y: 14px;
+      animation: ctz-in-up 1s var(--ctz-expo) 0.3s both;
+    }
+
+    .ctz-intro-txt > .ctz-mono {
+      --ctz-y: 14px;
+      animation: ctz-in-up 1s var(--ctz-expo) 0.4s both;
+    }
+
+    .ctz-intro-name .ctz-c {
+      animation: ctz-in-char 1.2s var(--ctz-expo) calc(0.6s + min(var(--i), 26) * 0.035s) both;
+    }
+
+    .ctz-intro-btn {
+      --ctz-y: 18px;
+      animation: ctz-in-up 1s var(--ctz-expo) 1.3s both;
+    }
+
+    /* El sol crece hasta cubrirlo todo y luego se encoge hasta ser el lente. */
+    .ctz-flood {
+      animation:
+        ctz-in-flood-open 0.9s cubic-bezier(0.7, 0, 0.84, 0) 3.2s forwards,
+        ctz-in-flood-close 1.5s cubic-bezier(0.87, 0, 0.13, 1) 4.15s forwards,
+        ctz-in-bye 0.01s linear 5.65s forwards;
+    }
+
+    .ctz-hero .ctz-nm .ctz-c {
+      animation: ctz-in-rise 1.5s var(--ctz-expo) calc(4.7s + min(var(--i), 14) * 0.045s) both;
+    }
+
+    .ctz-hero-top > *,
+    .ctz-hero-bot > * {
+      --ctz-y: 24px;
+      animation: ctz-in-up 1.2s var(--ctz-expo) calc(5.3s + var(--i) * 0.08s) both;
+    }
+  }
+
+  /* ── Portada ────────────────────────────────────────────────────────────── */
+
+  .ctz-hero {
+    height: var(--ctz-hero-h);
+    background: var(--ctz-ink);
+    touch-action: pan-y;
+  }
+
+  .ctz-nm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    padding-bottom: 0.1em;
+    font-family: var(--ctz-serif);
+    font-size: calc(min(27vw, 25vh, 330px) * var(--ctz-fit, 1));
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+  }
+
+  .ctz-n {
+    display: block;
+  }
+
+  .ctz-n1 {
+    transform: translateX(-9%);
+  }
+
+  .ctz-n2 {
+    transform: translateX(9%);
+  }
+
+  .ctz-amp {
+    display: block;
+    font-size: 0.42em;
+    font-style: normal;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  /* Nombres largos: varias líneas, centradas y sin desplazamiento lateral. */
+  .ctz-nm[data-long] {
+    line-height: 0.86;
+
+    .ctz-n {
+      padding-inline: var(--ctz-pad);
+      transform: none;
+      text-wrap: balance;
+    }
+
+    .ctz-amp {
+      font-size: 0.6em;
+    }
+  }
+
+  .ctz-hero-top {
+    position: absolute;
+    z-index: 3;
+    top: 76px;
+    right: var(--ctz-pad);
+    left: var(--ctz-pad);
+    pointer-events: none;
+  }
+
+  .ctz-hero-hi {
+    margin-top: 8px;
+    font-family: var(--ctz-serif);
+    font-size: clamp(26px, 4.4vw, 44px);
+    font-style: italic;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .ctz-hero-bot {
+    position: absolute;
+    z-index: 3;
+    right: var(--ctz-pad);
+    bottom: max(clamp(22px, 5vw, 44px), env(safe-area-inset-bottom));
+    left: var(--ctz-pad);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    pointer-events: none;
+  }
+
+  /* ── Carta al invitado ──────────────────────────────────────────────────── */
+
+  .ctz-letter {
+    padding-bottom: clamp(110px, 16vw, 220px);
+  }
+
+  .ctz-letter-t {
+    max-width: 17em;
+    font-family: var(--ctz-serif);
+    font-size: clamp(30px, 5.6vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .ctz-guest-big {
+    margin-top: 0.3em;
+    color: var(--ctz-sol);
+    font-family: var(--ctz-serif);
+    font-size: calc(clamp(56px, 13.5vw, 220px) * var(--ctz-fit, 1));
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .ctz-pass-line {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 28px;
+    padding: 8px 18px;
+    border: 1px solid color-mix(in srgb, var(--ctz-mist) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  .ctz-guest-note {
+    max-width: 30em;
+    margin-top: clamp(28px, 4vw, 44px);
+    padding-left: 18px;
+    border-left: 1px solid var(--ctz-sol);
+    font-family: var(--ctz-serif);
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-style: italic;
+    line-height: 1.3;
+
+    .ctz-mono {
+      margin-bottom: 8px;
+      color: var(--ctz-mist2);
+      font-style: normal;
+    }
+  }
+
+  /* ── Cuenta regresiva ───────────────────────────────────────────────────── */
+
+  .ctz-cd {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
+
+    div {
+      padding-top: 12px;
+      overflow: hidden;
+      border-top: 1px solid var(--ctz-ink);
+    }
+
+    b {
+      display: block;
+      font-family: var(--ctz-serif);
+      font-size: clamp(84px, 23vw, 250px);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      animation: ctz-tick 0.7s var(--ctz-expo);
+    }
+  }
+
+  .ctz-count-to {
+    max-width: 28em;
+    margin-top: 34px;
+    font-size: 1.1875rem;
+  }
+
+  /* ── Lo esencial ────────────────────────────────────────────────────────── */
+
+  .ctz-rows {
+    margin-top: clamp(48px, 8vw, 110px);
+    border-top: 1px solid var(--ctz-ink);
+  }
+
+  .ctz-row {
+    display: grid;
+    gap: 12px;
+    padding: 26px 0 30px;
+    border-bottom: 1px solid var(--ctz-ink);
+
+    dd {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+  }
+
+  .ctz-row-v {
+    max-width: 100%;
+    font-family: var(--ctz-serif);
+    font-size: clamp(34px, 6.2vw, 84px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .ctz-cap {
+    display: block;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .ctz-row-s {
+    max-width: 32em;
+  }
+
+  /* ── Confirmación ───────────────────────────────────────────────────────── */
+
+  .ctz-rsvp-grid {
+    display: grid;
+    gap: clamp(40px, 6vw, 80px);
+  }
+
+  .ctz-rsvp .ctz-h2 {
+    font-size: clamp(46px, 8vw, 118px);
+  }
+
+  .ctz-rsvp-box {
+    position: relative;
+    min-width: 0;
+  }
+
+  .ctz-form {
+    display: grid;
+    gap: 26px;
+
+    .ctz-btn {
+      justify-self: start;
+    }
+  }
+
+  .ctz-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 12px;
+      padding: 0;
+      color: var(--ctz-mist2);
+    }
+  }
+
+  .ctz-opt {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    span {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      min-height: 76px;
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, var(--ctz-mist) 40%, transparent);
+      border-radius: 4px;
+      font-family: var(--ctz-serif);
+      font-size: clamp(22px, 5.4vw, 30px);
+      font-style: italic;
+      line-height: 1.1;
+      text-align: center;
+      transition:
+        background 0.5s var(--ctz-expo),
+        color 0.5s var(--ctz-expo),
+        border-color 0.5s,
+        scale 0.5s var(--ctz-expo);
+    }
+
+    &:hover span {
+      border-color: var(--ctz-mist);
+    }
+
+    input:checked + span {
+      border-color: var(--ctz-sol);
+      background: var(--ctz-sol);
+      color: var(--ctz-ink);
+    }
+
+    input:active + span {
+      scale: 0.97;
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--ctz-rosa);
+      outline-offset: 3px;
+    }
+  }
+
+  .ctz-field {
+    display: grid;
+    gap: 10px;
+
+    > .ctz-mono {
+      color: var(--ctz-mist2);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px 0;
+      border: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--ctz-mist) 45%, transparent);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ctz-mist);
+      font-size: 1.0625rem;
+      resize: vertical;
+      transition: border-color 0.4s;
+
+      &::placeholder {
+        color: var(--ctz-hint);
+        opacity: 1;
+      }
+
+      &:focus {
+        border-color: var(--ctz-sol);
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ctz-rosa);
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  .ctz-stepper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    button {
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border: 1px solid color-mix(in srgb, var(--ctz-mist) 45%, transparent);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition:
+        background 0.4s var(--ctz-expo),
+        color 0.4s,
+        scale 0.4s var(--ctz-expo);
+
+      &:hover:not(:disabled) {
+        background: var(--ctz-mist);
+        color: var(--ctz-ink);
+      }
+
+      &:active:not(:disabled) {
+        scale: 0.9;
+      }
+
+      &:disabled {
+        cursor: default;
+        opacity: 0.3;
+      }
+    }
+
+    output {
+      min-width: 1.2ch;
+      font-family: var(--ctz-serif);
+      font-size: 3.5rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+
+  .ctz-err {
+    min-height: 1.5em;
+    margin: -10px 0;
+    color: var(--ctz-rosa);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ctz-note {
+    color: var(--ctz-mist2);
+    font-size: 0.875rem;
+  }
+
+  .ctz-done {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(24px, 5vw, 40px);
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--ctz-sol);
+    color: var(--ctz-ink);
+
+    &:focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline-color: var(--ctz-ink);
+    }
+
+    .ctz-btn::before {
+      background: var(--ctz-ink);
+    }
+
+    .ctz-btn:is(:hover, :focus-visible) {
+      color: var(--ctz-mist);
+    }
+  }
+
+  .ctz-done[data-no] {
+    background: var(--ctz-pine2);
+    color: var(--ctz-mist);
+
+    :focus-visible {
+      outline-color: var(--ctz-rosa);
+    }
+
+    .ctz-done-sun {
+      background: var(--ctz-pine);
+    }
+
+    .ctz-btn::before {
+      background: var(--ctz-mist);
+    }
+
+    .ctz-btn:is(:hover, :focus-visible) {
+      color: var(--ctz-ink);
+    }
+  }
+
+  .ctz-done-sun {
+    position: absolute;
+    z-index: -1;
+    top: -30%;
+    right: -18%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ctz-sol3);
+  }
+
+  .ctz-done-t {
+    margin: 18px 0 28px;
+    font-family: var(--ctz-serif);
+    font-size: clamp(48px, 11vw, 84px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .ctz-done-d {
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px dashed currentColor;
+    }
+
+    dd {
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+  }
+
+  .ctz-done-q {
+    margin-top: 22px;
+    font-family: var(--ctz-serif);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .ctz-done-a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    margin-top: 30px;
+  }
+
+  .ctz-lnk {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+  }
+
+  /* La tarjeta final entra al confirmar (solo CSS: funciona sin GSAP). */
+  .ctz-done[data-fresh] {
+    animation: ctz-done-in 1.5s var(--ctz-expo) both;
+
+    .ctz-done-sun {
+      animation: ctz-done-sun 1.8s var(--ctz-expo) both;
+    }
+
+    .ctz-done-t .ctz-c {
+      animation: ctz-in-char 1.2s var(--ctz-expo) calc(0.15s + min(var(--i), 30) * 0.03s) both;
+    }
+
+    .ctz-done-d div,
+    .ctz-done-q,
+    .ctz-done-a {
+      --ctz-y: 26px;
+      animation: ctz-in-up 1s var(--ctz-expo) 0.45s both;
+    }
+  }
+
+  /* ── Todo lo demás ──────────────────────────────────────────────────────── */
+
+  .ctz-next {
+    padding-top: 0;
+  }
+
+  .ctz-biglink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid color-mix(in srgb, var(--ctz-mist) 30%, transparent);
+    font-family: var(--ctz-serif);
+    font-size: clamp(36px, 8.4vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+    transition:
+      color 0.5s var(--ctz-expo),
+      padding 0.7s var(--ctz-expo);
+
+    &:last-child {
+      border-bottom: 1px solid color-mix(in srgb, var(--ctz-mist) 30%, transparent);
+    }
+
+    &:hover,
+    &:focus-visible {
+      padding-left: clamp(8px, 2vw, 30px);
+      color: var(--ctz-sol);
+      font-style: italic;
+    }
+
+    .ctz-arr {
+      width: 0.6em;
+      height: 0.6em;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .ctz-cd {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      b {
+        font-size: clamp(90px, 11.5vw, 200px);
+      }
+    }
+
+    .ctz-row {
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+
+      dt {
+        padding-top: 14px;
+      }
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .ctz-rsvp-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+      align-items: start;
+
+      > div:first-child {
+        position: sticky;
+        top: 110px;
+      }
+    }
+  }
+}
+
+@keyframes ctz-in-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ctz-in-sun {
+  from {
+    transform: translateY(142%);
+  }
+}
+
+@keyframes ctz-in-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ctz-in-char {
+  from {
+    opacity: 0;
+    transform: translateY(110%) rotate(14deg);
+  }
+}
+
+@keyframes ctz-in-rise {
+  from {
+    opacity: 0;
+    transform: translateY(120%) rotate(16deg);
+  }
+}
+
+@keyframes ctz-in-flood-open {
+  from {
+    visibility: visible;
+    clip-path: circle(calc(var(--ctz-sun) / 2) at var(--ctz-sun-at));
+  }
+  to {
+    visibility: visible;
+    clip-path: circle(142vmax at var(--ctz-sun-at));
+  }
+}
+
+@keyframes ctz-in-flood-close {
+  from {
+    clip-path: circle(142vmax at var(--ctz-sun-at));
+  }
+  to {
+    clip-path: circle(var(--ctz-lens-r) at 50% var(--ctz-lens-y));
+  }
+}
+
+@keyframes ctz-tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(35%);
+  }
+}
+
+@keyframes ctz-done-in {
+  from {
+    clip-path: circle(0% at 50% 100%);
+  }
+  to {
+    clip-path: circle(150% at 50% 100%);
+  }
+}
+
+@keyframes ctz-done-sun {
+  from {
+    transform: translateY(120%) scale(0.4);
+  }
+}

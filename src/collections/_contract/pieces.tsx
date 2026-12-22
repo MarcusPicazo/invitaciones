@@ -1,0 +1,27 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+
+import type { CollectionSlug } from './registry';
+import type { PieceComponent, PieceId } from './types';
+
+/**
+ * Piezas de cada colección, con carga diferida.
+ *
+ * Cada `dynamic(() => import(...))` crea un paquete aparte de JavaScript y CSS:
+ * el navegador solo descarga la pieza que se va a mostrar. Por eso este archivo
+ * nunca debe importar una pieza de forma directa.
+ *
+ * Para sumar una colección: agrega su entrada aquí (y en `registry.ts`).
+ * TypeScript avisa si falta alguna.
+ */
+export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceComponent>>> = {
+  contraluz: {
+    invitation: dynamic(() => import('../contraluz/Invitation')),
+    site: dynamic(() => import('../contraluz/EventSite')),
+  },
+  'quince-vueltas': {
+    invitation: dynamic(() => import('../quince-vueltas/Invitation')),
+    site: dynamic(() => import('../quince-vueltas/EventSite')),
+  },
+};

@@ -1,0 +1,237 @@
+{
+  "Meta": {
+    "titleTemplate": "%s · {brand}",
+    "homeTitle": "{brand} · {tagline}"
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "switchTo": "Switch to {language}",
+    "mainNav": "Main",
+    "draft": "Draft",
+    "createYours": "Create yours"
+  },
+  "Home": {
+    "kicker": "Cinematic digital invitations",
+    "title": "Your celebration deserves <em>opening credits</em>",
+    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in English and Spanish.",
+    "ctaCollections": "Browse collections",
+    "ctaPricing": "See pricing",
+    "heroAlt": "{collection} collection invitation on a phone",
+    "strip": {
+      "weddings": "Weddings",
+      "quince": "Quinceañeras",
+      "sweet16": "Sweet 16",
+      "bilingual": "English and Spanish",
+      "personal": "One link per guest",
+      "noApp": "Nothing to download"
+    },
+    "how": {
+      "kicker": "How it works",
+      "title": "Enter your details <em>just once</em>",
+      "steps": {
+        "choose": {
+          "title": "Pick a collection",
+          "text": "Each collection is a complete design. Open it and watch it move before you decide."
+        },
+        "fill": {
+          "title": "Tell us about your event",
+          "text": "Names, date, venues, schedule and registry. Enter them once and they power every piece."
+        },
+        "share": {
+          "title": "Share one link per guest",
+          "text": "Each guest opens an invitation with their name and seats, and RSVPs in two taps."
+        }
+      }
+    },
+    "pieces": {
+      "kicker": "What you get",
+      "title": "One design, <em>three pieces</em>",
+      "invitation": {
+        "title": "Personal invitation",
+        "text": "Each guest opens a link with their name and seats, and RSVPs in two taps."
+      },
+      "site": {
+        "title": "Event website",
+        "text": "Venues, schedule, dress code, registry and lodging in one place."
+      },
+      "album": {
+        "title": "Shared album",
+        "text": "Guests upload photos from a QR code. No app, no account."
+      }
+    },
+    "collections": {
+      "kicker": "Collections",
+      "title": "Designs that <em>move</em>",
+      "lede": "These are not form templates. Each collection has its own opening, its own type and its own way of telling the day.",
+      "all": "See all collections"
+    },
+    "demo": {
+      "kicker": "Live demo",
+      "title": "Try it <em>as a guest</em>",
+      "lede": "This is the real {collection} invitation, with sample data. Tap it, scroll it and RSVP: nothing is sent."
+    },
+    "culture": {
+      "kicker": "Made for our celebrations",
+      "title": "Padrinos, chambelanes, mass and waltz <em>have their place</em>",
+      "items": {
+        "roles": {
+          "title": "Dedicated fields",
+          "text": "Parents, padrinos, damas and chambelanes don’t go in a free-text box: each has its own space."
+        },
+        "bilingual": {
+          "title": "Two languages, one button",
+          "text": "Family here and family there read the same invitation, each in their own language."
+        },
+        "privacy": {
+          "title": "Data that gets deleted",
+          "text": "Your guests’ contact details are used only for your event and removed 90 days after it."
+        }
+      }
+    },
+    "pricing": {
+      "kicker": "Pricing",
+      "title": "One price, <em>everything included</em>",
+      "lede": "Design and preview for free. Pay once, when you publish.",
+      "details": "See what’s included"
+    },
+    "closing": {
+      "title": "Watch a collection <em>in motion</em>",
+      "text": "Two minutes is all it takes to know if it’s right for your celebration."
+    }
+  },
+  "Footer": {
+    "rights": "© {year} {brand}",
+    "contact": "Contact",
+    "nav": "Footer"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "text": "The link may be incomplete, or the page may have moved.",
+    "back": "Back to home"
+  },
+  "Pieces": {
+    "invitation": "Invitation",
+    "site": "Event page",
+    "album": "Album"
+  },
+  "EventTypes": {
+    "wedding": "Wedding",
+    "quince": "Quinceañera",
+    "sweet16": "Sweet 16",
+    "graduation": "Graduation",
+    "other": "Other event"
+  },
+  "Collections": {
+    "metaTitle": "Collections",
+    "metaDescription": "Invitation designs for weddings and quinceañeras. Open them and watch them move with sample data.",
+    "kicker": "Collections",
+    "title": "Pick the design. <em>The details are yours.</em>",
+    "lede": "Every collection includes an invitation and an event page. Open them: these are real demos with sample data.",
+    "viewDemo": "View demo",
+    "for": "For",
+    "back": "All collections",
+    "demoTitle": "Live demo",
+    "demoHint": "This is the real piece, with sample data. Scroll inside the phone.",
+    "pieceTabs": "Piece on display",
+    "eventTabs": "Event type on display",
+    "openFullScreen": "Open full screen",
+    "frameTitle": "{collection} {piece} with sample data",
+    "includes": "Includes",
+    "palettes": "Palettes",
+    "fonts": "Typefaces",
+    "filterLabel": "Filter by event type",
+    "filterAll": "All",
+    "empty": "There are no collections for this type of event yet.",
+    "thumbnailAlt": "Preview of the {collection} collection {piece}",
+    "play": "Open the live demo"
+  },
+  "Nav": {
+    "collections": "Collections",
+    "pricing": "Pricing",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "Pricing": {
+    "metaTitle": "Pricing",
+    "metaDescription": "One price per event with everything included. Design and preview for free, and pay once, when you publish.",
+    "kicker": "Pricing",
+    "title": "One price. <em>Everything included.</em>",
+    "lede": "Design your invitation and preview it for free. You pay once, when you publish.",
+    "currencyLabel": "Currency",
+    "currencies": {
+      "usd": "US dollars (USD)",
+      "mxn": "Mexican pesos (MXN)"
+    },
+    "productName": "Everything for your event",
+    "perEvent": "one payment per event",
+    "launchBadge": "Launch price",
+    "regularPrice": "Regular price: <s>{price}</s>",
+    "freeNote": "Free to design and preview. You pay when you publish.",
+    "features": {
+      "invitation": {
+        "title": "Animated invitation for every guest",
+        "text": "Each guest opens their own link, with their name and their seats."
+      },
+      "site": {
+        "title": "Event website",
+        "text": "Venues, schedule, dress code, registry and lodging in one place."
+      },
+      "guests": {
+        "title": "Guest list and RSVPs",
+        "text": "Upload your list, send each link and watch the replies come in."
+      },
+      "album": {
+        "title": "Shared album",
+        "text": "Guests add photos and video from a QR code. We keep it for {months} months."
+      }
+    },
+    "how": {
+      "kicker": "How you pay",
+      "title": "Free until <em>you publish</em>",
+      "steps": {
+        "design": {
+          "title": "Design for free",
+          "text": "Pick a collection and enter your details. Take all the time you need."
+        },
+        "preview": {
+          "title": "Preview everything",
+          "text": "See your invitation and your event website exactly as your guests will."
+        },
+        "publish": {
+          "title": "Publish and pay once",
+          "text": "When you love it, publish. One payment per event, with no subscription."
+        }
+      }
+    },
+    "faq": {
+      "title": "Good to know",
+      "items": {
+        "guests": {
+          "q": "Do I pay per guest?",
+          "a": "No. The price is per event, not per guest."
+        },
+        "subscription": {
+          "q": "Is it a subscription?",
+          "a": "No. It is a single payment per event. There are no monthly fees."
+        },
+        "languages": {
+          "q": "Can my invitation be in English and Spanish?",
+          "a": "Yes. Both languages are included, and guests switch with one tap."
+        },
+        "album": {
+          "q": "What happens to the album after {months} months?",
+          "a": "It is deleted. We email you before that happens so you can download everything."
+        }
+      }
+    },
+    "cta": "Browse collections",
+    "note": "Publishing is not open yet. This is the price we will launch with."
+  },
+  "Legal": {
+    "draftNotice": "This text is a draft and has not yet been reviewed by a lawyer.",
+    "updated": "Last updated: {date}",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use"
+  }
+}

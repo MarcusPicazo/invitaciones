@@ -1,0 +1,372 @@
+/*
+ * Estilos de la colección. Reglas:
+ *
+ * 1. Todo vive bajo la clase raíz `.cl-<slug>`: así no choca con la plataforma
+ *    ni con otras colecciones.
+ * 2. Las paletas son variables CSS que cambian con `data-palette`.
+ * 3. Las animaciones de entrada van aquí, en CSS, para que arranquen en el
+ *    primer pintado. Lo que depende del scroll va con `useMotion` (GSAP).
+ * 4. El bloque de movimiento reducido al final es obligatorio.
+ */
+
+/* Color de fondo del documento mientras esta colección está en pantalla. */
+:root:has(.cl-plantilla) {
+  background: #101418;
+  color-scheme: dark;
+}
+:root:has(.cl-plantilla[data-palette='dia']) {
+  background: #f6f2ea;
+  color-scheme: light;
+}
+
+.cl-plantilla {
+  --tpl-bg: #101418;
+  --tpl-fg: #f3efe7;
+  --tpl-muted: #a9a59c;
+  --tpl-accent: #d9a441;
+  --tpl-line: rgb(243 239 231 / 0.16);
+  --tpl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100dvh;
+  background: var(--tpl-bg);
+  color: var(--tpl-fg);
+  font-family: var(--tpl-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  &[data-palette='dia'] {
+    --tpl-bg: #f6f2ea;
+    --tpl-fg: #1c1f24;
+    --tpl-muted: #5d5a54;
+    --tpl-accent: #b4541f;
+    --tpl-line: rgb(28 31 36 / 0.16);
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  a {
+    color: var(--tpl-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tpl-accent);
+    outline-offset: 3px;
+  }
+
+  .tpl-hero {
+    display: grid;
+    place-content: center;
+    gap: 1rem;
+    min-height: 100dvh;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .tpl-title {
+    font-family: var(--tpl-font-display), Georgia, serif;
+    font-size: clamp(3rem, 14vw, 8rem);
+    font-weight: 400;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  /* Entrada letra por letra: `--i` lo pone <Chars>. */
+  .tpl-title [data-char] {
+    display: inline-block;
+    animation: tpl-rise 1s var(--tpl-ease) both;
+    animation-delay: calc(var(--i) * 45ms + 150ms);
+  }
+
+  .tpl-label {
+    color: var(--tpl-accent);
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .tpl-date,
+  .tpl-place {
+    color: var(--tpl-muted);
+  }
+
+  .tpl-date::first-letter {
+    text-transform: uppercase;
+  }
+
+  .tpl-section {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 40rem);
+    margin-inline: auto;
+    padding: 3.5rem 1.5rem;
+    border-top: 1px solid var(--tpl-line);
+  }
+
+  h2 {
+    font-family: var(--tpl-font-display), Georgia, serif;
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .tpl-big {
+    font-family: var(--tpl-font-display), Georgia, serif;
+    font-size: 1.75rem;
+    font-style: italic;
+  }
+
+  .tpl-note {
+    padding-left: 1rem;
+    border-left: 2px solid var(--tpl-accent);
+    font-style: italic;
+  }
+
+  .tpl-count {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    text-align: center;
+
+    dd {
+      font-family: var(--tpl-font-display), Georgia, serif;
+      font-size: clamp(2rem, 10vw, 3.5rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--tpl-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+
+  .tpl-venues {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .tpl-schedule li,
+  .tpl-list li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--tpl-line);
+
+    small {
+      grid-column: 2;
+      color: var(--tpl-muted);
+      font-size: 0.875rem;
+    }
+  }
+
+  .tpl-list li {
+    grid-template-columns: 1fr auto;
+
+    small {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .tpl-schedule [data-highlight] span {
+    color: var(--tpl-accent);
+    font-weight: 600;
+  }
+
+  .tpl-note-item {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--tpl-line);
+
+    summary {
+      min-height: 2.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      align-content: center;
+    }
+  }
+
+  /* Botones y campos: objetivos táctiles de 44 px como mínimo. */
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  .tpl-button,
+  .tpl-choice button,
+  .tpl-stepper button,
+  .tpl-lang {
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--tpl-line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .tpl-button {
+    display: inline-block;
+    justify-self: start;
+    border-color: var(--tpl-accent);
+    background: var(--tpl-accent);
+    color: var(--tpl-bg);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .tpl-link {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tpl-accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .tpl-lang {
+    position: fixed;
+    z-index: 10;
+    top: max(1rem, env(safe-area-inset-top));
+    right: 1rem;
+    background: var(--tpl-bg);
+    font-size: 0.875rem;
+  }
+
+  .tpl-rsvp form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .tpl-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+
+    button[aria-pressed='true'] {
+      border-color: var(--tpl-accent);
+      background: var(--tpl-accent);
+      color: var(--tpl-bg);
+    }
+  }
+
+  .tpl-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    span {
+      flex: 1 1 100%;
+    }
+
+    button {
+      min-width: 2.75rem;
+      padding: 0;
+    }
+
+    output {
+      min-width: 2ch;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  .tpl-field {
+    display: grid;
+    gap: 0.375rem;
+
+    span {
+      font-size: 0.875rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--tpl-line);
+      border-radius: 0.75rem;
+      background: transparent;
+    }
+  }
+
+  .tpl-done {
+    font-family: var(--tpl-font-display), Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  .tpl-footer {
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--tpl-line);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+}
+
+@keyframes tpl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio). El atributo puede venir del elemento raíz
+ * de la pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del
+ * primer pintado cuando el sistema del invitado lo pide).
+ */
+:is([data-motion='reduced'] .cl-plantilla, .cl-plantilla[data-motion='reduced']) {
+  .tpl-title [data-char] {
+    animation: tpl-fade 0.6s ease both;
+    animation-delay: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes tpl-fade {
+  from {
+    opacity: 0;
+  }
+}

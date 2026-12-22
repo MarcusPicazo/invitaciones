@@ -1,0 +1,1005 @@
+/*
+ * Quince Vueltas · base común de la invitación y la página del evento.
+ *
+ * 1. Todo vive bajo `.cl-quince-vueltas`, con clases y variables `qv-`.
+ * 2. La paleta son variables CSS que cambian con `data-palette`.
+ * 3. Las entradas del primer pantallazo van aquí y en el CSS de cada pieza;
+ *    lo que depende del scroll o del puntero lo mueve GSAP (`motion.ts`).
+ * 4. Al final están el modo ligero y el movimiento reducido (obligatorio).
+ */
+
+:root:has(.cl-quince-vueltas) {
+  background: #1a0610;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+:root:has(.cl-quince-vueltas[data-palette='ultravioleta']) {
+  background: #150a2b;
+}
+
+.cl-quince-vueltas {
+  /* Paleta "fucsia" (la original). */
+  --qv-ink: #1a0610;
+  --qv-vino: #3a0b20;
+  --qv-rosa: #e4007c;
+  /* Rosa para texto chico sobre crema (contraste AA). */
+  --qv-rosa-d: #cc006e;
+  --qv-rosa2: #ff5ca8;
+  --qv-berm: #ff4a1c;
+  --qv-dur: #ffb89e;
+  --qv-crema: #f7eddf;
+  --qv-error: #b3002d;
+
+  /*
+   * Paleta "ultravioleta": violeta y ámbar. Las variables conservan el nombre
+   * del papel que cumplen en la original (rosa = color principal, berm = segundo).
+   */
+  &[data-palette='ultravioleta'] {
+    --qv-ink: #150a2b;
+    --qv-vino: #2c1560;
+    --qv-rosa: #8748f2;
+    --qv-rosa-d: #6d28d9;
+    --qv-rosa2: #c4a1ff;
+    --qv-berm: #ffc02e;
+    --qv-dur: #ffe2a0;
+    --qv-crema: #f5eff9;
+  }
+
+  --qv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --qv-ease2: cubic-bezier(0.83, 0, 0.17, 1);
+  /*
+   * Pilas cortas a propósito: `next/font` ya pone en cada variable la fuente y
+   * su respaldo ajustado. Cada familia de más es otra búsqueda en el sistema
+   * durante el primer pintado (se midió: alargaba el primer layout un tercio).
+   */
+  --qv-fd: var(--qv-font-display), serif;
+  --qv-fi: var(--qv-font-accent), serif;
+  --qv-fu: var(--qv-font-label), sans-serif;
+  --qv-fb: var(--qv-font-text), sans-serif;
+  --qv-pad: clamp(20px, 5.2vw, 72px);
+
+  --qv-bg: var(--qv-ink);
+  --qv-fg: var(--qv-crema);
+  --qv-ac: var(--qv-rosa2);
+  --qv-line: color-mix(in srgb, var(--qv-crema) 22%, transparent);
+  --qv-focus: var(--qv-berm);
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--qv-ink);
+  color: var(--qv-crema);
+  font-family: var(--qv-fb);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  figure,
+  dl,
+  dd,
+  fieldset {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--qv-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--qv-rosa);
+    color: var(--qv-crema);
+  }
+
+  .qv-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ── Temas de sección ─────────────────────────────────────────────────── */
+
+  .qv-s {
+    position: relative;
+    padding: clamp(72px, 13vw, 170px) var(--qv-pad);
+    background: var(--qv-bg);
+    color: var(--qv-fg);
+  }
+
+  .qv-s-ink {
+    --qv-bg: var(--qv-ink);
+    --qv-fg: var(--qv-crema);
+    --qv-ac: var(--qv-rosa2);
+    --qv-line: color-mix(in srgb, var(--qv-crema) 22%, transparent);
+    --qv-focus: var(--qv-berm);
+  }
+
+  .qv-s-vino {
+    --qv-bg: var(--qv-vino);
+    --qv-fg: var(--qv-crema);
+    --qv-ac: var(--qv-dur);
+    --qv-line: color-mix(in srgb, var(--qv-crema) 22%, transparent);
+    --qv-focus: var(--qv-dur);
+  }
+
+  .qv-s-crema {
+    --qv-bg: var(--qv-crema);
+    --qv-fg: var(--qv-ink);
+    --qv-ac: var(--qv-rosa);
+    --qv-line: color-mix(in srgb, var(--qv-ink) 20%, transparent);
+    --qv-focus: var(--qv-rosa);
+  }
+
+  /*
+   * Sobre rosa, el texto chico va en blanco (la crema no alcanza contraste AA)
+   * y sin atenuar. Los títulos y números grandes conservan la crema.
+   */
+  .qv-s-rosa {
+    --qv-bg: var(--qv-rosa);
+    --qv-fg: var(--qv-crema);
+    --qv-ac: var(--qv-ink);
+    --qv-line: color-mix(in srgb, var(--qv-crema) 40%, transparent);
+    --qv-focus: #fff;
+
+    color: #fff;
+
+    .qv-d,
+    .qv-num {
+      color: var(--qv-crema);
+    }
+
+    .qv-muted {
+      opacity: 1;
+    }
+
+    .qv-btn {
+      --qv-fg: #fff;
+    }
+
+    .qv-btn-f {
+      --qv-fg: var(--qv-crema);
+
+      color: var(--qv-ink);
+    }
+  }
+
+  .qv-s-berm {
+    --qv-bg: var(--qv-berm);
+    --qv-fg: var(--qv-ink);
+    --qv-ac: var(--qv-ink);
+    --qv-line: color-mix(in srgb, var(--qv-ink) 30%, transparent);
+    --qv-focus: var(--qv-ink);
+
+    .qv-muted {
+      opacity: 0.88;
+    }
+  }
+
+  /* Dos secciones seguidas del mismo color se separan con una línea. */
+  .qv-s[data-joined] {
+    border-top: 1px solid var(--qv-line);
+  }
+
+  .qv-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  /* ── Tipografía ───────────────────────────────────────────────────────── */
+
+  .qv-d {
+    font-family: var(--qv-fd);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .qv-d-xl {
+    font-size: clamp(3.4rem, 17vw, 13rem);
+  }
+
+  .qv-d-l {
+    font-size: clamp(2.7rem, 11.5vw, 8.4rem);
+  }
+
+  .qv-it {
+    font-family: var(--qv-fi);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .qv-ac {
+    color: var(--qv-ac);
+  }
+
+  .qv-k {
+    font-family: var(--qv-fu);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .qv-lead {
+    max-width: 36em;
+    font-size: clamp(1.08rem, 2.6vw, 1.4rem);
+    line-height: 1.45;
+  }
+
+  .qv-muted {
+    opacity: 0.72;
+  }
+
+  .qv-num {
+    font-family: var(--qv-fu);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qv-cap::first-letter {
+    text-transform: uppercase;
+  }
+
+  .qv-sec-h {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: clamp(30px, 6vw, 64px);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--qv-line);
+
+    .qv-k:last-child:not(:first-child) {
+      margin-left: auto;
+      text-align: right;
+    }
+  }
+
+  [data-char] {
+    display: inline-block;
+  }
+
+  /* Texto que llena el ancho de su contenedor (ver `fit.ts`). */
+  .qv-fit-box {
+    container-type: inline-size;
+  }
+
+  .qv-fit {
+    display: block;
+    font-size: min(calc(var(--qv-fit) * (100vw - 2 * var(--qv-pad))), var(--qv-fit-max));
+    font-size: min(calc(var(--qv-fit) * 100cqw), var(--qv-fit-max));
+    white-space: nowrap;
+
+    /* En varias líneas necesita aire: los acentos tocarían las letras de arriba. */
+    &:not([data-lines='1']) {
+      line-height: 1;
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    > [data-word] {
+      display: inline-block;
+    }
+  }
+
+  /* ── Botones y enlaces ────────────────────────────────────────────────── */
+
+  .qv-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 28px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1.5px solid var(--qv-fg);
+    border-radius: 999px;
+    color: var(--qv-fg);
+    font-family: var(--qv-fu);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.5s var(--qv-ease);
+    -webkit-tap-highlight-color: transparent;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      border-radius: inherit;
+      background: var(--qv-fg);
+      content: '';
+      transform: translateY(102%);
+      transition: transform 0.6s var(--qv-ease);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--qv-bg);
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      transform: none;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    .qv-ar {
+      display: inline-block;
+      transition: transform 0.6s var(--qv-ease);
+    }
+
+    &:hover .qv-ar {
+      transform: translateX(6px);
+    }
+  }
+
+  .qv-btn-f {
+    background: var(--qv-fg);
+    color: var(--qv-bg);
+
+    &::before {
+      background: var(--qv-ac);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--qv-bg);
+    }
+  }
+
+  .qv-s-ink .qv-btn-f:is(:hover, :focus-visible),
+  .qv-s-vino .qv-btn-f:is(:hover, :focus-visible) {
+    color: var(--qv-ink);
+  }
+
+  /* Sobre rosa, el relleno del botón pasa a tinta: el texto debe aclararse. */
+  .qv-s-rosa .qv-btn-f:is(:hover, :focus-visible) {
+    color: var(--qv-crema);
+  }
+
+  .qv-lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1.5px
+      no-repeat;
+    font-family: var(--qv-fu);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-size 0.5s var(--qv-ease);
+
+    &:hover {
+      background-position: 100% calc(100% - 9px);
+      background-size: 0 1.5px;
+    }
+  }
+
+  /* ── Barra flotante ───────────────────────────────────────────────────── */
+
+  .qv-bar {
+    position: fixed;
+    z-index: 60;
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 1240px;
+    height: 52px;
+    margin: 0 auto;
+    padding: 0 6px 0 16px;
+    border: 1px solid color-mix(in srgb, var(--qv-crema) 16%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--qv-ink) 94%, transparent);
+    color: var(--qv-crema);
+    --qv-focus: var(--qv-berm);
+  }
+
+  .qv-mk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 44px;
+    margin-right: auto;
+    font-family: var(--qv-fu);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .qv-mark {
+    flex: none;
+    width: 26px;
+    height: 26px;
+  }
+
+  .qv-mark-a {
+    stroke: var(--qv-rosa);
+  }
+
+  .qv-mark-b {
+    stroke: var(--qv-berm);
+  }
+
+  .qv-mark-c {
+    fill: var(--qv-dur);
+  }
+
+  .qv-mk-t {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .qv-mk-x {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  /* Idioma: un grupo con un botón por idioma y una pastilla que se desliza. */
+  .qv-lang {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    height: 44px;
+    border-radius: 999px;
+    /* El contorno va como sombra interior: así cada botón mide 44 px completos. */
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--qv-crema) 30%, transparent);
+
+    button {
+      position: relative;
+      z-index: 1;
+      width: 44px;
+      height: 100%;
+      border-radius: 999px;
+      color: #fff;
+      font-family: var(--qv-fu);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    button[aria-pressed='true'] {
+      cursor: default;
+    }
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / var(--qv-lang-n, 2));
+      border-radius: 999px;
+      background: var(--qv-rosa);
+      content: '';
+      transform: translateX(calc(100% * var(--qv-lang-i, 0)));
+      transition: transform 0.5s var(--qv-ease);
+    }
+  }
+
+  .qv-nv {
+    display: none;
+    flex: none;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      font-family: var(--qv-fu);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      opacity: 0.8;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity 0.3s;
+
+      &:hover {
+        color: var(--qv-rosa2);
+        opacity: 1;
+      }
+    }
+  }
+
+  /* ── Marquesina ───────────────────────────────────────────────────────── */
+
+  .qv-mq {
+    display: flex;
+    overflow: hidden;
+    padding: 14px 0;
+    border-block: 1px solid var(--qv-line);
+    background: var(--qv-bg);
+    color: var(--qv-fg);
+    white-space: nowrap;
+
+    > div {
+      display: flex;
+      flex: none;
+      animation: qv-mq var(--qv-mq-time, 28s) linear infinite;
+      will-change: transform;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 1em;
+      padding: 0 0.5em;
+      font-family: var(--qv-fd);
+      font-size: clamp(1.5rem, 5vw, 2.6rem);
+      line-height: 1;
+
+      &::after {
+        flex: none;
+        width: 0.5em;
+        height: 0.5em;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        content: '';
+      }
+    }
+
+    em {
+      font-family: var(--qv-fi);
+      font-style: italic;
+    }
+  }
+
+  /* ── Anillos ──────────────────────────────────────────────────────────── */
+
+  .qv-rings {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+  }
+
+  .qv-giro {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  /* Pose estática. Con movimiento completo solo aparece si el lienzo no enciende. */
+  .qv-rings-still {
+    position: absolute;
+    top: calc(var(--qv-r-cy) * 100%);
+    left: calc(var(--qv-r-cx) * 100%);
+    width: min(calc(var(--qv-r-fill) * 200vw), calc(var(--qv-r-fill-h) * 200vh));
+    width: min(calc(var(--qv-r-fill) * 200cqw), calc(var(--qv-r-fill-h) * 200cqh));
+    max-width: none;
+    aspect-ratio: 1;
+    overflow: visible;
+    pointer-events: none;
+    translate: -50% -50%;
+    animation: qv-fade 0.9s 3s backwards;
+  }
+
+  .qv-rings[data-live] .qv-rings-still {
+    display: none;
+  }
+
+  /* ── Iris, fantasma y cortina ─────────────────────────────────────────── */
+
+  /*
+   * Iris: al bajar, la sección aparece dentro de un círculo que crece desde el
+   * borde inferior de la pantalla. Fuera del círculo, un velo con el color de
+   * la sección anterior tapa el fondo y el contenido, así que ningún texto se
+   * ve sobre un color que no es el suyo. GSAP enciende el velo y mueve
+   * `--qv-iris` de 0 a 1 con el scroll; sin JavaScript, con movimiento reducido
+   * o en modo ligero no hay velo y la sección se ve completa.
+   */
+  .qv-s[data-iris] > .qv-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .qv-iris-bg {
+    /* Avance del iris. En 1 el velo desaparece entero. */
+    --qv-iris: 0;
+    /* Lo que sube la sección durante el iris y el radio que tapa la pantalla. */
+    --qv-iris-y: 70vh;
+    --qv-iris-r: calc(50vw + 70vh);
+
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: none;
+    background: radial-gradient(
+      circle calc(var(--qv-iris) * var(--qv-iris-r)) at 50% calc(var(--qv-iris) * var(--qv-iris-y)),
+      transparent calc(100% - 1px),
+      var(--qv-prev, var(--qv-ink)) 100%
+    );
+    opacity: calc((1 - var(--qv-iris)) * 1000);
+    pointer-events: none;
+
+    @supports (width: hypot(1px, 1px)) {
+      --qv-iris-r: calc(1.05 * hypot(50vw, 70vh));
+    }
+  }
+
+  .qv-ghost {
+    position: absolute;
+    z-index: 0;
+    color: transparent;
+    font-family: var(--qv-fu);
+    font-size: clamp(11rem, 46vw, 34rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    pointer-events: none;
+    user-select: none;
+    -webkit-text-stroke: 1.5px var(--qv-line);
+  }
+
+  [data-tilt] {
+    transform-style: preserve-3d;
+  }
+
+  .qv-ct {
+    position: fixed;
+    z-index: 300;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+
+    i {
+      flex: 1;
+      background: var(--qv-rosa);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      animation: qv-ct-in 1s var(--qv-ease2) both;
+      will-change: transform;
+    }
+
+    i:nth-child(2),
+    i:nth-child(4) {
+      background: var(--qv-berm);
+    }
+
+    i:nth-child(3) {
+      background: var(--qv-crema);
+    }
+
+    i:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    i:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
+    i:nth-child(4) {
+      animation-delay: 0.18s;
+    }
+
+    i:nth-child(5) {
+      animation-delay: 0.24s;
+    }
+
+    &[data-out] {
+      pointer-events: auto;
+
+      i {
+        transform-origin: 50% 100%;
+        animation: qv-ct-out 0.62s var(--qv-ease2) both;
+      }
+
+      i:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+
+      i:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+
+      i:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+
+      i:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+    }
+  }
+
+  /* ── Cursor ───────────────────────────────────────────────────────────── */
+
+  .qv-cur {
+    position: fixed;
+    z-index: 200;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1.5px solid var(--qv-rosa2);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.3s,
+      width 0.4s var(--qv-ease),
+      height 0.4s var(--qv-ease),
+      margin 0.4s var(--qv-ease),
+      background 0.4s;
+    will-change: transform;
+
+    &[data-on='true'] {
+      opacity: 1;
+    }
+
+    &[data-big='true'] {
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      background: color-mix(in srgb, var(--qv-rosa) 18%, transparent);
+    }
+  }
+
+  /* ── Pie ──────────────────────────────────────────────────────────────── */
+
+  .qv-ft {
+    --qv-bg: var(--qv-ink);
+    --qv-fg: var(--qv-crema);
+    --qv-ac: var(--qv-rosa2);
+    --qv-line: color-mix(in srgb, var(--qv-crema) 22%, transparent);
+    --qv-focus: var(--qv-berm);
+
+    padding: clamp(56px, 9vw, 110px) var(--qv-pad) 36px;
+    background: var(--qv-ink);
+    color: var(--qv-crema);
+  }
+
+  .qv-ft-big {
+    color: var(--qv-rosa);
+    font-family: var(--qv-fd);
+    font-size: clamp(3rem, 15vw, 12rem);
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+  }
+
+  .qv-ft-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 26px;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--qv-line);
+  }
+
+  .qv-ft-small {
+    margin-top: 18px;
+    font-size: 0.78rem;
+    opacity: 0.65;
+
+    a {
+      display: inline-block;
+      padding-block: 13px;
+    }
+  }
+
+  .qv-sample {
+    display: inline-block;
+    margin-left: auto;
+    padding: 5px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--qv-fu);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 900px) {
+    font-size: 18px;
+
+    .qv-bar {
+      top: 16px;
+      right: 24px;
+      left: 24px;
+      padding-left: 22px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .qv-nv {
+      display: flex;
+      margin-right: 8px;
+    }
+  }
+}
+
+/*
+ * Lo que GSAP mueve con el scroll descansa desde el principio con una
+ * transformación neutra. Sin ella, cada elemento "estrena" transformación al
+ * preparar su animación y el navegador rehace el layout: cien veces al cargar.
+ * Va con especificidad cero para no pisar ninguna transformación propia.
+ */
+:where(.cl-quince-vueltas[data-motion='full'])
+  :where([data-char], [data-rv], [data-rv='kids'] > *, [data-par]) {
+  transform: translate(0);
+}
+
+@keyframes qv-mq {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes qv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes qv-ct-in {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes qv-ct-out {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes qv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Letras que suben al entrar (solo el estado inicial: al terminar, GSAP puede moverlas). */
+@keyframes qv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(130%) rotate(14deg);
+  }
+}
+
+@keyframes qv-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--qv-from, 26px));
+  }
+}
+
+@keyframes qv-bar-in {
+  from {
+    transform: translateY(-160%);
+  }
+}
+
+@keyframes qv-line-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/*
+ * Modo ligero: sin lienzos animados. La pose estática de los anillos se ve
+ * desde el primer pintado.
+ */
+:is([data-lite='true'] .cl-quince-vueltas, .cl-quince-vueltas[data-lite='true']) {
+  .qv-rings-still {
+    display: block;
+    animation: none;
+  }
+
+  .qv-giro,
+  .qv-ct {
+    display: none;
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio). El atributo puede venir del elemento raíz
+ * de la pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del
+ * primer pintado). Quedan solo fundidos suaves.
+ */
+:is([data-motion='reduced'] .cl-quince-vueltas, .cl-quince-vueltas[data-motion='reduced']) {
+  .qv-rings-still {
+    display: block;
+    animation: none;
+  }
+
+  .qv-giro,
+  .qv-ct,
+  .qv-cur {
+    display: none;
+  }
+
+  .qv-mq > div {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

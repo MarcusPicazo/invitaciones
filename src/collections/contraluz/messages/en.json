@@ -1,0 +1,192 @@
+{
+  "common": {
+    "switchLanguage": "Cambiar a español",
+    "menu": "Menu",
+    "close": "Close",
+    "menuLabel": "Event menu",
+    "sectionsLabel": "Sections",
+    "piecesLabel": "Event pieces",
+    "toTop": "Back to top",
+    "and": "&",
+    "dateDots": "{month}.{day}.{year}",
+    "openMap": "Open the map",
+    "sample": "Sample data · fictional people and places"
+  },
+  "types": {
+    "wedding": "We’re getting married",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet 16",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "pieces": {
+    "invitation": "Invitation",
+    "site": "The day",
+    "album": "Album"
+  },
+  "menu": {
+    "story": "Story",
+    "schedule": "Schedule",
+    "venues": "Venues",
+    "dressCode": "Dress code",
+    "lodging": "Stay",
+    "gifts": "Registry",
+    "notes": "FAQ"
+  },
+  "intro": {
+    "for": "An invitation for",
+    "you": "You",
+    "open": "Tap to open"
+  },
+  "invitation": {
+    "personal": "Personal invitation",
+    "dear": "With all our love:",
+    "greeting": "{name}:",
+    "guestFallback": "Special guest",
+    "messageFallback": {
+      "one": "We would love to have you with us. We saved a place under this name:",
+      "other": "We would love to have you all with us. We saved a place under this name:"
+    },
+    "seats": {
+      "one": "{count} seat reserved in your honor",
+      "other": "{count} seats reserved in your honor"
+    },
+    "note": "A note for you",
+    "essentialsKicker": "For the calendar",
+    "essentialsTitle": "The *essentials*",
+    "date": "Date",
+    "dressCode": "Dress code",
+    "nextKicker": "Everything else",
+    "siteLink": "The day, hour by hour",
+    "albumLink": "The shared album",
+    "closing": {
+      "one": "See you there",
+      "other": "See you there"
+    }
+  },
+  "countdown": {
+    "kicker": "Time left",
+    "done": "Today is the day",
+    "label": "Countdown to the wedding",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "until": {
+      "one": "until {time} on {date}.",
+      "other": "until {time} on {date}."
+    },
+    "untilPlace": {
+      "one": "until {time} on {date}, {place} time.",
+      "other": "until {time} on {date}, {place} time."
+    }
+  },
+  "venues": {
+    "kicker": "Where",
+    "title": {
+      "one": "The *venue*",
+      "other": "The *venues*"
+    },
+    "ceremony": "Ceremony",
+    "religious": "Religious ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "art": {
+      "religious": "Illustration: silhouette of a chapel among pines, against the light",
+      "civil": "Illustration: an arch among trees in front of the sun",
+      "reception": "Illustration: silhouette of a hacienda with arches, against the light",
+      "other": "Illustration: the sun over the water, between hills"
+    }
+  },
+  "rsvp": {
+    "kicker": "Please RSVP",
+    "kickerDeadline": "RSVP by {date}",
+    "title": {
+      "one": "Will you *join* us?",
+      "other": "Will you *join* us?"
+    },
+    "attendance": "Attendance",
+    "yes": {
+      "one": "I’ll be there",
+      "other": "We’ll be there"
+    },
+    "no": {
+      "one": "I can’t make it",
+      "other": "We can’t make it"
+    },
+    "passes": "Seats to use",
+    "of": "of {max}",
+    "fewer": "Remove one seat",
+    "more": "Add one seat",
+    "diet": "Dietary restrictions",
+    "dietPlaceholder": "Vegetarian, gluten-free, allergies…",
+    "message": "A message for the couple",
+    "messagePlaceholder": "A few words for {names}",
+    "choose": "Choose an attendance option to continue.",
+    "send": "Send RSVP",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The date to RSVP has passed.",
+    "demoNote": "Demo: your answer is kept on this device only and is not sent anywhere.",
+    "doneKickerYes": "Confirmed · {date}",
+    "doneKickerNo": "Answer received",
+    "doneYes": {
+      "one": "I’ll be there",
+      "other": "We’ll be there"
+    },
+    "doneNo": {
+      "one": "We’ll miss you",
+      "other": "We’ll miss you"
+    },
+    "name": "Name",
+    "seats": "Seats",
+    "seatsOf": "{used} of {max}",
+    "dietShort": "Diet",
+    "siteLink": "See the event page",
+    "edit": "Change my answer",
+    "quote": "“{text}”"
+  },
+  "story": {
+    "kicker": "Our story",
+    "title": "How we got *here*"
+  },
+  "schedule": {
+    "title": "The day, *hour by hour*",
+    "region": "Schedule, scrolls horizontally",
+    "hint": "Keep scrolling: the day moves forward",
+    "secret": "Reveal the surprise"
+  },
+  "dressCode": {
+    "kicker": "Dress code",
+    "title": "What to *wear*",
+    "recommended": "Colors we love",
+    "avoid": "Best avoided",
+    "artDress": "Illustration: figure in a long dress in front of the sun",
+    "artSuit": "Illustration: figure in a suit in front of the sun"
+  },
+  "lodging": {
+    "kicker": "Where to stay",
+    "title": "Places to *stay*",
+    "code": "Code {code}",
+    "open": "View",
+    "openLabel": "View {name}"
+  },
+  "gifts": {
+    "kicker": "Registry",
+    "title": "Gift *ideas*",
+    "registry": "Gift list",
+    "cash": "Cash",
+    "transfer": "Bank transfer",
+    "other": "Another option"
+  },
+  "notes": {
+    "kicker": "Before you ask",
+    "title": "Frequent *questions*"
+  },
+  "site": {
+    "invitationLink": "Go to the invitation",
+    "albumLink": "Open the album",
+    "closing": "See you soon"
+  }
+}
