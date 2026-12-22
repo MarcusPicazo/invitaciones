@@ -127,8 +127,8 @@ for (const slug of SLUGS) {
       await page.evaluate(() => {
         (window as unknown as { __sameDocument: boolean }).__sameDocument = true;
       });
-      // El contrato pide que el botón de idioma lleve `lang` con el idioma al que cambia.
-      await root.locator('button[lang="en"]').first().click();
+      // El contrato pide que el control de idioma diga a qué idioma cambia.
+      await root.locator('[data-switch-locale="en"]').first().click();
       await expect(root).toHaveAttribute('lang', 'en');
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page).toHaveURL(new RegExp(`/demo/en/${slug}/invitation`));

@@ -48,4 +48,4 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 - **Ícono del sitio provisional:** el diafragma dorado de la marca (`src/app/icon.svg`).
 - **Lighthouse con `npm run lighthouse`:** mide inicio, catálogo, precios y las piezas de cada colección como celular con 4G lento. Falla si rendimiento < 85, accesibilidad < 95, LCP > 2.5 s o CLS ≥ 0.1. Corre en la revisión automática.
 - **"JavaScript inicial" de la invitación = todo el JavaScript necesario para verla y usarla**, medido con movimiento reducido (sin la librería de animación, que llega después del primer pintado). Límite: 200 KB comprimidos, verificado por Playwright.
-- **El botón de idioma de cada pieza lleva `lang` con el idioma al que cambia.** Así las pruebas lo encuentran sin conocer el diseño.
+- **El control de idioma de cada pieza lleva `data-switch-locale` con el idioma al que cambia.** Así las pruebas lo encuentran sin conocer el diseño, sea un botón o un interruptor.

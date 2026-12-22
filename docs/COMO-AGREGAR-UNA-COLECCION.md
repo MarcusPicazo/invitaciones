@@ -61,9 +61,9 @@ Cada pieza recibe `PieceProps`:
 - `data`: el evento.
 - `locale` y `onLocaleChange`: idioma actual y cómo cambiarlo sin recargar. Si
   `onLocaleChange` no llega, el evento tiene un solo idioma: no muestres el botón.
-  El botón de idioma lleva el atributo `lang` con el idioma **al que cambia**
-  (`<button lang="en">English</button>`): así lo pronuncian bien los lectores de
-  pantalla y lo encuentran las pruebas.
+  El control de idioma lleva `data-switch-locale` con el idioma **al que cambia**
+  (`<button data-switch-locale="en">`): así lo encuentran las pruebas sin conocer el
+  diseño. Si tiene `aria-label`, este debe contener el texto visible del botón.
 - `mode`: `live`, `preview` o `demo`.
 - `reducedMotion` y `lite`: lo que pide el dispositivo del invitado.
 - `guest` y `rsvp`: solo en la invitación.

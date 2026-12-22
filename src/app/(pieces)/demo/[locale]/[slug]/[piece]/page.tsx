@@ -56,7 +56,8 @@ async function DemoPiece({ params }: Pick<Props, 'params'>) {
   if (!found) notFound();
   const { locale, slug, piece } = found;
 
-  const sample = await getCollection(slug).loadSample();
+  const { manifest, loadSample } = getCollection(slug);
+  const sample = await loadSample();
   const data = parseEventData(sample.data);
 
   const hrefs = Object.fromEntries(
@@ -79,6 +80,7 @@ async function DemoPiece({ params }: Pick<Props, 'params'>) {
       data={data}
       initialLocale={data.locales.includes(locale) ? locale : data.primaryLocale}
       guests={sample.guests}
+      palettes={manifest.palettes.map((palette) => palette.id)}
       hrefs={hrefs}
     />
   );

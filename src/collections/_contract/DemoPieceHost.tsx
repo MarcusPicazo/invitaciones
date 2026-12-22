@@ -23,6 +23,8 @@ interface DemoPieceHostProps {
   data: EventData;
   initialLocale: Locale;
   guests: SampleGuest[];
+  /** Paletas que ofrece la colección (sus `id`), para poder probarlas con `?palette=`. */
+  palettes: readonly string[];
   /** Dirección de esta pieza y de las demás, en cada idioma. */
   hrefs: Record<Locale, PieceLinks & { self: string }>;
 }
@@ -77,6 +79,7 @@ function parseAnswer(raw: string | null): RsvpAnswer | undefined {
  * - El invitado se elige con `#id` en la dirección (por ejemplo `#familia-rodriguez`).
  * - La confirmación se guarda solo en este navegador: no se envía a ningún lado.
  * - `?motion=reduced` y `?lite=1` permiten probar esos modos.
+ * - `?palette=<id>` muestra otra de las paletas de la colección.
  * - `?stress=long` pinta nombres muy largos y `?stress=minimal` deja vacío todo
  *   lo opcional: sirven para revisar que el diseño aguanta.
  */
@@ -86,6 +89,7 @@ export function DemoPieceHost({
   data,
   initialLocale,
   guests,
+  palettes,
   hrefs,
 }: DemoPieceHostProps) {
   const hash = useSyncExternalStore(subscribeToHash, readHash, () => '');
@@ -138,7 +142,12 @@ export function DemoPieceHost({
       alive = false;
     };
   }, [stress, data, guests]);
-  const shownData = stressed?.data ?? data;
+  const palette = query.get('palette');
+  const shownData = useMemo(() => {
+    const base = stressed?.data ?? data;
+    if (!palette || !palettes.includes(palette)) return base;
+    return { ...base, appearance: { ...base.appearance, palette } };
+  }, [stressed, data, palette, palettes]);
 
   const guest = useMemo<GuestContext | undefined>(() => {
     if (piece !== 'invitation' || !sampleGuest) return undefined;
@@ -173,8 +182,9 @@ export function DemoPieceHost({
 
   return (
     <PieceHost
-      // Al cambiar de invitado el formulario empieza de cero.
-      key={sampleGuest?.id}
+      // Al cambiar de invitado el formulario empieza de cero. Lo mismo cuando
+      // llega una variante de prueba: la pieza se monta de nuevo con esos datos.
+      key={`${sampleGuest?.id ?? 'guest'}:${stressed ? stress : 'sample'}`}
       collection={collection}
       piece={piece}
       data={shownData}

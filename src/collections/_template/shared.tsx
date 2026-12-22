@@ -24,7 +24,13 @@ export function LanguageButton({ data, locale, onLocaleChange }: LanguageButtonP
   );
   if (!onLocaleChange || !next) return null;
   return (
-    <button type="button" className="tpl-lang" lang={next} onClick={() => onLocaleChange(next)}>
+    <button
+      type="button"
+      className="tpl-lang"
+      lang={next}
+      data-switch-locale={next}
+      onClick={() => onLocaleChange(next)}
+    >
       {localeNames[next]}
     </button>
   );
