@@ -24,7 +24,6 @@ export const PIECE_FILES: Record<PieceId, string> = {
   invitation: 'Invitation',
   site: 'EventSite',
   album: 'Album',
-  print: 'Print',
 };
 
 /**

@@ -21,7 +21,7 @@ export const EVENT_DATA_VERSION = 1;
 export const EVENT_TYPES = ['wedding', 'quince', 'sweet16', 'graduation', 'other'] as const;
 export const VENUE_KINDS = ['religious', 'civil', 'reception', 'other'] as const;
 export const GIFT_KINDS = ['registry', 'cash', 'transfer', 'other'] as const;
-export const PIECE_IDS = ['invitation', 'site', 'album', 'print'] as const;
+export const PIECE_IDS = ['invitation', 'site', 'album'] as const;
 
 const localeSchema = z.enum(locales);
 

@@ -113,8 +113,7 @@
   "Pieces": {
     "invitation": "Invitación",
     "site": "Página del evento",
-    "album": "Álbum",
-    "print": "Tarjeta impresa"
+    "album": "Álbum"
   },
   "EventTypes": {
     "wedding": "Boda",

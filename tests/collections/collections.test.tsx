@@ -46,7 +46,7 @@ vi.mock('gsap', async (importOriginal) => {
 const COLLECTIONS_DIR = join(process.cwd(), 'src/collections');
 
 const pieceModules = import.meta.glob<{ default: ComponentType<PieceProps> }>(
-  '/src/collections/*/{Invitation,EventSite,Album,Print}.tsx',
+  '/src/collections/*/{Invitation,EventSite,Album}.tsx',
 );
 const manifestModules = import.meta.glob<{ manifest: CollectionManifest }>(
   '/src/collections/*/manifest.ts',

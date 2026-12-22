@@ -1,7 +1,7 @@
 # Cómo agregar una colección
 
 Una **colección** es un diseño completo: la invitación, la página del evento y (más
-adelante) el álbum y la tarjeta impresa. Todas las colecciones reciben **los mismos datos**
+adelante) el álbum. Todas las colecciones reciben **los mismos datos**
 (`EventData`) y cada una los pinta a su manera. Por eso un evento puede cambiar de
 colección, o mezclar piezas de varias, sin volver a capturar nada.
 
