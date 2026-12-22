@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test && npm run collections:check",
     "collections:check": "vitest run --config vitest.collections.config.mts",
-    "collections:previews": "node scripts/collection-previews.mjs"
+    "collections:previews": "node scripts/collection-previews.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -38,11 +39,13 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "chrome-launcher": "1.2.3",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "jsdom": "^31.3.0",
+    "lighthouse": "13.9.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
