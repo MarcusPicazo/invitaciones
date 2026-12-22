@@ -8,7 +8,8 @@
     "language": "Idioma",
     "switchTo": "Cambiar a {language}",
     "mainNav": "Principal",
-    "draft": "Borrador"
+    "draft": "Borrador",
+    "createYours": "Crea la tuya"
   },
   "Home": {
     "kicker": "Invitaciones digitales cinematográficas",
@@ -117,7 +118,7 @@
   "EventTypes": {
     "wedding": "Boda",
     "quince": "XV años",
-    "sweet16": "Dulces 16",
+    "sweet16": "Sweet 16",
     "graduation": "Graduación",
     "other": "Otro evento"
   },

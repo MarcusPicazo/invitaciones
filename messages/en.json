@@ -8,7 +8,8 @@
     "language": "Language",
     "switchTo": "Switch to {language}",
     "mainNav": "Main",
-    "draft": "Draft"
+    "draft": "Draft",
+    "createYours": "Create yours"
   },
   "Home": {
     "kicker": "Cinematic digital invitations",
@@ -117,7 +118,7 @@
   "EventTypes": {
     "wedding": "Wedding",
     "quince": "Quinceañera",
-    "sweet16": "Sweet sixteen",
+    "sweet16": "Sweet 16",
     "graduation": "Graduation",
     "other": "Other event"
   },

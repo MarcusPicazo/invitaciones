@@ -8,19 +8,22 @@ import { Figtree, Gloock, Instrument_Serif, Unbounded } from 'next/font/google';
  * - Instrument Serif (solo cursiva): acentos.
  * - Figtree: texto corrido.
  *
- * Se precargan las dos que pesan en el primer pantallazo (Gloock y Unbounded);
- * las otras dos llegan después.
+ * Ninguna lleva precarga (`preload: false`): Next.js precarga por ruta, no por
+ * colección, y la ruta de una pieza sirve a todas las colecciones. Con precarga,
+ * cada invitado descargaba también las fuentes de las demás.
  */
 const display = Gloock({
   subsets: ['latin'],
   weight: '400',
   display: 'swap',
+  preload: false,
   variable: '--qv-font-display',
 });
 
 const label = Unbounded({
   subsets: ['latin'],
   display: 'swap',
+  preload: false,
   variable: '--qv-font-label',
 });
 

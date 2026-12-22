@@ -1,7 +1,6 @@
 import type { ComponentType } from 'react';
 import { z } from 'zod';
 
-import { COLLECTION_TIERS } from '@/config/plans';
 import { locales, type Locale } from '@/i18n/locales';
 
 import {
@@ -70,9 +69,12 @@ export interface PieceLinks {
   album?: string;
 }
 
-/** Marca de la plataforma. Visible en el plan Gratis; oculta en Gala. */
+/**
+ * Enlace discreto a la plataforma al final de la invitación. La pieza lo pinta
+ * como `<a href target="_top">`: así también sale del marco de las demos.
+ */
 export interface BrandingContext {
-  /** Texto completo ya traducido: "Hecho con Convite". */
+  /** Texto completo ya traducido: "Create yours" / "Crea la tuya". */
   label: string;
   href: string;
 }
@@ -130,8 +132,6 @@ export const collectionManifestSchema = z
     eventTypes: z.array(z.enum(EVENT_TYPES)).min(1),
     /** Piezas que implementa. Cada una debe existir en `pieces.tsx`. */
     pieces: z.array(z.enum(PIECE_IDS)).min(1),
-    /** Nivel mínimo de plan que la desbloquea. */
-    tier: z.enum(COLLECTION_TIERS),
     palettes: z
       .array(
         z.object({

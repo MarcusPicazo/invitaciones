@@ -73,6 +73,16 @@ async function DemoPiece({ params }: Pick<Props, 'params'>) {
     ]),
   ) as Record<Locale, { self: string; invitation?: string; site?: string }>;
 
+  // Enlace discreto del final de la invitación, en cada idioma.
+  const branding = Object.fromEntries(
+    await Promise.all(
+      locales.map(async (candidate) => {
+        const t = await getTranslations({ locale: candidate, namespace: 'Common' });
+        return [candidate, { label: t('createYours'), href: `/${candidate}` }] as const;
+      }),
+    ),
+  ) as Record<Locale, { label: string; href: string }>;
+
   return (
     <DemoPieceHost
       collection={slug}
@@ -81,6 +91,8 @@ async function DemoPiece({ params }: Pick<Props, 'params'>) {
       initialLocale={data.locales.includes(locale) ? locale : data.primaryLocale}
       guests={sample.guests}
       palettes={manifest.palettes.map((palette) => palette.id)}
+      eventTypes={manifest.eventTypes}
+      branding={branding}
       hrefs={hrefs}
     />
   );

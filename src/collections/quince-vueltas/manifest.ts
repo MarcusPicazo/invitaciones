@@ -20,7 +20,6 @@ export const manifest: CollectionManifest = {
   },
   eventTypes: ['quince'],
   pieces: ['invitation', 'site'],
-  tier: 'standard',
   palettes: [
     {
       id: 'fucsia',

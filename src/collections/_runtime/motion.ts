@@ -61,19 +61,25 @@ export function useMotion(
     let context: { revert: () => void } | undefined;
     let cleanup: void | (() => void);
 
-    void loadGsap().then(({ gsap, ScrollTrigger }) => {
-      if (cancelled) return;
-      context = gsap.context(() => {
-        cleanup = setup({ gsap, ScrollTrigger, root });
-      }, root);
-      // Las fuentes y las imágenes pueden mover las posiciones al terminar de cargar.
-      void document.fonts?.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh();
+    // Se espera un cuadro antes de pedir GSAP: al hidratar, el primer render aún no
+    // sabe si el invitado pidió movimiento reducido (lo corrige enseguida) y sin
+    // esta espera GSAP alcanzaba a descargarse para quien no lo va a usar.
+    const frame = window.requestAnimationFrame(() => {
+      void loadGsap().then(({ gsap, ScrollTrigger }) => {
+        if (cancelled) return;
+        context = gsap.context(() => {
+          cleanup = setup({ gsap, ScrollTrigger, root });
+        }, root);
+        // Las fuentes y las imágenes pueden mover las posiciones al terminar de cargar.
+        void document.fonts?.ready.then(() => {
+          if (!cancelled) ScrollTrigger.refresh();
+        });
       });
     });
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(frame);
       if (typeof cleanup === 'function') cleanup();
       context?.revert();
     };

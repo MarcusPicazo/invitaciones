@@ -216,7 +216,9 @@ export default function Invitation(props: PieceProps) {
 
       {branding ? (
         <footer className="tpl-footer">
-          <a href={branding.href}>{branding.label}</a>
+          <a href={branding.href} target="_top">
+            {branding.label}
+          </a>
         </footer>
       ) : null}
     </PieceRoot>

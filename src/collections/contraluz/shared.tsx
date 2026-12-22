@@ -447,7 +447,7 @@ export function Foot({ t, big, pieces, note, sign, branding }: FootProps) {
         <p className="ctz-mono ctz-foot-sign">
           <span>{sign}</span>
           {branding ? (
-            <a className="ctz-foot-brand" href={branding.href}>
+            <a className="ctz-foot-brand" href={branding.href} target="_top">
               {branding.label}
             </a>
           ) : null}

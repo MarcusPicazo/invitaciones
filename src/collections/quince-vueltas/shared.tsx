@@ -455,7 +455,11 @@ export function Footer({ kicker, date, links, sample, branding }: FooterProps) {
       ) : null}
       {sample || branding ? (
         <p className="qv-ft-small">
-          {branding ? <a href={branding.href}>{branding.label}</a> : null}
+          {branding ? (
+            <a href={branding.href} target="_top">
+              {branding.label}
+            </a>
+          ) : null}
           {branding && sample ? ' · ' : null}
           {sample ? sample.note : null}
         </p>

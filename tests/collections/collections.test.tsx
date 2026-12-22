@@ -69,6 +69,9 @@ const folders = [...collectionSlugs, '_template'];
 
 const VARIANTS = Object.keys(DATA_VARIANTS) as DataVariant[];
 
+/** Texto del enlace discreto que cierra cada invitación. */
+const BRANDING_LABEL = 'Create yours';
+
 function buildProps(
   sample: CollectionSample,
   piece: PieceId,
@@ -88,7 +91,7 @@ function buildProps(
     guest: piece === 'invitation' ? variantGuest(variant, sample) : undefined,
     rsvp: piece === 'invitation' ? { submit: async () => ({ ok: true }) } : undefined,
     links: { invitation: '/demo/invitation', site: '/demo/site' },
-    branding: { label: 'Hecho con Convite', href: '/' },
+    branding: piece === 'invitation' ? { label: BRANDING_LABEL, href: '/en' } : undefined,
   };
 }
 
@@ -172,9 +175,62 @@ describe.each(folders)('colección %s', (folder) => {
             if (props.guest) {
               expect(plain, `${label}: falta el invitado`).toContain(props.guest.name);
             }
+
+            // El control de idioma dice a qué idioma cambia (lo usan las pruebas e2e).
+            if (props.onLocaleChange) {
+              expect(html, `${label}: falta data-switch-locale`).toMatch(
+                /data-switch-locale="[a-z]{2}"/,
+              );
+            }
+
+            // Cada invitación termina con el enlace a la plataforma, que sale del marco.
+            if (piece === 'invitation') {
+              expect(plain, `${label}: falta el enlace de la plataforma`).toContain(BRANDING_LABEL);
+              expect(html, `${label}: el enlace de la plataforma no lleva target="_top"`).toMatch(
+                /<a[^>]*href="\/en"[^>]*target="_top"|<a[^>]*target="_top"[^>]*href="\/en"/,
+              );
+            }
           }
         }
       }
+    }
+  });
+
+  it('pinta cada pieza con cada tipo de evento que declara', async () => {
+    const { manifest } = await load(manifestModules, `/src/collections/${folder}/manifest.ts`);
+    const { sample } = await load(sampleModules, `/src/collections/${folder}/sample-data.ts`);
+
+    for (const piece of manifest.pieces) {
+      const { default: Piece } = await load(
+        pieceModules,
+        `/src/collections/${folder}/${PIECE_FILES[piece]}.tsx`,
+      );
+      for (const type of manifest.eventTypes) {
+        for (const locale of locales) {
+          const props = buildProps(sample, piece, 'sample', locale, true);
+          const label = `${piece} · ${type} · ${locale}`;
+          let html = '';
+          expect(() => {
+            html = renderToString(<Piece {...props} data={{ ...props.data, type }} />);
+          }, label).not.toThrow();
+          const text = html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+          for (const forbidden of FORBIDDEN_OUTPUT) {
+            expect(text, `${label}: aparece "${forbidden}"`).not.toContain(forbidden);
+          }
+          expect(text, `${label}: quedó una variable sin reemplazar`).not.toMatch(/\{\w+\}/);
+        }
+      }
+    }
+  });
+
+  it('no precarga sus fuentes', () => {
+    // Next.js precarga por ruta, no por colección: con precarga, cada invitado
+    // descargaría también las fuentes de las demás colecciones.
+    const source = readFileSync(join(COLLECTIONS_DIR, folder, 'fonts.ts'), 'utf8');
+    const declarations = source.match(/= \w+\(\{[\s\S]*?\}\);/g) ?? [];
+    expect(declarations.length).toBeGreaterThan(0);
+    for (const declaration of declarations) {
+      expect(declaration, 'falta `preload: false`').toContain('preload: false');
     }
   });
 
