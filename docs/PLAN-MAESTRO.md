@@ -1,8 +1,9 @@
 # Plan maestro del MVP
 
-Copia fiel del encargo original de Marcus (22 de diciembre de 2026). Es la referencia
-de producto. Si algo aquí choca con `docs/DECISIONES.md`, gana la decisión más reciente
-anotada ahí.
+Encargo original de Marcus (22 de diciembre de 2026), **actualizado ese mismo día con el
+cambio de modelo de negocio**: un solo producto de pago único, Estados Unidos como mercado
+principal e inglés como idioma por defecto. Es la referencia de producto. Si algo aquí
+choca con `docs/DECISIONES.md`, gana la decisión más reciente anotada ahí.
 
 ## 1. Cómo trabajar con Marcus
 
@@ -29,37 +30,37 @@ Cuentas que Marcus creará cuando toque (todas con plan gratis para empezar):
 | -------- | ------------------------------------------------------------- | ----- |
 | Supabase | Cuentas de usuario, base de datos, fotos                      | 3     |
 | Vercel   | Publicar la página (entra con GitHub)                         | 3     |
-| Stripe   | Cobros en USD y MXN, en modo de prueba                        | 6     |
+| Stripe   | Cobros en USD y MXN, en modo de prueba                        | 5     |
 | Resend   | Correos. Para invitados reales necesita un dominio verificado | 7     |
 
 ## 2. Objetivo y contexto del negocio
 
 Construir el MVP de una plataforma de **invitaciones digitales cinematográficas**,
-automática y basada en plantillas, para todo tipo de mercado e idioma, empezando por
-español e inglés. El fuerte es el mercado latino: XV años en México y EE. UU. y bodas latinas.
+automática y basada en plantillas, en inglés y español.
 
+- **Mercado principal: Estados Unidos.** El inglés es el idioma por defecto y el español
+  es el segundo. El público latino (bodas latinas, XV años) sigue siendo parte central.
 - **No competimos de frente** con Zola, The Knot, Joy o Minted, que en EE. UU. regalan la
   página de boda, el RSVP y la lista de regalos y ganan con lo impreso. La ventaja es la
   calidad visual (nivel Webby Awards), la invitación personal por invitado, lo bilingüe y
   la cultura latina (padrinos, chambelanes, misa, vals) como campos propios.
 - **El producto:** el cliente elige una **colección** (un diseño cinematográfico) que se
-  aplica a cuatro piezas: (1) invitación animada personal por invitado, (2) página web
-  completa del evento, (3) álbum compartido interactivo, (4) versión impresa. Puede
-  mezclar piezas de colecciones distintas.
+  aplica a tres piezas: (1) invitación animada personal por invitado, (2) página web
+  completa del evento, (3) álbum compartido interactivo. Puede mezclar piezas de
+  colecciones distintas. La versión impresa queda fuera de esta versión.
+- **Colecciones de esta versión:** **Contraluz** (bodas) es la principal y **Quince
+  Vueltas** (XV años y Sweet 16) es la segunda. No se suman más en esta versión.
 - **Datos una sola vez:** el anfitrión llena nombres, fecha, lugares, fotos, historia,
   música y colores una vez y eso alimenta todas las piezas.
 - **Invitados:** sube su lista (CSV, Excel o a mano: nombre, correo o teléfono, pases).
   Cada invitado recibe un link personal con su nombre.
-- **Precios por evento, no por invitado:** nivel gratis (página básica con la marca
-  visible, sirve de publicidad); Esencial USD 19 / MXN 349; Premium USD 39 / MXN 699;
-  Gala USD 79 / MXN 1,390. Diseño a medida desde USD 400 / MXN 7,500 (se vende fuera de
-  la plataforma). Más adelante: suscripción para organizadores (Pro USD 49/mes, Studio
-  USD 129/mes) y extras (WhatsApp automático, dominio propio, impresos, extensión del álbum).
-- **Fases del negocio:** (1) estudio a medida, donde cada trabajo se vuelve una colección
-  del catálogo; (2) plataforma de autoservicio, que es este MVP; (3) cuentas para
-  organizadores, el mismo producto con otro tipo de cuenta.
-- **El nombre y el dominio de la marca aún no están decididos.** Nombre provisional en
-  `src/config/brand.ts`.
+- **Un solo producto, pago único por evento, con todo incluido:** invitación animada
+  personal por invitado, página web del evento, confirmaciones y lista de invitados, y
+  álbum compartido guardado 6 meses. **Precio de lanzamiento: USD 59 o MXN 790. Precio
+  normal: USD 79 o MXN 990.** No hay planes, niveles ni suscripciones.
+- **Se diseña y se previsualiza gratis. Se paga al publicar.**
+- **Cada invitación termina con un enlace discreto "Create yours"** ("Crea la tuya" en
+  español) que lleva a la plataforma.
 
 ## 3. Stack (última versión estable de cada uno)
 
@@ -110,11 +111,10 @@ src/collections/
     registry.ts      # lista de colecciones registradas
     check.ts         # verificador automático
   <slug-de-la-coleccion>/
-    manifest.ts      # nombre, tipos de evento, piezas, nivel, paletas, fuentes
+    manifest.ts      # nombre, tipos de evento, piezas, paletas, fuentes
     Invitation.tsx   # pieza 1: invitación animada personal
     EventSite.tsx    # pieza 2: página web del evento
     Album.tsx        # pieza 3: álbum (subida, galería y pantalla en vivo)
-    Print.tsx        # pieza 4: tarjeta impresa (opcional en el MVP)
     theme.css        # variables CSS de la colección
     sample-data.ts   # datos de ejemplo en español e inglés
     messages/es.json, en.json   # textos fijos de la colección
@@ -141,11 +141,10 @@ src/collections/
   `album` en el álbum; `mode` (`live`, `preview`, `demo`); `locale`; `reducedMotion`.
 
 **`CollectionManifest`:** `slug`, nombre por idioma, descripción, tipos de evento que
-soporta, piezas que implementa, nivel mínimo de plan (`standard`, `premium`,
-`cinematic`), paletas disponibles, fuentes, miniaturas, versión.
+soporta, piezas que implementa, paletas disponibles, fuentes, miniaturas, versión.
 
 **Mezcla de piezas:** el evento guarda una colección por pieza (`invitation_collection`,
-`site_collection`, `album_collection`, `print_collection`). Por defecto las cuatro son la misma.
+`site_collection`, `album_collection`). Por defecto las tres son la misma.
 
 **Cómo se registra una colección nueva** (documentado en
 `docs/COMO-AGREGAR-UNA-COLECCION.md`):
@@ -168,17 +167,15 @@ en `supabase/migrations`. Tipos de TypeScript generados desde el esquema.
 
 - **`profiles`**: `id` (igual al usuario de Auth), nombre, correo, idioma preferido, país,
   `role` (`host`, `admin`).
-- **`organizations`** y **`organization_members`**: cuentas de organizador (nombre, logo,
-  plan `pro` o `studio`, estado de suscripción; miembros con rol). Tablas y reglas, **sin
-  pantallas** en el MVP.
 - **`collections`**: espejo del registro en código para el catálogo: `slug`, estado
-  (`draft`, `published`, `retired`), nivel mínimo, tipos de evento, orden, `is_exclusive`.
+  (`draft`, `published`, `retired`), tipos de evento, orden.
   La fuente de verdad del diseño es el código; un script lo sincroniza.
-- **`events`**: `owner_id`, `organization_id` (opcional), `slug` público único, tipo de
-  evento, `data jsonb` (el `EventData` validado con Zod), `data_version`, fecha del
-  evento, zona horaria, idiomas, las cuatro columnas de colección por pieza, `plan`
-  (`free`, `essential`, `premium`, `gala`), `status` (`draft`, `published`, `archived`),
-  `published_at`, `guest_data_purge_at` (fecha del evento + 90 días), `purged_at`.
+- **`events`**: `owner_id`, `slug` público único, tipo de evento, `data jsonb` (el
+  `EventData` validado con Zod), `data_version`, fecha del evento, zona horaria, idiomas,
+  una columna de colección por pieza, `status` (`draft`, `published`, `archived`),
+  `published_at`, `wants_print` (la respuesta a "Would you also like printed
+  invitations?"; solo se guarda), `guest_data_purge_at` (fecha del evento + 90 días),
+  `purged_at`. Un evento en `draft` solo lo ve su anfitrión.
 - **`event_assets`**: fotos y música del anfitrión: `event_id`, ruta en almacenamiento,
   tipo, ancho, alto, peso, orden.
 - **`guests`**: `event_id`, nombre a mostrar, correo, teléfono en formato E.164, `passes`,
@@ -190,29 +187,31 @@ en `supabase/migrations`. Tipos de TypeScript generados desde el esquema.
   nombres de acompañantes, restricciones de comida, mensaje para los anfitriones, `responded_at`.
 - **`albums`**: `event_id` (uno por evento), `upload_token`, `screen_token`,
   `moderation_mode` (`approve_first` por defecto, o `show_then_review`), `uploads_open`,
-  `opens_at`, `expires_at` (según el plan), límite de almacenamiento.
+  `opens_at`, `expires_at` (fecha del evento + 6 meses), límite de almacenamiento.
 - **`album_tables`**: `album_id`, etiqueta (por ejemplo "Mesa 7"), código corto para el QR.
 - **`album_media`**: `album_id`, `table_id` (opcional), nombre de quien subió (opcional),
   tipo (`photo`, `video`), ruta del original, ruta de la miniatura, ancho, alto, duración,
   peso, `status` de moderación (`pending`, `approved`, `rejected`), `moderated_by`,
   `moderated_at`, `reported` (booleano), huella del dispositivo para límites.
-- **`orders`**: `event_id`, `user_id`, plan comprado, moneda (`usd`, `mxn`), monto en
-  centavos, proveedor, id de sesión de pago, id del pago, `status` (`pending`, `paid`,
-  `failed`, `refunded`), `paid_at`. Un pago acreditado es lo único que cambia el plan del evento.
+- **`orders`**: `event_id`, `user_id`, precio aplicado (`launch` o `regular`), moneda
+  (`usd`, `mxn`), monto en centavos, proveedor, id de sesión de pago, id del pago,
+  `status` (`pending`, `paid`, `failed`, `refunded`), `paid_at`. Un pago acreditado es lo
+  único que publica un evento.
 - **`email_log`**: `guest_id`, tipo (`invitation`, `reminder`, `rsvp_confirmation`), id
   del proveedor, estado, fecha.
 - **`audit_log`**: acciones sensibles (publicar, exportar, borrar, moderar).
 
-**Planes en un solo archivo** (`src/config/plans.ts`):
+**Producto y precios en un solo archivo** (`src/config/pricing.ts`):
 
-| Plan     | USD | MXN   | Permite                                                                                                                         |
-| -------- | --- | ----- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Gratis   | 0   | 0     | Página básica del evento con la marca visible; sin lista de invitados, sin invitación personal, sin álbum.                      |
-| Esencial | 19  | 349   | Invitación personal y página del evento, colecciones estándar, hasta 150 invitados, RSVP, un idioma, marca visible.             |
-| Premium  | 39  | 699   | Todo lo anterior, bilingüe, invitados ilimitados, colecciones premium, álbum compartido con 30 días de guardado, marca visible. |
-| Gala     | 79  | 1,390 | Todo lo anterior, colecciones cinematográficas, música, pantalla en vivo del álbum, 12 meses de guardado, sin marca.            |
+| Precio                | USD | MXN |
+| --------------------- | --- | --- |
+| Lanzamiento (vigente) | 59  | 790 |
+| Normal                | 79  | 990 |
 
-Los límites se validan en el servidor, no solo en la interfaz.
+Un solo producto por evento que incluye todo: invitación personal por invitado, página del
+evento, lista de invitados y confirmaciones, y álbum compartido guardado 6 meses. Cambiar
+un precio, o pasar del precio de lanzamiento al normal, es editar ese archivo. El monto
+que se cobra lo calcula siempre el servidor desde ahí, nunca el navegador.
 
 ## 7. Rutas
 
@@ -254,13 +253,14 @@ ofrecen un botón para cambiarlo. Llevan `noindex`.
 
 ### 8.2 Publicar y pagar
 
-1. "Publicar" muestra los planes. El plan Gratis publica de inmediato la página básica con la marca.
-2. Los planes de pago abren Stripe Checkout con la moneda según el país (MXN en México,
-   USD en el resto), con opción de cambiarla.
+1. Diseñar, guardar y ver la vista previa es gratis y sin límite de tiempo. Un evento sin
+   pagar es un borrador: solo lo ve su anfitrión.
+2. "Publicar" muestra el precio vigente (sección 6) y abre Stripe Checkout con la moneda
+   según el país (MXN en México, USD en el resto), con opción de cambiarla.
 3. El webhook `checkout.session.completed`, con firma verificada e idempotente, marca el
-   pedido como pagado, fija el plan y publica el evento. La pantalla de regreso nunca
-   activa nada por sí sola.
-4. Subir de plan después cobra la diferencia.
+   pedido como pagado y publica el evento. La pantalla de regreso nunca activa nada por
+   sí sola.
+4. Es un pago único por evento: no hay planes, mejoras ni cobros posteriores.
 5. Todo en modo de prueba de Stripe hasta que Marcus diga lo contrario. Documentar en
    `docs/LANZAMIENTO.md` cómo pasar a modo real.
 
@@ -305,6 +305,8 @@ ofrecen un botón para cambiarlo. Llevan `noindex`.
    link a la página del evento y, si hay álbum, link al álbum.
 5. Se registra la primera apertura del link.
 6. Si el token no existe o el evento no está publicado: página amable sin revelar nada.
+7. Al final de cada invitación va un enlace discreto "Create yours" ("Crea la tuya" en
+   español) hacia la plataforma.
 
 ### 8.6 Panel del anfitrión
 
@@ -315,6 +317,9 @@ ofrecen un botón para cambiarlo. Llevan `noindex`.
   maliciosas: antepone un apóstrofo a las celdas que empiecen con `=`, `+`, `-` o `@`.
 - Ajustes del evento: fecha límite de RSVP, idioma, cerrar confirmaciones, archivar,
   borrar evento y todos sus datos.
+- Casilla **"Would you also like printed invitations?"** ("¿También te gustaría tener
+  invitaciones impresas?"). Solo guarda la respuesta para medir el interés: no pide datos
+  de envío ni conecta ninguna imprenta.
 
 ### 8.7 Álbum compartido
 
@@ -335,22 +340,22 @@ ofrecen un botón para cambiarlo. Llevan `noindex`.
 7. **Pantalla en vivo** `/vivo/[screenToken]`: pantalla completa para proyector o tele,
    muestra lo aprobado en rotación con el estilo de la colección, mete lo nuevo en pocos
    segundos (consulta cada 5 segundos o Supabase Realtime) y enseña el QR en una esquina.
-8. **Guardado limitado:** `expires_at` según el plan. Avisos por correo al anfitrión 14 y
-   3 días antes de borrar. La extensión de pago queda fuera del MVP, pero el campo y el
-   aviso quedan listos.
+8. **Guardado de 6 meses:** `expires_at` es la fecha del evento más 6 meses. Avisos por
+   correo al anfitrión 14 y 3 días antes de borrar.
 
 ## 9. Idiomas (i18n) desde el inicio
 
-- Español e inglés completos desde la etapa 0, con next-intl. Ningún texto visible
-  escrito directo en los componentes.
-- Español de México neutro e inglés de EE. UU. Fechas, horas y números con `Intl`.
-- Tres capas: textos de la plataforma (`messages/es.json`, `en.json`), textos fijos de
+- Inglés y español completos desde la etapa 0, con next-intl. **El inglés es el idioma
+  por defecto** y el español el segundo. Ningún texto visible escrito directo en los
+  componentes.
+- Inglés de EE. UU. y español de México neutro. Fechas, horas y números con `Intl`.
+- Tres capas: textos de la plataforma (`messages/en.json`, `es.json`), textos fijos de
   cada colección y textos del anfitrión con versión por idioma.
 - Las invitaciones bilingües tienen un botón que cambia todo el contenido sin recargar.
 - Prueba automática que falla si una clave existe en un idioma y no en el otro.
 - Estructura lista para sumar idiomas agregando un archivo.
 - Vocabulario cultural correcto: "XV años" en México, "quinceañera" o "quince" en EE. UU.;
-  padrinos, chambelanes, damas, misa, vals.
+  "Sweet 16" en ambos idiomas; padrinos, chambelanes, damas, misa, vals.
 
 ## 10. Rendimiento en móvil y accesibilidad
 
@@ -423,21 +428,23 @@ Metas medidas en `/i/[token]`, `/e/[slug]` y `/a/[token]`:
   previa es el valor por defecto.
 - Mínimos datos: no pedir a los invitados nada que el evento no necesite.
 
-## 13. Qué queda FUERA del MVP
+## 13. Qué queda FUERA de esta versión
 
-No se construye. Solo los puntos de extensión indicados.
+No se construye.
 
-- **WhatsApp automático** (API de WhatsApp Business). Queda el teléfono en E.164 y el
-  canal `whatsapp` en el modelo.
-- **Impresos con Printify o Gelato** y cualquier pedido de impresión. Queda el hueco
-  `Print.tsx` en el contrato y `print_collection` en el evento.
-- **Cuentas de organizador** (planes Pro y Studio, panel de clientes, marca blanca,
-  suscripciones). Quedan las tablas y `organization_id`, sin pantallas.
+- **Impresos** y cualquier pedido de impresión. Solo se guarda la respuesta a la casilla
+  "Would you also like printed invitations?" del panel.
+- **WhatsApp automático** (API de WhatsApp Business). Queda el botón manual de un toque
+  (sección 8.4), el teléfono en E.164 y el canal `whatsapp` en el modelo.
+- **Dominio propio.**
+- **Más colecciones:** esta versión sale con Contraluz y Quince Vueltas.
+- **Planes, niveles de colección y cuentas o suscripciones de organizador.** Se
+  eliminaron: no quedan tablas ni huecos en el código.
 - **Película de recuerdo automática** del álbum.
-- Extensión de pago del álbum, dominio propio, QR de entrada al evento, mesa de regalos
-  con pagos, recordatorios programados múltiples, Sweet 16 y graduaciones como tipos con
-  campos propios, más idiomas, app móvil, Mercado Pago, panel de administración completo
-  (basta un script o una vista mínima protegida para ver pedidos y eventos).
+- Extensión de pago del álbum, QR de entrada al evento, mesa de regalos con pagos,
+  recordatorios programados múltiples, graduaciones como tipo con campos propios, más
+  idiomas, app móvil, Mercado Pago, panel de administración completo (basta un script o
+  una vista mínima protegida para ver pedidos y eventos).
 
 Si algo de esta lista parece necesario para cerrar una etapa, preguntar antes a Marcus.
 
@@ -451,14 +458,15 @@ verlo. Las etapas 0 a 2 no necesitan ninguna cuenta.
 **Etapa 0 — Cimientos.** Proyecto Next.js con TypeScript estricto, Tailwind, next-intl
 con `es` y `en`, ESLint, Prettier, Vitest, Playwright, revisión automática en GitHub
 Actions, `CLAUDE.md`, `docs/ESTADO.md`, `docs/DECISIONES.md`, `.env.example`,
-`src/config/brand.ts` y `src/config/plans.ts`. Informe corto de `/referencias`.
+`src/config/brand.ts` y `src/config/pricing.ts`. Informe corto de `/referencias`.
 _Terminado cuando:_ la app arranca, la página de inicio existe en ambos idiomas, la
 revisión automática pasa en GitHub.
 
-**Etapa 1 — Contrato de colecciones y las dos primeras colecciones.** Esquema
-`EventData`, tipos, registro, carpeta `_template`, `collections:check` y las colecciones
-de boda y de XV convertidas desde las demos, con sus piezas Invitación y Página del
-evento, datos de ejemplo en los dos idiomas, movimiento reducido y modo ligero. Rutas de
+**Etapa 1 — Contrato de colecciones y las dos colecciones.** Esquema `EventData`, tipos,
+registro, carpeta `_template`, `collections:check` y las colecciones convertidas desde las
+demos: **Contraluz** (bodas, la principal) y **Quince Vueltas** (XV años y Sweet 16), con
+sus piezas Invitación y Página del evento, datos de ejemplo en los dos idiomas, movimiento
+reducido y modo ligero. Cada invitación termina con el enlace "Create yours". Rutas de
 demo en `/[locale]/colecciones/[slug]`.
 _Terminado cuando:_ las dos colecciones se ven y se mueven como sus demos en 390 px y en
 escritorio; `collections:check` pasa; cumplen las metas de la sección 10 con datos de
@@ -466,9 +474,10 @@ ejemplo; existe `docs/COMO-AGREGAR-UNA-COLECCION.md`; hay capturas comparando de
 original y versión nueva.
 
 **Etapa 2 — Página de inicio y catálogo.** Página de inicio de la marca con propuesta de
-valor, catálogo de colecciones con filtro por tipo de evento, demo en vivo, tabla de
-precios desde `plans.ts`, páginas de privacidad y términos en borrador, imágenes Open Graph.
-_Terminado cuando:_ todo existe en español e inglés, sin claves de traducción faltantes,
+valor (inglés por defecto), catálogo con filtro por tipo de evento, demo en vivo, página
+de precio único desde `pricing.ts` (precio de lanzamiento y precio normal, en USD y MXN),
+páginas de privacidad y términos en borrador, imágenes Open Graph.
+_Terminado cuando:_ todo existe en inglés y español, sin claves de traducción faltantes,
 y Lighthouse móvil cumple las metas.
 
 **Etapa 3 — Supabase, cuentas y despliegue** (aquí se piden las cuentas de Supabase y
@@ -479,25 +488,27 @@ _Terminado cuando:_ Marcus puede crear cuenta y entrar en la URL de Vercel; las 
 de RLS pasan; ninguna clave secreta está en el repo.
 
 **Etapa 4 — Editor por pasos con vista previa en vivo.** Flujo 8.1 completo, borrador sin
-cuenta que pasa a la cuenta al entrar, subida de fotos optimizada, mezcla de piezas,
-panel "mis eventos", y publicación del plan Gratis en `/e/[slug]` con la marca visible.
+cuenta que pasa a la cuenta al entrar, subida de fotos optimizada, mezcla de piezas, panel
+"mis eventos" con la casilla "Would you also like printed invitations?" (solo guarda la
+respuesta) y vista previa privada y gratuita del evento completo.
 _Terminado cuando:_ una prueba de Playwright en móvil crea un evento de boda y uno de XV
-de principio a fin, los publica gratis y la página pública muestra los datos capturados
-en ambos idiomas.
+de principio a fin y la vista previa muestra los datos capturados en ambos idiomas; sin
+pagar, la dirección pública del evento no muestra nada.
 
-**Etapa 5 — Invitados, link personal y RSVP.** Flujos 8.3, 8.5 y 8.6: importación CSV y
+**Etapa 5 — Pagos al publicar** (aquí se pide la cuenta de Stripe). Flujo 8.2: Stripe
+Checkout en USD y MXN con el precio vigente de `pricing.ts`, webhook, pedidos,
+publicación en `/e/[slug]`, recibo por correo de Stripe.
+_Terminado cuando:_ con tarjetas de prueba, pagar publica el evento en ambas monedas y la
+página pública muestra los datos; un pago fallido o cancelado no publica nada; repetir el
+webhook no duplica pedidos; no se puede publicar sin pagar aunque se intente desde el
+navegador; cambiar un precio en `pricing.ts` cambia lo que se cobra.
+
+**Etapa 6 — Invitados, link personal y RSVP.** Flujos 8.3, 8.5 y 8.6: importación CSV y
 XLSX, tokens, `/i/[token]`, RSVP con pases, panel con resumen, filtros y exportación.
 _Terminado cuando:_ se importa un CSV de 300 invitados con errores y duplicados y el
 sistema los reporta bien; cada link muestra el nombre correcto; el RSVP respeta los
 pases; la exportación abre bien en Excel y está protegida contra fórmulas; un token
 inventado no revela nada.
-
-**Etapa 6 — Pagos al publicar** (aquí se pide la cuenta de Stripe). Flujo 8.2 con Stripe
-Checkout en USD y MXN, webhook, pedidos, límites por plan validados en servidor, subir de
-plan, recibo por correo de Stripe.
-_Terminado cuando:_ con tarjetas de prueba, pagar publica el evento con el plan correcto
-en ambas monedas; un pago fallido o cancelado no publica nada; repetir el webhook no
-duplica pedidos; los límites del plan se respetan aunque se intente saltarlos desde el navegador.
 
 **Etapa 7 — Envío** (aquí se pide la cuenta de Resend y, si ya existe, el dominio). Flujo
 8.4: correo por lotes con plantillas React Email en dos idiomas, webhook de estados,
@@ -532,7 +543,7 @@ primer cliente real.
 
 - TypeScript estricto, sin `any` sin justificar. Componentes de servidor por defecto;
   componentes de cliente solo donde haya interacción o animación.
-- Lógica de negocio en `src/lib` con pruebas unitarias (planes y límites, tokens,
+- Lógica de negocio en `src/lib` con pruebas unitarias (precios, tokens,
   importación, normalización de teléfonos, exportación, borrado).
 - Mutaciones con Server Actions o rutas de API validadas con Zod. Errores con mensajes
   útiles en el idioma del usuario.
