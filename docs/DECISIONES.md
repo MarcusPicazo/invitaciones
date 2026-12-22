@@ -17,3 +17,19 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 - **Precios en centavos y en un solo archivo** (`src/config/plans.ts`), con las funciones que validan límites.
 - **Las dos primeras colecciones quedan en nivel `standard`** para que cualquier plan pueda usarlas mientras el catálogo sea de dos. Se cambia en una línea del manifiesto de cada colección. _(Decisión de producto provisional: confirmar con Marcus.)_
 - **Acciones de GitHub en su versión 7** (`checkout`, `setup-node`, `upload-artifact`), que ya corren sobre Node 24.
+
+## Etapa 1 — Contrato y dos primeras colecciones
+
+- **Nombres propuestos por colección.** Boda: "Contraluz" (el que se usa) o "Hora Dorada". XV: "Quince Vueltas" (el que se usa) o "Órbita". Se cambian en el `manifest.ts` de cada una. _(Marcus elige.)_
+- **Las piezas son componentes de cliente que reciben todo por props.** No leen la base de datos ni conocen rutas; así la misma pieza sirve en la demo, en el editor y en vivo.
+- **El idioma cambia sin recargar.** Cada pieza viaja con sus dos diccionarios (unos pocos KB) y un formateador propio (`_contract/text.ts`) en lugar del de next-intl, para no pasar de 200 KB de JavaScript.
+- **Carga diferida en dos archivos:** `registry.ts` (manifiestos, ligero, lo usa el servidor) y `pieces.tsx` (piezas con `next/dynamic`). Abrir una colección no descarga el JavaScript ni el CSS de las otras; una prueba de Playwright lo verifica.
+- **CSS de cada colección bajo su clase raíz `.cl-<slug>`**, sin Tailwind. Permite portar el CSS de las demos casi literal y evita choques entre colecciones.
+- **Movimiento en dos capas:** la entrada en CSS (arranca en el primer pintado) y lo que depende del scroll con GSAP, que se carga después del primer pintado y nunca con movimiento reducido.
+- **Movimiento reducido y modo ligero se marcan antes del primer pintado** con un script en `<head>` (`data-motion`, `data-lite` en `<html>`), para que no haya destello.
+- **Fechas del evento sin librerías:** fecha y hora locales más zona horaria IANA; el instante exacto y el formato salen de `Intl` (`src/lib/datetime/zoned.ts`).
+- **Demos a pantalla completa en `/demo/<idioma>/<colección>/<pieza>`**, con su propio layout raíz sin Tailwind. El catálogo las muestra dentro de un marco de teléfono con `iframe`, así la pieza se comporta igual que en un celular.
+- **Tipografías de las colecciones:** se conservan las de las demos (tres familias en Contraluz, cuatro en Quince Vueltas) porque son parte del diseño, pero solo dos se precargan; el resto llega después. El verificador exige "máximo dos precargadas".
+- **`collections:check` corre con Vitest** (configuración propia) y mide el peso de cada pieza con esbuild: hasta 45 KB de JavaScript y 25 KB de CSS comprimidos, sin contar React, Next.js ni GSAP.
+- **Las miniaturas del catálogo se generan con un script** (`npm run collections:previews`) que toma capturas de la demo.
+- **Fuera por ahora:** el formulario "sugiere una canción" de la demo de XV (necesita servidor y moderación) y los enlaces al álbum (llegan en la etapa 8).
