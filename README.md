@@ -1,0 +1,38 @@
+# Invitaciones cinematográficas
+
+Plataforma de invitaciones digitales por plantillas para bodas y XV años, en español e
+inglés. Cada evento usa una **colección** (un diseño) en cuatro piezas: invitación
+personal por invitado, página del evento, álbum compartido y versión impresa.
+
+- **Estado del proyecto:** [`docs/ESTADO.md`](docs/ESTADO.md)
+- **Plan completo por etapas:** [`docs/PLAN-MAESTRO.md`](docs/PLAN-MAESTRO.md)
+- **Decisiones técnicas:** [`docs/DECISIONES.md`](docs/DECISIONES.md)
+- **Guía para sesiones de Claude Code:** [`CLAUDE.md`](CLAUDE.md)
+
+## Para desarrollar
+
+Requiere Node.js 22 o más reciente.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Abre `http://localhost:3000`. Las variables de entorno se explican en
+[`.env.example`](.env.example).
+
+## Revisiones
+
+```bash
+npm run check
+```
+
+```bash
+npm run test:e2e
+```
+
+Las demos originales en [`referencias/`](referencias/) son el estándar visual y no se
+modifican.
