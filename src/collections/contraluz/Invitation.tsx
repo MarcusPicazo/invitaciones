@@ -145,9 +145,9 @@ export default function Invitation(props: PieceProps) {
   );
 
   const refreshScroll = useCallback(() => {
-    if (reducedMotion) return;
+    if (!motionOn) return;
     void loadGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
-  }, [reducedMotion]);
+  }, [motionOn]);
 
   // ── Datos listos para pintar ──────────────────────────────────────────────
   const and = t('common.and');

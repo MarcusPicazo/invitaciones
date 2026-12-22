@@ -109,10 +109,12 @@ for (const slug of SLUGS) {
         await scrollThrough(page);
 
         // Sin movimiento no hace falta la librería de animación: no se descarga.
+        // Se reconoce por "pin-spacer", un texto que solo existe dentro de GSAP
+        // ScrollTrigger (el nombre "ScrollTrigger" también lo usan las piezas).
         const bodies = await Promise.all(
           scripts.map(async (url) => (await page.request.get(url)).text()),
         );
-        expect(bodies.some((body) => body.includes('ScrollTrigger'))).toBe(false);
+        expect(bodies.some((body) => body.includes('pin-spacer'))).toBe(false);
         // Y el contenido se ve completo, sin esperar a ninguna animación.
         await expect(page.locator('h1')).toBeVisible();
       });
