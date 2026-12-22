@@ -57,12 +57,21 @@ export default async function PricingPage() {
           <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-tight">
             {t('compareTitle')}
           </h2>
-          <div className="overflow-x-auto">
+          {/* En celular la tabla se desliza de lado; la primera columna se queda fija. */}
+          <div
+            role="region"
+            aria-label={t('compareCaption')}
+            tabIndex={0}
+            className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0"
+          >
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">{t('compareCaption')}</caption>
               <thead>
                 <tr className="border-line border-b">
-                  <th scope="col" className="label-caps text-muted py-4 pr-4 font-medium">
+                  <th
+                    scope="col"
+                    className="label-caps text-muted bg-ink sticky left-0 py-4 pr-4 font-medium"
+                  >
                     {t('feature')}
                   </th>
                   {PLAN_IDS.map((id) => (
@@ -79,7 +88,10 @@ export default async function PricingPage() {
               <tbody>
                 {FEATURE_KEYS.map((feature) => (
                   <tr key={feature} className="border-line border-b">
-                    <th scope="row" className="text-paper-2 py-4 pr-4 font-normal">
+                    <th
+                      scope="row"
+                      className="text-paper-2 bg-ink sticky left-0 max-w-[9.5rem] py-4 pr-4 font-normal md:max-w-none"
+                    >
                       {featureLabel(t, feature)}
                     </th>
                     {PLAN_IDS.map((id) => {
