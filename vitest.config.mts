@@ -17,5 +17,7 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
     exclude: ['node_modules', '.next', 'tests/e2e/**', 'referencias/**'],
     css: false,
+    // next-intl importa `next/navigation` sin extensión: Vite debe procesarlo.
+    server: { deps: { inline: ['next-intl'] } },
   },
 });
