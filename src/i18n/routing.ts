@@ -17,6 +17,9 @@ export const routing = defineRouting({
     '/': '/',
     '/colecciones': { es: '/colecciones', en: '/collections' },
     '/colecciones/[slug]': { es: '/colecciones/[slug]', en: '/collections/[slug]' },
+    '/precios': { es: '/precios', en: '/pricing' },
+    '/privacidad': { es: '/privacidad', en: '/privacy' },
+    '/terminos': { es: '/terminos', en: '/terms' },
   },
 });
 

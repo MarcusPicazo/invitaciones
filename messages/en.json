@@ -7,17 +7,47 @@
     "skipToContent": "Skip to content",
     "language": "Language",
     "switchTo": "Switch to {language}",
-    "comingSoon": "Coming soon"
+    "mainNav": "Main",
+    "draft": "Draft"
   },
   "Home": {
     "kicker": "Cinematic digital invitations",
     "title": "Your celebration deserves <em>opening credits</em>",
-    "lede": "An animated invitation with each guest's name, a complete event website and a shared album. All in one design, in Spanish and English.",
-    "status": "We are building the platform. Come back soon to see the first collections.",
-    "pillars": {
+    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in Spanish and English.",
+    "ctaCollections": "Browse collections",
+    "ctaPricing": "See pricing",
+    "heroAlt": "{collection} collection invitation on a phone",
+    "strip": {
+      "weddings": "Weddings",
+      "quince": "Quinceañeras",
+      "bilingual": "Spanish and English",
+      "personal": "One link per guest",
+      "noApp": "Nothing to download"
+    },
+    "how": {
+      "kicker": "How it works",
+      "title": "Enter your details <em>just once</em>",
+      "steps": {
+        "choose": {
+          "title": "Pick a collection",
+          "text": "Each collection is a complete design. Open it and watch it move before you decide."
+        },
+        "fill": {
+          "title": "Tell us about your event",
+          "text": "Names, date, venues, schedule and registry. Enter them once and they power every piece."
+        },
+        "share": {
+          "title": "Share one link per guest",
+          "text": "Each guest opens an invitation with their name and seats, and RSVPs in two taps."
+        }
+      }
+    },
+    "pieces": {
+      "kicker": "What you get",
+      "title": "One design, <em>three pieces</em>",
       "invitation": {
         "title": "Personal invitation",
-        "text": "Every guest opens a link with their name and their seats, and RSVPs in two taps."
+        "text": "Each guest opens a link with their name and seats, and RSVPs in two taps."
       },
       "site": {
         "title": "Event website",
@@ -25,13 +55,53 @@
       },
       "album": {
         "title": "Shared album",
-        "text": "Guests upload photos from a QR code, with no app and no account."
+        "text": "Guests upload photos from a QR code. No app, no account."
       }
+    },
+    "collections": {
+      "kicker": "Collections",
+      "title": "Designs that <em>move</em>",
+      "lede": "These are not form templates. Each collection has its own opening, its own type and its own way of telling the day.",
+      "all": "See all collections"
+    },
+    "demo": {
+      "kicker": "Live demo",
+      "title": "Try it <em>as a guest</em>",
+      "lede": "This is the real {collection} invitation, with sample data. Tap it, scroll it and RSVP: nothing is sent."
+    },
+    "culture": {
+      "kicker": "Made for our celebrations",
+      "title": "Padrinos, chambelanes, mass and waltz <em>have their place</em>",
+      "items": {
+        "roles": {
+          "title": "Dedicated fields",
+          "text": "Parents, padrinos, damas and chambelanes don’t go in a free-text box: each has its own space."
+        },
+        "bilingual": {
+          "title": "Two languages, one button",
+          "text": "Family here and family there read the same invitation, each in their own language."
+        },
+        "privacy": {
+          "title": "Data that gets deleted",
+          "text": "Your guests’ contact details are used only for your event and removed 90 days after it."
+        }
+      }
+    },
+    "pricing": {
+      "kicker": "Pricing",
+      "title": "Pay per event, <em>not per guest</em>",
+      "lede": "Start free and upgrade whenever you like: you only pay the difference.",
+      "compare": "Compare plans"
+    },
+    "closing": {
+      "title": "Watch a collection <em>in motion</em>",
+      "text": "Two minutes is all it takes to know if it’s right for your celebration."
     }
   },
   "Footer": {
     "rights": "© {year} {brand}",
-    "contact": "Contact"
+    "contact": "Contact",
+    "nav": "Footer"
   },
   "NotFound": {
     "title": "This page does not exist",
@@ -67,6 +137,88 @@
     "frameTitle": "{collection} {piece} with sample data",
     "includes": "Includes",
     "palettes": "Palettes",
-    "fonts": "Typefaces"
+    "fonts": "Typefaces",
+    "filterLabel": "Filter by event type",
+    "filterAll": "All",
+    "empty": "There are no collections for this type of event yet.",
+    "thumbnailAlt": "Preview of the {collection} collection {piece}",
+    "play": "Open the live demo"
+  },
+  "Nav": {
+    "collections": "Collections",
+    "pricing": "Pricing",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "Pricing": {
+    "metaTitle": "Pricing",
+    "metaDescription": "Pricing per event, not per guest. Start free and upgrade whenever you like.",
+    "kicker": "Pricing",
+    "title": "Pay per event, <em>not per guest</em>",
+    "lede": "Start free. When you want more, upgrade and pay only the difference.",
+    "currencyLabel": "Currency",
+    "currencies": {
+      "mxn": "Mexican pesos (MXN)",
+      "usd": "US dollars (USD)"
+    },
+    "perEvent": "per event",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "pitch": "To try it out and share the basics."
+      },
+      "essential": {
+        "name": "Essential",
+        "pitch": "Personal invitations for an intimate celebration."
+      },
+      "premium": {
+        "name": "Premium",
+        "pitch": "Everything most celebrations need."
+      },
+      "gala": {
+        "name": "Gala",
+        "pitch": "The full experience, without our branding."
+      }
+    },
+    "popular": "Most popular",
+    "compareTitle": "Compare plans",
+    "compareCaption": "What each plan includes",
+    "feature": "Feature",
+    "features": {
+      "eventSite": "Event website",
+      "guests": "Personal invitations and RSVP",
+      "locales": "Languages",
+      "collections": "Collections",
+      "album": "Shared album",
+      "liveScreen": "Live screen for projecting",
+      "music": "Music in the invitation",
+      "branding": "No {brand} branding"
+    },
+    "values": {
+      "siteBasic": "Basic",
+      "siteFull": "Full",
+      "guestsNone": "Not included",
+      "guestsMax": "Up to {count} guests",
+      "guestsUnlimited": "Unlimited guests",
+      "locales": "{count, plural, one {# language} other {# languages}}",
+      "tiers": {
+        "standard": "Standard",
+        "premium": "Standard and premium",
+        "cinematic": "All"
+      },
+      "albumDays": "Yes, {count} days",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "customTitle": "Want a design made just for you?",
+    "customText": "We create custom designs starting at {price}. Write to us and let’s talk.",
+    "customCta": "Email {email}",
+    "note": "Payments will be available when the platform opens. Prices may change before launch."
+  },
+  "Legal": {
+    "draftNotice": "This text is a draft and has not yet been reviewed by a lawyer.",
+    "updated": "Last updated: {date}",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use"
   }
 }

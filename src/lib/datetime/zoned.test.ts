@@ -39,12 +39,12 @@ describe('zonedTimeToEpochMs', () => {
 
 describe('formatLocalDate', () => {
   it('muestra el día del lugar del evento en cada idioma', () => {
-    expect(
-      formatLocalDate('es-MX', '2027-04-17', '17:00', { day: 'numeric', month: 'long' }),
-    ).toBe('17 de abril');
-    expect(
-      formatLocalDate('en-US', '2027-04-17', '17:00', { day: 'numeric', month: 'long' }),
-    ).toBe('April 17');
+    expect(formatLocalDate('es-MX', '2027-04-17', '17:00', { day: 'numeric', month: 'long' })).toBe(
+      '17 de abril',
+    );
+    expect(formatLocalDate('en-US', '2027-04-17', '17:00', { day: 'numeric', month: 'long' })).toBe(
+      'April 17',
+    );
   });
 
   it('no se recorre de día con horas cercanas a la medianoche', () => {
