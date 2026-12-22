@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Sin el indicador de desarrollo: estorba en las capturas de las piezas.
+  devIndicators: false,
   turbopack: {
     rules: {
       '*.css': {

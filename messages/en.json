@@ -37,5 +37,36 @@
     "title": "This page does not exist",
     "text": "The link may be incomplete, or the page may have moved.",
     "back": "Back to home"
+  },
+  "Pieces": {
+    "invitation": "Invitation",
+    "site": "Event page",
+    "album": "Album",
+    "print": "Printed card"
+  },
+  "EventTypes": {
+    "wedding": "Wedding",
+    "quince": "Quinceañera",
+    "sweet16": "Sweet sixteen",
+    "graduation": "Graduation",
+    "other": "Other event"
+  },
+  "Collections": {
+    "metaTitle": "Collections",
+    "metaDescription": "Invitation designs for weddings and quinceañeras. Open them and watch them move with sample data.",
+    "kicker": "Collections",
+    "title": "Pick the design. <em>The details are yours.</em>",
+    "lede": "Every collection includes an invitation and an event page. Open them: these are real demos with sample data.",
+    "viewDemo": "View demo",
+    "for": "For",
+    "back": "All collections",
+    "demoTitle": "Live demo",
+    "demoHint": "This is the real piece, with sample data. Scroll inside the phone.",
+    "pieceTabs": "Piece on display",
+    "openFullScreen": "Open full screen",
+    "frameTitle": "{collection} {piece} with sample data",
+    "includes": "Includes",
+    "palettes": "Palettes",
+    "fonts": "Typefaces"
   }
 }

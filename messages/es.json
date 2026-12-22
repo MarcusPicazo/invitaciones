@@ -37,5 +37,36 @@
     "title": "Esta página no existe",
     "text": "Puede que el link esté incompleto o que la página haya cambiado de lugar.",
     "back": "Volver al inicio"
+  },
+  "Pieces": {
+    "invitation": "Invitación",
+    "site": "Página del evento",
+    "album": "Álbum",
+    "print": "Tarjeta impresa"
+  },
+  "EventTypes": {
+    "wedding": "Boda",
+    "quince": "XV años",
+    "sweet16": "Dulces 16",
+    "graduation": "Graduación",
+    "other": "Otro evento"
+  },
+  "Collections": {
+    "metaTitle": "Colecciones",
+    "metaDescription": "Diseños de invitación para bodas y XV años. Ábrelos y míralos moverse con datos de ejemplo.",
+    "kicker": "Colecciones",
+    "title": "Elige el diseño. <em>Los datos son tuyos.</em>",
+    "lede": "Cada colección trae invitación y página del evento. Ábrelas: son demos reales con datos de ejemplo.",
+    "viewDemo": "Ver demo",
+    "for": "Para",
+    "back": "Todas las colecciones",
+    "demoTitle": "Demo en vivo",
+    "demoHint": "Es la pieza real, con datos de ejemplo. Desliza dentro del teléfono.",
+    "pieceTabs": "Pieza que se muestra",
+    "openFullScreen": "Abrir a pantalla completa",
+    "frameTitle": "{piece} de {collection} con datos de ejemplo",
+    "includes": "Incluye",
+    "palettes": "Paletas",
+    "fonts": "Tipografías"
   }
 }

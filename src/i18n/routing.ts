@@ -15,6 +15,8 @@ export const routing = defineRouting({
   localePrefix: 'always',
   pathnames: {
     '/': '/',
+    '/colecciones': { es: '/colecciones', en: '/collections' },
+    '/colecciones/[slug]': { es: '/colecciones/[slug]', en: '/collections/[slug]' },
   },
 });
 
