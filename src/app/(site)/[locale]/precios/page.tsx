@@ -46,7 +46,7 @@ export default async function PricingPage() {
           options={[currency, ...CURRENCIES.filter((id) => id !== currency)].map((id) => ({
             id,
             label: t(`currencies.${id}`),
-            content: <PlanCards locale={locale} currency={id} />,
+            content: <PlanCards locale={locale} currency={id} headingLevel="h2" />,
           }))}
         />
         <p className="text-muted max-w-2xl text-sm">{t('note')}</p>

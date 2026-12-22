@@ -1,8 +1,4 @@
 {
-  "common": {
-    "switchLanguage": "English",
-    "switchLanguageLabel": "Ver en inglés"
-  },
   "types": {
     "wedding": "Nuestra boda",
     "quince": "Mis XV años",
@@ -34,10 +30,19 @@
     "other": "Lugar",
     "map": "Abrir mapa"
   },
-  "schedule": { "title": "Itinerario" },
-  "dressCode": { "title": "Código de vestimenta" },
-  "gifts": { "title": "Mesa de regalos", "open": "Abrir" },
-  "notes": { "title": "Notas" },
+  "schedule": {
+    "title": "Itinerario"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta"
+  },
+  "gifts": {
+    "title": "Mesa de regalos",
+    "open": "Abrir"
+  },
+  "notes": {
+    "title": "Notas"
+  },
   "rsvp": {
     "title": "Confirma tu asistencia",
     "deadline": "Antes del {date}",

@@ -50,7 +50,7 @@ export default function EventSite(props: PieceProps) {
       defaultPalette={manifest.defaultPalette}
       className={fontClassName}
     >
-      <LanguageButton data={data} locale={locale} t={t} onLocaleChange={onLocaleChange} />
+      <LanguageButton data={data} locale={locale} onLocaleChange={onLocaleChange} />
 
       <main>
         <header className="tpl-hero">

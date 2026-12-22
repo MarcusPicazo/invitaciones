@@ -31,15 +31,18 @@ export function LocaleSwitcher({ current, label, switchLabels }: LocaleSwitcherP
             // @ts-expect-error -- `pathname` y `params` siempre corresponden a la ruta actual.
             href={{ pathname, params }}
             locale={locale}
-            lang={locale}
             hrefLang={locale}
             aria-current={active ? 'true' : undefined}
-            aria-label={active ? localeNames[locale] : switchLabels[locale]}
             className={`label-caps inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 transition-colors ${
               active ? 'bg-paper text-ink' : 'text-paper hover:text-gold-2'
             }`}
           >
+            {/* El nombre accesible empieza con lo que se ve ("EN"), para quien navega por voz. */}
             {locale.toUpperCase()}
+            <span className="sr-only">
+              {' · '}
+              {active ? <span lang={locale}>{localeNames[locale]}</span> : switchLabels[locale]}
+            </span>
           </Link>
         );
       })}

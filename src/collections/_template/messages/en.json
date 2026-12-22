@@ -1,8 +1,4 @@
 {
-  "common": {
-    "switchLanguage": "Español",
-    "switchLanguageLabel": "View in Spanish"
-  },
   "types": {
     "wedding": "Our wedding",
     "quince": "My quinceañera",
@@ -34,10 +30,19 @@
     "other": "Venue",
     "map": "Open map"
   },
-  "schedule": { "title": "Schedule" },
-  "dressCode": { "title": "Dress code" },
-  "gifts": { "title": "Gift registry", "open": "Open" },
-  "notes": { "title": "Notes" },
+  "schedule": {
+    "title": "Schedule"
+  },
+  "dressCode": {
+    "title": "Dress code"
+  },
+  "gifts": {
+    "title": "Gift registry",
+    "open": "Open"
+  },
+  "notes": {
+    "title": "Notes"
+  },
   "rsvp": {
     "title": "RSVP",
     "deadline": "By {date}",

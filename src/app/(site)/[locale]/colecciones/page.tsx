@@ -48,7 +48,14 @@ export default async function CollectionsPage() {
         cards={collections.map((manifest, index) => ({
           slug: manifest.slug,
           types: manifest.eventTypes,
-          card: <CollectionCard manifest={manifest} locale={locale} eager={index < 2} />,
+          card: (
+            <CollectionCard
+              manifest={manifest}
+              locale={locale}
+              eager={index < 2}
+              headingLevel="h2"
+            />
+          ),
         }))}
       />
     </section>

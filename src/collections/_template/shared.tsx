@@ -14,24 +14,17 @@ import { pad, useCountdown } from '../_runtime';
 interface LanguageButtonProps {
   data: EventData;
   locale: Locale;
-  t: Translator;
   onLocaleChange: ((locale: Locale) => void) | undefined;
 }
 
 /** Botón de idioma. Solo aparece si el evento tiene más de un idioma activo. */
-export function LanguageButton({ data, locale, t, onLocaleChange }: LanguageButtonProps) {
+export function LanguageButton({ data, locale, onLocaleChange }: LanguageButtonProps) {
   const next = locales.find(
     (candidate) => candidate !== locale && data.locales.includes(candidate),
   );
   if (!onLocaleChange || !next) return null;
   return (
-    <button
-      type="button"
-      className="tpl-lang"
-      lang={next}
-      aria-label={t('common.switchLanguageLabel')}
-      onClick={() => onLocaleChange(next)}
-    >
+    <button type="button" className="tpl-lang" lang={next} onClick={() => onLocaleChange(next)}>
       {localeNames[next]}
     </button>
   );

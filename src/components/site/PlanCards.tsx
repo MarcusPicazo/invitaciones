@@ -14,10 +14,16 @@ export function defaultCurrency(locale: Locale): Currency {
 interface PlanCardsProps {
   locale: Locale;
   currency?: Currency;
+  /** Nivel del título de cada plan, según dónde se use la lista. */
+  headingLevel?: 'h2' | 'h3';
 }
 
 /** Tarjetas de los cuatro planes. Todo sale de `plans.ts`. */
-export async function PlanCards({ locale, currency = defaultCurrency(locale) }: PlanCardsProps) {
+export async function PlanCards({
+  locale,
+  currency = defaultCurrency(locale),
+  headingLevel: Heading = 'h3',
+}: PlanCardsProps) {
   const t = await getTranslations('Pricing');
 
   return (
@@ -37,7 +43,9 @@ export async function PlanCards({ locale, currency = defaultCurrency(locale) }: 
                 {t('popular')}
               </span>
             ) : null}
-            <h3 className="font-display text-3xl leading-none italic">{t(`plans.${id}.name`)}</h3>
+            <Heading className="font-display text-3xl leading-none italic">
+              {t(`plans.${id}.name`)}
+            </Heading>
             <p>
               <span className="font-display text-5xl leading-none tracking-tight">
                 {formatPrice(price, currency, locale)}

@@ -12,10 +12,17 @@ interface CollectionCardProps {
   locale: Locale;
   /** `true` en la primera tarjeta visible: su imagen se carga con prioridad. */
   eager?: boolean;
+  /** Nivel del título, según dónde se use la tarjeta. */
+  headingLevel?: 'h2' | 'h3';
 }
 
 /** Tarjeta de una colección para el catálogo y la página de inicio. */
-export async function CollectionCard({ manifest, locale, eager = false }: CollectionCardProps) {
+export async function CollectionCard({
+  manifest,
+  locale,
+  eager = false,
+  headingLevel: Heading = 'h3',
+}: CollectionCardProps) {
   const t = await getTranslations('Collections');
   const tTypes = await getTranslations('EventTypes');
   const tPieces = await getTranslations('Pieces');
@@ -54,7 +61,9 @@ export async function CollectionCard({ manifest, locale, eager = false }: Collec
         <p className="label-caps text-muted">
           {manifest.eventTypes.map((type) => tTypes(type)).join(' · ')}
         </p>
-        <h3 className="font-display text-4xl leading-none tracking-tight italic">{name}</h3>
+        <Heading className="font-display text-4xl leading-none tracking-tight italic">
+          {name}
+        </Heading>
         <p className="text-paper-2">{manifest.tagline[locale]}</p>
         <span className="label-caps text-gold group-hover:text-gold-2 mt-auto pt-4">
           {t('viewDemo')} →
