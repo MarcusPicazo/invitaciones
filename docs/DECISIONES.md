@@ -33,3 +33,19 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 - **`collections:check` corre con Vitest** (configuración propia) y mide el peso de cada pieza con esbuild: hasta 45 KB de JavaScript y 25 KB de CSS comprimidos, sin contar React, Next.js ni GSAP.
 - **Las miniaturas del catálogo se generan con un script** (`npm run collections:previews`) que toma capturas de la demo.
 - **Fuera por ahora:** el formulario "sugiere una canción" de la demo de XV (necesita servidor y moderación) y los enlaces al álbum (llegan en la etapa 8).
+
+## Etapa 2 — Página de inicio y catálogo
+
+- **Sin botón "Crear" todavía.** El editor llega en la etapa 4; hasta entonces los llamados a la acción llevan a ver colecciones y precios. Nada de botones que no hacen nada.
+- **La demo en vivo se carga hasta que la persona la toca.** Antes solo se ve la miniatura dentro del marco de teléfono. Así la página de inicio no descarga una invitación completa que quizá nadie abra.
+- **La tabla de precios no escribe nada a mano:** `src/lib/pricing/plan-features.ts` convierte los límites de `plans.ts` en filas. Cambiar un límite cambia la página.
+- **Moneda por idioma:** en español se muestran pesos (MXN) y en inglés dólares (USD); el visitante puede cambiarla. En la etapa 6 se afinará con el país del visitante.
+- **Plan destacado: Premium.** Se cambia en `POPULAR_PLAN`. _(Decisión de producto provisional.)_
+- **Privacidad y términos viven en `src/content/legal/`** como texto por idioma, con aviso visible de "borrador". Falta la revisión de un abogado (etapa 9).
+- **Imágenes para compartir (Open Graph) generadas con `next/og`:** una de la marca y una por colección con los colores de su paleta. Usan copias TTF de Fraunces y Geist en `src/assets/fonts` porque `next/og` no acepta WOFF2.
+- **Las claves de traducción se revisan con TypeScript** (`src/i18n/types.d.ts`): pedir un texto que no existe es un error de tipos. Además, un texto faltante detiene la compilación.
+- **`hreflang`, `sitemap.xml` y `robots.txt`:** cada página enlaza su versión en el otro idioma; los buscadores no entran a `/demo`, `/e`, `/i`, `/a` ni `/vivo`.
+- **Ícono del sitio provisional:** el diafragma dorado de la marca (`src/app/icon.svg`).
+- **Lighthouse con `npm run lighthouse`:** mide inicio, catálogo, precios y las piezas de cada colección como celular con 4G lento. Falla si rendimiento < 85, accesibilidad < 95, LCP > 2.5 s o CLS ≥ 0.1. Corre en la revisión automática.
+- **"JavaScript inicial" de la invitación = todo el JavaScript necesario para verla y usarla**, medido con movimiento reducido (sin la librería de animación, que llega después del primer pintado). Límite: 200 KB comprimidos, verificado por Playwright.
+- **El botón de idioma de cada pieza lleva `lang` con el idioma al que cambia.** Así las pruebas lo encuentran sin conocer el diseño.
