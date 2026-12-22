@@ -1,7 +1,7 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { CurrencyTabs } from '@/components/site/CurrencyTabs';
+import { CurrencySwitch } from '@/components/site/CurrencySwitch';
 import { defaultCurrency, PlanCards } from '@/components/site/PlanCards';
 import { featureLabel, featureText } from '@/components/site/plan-labels';
 import { richEm, SectionHeading } from '@/components/site/SectionHeading';
@@ -40,7 +40,7 @@ export default async function PricingPage() {
           title={t.rich('title', richEm)}
           lede={t('lede')}
         />
-        <CurrencyTabs
+        <CurrencySwitch
           label={t('currencyLabel')}
           defaultId={currency}
           options={[currency, ...CURRENCIES.filter((id) => id !== currency)].map((id) => ({

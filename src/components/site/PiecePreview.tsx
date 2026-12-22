@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useId, useState } from 'react';
+import { useState } from 'react';
 
 import { PhoneFrame } from './PhoneFrame';
 
@@ -19,7 +19,7 @@ export interface PiecePreviewItem {
 
 interface PiecePreviewProps {
   items: PiecePreviewItem[];
-  /** Texto accesible del grupo de pestañas. */
+  /** Texto accesible del grupo de botones que elige la pieza. */
   tabsLabel: string;
   playLabel: string;
   openLabel: string;
@@ -36,7 +36,6 @@ interface PiecePreviewProps {
 export function PiecePreview({ items, tabsLabel, playLabel, openLabel }: PiecePreviewProps) {
   const [activeId, setActiveId] = useState(items[0]?.id);
   const [opened, setOpened] = useState<readonly string[]>([]);
-  const baseId = useId();
   const active = items.find((item) => item.id === activeId) ?? items[0];
   if (!active) return null;
   const isOpen = opened.includes(active.id);
@@ -45,7 +44,7 @@ export function PiecePreview({ items, tabsLabel, playLabel, openLabel }: PiecePr
     <div className="flex flex-col items-center gap-6">
       {items.length > 1 ? (
         <div
-          role="tablist"
+          role="group"
           aria-label={tabsLabel}
           className="border-line flex rounded-full border p-1"
         >
@@ -55,10 +54,7 @@ export function PiecePreview({ items, tabsLabel, playLabel, openLabel }: PiecePr
               <button
                 key={item.id}
                 type="button"
-                role="tab"
-                id={`${baseId}-tab-${item.id}`}
-                aria-selected={selected}
-                aria-controls={`${baseId}-panel`}
+                aria-pressed={selected}
                 onClick={() => setActiveId(item.id)}
                 className={`label-caps min-h-11 cursor-pointer rounded-full px-5 transition-colors ${
                   selected ? 'bg-paper text-ink' : 'text-paper hover:text-gold-2'
@@ -71,12 +67,7 @@ export function PiecePreview({ items, tabsLabel, playLabel, openLabel }: PiecePr
         </div>
       ) : null}
 
-      <div
-        role="tabpanel"
-        id={`${baseId}-panel`}
-        aria-labelledby={items.length > 1 ? `${baseId}-tab-${active.id}` : undefined}
-        className="w-full max-w-[360px]"
-      >
+      <div className="w-full max-w-[360px]">
         <PhoneFrame>
           {isOpen ? (
             <iframe

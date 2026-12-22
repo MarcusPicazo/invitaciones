@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
-interface CurrencyTabsProps {
+interface CurrencySwitchProps {
   /** Texto accesible del grupo. */
   label: string;
   /** Una opción por moneda, con su contenido ya pintado en el servidor. */
@@ -11,16 +11,15 @@ interface CurrencyTabsProps {
 }
 
 /** Cambia la moneda de la página de precios. Los precios llegan ya pintados. */
-export function CurrencyTabs({ label, options, defaultId }: CurrencyTabsProps) {
+export function CurrencySwitch({ label, options, defaultId }: CurrencySwitchProps) {
   const [activeId, setActiveId] = useState(defaultId);
-  const baseId = useId();
   const active = options.find((option) => option.id === activeId) ?? options[0];
   if (!active) return null;
 
   return (
     <div className="flex flex-col gap-8">
       <div
-        role="tablist"
+        role="group"
         aria-label={label}
         className="border-line flex self-start rounded-full border p-1"
       >
@@ -30,10 +29,7 @@ export function CurrencyTabs({ label, options, defaultId }: CurrencyTabsProps) {
             <button
               key={option.id}
               type="button"
-              role="tab"
-              id={`${baseId}-${option.id}`}
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel`}
+              aria-pressed={selected}
               onClick={() => setActiveId(option.id)}
               className={`label-caps min-h-11 cursor-pointer rounded-full px-5 transition-colors ${
                 selected ? 'bg-paper text-ink' : 'text-paper hover:text-gold-2'
@@ -44,9 +40,7 @@ export function CurrencyTabs({ label, options, defaultId }: CurrencyTabsProps) {
           );
         })}
       </div>
-      <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-${active.id}`}>
-        {active.content}
-      </div>
+      {active.content}
     </div>
   );
 }

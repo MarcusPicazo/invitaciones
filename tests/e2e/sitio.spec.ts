@@ -132,22 +132,29 @@ test.describe('catálogo', () => {
 test.describe('precios', () => {
   test('en español abre en pesos y cambia a dólares', async ({ page }) => {
     await page.goto('/es/precios');
-    const tabs = page.getByRole('tablist', { name: 'Moneda' });
-    await expect(tabs.getByRole('tab', { name: /MXN/ })).toHaveAttribute('aria-selected', 'true');
-    const panel = page.getByRole('tabpanel');
-    await expect(panel.getByText('$699')).toBeVisible();
+    const currency = page.getByRole('group', { name: 'Moneda' });
+    const main = page.getByRole('main');
+    await expect(currency.getByRole('button', { name: /MXN/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(main.getByText('$699', { exact: true })).toBeVisible();
 
-    await tabs.getByRole('tab', { name: /USD/ }).click();
-    await expect(panel.getByText('$39')).toBeVisible();
-    await expect(panel.getByText('$699')).toHaveCount(0);
+    await currency.getByRole('button', { name: /USD/ }).click();
+    await expect(currency.getByRole('button', { name: /USD/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(main.getByText('$39', { exact: true })).toBeVisible();
+    await expect(main.getByText('$699', { exact: true })).toHaveCount(0);
   });
 
   test('en inglés abre en dólares', async ({ page }) => {
     await page.goto('/en/pricing');
     await expect(
-      page.getByRole('tablist', { name: 'Currency' }).getByRole('tab', { name: /USD/ }),
-    ).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel').getByText('$39')).toBeVisible();
+      page.getByRole('group', { name: 'Currency' }).getByRole('button', { name: /USD/ }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('main').getByText('$39', { exact: true })).toBeVisible();
   });
 
   test('la tabla compara los cuatro planes', async ({ page }) => {
