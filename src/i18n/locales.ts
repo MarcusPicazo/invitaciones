@@ -1,15 +1,16 @@
 /**
- * Idiomas de la plataforma.
+ * Idiomas de la plataforma. El inglés es el idioma por defecto (el mercado
+ * principal es Estados Unidos) y el español es el segundo.
  *
  * Para sumar un idioma: agrégalo a `locales`, crea `messages/<código>.json`,
  * agrega los textos de cada colección y completa los mapas de este archivo.
  * La prueba de paridad de claves avisa si falta alguna traducción.
  */
-export const locales = ['es', 'en'] as const;
+export const locales = ['en', 'es'] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = 'es';
+export const defaultLocale: Locale = 'en';
 
 /** Nombre de cada idioma escrito en ese mismo idioma. */
 export const localeNames: Record<Locale, string> = {

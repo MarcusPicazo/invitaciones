@@ -3,7 +3,8 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 
 /**
- * Proxy (antes "middleware"): detecta el idioma y redirige `/` a `/es` o `/en`.
+ * Proxy (antes "middleware"): detecta el idioma y redirige `/` a `/en` (por defecto) o a `/es`
+ * si el navegador prefiere español.
  */
 export default createMiddleware(routing);
 

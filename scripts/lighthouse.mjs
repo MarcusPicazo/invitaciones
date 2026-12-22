@@ -50,10 +50,10 @@ async function collectionSlugs() {
 async function pagesToMeasure() {
   const slugs = await collectionSlugs();
   const pages = [
-    '/es',
-    '/en/collections',
-    '/es/precios',
-    ...slugs.map((slug) => `/es/colecciones/${slug}`),
+    '/en',
+    '/es/colecciones',
+    '/en/pricing',
+    ...slugs.map((slug) => `/en/collections/${slug}`),
     // Las piezas con datos de ejemplo: lo que abrirá un invitado en su celular.
     ...slugs.flatMap((slug) => [`/demo/es/${slug}/invitation`, `/demo/es/${slug}/site`]),
   ];

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import sitemap from '@/app/sitemap';
 import { collectionSlugs } from '@/collections/_contract/registry';
+import { defaultLocale } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { localizedPaths } from '@/lib/seo/metadata';
 
@@ -12,19 +13,19 @@ describe('mapa del sitio', () => {
     // Una página nueva en `routing.pathnames` debe sumarse también a `sitemap.ts`.
     const staticPaths = Object.keys(routing.pathnames).filter((path) => !path.includes('['));
     for (const path of staticPaths) {
-      const expected = localizedPaths(path as '/').es;
+      const expected = localizedPaths(path as '/')[defaultLocale];
       expect(urls, `falta ${path} en el mapa del sitio`).toContain(expected);
     }
   });
 
   it('incluye la página de cada colección', () => {
     for (const slug of collectionSlugs) {
-      expect(urls).toContain(`/es/colecciones/${slug}`);
+      expect(urls).toContain(`/en/collections/${slug}`);
     }
   });
 
   it('da la dirección de cada idioma', () => {
-    const pricing = sitemap().find((entry) => entry.url.endsWith('/es/precios'));
+    const pricing = sitemap().find((entry) => entry.url.endsWith('/en/pricing'));
     expect(pricing?.alternates?.languages).toMatchObject({
       es: expect.stringMatching(/\/es\/precios$/),
       en: expect.stringMatching(/\/en\/pricing$/),
