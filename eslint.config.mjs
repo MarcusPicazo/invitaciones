@@ -20,7 +20,7 @@ const eslintConfig = defineConfig([
   },
   {
     // Los scripts de consola sí pueden escribir en la terminal.
-    files: ['scripts/**'],
+    files: ['scripts/**', 'tests/collections/**'],
     rules: { 'no-console': 'off' },
   },
   globalIgnores([
