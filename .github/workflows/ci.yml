@@ -16,7 +16,7 @@ jobs:
   revisar:
     name: Estilo, tipos, pruebas y compilación
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -56,6 +56,9 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BUILD: '1'
 
+      - name: Rendimiento y accesibilidad en celular (Lighthouse)
+        run: npm run lighthouse
+
       - name: Guardar reporte de Playwright si algo falla
         if: failure()
         uses: actions/upload-artifact@v7
@@ -64,4 +67,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            reports/
           retention-days: 7
