@@ -94,6 +94,18 @@ const colorSchema = z.object({ hex: hexColor, name: localizedTextSchema.optional
 const sectionsSchema = z.object({
   countdown: z.object({ enabled: z.boolean().default(true) }).default({ enabled: true }),
 
+  /**
+   * Título y nota general de los lugares. Las sedes viven en `venues`: esta
+   * sección no tiene interruptor, se pinta cuando hay al menos una sede.
+   */
+  venues: z
+    .object({
+      heading: localizedTextSchema.optional(),
+      /** Nota para todas las sedes: transporte entre ellas, estacionamiento. */
+      note: localizedTextSchema.optional(),
+    })
+    .default({}),
+
   story: z
     .object({
       ...sectionBase,
@@ -261,6 +273,14 @@ export const eventDataSchema = z
         tagline: localizedTextSchema.optional(),
         /** Mensaje que acompaña a la invitación. */
         message: localizedTextSchema.optional(),
+      })
+      .default({}),
+
+    // ── Textos del anfitrión para la página del evento ──────────────────────
+    site: z
+      .object({
+        /** Bienvenida corta en la portada: "Aquí está lo necesario para llegar". */
+        intro: localizedTextSchema.optional(),
       })
       .default({}),
 
