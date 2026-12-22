@@ -1,0 +1,65 @@
+{
+  "common": {
+    "switchLanguage": "Español",
+    "switchLanguageLabel": "View in Spanish"
+  },
+  "types": {
+    "wedding": "Our wedding",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "invitation": {
+    "greeting": "Hello, {name}",
+    "invite": {
+      "one": "We saved a seat for you.",
+      "other": "We saved {count} seats for you."
+    },
+    "siteLink": "See all the details"
+  },
+  "countdown": {
+    "title": "Counting down",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Today is the day!"
+  },
+  "venues": {
+    "title": "Where and when",
+    "religious": "Religious ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open map"
+  },
+  "schedule": { "title": "Schedule" },
+  "dressCode": { "title": "Dress code" },
+  "gifts": { "title": "Gift registry", "open": "Open" },
+  "notes": { "title": "Notes" },
+  "rsvp": {
+    "title": "RSVP",
+    "deadline": "By {date}",
+    "yes": "I'll be there",
+    "no": "I can't make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "Message for the hosts (optional)",
+    "send": "Send RSVP",
+    "sending": "Sending…",
+    "error": "We couldn't send it. Please try again.",
+    "closed": "The RSVP date has passed.",
+    "doneYes": {
+      "one": "Thank you! We'll see you there.",
+      "other": "Thank you! We'll see you there: {count} seats confirmed."
+    },
+    "doneNo": "Thank you for letting us know. We'll miss you.",
+    "edit": "Change my answer"
+  },
+  "site": {
+    "invitationLink": "Back to my invitation"
+  }
+}

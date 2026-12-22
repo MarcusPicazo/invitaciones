@@ -1,0 +1,65 @@
+{
+  "common": {
+    "switchLanguage": "English",
+    "switchLanguageLabel": "Ver en inglés"
+  },
+  "types": {
+    "wedding": "Nuestra boda",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces 16",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "invitation": {
+    "greeting": "Hola, {name}",
+    "invite": {
+      "one": "Tenemos un lugar reservado para ti.",
+      "other": "Tenemos {count} lugares reservados para ustedes."
+    },
+    "siteLink": "Ver todos los detalles"
+  },
+  "countdown": {
+    "title": "Faltan",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "¡Hoy es el día!"
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Ceremonia religiosa",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir mapa"
+  },
+  "schedule": { "title": "Itinerario" },
+  "dressCode": { "title": "Código de vestimenta" },
+  "gifts": { "title": "Mesa de regalos", "open": "Abrir" },
+  "notes": { "title": "Notas" },
+  "rsvp": {
+    "title": "Confirma tu asistencia",
+    "deadline": "Antes del {date}",
+    "yes": "Sí asistiré",
+    "no": "No podré asistir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Mensaje para los anfitriones (opcional)",
+    "send": "Enviar confirmación",
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneYes": {
+      "one": "¡Gracias! Te esperamos.",
+      "other": "¡Gracias! Los esperamos: {count} lugares confirmados."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "invitationLink": "Volver a mi invitación"
+  }
+}

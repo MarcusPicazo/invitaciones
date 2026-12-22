@@ -1,0 +1,372 @@
+/*
+ * Estilos de la colección. Reglas:
+ *
+ * 1. Todo vive bajo la clase raíz `.cl-<slug>`: así no choca con la plataforma
+ *    ni con otras colecciones.
+ * 2. Las paletas son variables CSS que cambian con `data-palette`.
+ * 3. Las animaciones de entrada van aquí, en CSS, para que arranquen en el
+ *    primer pintado. Lo que depende del scroll va con `useMotion` (GSAP).
+ * 4. El bloque de movimiento reducido al final es obligatorio.
+ */
+
+/* Color de fondo del documento mientras esta colección está en pantalla. */
+:root:has(.cl-contraluz) {
+  background: #101418;
+  color-scheme: dark;
+}
+:root:has(.cl-contraluz[data-palette='dia']) {
+  background: #f6f2ea;
+  color-scheme: light;
+}
+
+.cl-contraluz {
+  --ctz-bg: #101418;
+  --ctz-fg: #f3efe7;
+  --ctz-muted: #a9a59c;
+  --ctz-accent: #d9a441;
+  --ctz-line: rgb(243 239 231 / 0.16);
+  --ctz-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100dvh;
+  background: var(--ctz-bg);
+  color: var(--ctz-fg);
+  font-family: var(--ctz-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  &[data-palette='dia'] {
+    --ctz-bg: #f6f2ea;
+    --ctz-fg: #1c1f24;
+    --ctz-muted: #5d5a54;
+    --ctz-accent: #b4541f;
+    --ctz-line: rgb(28 31 36 / 0.16);
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  a {
+    color: var(--ctz-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ctz-accent);
+    outline-offset: 3px;
+  }
+
+  .ctz-hero {
+    display: grid;
+    place-content: center;
+    gap: 1rem;
+    min-height: 100dvh;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .ctz-title {
+    font-family: var(--ctz-font-display), Georgia, serif;
+    font-size: clamp(3rem, 14vw, 8rem);
+    font-weight: 400;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  /* Entrada letra por letra: `--i` lo pone <Chars>. */
+  .ctz-title [data-char] {
+    display: inline-block;
+    animation: ctz-rise 1s var(--ctz-ease) both;
+    animation-delay: calc(var(--i) * 45ms + 150ms);
+  }
+
+  .ctz-label {
+    color: var(--ctz-accent);
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .ctz-date,
+  .ctz-place {
+    color: var(--ctz-muted);
+  }
+
+  .ctz-date::first-letter {
+    text-transform: uppercase;
+  }
+
+  .ctz-section {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 40rem);
+    margin-inline: auto;
+    padding: 3.5rem 1.5rem;
+    border-top: 1px solid var(--ctz-line);
+  }
+
+  h2 {
+    font-family: var(--ctz-font-display), Georgia, serif;
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .ctz-big {
+    font-family: var(--ctz-font-display), Georgia, serif;
+    font-size: 1.75rem;
+    font-style: italic;
+  }
+
+  .ctz-note {
+    padding-left: 1rem;
+    border-left: 2px solid var(--ctz-accent);
+    font-style: italic;
+  }
+
+  .ctz-count {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    text-align: center;
+
+    dd {
+      font-family: var(--ctz-font-display), Georgia, serif;
+      font-size: clamp(2rem, 10vw, 3.5rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--ctz-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+
+  .ctz-venues {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .ctz-schedule li,
+  .ctz-list li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--ctz-line);
+
+    small {
+      grid-column: 2;
+      color: var(--ctz-muted);
+      font-size: 0.875rem;
+    }
+  }
+
+  .ctz-list li {
+    grid-template-columns: 1fr auto;
+
+    small {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ctz-schedule [data-highlight] span {
+    color: var(--ctz-accent);
+    font-weight: 600;
+  }
+
+  .ctz-note-item {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--ctz-line);
+
+    summary {
+      min-height: 2.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      align-content: center;
+    }
+  }
+
+  /* Botones y campos: objetivos táctiles de 44 px como mínimo. */
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  .ctz-button,
+  .ctz-choice button,
+  .ctz-stepper button,
+  .ctz-lang {
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--ctz-line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .ctz-button {
+    display: inline-block;
+    justify-self: start;
+    border-color: var(--ctz-accent);
+    background: var(--ctz-accent);
+    color: var(--ctz-bg);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ctz-link {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ctz-accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .ctz-lang {
+    position: fixed;
+    z-index: 10;
+    top: max(1rem, env(safe-area-inset-top));
+    right: 1rem;
+    background: var(--ctz-bg);
+    font-size: 0.875rem;
+  }
+
+  .ctz-rsvp form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ctz-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+
+    button[aria-pressed='true'] {
+      border-color: var(--ctz-accent);
+      background: var(--ctz-accent);
+      color: var(--ctz-bg);
+    }
+  }
+
+  .ctz-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    span {
+      flex: 1 1 100%;
+    }
+
+    button {
+      min-width: 2.75rem;
+      padding: 0;
+    }
+
+    output {
+      min-width: 2ch;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  .ctz-field {
+    display: grid;
+    gap: 0.375rem;
+
+    span {
+      font-size: 0.875rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--ctz-line);
+      border-radius: 0.75rem;
+      background: transparent;
+    }
+  }
+
+  .ctz-done {
+    font-family: var(--ctz-font-display), Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  .ctz-footer {
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--ctz-line);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+}
+
+@keyframes ctz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio). El atributo puede venir del elemento raíz
+ * de la pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del
+ * primer pintado cuando el sistema del invitado lo pide).
+ */
+:is([data-motion='reduced'] .cl-contraluz, .cl-contraluz[data-motion='reduced']) {
+  .ctz-title [data-char] {
+    animation: ctz-fade 0.6s ease both;
+    animation-delay: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes ctz-fade {
+  from {
+    opacity: 0;
+  }
+}
