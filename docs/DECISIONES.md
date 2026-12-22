@@ -58,7 +58,7 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **La página de precio avisa "Publicar todavía no está disponible"** hasta que existan los pagos (etapa 5). Sin botón de compra mientras tanto.
 - **Los pagos pasan a la etapa 5 y los invitados a la 6.** Como ya no hay plan gratis, publicar siempre pasa por el pago; así cada etapa deja algo completo.
 - **Enlace "Create yours":** llega a la pieza como `branding` y solo a la invitación, como pidió Marcus. En español dice "Crea la tuya". Lleva al inicio de la plataforma en el idioma de la invitación, con `target="_top"` para salir del marco de las demos.
-- **Sweet 16 es un tipo de evento (`sweet16`) con los mismos campos que XV.** Quince Vueltas lo admite cambiando todo lo que dice "quince" por "dieciséis". Las demos lo muestran con `?event=sweet16`.
+- **Sweet 16 es un tipo de evento (`sweet16`) con los mismos campos que XV.** Quince Vueltas lo admite cambiando todo lo que dice "quince" por "dieciséis". La demo de Sweet 16 tiene dirección propia (`/demo/<idioma>/quince-vueltas/<pieza>/sweet16`), se genera al compilar y usa su propia muestra de datos, para que nada diga "XV". En la página de la colección se elige con un botón.
 - **La casilla "Would you also like printed invitations?" va en la etapa 4** (panel del anfitrión) y se guarda en `events.wants_print`. No se conecta ninguna imprenta.
 - **Miniaturas del catálogo en cada idioma** (`preview/<pieza>.<idioma>.jpg`): la página en inglés ya no muestra una invitación en español.
 - **La demo en inglés saluda a un invitado con nombre en inglés** (el primero de los datos de ejemplo que habla ese idioma).

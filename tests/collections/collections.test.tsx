@@ -16,6 +16,7 @@ import {
   variantGuest,
   type DataVariant,
 } from '@/collections/_contract/check';
+import { sampleFor } from '@/collections/_contract/demo';
 import { collectionSlugs, registry } from '@/collections/_contract/registry';
 import { parseEventData } from '@/collections/_contract/schema';
 import type {
@@ -211,13 +212,17 @@ describe.each(folders)('colección %s', (folder) => {
         `/src/collections/${folder}/${PIECE_FILES[piece]}.tsx`,
       );
       for (const type of manifest.eventTypes) {
+        // Con la muestra propia de ese tipo si la colección la trae; si no, con
+        // la principal y el tipo cambiado. Es lo mismo que hace la demo.
+        const typed = { ...sample, ...sampleFor(sample, type) };
         for (const locale of locales) {
-          const props = buildProps(sample, piece, 'sample', locale, true);
+          const props = buildProps(typed, piece, 'sample', locale, true);
           const label = `${piece} · ${type} · ${locale}`;
           let html = '';
           expect(() => {
-            html = renderToString(<Piece {...props} data={{ ...props.data, type }} />);
+            html = renderToString(<Piece {...props} />);
           }, label).not.toThrow();
+          expect(props.data.type, label).toBe(type);
           const text = html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
           for (const forbidden of FORBIDDEN_OUTPUT) {
             expect(text, `${label}: aparece "${forbidden}"`).not.toContain(forbidden);

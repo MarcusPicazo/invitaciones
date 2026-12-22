@@ -8,6 +8,7 @@ import {
   PIECE_IDS,
   type EventData,
   type EventDataInput,
+  type EventType,
   type LocalizedText,
   type PieceId,
 } from './schema';
@@ -206,6 +207,12 @@ export interface CollectionSample {
   data: EventDataInput;
   /** Al menos uno. El primero es el que se muestra si no hay `#id`. */
   guests: SampleGuest[];
+  /**
+   * Muestra para los demás tipos de evento que la colección admite (por ejemplo
+   * `sweet16` en una colección de XV años). Sin ella, la demo de ese tipo usa
+   * la muestra principal y solo le cambia el tipo.
+   */
+  variants?: Partial<Record<EventType, { data: EventDataInput; guests?: SampleGuest[] }>>;
 }
 
 /** Textos fijos de una colección: un JSON anidado de cadenas. */

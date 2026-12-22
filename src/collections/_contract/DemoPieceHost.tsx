@@ -7,7 +7,6 @@ import type { Locale } from '@/i18n/locales';
 import { PieceHost } from './PieceHost';
 import type { CollectionSlug } from './registry';
 import { pickText } from './text';
-import type { EventType } from './schema';
 import type {
   BrandingContext,
   EventData,
@@ -27,8 +26,6 @@ interface DemoPieceHostProps {
   guests: SampleGuest[];
   /** Paletas que ofrece la colección (sus `id`), para poder probarlas con `?palette=`. */
   palettes: readonly string[];
-  /** Tipos de evento que admite la colección, para probarlos con `?event=`. */
-  eventTypes: readonly EventType[];
   /** Enlace "Create yours" del final de la invitación, en cada idioma. */
   branding: Record<Locale, BrandingContext>;
   /** Dirección de esta pieza y de las demás, en cada idioma. */
@@ -86,8 +83,6 @@ function parseAnswer(raw: string | null): RsvpAnswer | undefined {
  * - La confirmación se guarda solo en este navegador: no se envía a ningún lado.
  * - `?motion=reduced` y `?lite=1` permiten probar esos modos.
  * - `?palette=<id>` muestra otra de las paletas de la colección.
- * - `?event=<tipo>` la pinta como otro tipo de evento que la colección admita
- *   (por ejemplo `?event=sweet16`).
  * - `?stress=long` pinta nombres muy largos y `?stress=minimal` deja vacío todo
  *   lo opcional: sirven para revisar que el diseño aguanta.
  */
@@ -98,7 +93,6 @@ export function DemoPieceHost({
   initialLocale,
   guests,
   palettes,
-  eventTypes,
   branding,
   hrefs,
 }: DemoPieceHostProps) {
@@ -158,15 +152,13 @@ export function DemoPieceHost({
     };
   }, [stress, data, guests]);
   const palette = query.get('palette');
-  const eventType = eventTypes.find((candidate) => candidate === query.get('event'));
   const shownData = useMemo(() => {
     let shown = stressed?.data ?? data;
     if (palette && palettes.includes(palette)) {
       shown = { ...shown, appearance: { ...shown.appearance, palette } };
     }
-    if (eventType) shown = { ...shown, type: eventType };
     return shown;
-  }, [stressed, data, palette, palettes, eventType]);
+  }, [stressed, data, palette, palettes]);
 
   const guest = useMemo<GuestContext | undefined>(() => {
     if (piece !== 'invitation' || !sampleGuest) return undefined;

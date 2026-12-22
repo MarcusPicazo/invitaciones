@@ -218,6 +218,52 @@ for (const slug of SLUGS) {
   });
 }
 
+test.describe('Quince Vueltas como Sweet 16', () => {
+  // La demo de otro tipo de evento tiene su propia dirección y llega ya pintada
+  // así desde el servidor: nada dice "XV" ni "quince" ni un instante.
+  const FIFTEEN = /\bXV\b|quince|fifteen/i;
+
+  for (const piece of PIECES) {
+    for (const locale of LOCALES) {
+      test(`${piece} en ${locale} habla de dieciséis`, async ({ page, request }) => {
+        const url = `/demo/${locale}/quince-vueltas/${piece}/sweet16`;
+
+        // El HTML que manda el servidor, antes de cualquier JavaScript.
+        const html = await (await request.get(url)).text();
+        const served = html
+          .replace(/<script[\s\S]*?<\/script>/g, '')
+          .replace(/<style[\s\S]*?<\/style>/g, '')
+          .replace(/<head[\s\S]*?<\/head>/, '')
+          .replace(/<[^>]+>/g, ' ');
+        expect(served).toContain('16');
+        expect(served).not.toMatch(FIFTEEN);
+
+        const errors = watchErrors(page);
+        await page.goto(`${url}?motion=reduced`, { waitUntil: 'networkidle' });
+        await scrollThrough(page);
+        const shown = await page.locator('.cl-quince-vueltas').innerText();
+        expect(shown).toContain('Sweet 16');
+        expect(shown).not.toMatch(FIFTEEN);
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+        expect(errors).toEqual([]);
+      });
+    }
+  }
+
+  test('conserva el tipo de evento al cambiar de idioma', async ({ page }) => {
+    await page.goto('/demo/es/quince-vueltas/invitation/sweet16?motion=reduced');
+    const root = page.locator('.cl-quince-vueltas');
+    await root.locator('[data-switch-locale="en"]').first().click();
+    await expect(root).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveURL(/\/demo\/en\/quince-vueltas\/invitation\/sweet16/);
+  });
+
+  test('una colección no tiene demo de un tipo de evento que no admite', async ({ page }) => {
+    await page.goto('/demo/en/contraluz/invitation/sweet16');
+    await expect(page.locator('.cl-contraluz')).toHaveCount(0);
+  });
+});
+
 test('las colecciones no comparten su JavaScript de diseño', async ({ browser }) => {
   test.skip(SLUGS.length < 2, 'Hace falta más de una colección.');
 

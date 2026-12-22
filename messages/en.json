@@ -134,6 +134,7 @@
     "demoTitle": "Live demo",
     "demoHint": "This is the real piece, with sample data. Scroll inside the phone.",
     "pieceTabs": "Piece on display",
+    "eventTabs": "Event type on display",
     "openFullScreen": "Open full screen",
     "frameTitle": "{collection} {piece} with sample data",
     "includes": "Includes",

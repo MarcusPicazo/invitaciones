@@ -132,6 +132,27 @@ test.describe('catálogo', () => {
     const frame = page.frameLocator('iframe');
     await expect(frame.locator('.cl-quince-vueltas')).toBeVisible();
   });
+
+  test('Quince Vueltas deja ver su demo como Sweet 16', async ({ page }) => {
+    await page.goto('/en/collections/quince-vueltas');
+    const types = page.getByRole('group', { name: 'Event type on display' });
+    await expect(types.getByRole('button', { name: 'Quinceañera' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    // Elegir el otro tipo de evento ya es pedir la demo: se abre de una vez.
+    await types.getByRole('button', { name: 'Sweet 16' }).click();
+    await expect(page.locator('iframe')).toHaveAttribute(
+      'src',
+      '/demo/en/quince-vueltas/invitation/sweet16',
+    );
+    await expect(page.frameLocator('iframe').locator('.cl-quince-vueltas')).toBeVisible();
+
+    // Una colección con un solo tipo de evento no muestra ese selector.
+    await page.goto('/en/collections/contraluz');
+    await expect(page.getByRole('group', { name: 'Event type on display' })).toHaveCount(0);
+  });
 });
 
 test.describe('precio', () => {

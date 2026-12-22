@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 
 import { DEMO_PIECES, demoHref } from '@/collections/_contract/demo';
 import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/_contract/registry';
+import type { EventType } from '@/collections/_contract/schema';
 import { PiecePreview } from '@/components/site/PiecePreview';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/locales';
@@ -55,18 +56,28 @@ async function Collection({ params }: Pick<Props, 'params'>) {
   const tTypes = await getTranslations('EventTypes');
   const name = manifest.name[locale];
 
-  const items = DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => {
-    const thumbnail = manifest.thumbnails[locale][piece];
-    return {
-      id: piece,
-      label: tPieces(piece),
-      src: demoHref(locale, slug, piece),
-      frameTitle: t('frameTitle', { piece: tPieces(piece), collection: name }),
-      poster: thumbnail
-        ? { ...thumbnail, alt: t('thumbnailAlt', { piece: tPieces(piece), collection: name }) }
-        : undefined,
-    };
-  });
+  // Las piezas de la demo. Con `eventType`, las del otro tipo de evento que la
+  // colección admite: no tienen miniatura, se abren al elegirlas.
+  const demoItems = (eventType?: EventType) =>
+    DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => {
+      const thumbnail = eventType ? undefined : manifest.thumbnails[locale][piece];
+      const shownName = eventType ? `${name} (${tTypes(eventType)})` : name;
+      return {
+        id: piece,
+        label: tPieces(piece),
+        src: demoHref(locale, slug, piece, eventType),
+        frameTitle: t('frameTitle', { piece: tPieces(piece), collection: shownName }),
+        poster: thumbnail
+          ? { ...thumbnail, alt: t('thumbnailAlt', { piece: tPieces(piece), collection: name }) }
+          : undefined,
+      };
+    });
+  const items = demoItems();
+  const variants = manifest.eventTypes.map((type, index) => ({
+    id: type,
+    label: tTypes(type),
+    items: index === 0 ? items : demoItems(type),
+  }));
 
   return (
     <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-start">
@@ -119,6 +130,8 @@ async function Collection({ params }: Pick<Props, 'params'>) {
         <p className="text-muted text-center text-sm">{t('demoHint')}</p>
         <PiecePreview
           items={items}
+          variants={variants}
+          variantsLabel={t('eventTabs')}
           tabsLabel={t('pieceTabs')}
           playLabel={t('play')}
           openLabel={t('openFullScreen')}

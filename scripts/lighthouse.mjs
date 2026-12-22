@@ -56,6 +56,8 @@ async function pagesToMeasure() {
     ...slugs.map((slug) => `/en/collections/${slug}`),
     // Las piezas con datos de ejemplo: lo que abrirá un invitado en su celular.
     ...slugs.flatMap((slug) => [`/demo/es/${slug}/invitation`, `/demo/es/${slug}/site`]),
+    // Una pieza en inglés y como otro tipo de evento: la invitación de Sweet 16.
+    ...(slugs.includes('quince-vueltas') ? ['/demo/en/quince-vueltas/invitation/sweet16'] : []),
   ];
   const only = process.env.LIGHTHOUSE_ONLY;
   return only ? pages.filter((path) => path.includes(only)) : pages;

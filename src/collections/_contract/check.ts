@@ -89,6 +89,23 @@ export function checkSample(sample: CollectionSample, manifest: CollectionManife
   if (!sample.guests.some((guest) => guest.passes > 1)) {
     problems.push('ejemplo.guests: incluye un invitado con varios pases (prueba el plural)');
   }
+
+  // Muestras de los demás tipos de evento: mismas reglas que la principal.
+  for (const [type, variant] of Object.entries(sample.variants ?? {})) {
+    const where = `ejemplo.variants.${type}`;
+    if (type === data.type) {
+      problems.push(`${where}: es el tipo de la muestra principal; no necesita variante`);
+      continue;
+    }
+    if (variant.data.type !== type) {
+      problems.push(`${where}: sus datos dicen type "${variant.data.type}"`);
+    }
+    const nested = checkSample(
+      { data: variant.data, guests: variant.guests ?? sample.guests },
+      manifest,
+    );
+    problems.push(...nested.map((problem) => problem.replace(/^ejemplo/, where)));
+  }
   return problems;
 }
 

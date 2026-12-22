@@ -134,6 +134,7 @@
     "demoTitle": "Demo en vivo",
     "demoHint": "Es la pieza real, con datos de ejemplo. Desliza dentro del teléfono.",
     "pieceTabs": "Pieza que se muestra",
+    "eventTabs": "Tipo de evento que se muestra",
     "openFullScreen": "Abrir a pantalla completa",
     "frameTitle": "{piece} de {collection} con datos de ejemplo",
     "includes": "Incluye",

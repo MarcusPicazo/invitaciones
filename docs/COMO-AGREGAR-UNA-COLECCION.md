@@ -70,7 +70,10 @@ Cada pieza recibe `PieceProps`:
 - `branding`: el enlace discreto "Create yours" hacia la plataforma. Llega solo a la
   invitación y va al final, como `<a href={branding.href} target="_top">`.
 - `data.type`: si la colección admite varios tipos de evento (por ejemplo `quince` y
-  `sweet16`), sus textos fijos deben cambiar con él. Pruébalo con `?event=<tipo>`.
+  `sweet16`), sus textos fijos deben cambiar con él. El primer tipo del manifiesto es el de la demo
+  principal; cada uno de los demás tiene su demo en `/demo/<idioma>/<slug>/<pieza>/<tipo>`.
+  Si los datos de ejemplo nombran el tipo ("mis XV"), agrega una muestra propia en
+  `sample.variants.<tipo>`.
 - `links`: enlaces a las otras piezas. Si falta uno, no muestres ese botón.
 - `branding`: marca de la plataforma; si llega, muéstrala discreta en el pie.
 
@@ -155,7 +158,7 @@ Con la app corriendo (`npm run dev`):
 | `…?stress=long`                         | Nombres y lugares muy largos                |
 | `…?stress=minimal`                      | Solo lo obligatorio                         |
 | `…?palette=<id>`                        | Otra paleta de la colección                 |
-| `…?event=<tipo>`                        | Otro tipo de evento que la colección admita |
+| `/demo/en/<slug>/invitation/<tipo>`     | Otro tipo de evento que la colección admita |
 | `/es/colecciones/<slug>`                | La colección en el catálogo                 |
 
 Revísala a 390 px de ancho y en escritorio, en los dos idiomas.
