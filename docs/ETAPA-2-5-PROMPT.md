@@ -283,6 +283,7 @@ Supabase, cuentas, pagos, envío por correo o WhatsApp, impresos, dominio propio
 
 ## 11. Empieza así
 
+0. Trae lo último de `main`: `git fetch origin && git merge origin/main` (o parte de `main` si abres rama nueva). Ahí ya están `docs/inspiracion/webby/` (las fichas del barrido) y `docs/ETAPA-2-5-PROMPT.md` (una copia de este mensaje, por si la sesión se corta).
 1. Lee este mensaje completo, `docs/ESTADO.md`, `docs/PLAN-MAESTRO.md`, `docs/COMO-AGREGAR-UNA-COLECCION.md` y las fichas de `docs/inspiracion/webby/` (las tres: `01-features-design.md`, `02-generales-a-f.md`, `03-generales-g-z.md`, con sus secciones "Patrones que se repiten" y "Top para invitaciones").
 2. Muéstrale a Marcus, en español sencillo y en menos de 25 líneas, el plan de las 6 tandas con lo que vas a decidir tú solo.
 3. Arranca la tanda 1 sin esperar respuesta.
