@@ -3,40 +3,42 @@ import type { CollectionManifest } from '../_contract/types';
 import { thumbnails } from './preview';
 
 /**
- * Manifiesto: lo que la plataforma sabe de la colección sin cargar sus piezas.
- * Cambia cada valor. `slug` debe ser igual al nombre de la carpeta.
+ * Quince Vueltas: quince anillos que giran, uno por cada vuelta al sol.
+ * Colección para XV años (invitación y página del evento).
  */
 export const manifest: CollectionManifest = {
   slug: 'quince-vueltas',
   version: '1.0.0',
   name: { es: 'Quince Vueltas', en: 'Quince Vueltas' },
   tagline: {
-    es: 'Punto de partida para una colección nueva',
-    en: 'Starting point for a new collection',
+    es: 'Quince anillos que giran, uno por cada vuelta al sol',
+    en: 'Fifteen spinning rings, one for every lap around the sun',
   },
   description: {
-    es: 'Colección mínima que cumple el contrato. Cópiala y dale tu propio diseño.',
-    en: 'A minimal collection that meets the contract. Copy it and make the design yours.',
+    es: 'Rosa mexicano, tipografía enorme y quince anillos de luz que se pueden arrastrar. Abre con un contador del 01 al 15 y cierra con un pase de pista sellado y confeti.',
+    en: 'Mexican pink, oversized type and fifteen rings of light you can drag. It opens with a counter from 01 to 15 and ends with a stamped dance-floor pass and confetti.',
   },
-  eventTypes: ['wedding', 'quince'],
+  eventTypes: ['quince'],
   pieces: ['invitation', 'site'],
   tier: 'standard',
   palettes: [
     {
-      id: 'noche',
-      name: { es: 'Noche', en: 'Night' },
-      swatches: ['#101418', '#f3efe7', '#d9a441'],
+      id: 'fucsia',
+      name: { es: 'Fucsia', en: 'Fuchsia' },
+      swatches: ['#1a0610', '#3a0b20', '#f7eddf', '#ff4a1c', '#e4007c'],
     },
     {
-      id: 'dia',
-      name: { es: 'Día', en: 'Day' },
-      swatches: ['#f6f2ea', '#1c1f24', '#b4541f'],
+      id: 'ultravioleta',
+      name: { es: 'Ultravioleta', en: 'Ultraviolet' },
+      swatches: ['#150a2b', '#2c1560', '#f5eff9', '#ffc02e', '#8748f2'],
     },
   ],
-  defaultPalette: 'noche',
+  defaultPalette: 'fucsia',
   fonts: [
-    { family: 'Newsreader', role: 'display', preload: true },
-    { family: 'Figtree', role: 'text', preload: true },
+    { family: 'Gloock', role: 'display', preload: true },
+    { family: 'Unbounded', role: 'mono', preload: true },
+    { family: 'Instrument Serif', role: 'accent', preload: false },
+    { family: 'Figtree', role: 'text', preload: false },
   ],
   thumbnails,
 };
