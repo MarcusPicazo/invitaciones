@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
@@ -8,6 +8,7 @@ import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/
 import { PiecePreview } from '@/components/site/PiecePreview';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/locales';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 type Props = PageProps<'/[locale]/colecciones/[slug]'>;
 
@@ -21,13 +22,19 @@ async function resolve(params: Props['params']) {
   return { locale, slug, manifest: getCollection(slug).manifest };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const found = await resolve(params);
   if (!found) return {};
-  return {
+  return pageMetadata({
+    parent,
+    locale: found.locale,
+    href: { pathname: '/colecciones/[slug]', params: { slug: found.slug } },
     title: found.manifest.name[found.locale],
     description: found.manifest.description[found.locale],
-  };
+  });
 }
 
 export default function CollectionPage({ params }: Props) {
@@ -48,12 +55,18 @@ async function Collection({ params }: Pick<Props, 'params'>) {
   const tTypes = await getTranslations('EventTypes');
   const name = manifest.name[locale];
 
-  const items = DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => ({
-    id: piece,
-    label: tPieces(piece),
-    src: demoHref(locale, slug, piece),
-    frameTitle: t('frameTitle', { piece: tPieces(piece), collection: name }),
-  }));
+  const items = DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => {
+    const thumbnail = manifest.thumbnails[piece];
+    return {
+      id: piece,
+      label: tPieces(piece),
+      src: demoHref(locale, slug, piece),
+      frameTitle: t('frameTitle', { piece: tPieces(piece), collection: name }),
+      poster: thumbnail
+        ? { ...thumbnail, alt: t('thumbnailAlt', { piece: tPieces(piece), collection: name }) }
+        : undefined,
+    };
+  });
 
   return (
     <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-start">
@@ -104,7 +117,12 @@ async function Collection({ params }: Pick<Props, 'params'>) {
       <div className="flex flex-col gap-4">
         <h2 className="label-caps text-gold text-center">{t('demoTitle')}</h2>
         <p className="text-muted text-center text-sm">{t('demoHint')}</p>
-        <PiecePreview items={items} tabsLabel={t('pieceTabs')} openLabel={t('openFullScreen')} />
+        <PiecePreview
+          items={items}
+          tabsLabel={t('pieceTabs')}
+          playLabel={t('play')}
+          openLabel={t('openFullScreen')}
+        />
       </div>
     </section>
   );
