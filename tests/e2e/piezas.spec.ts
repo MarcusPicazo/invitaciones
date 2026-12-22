@@ -242,7 +242,8 @@ test.describe('Quince Vueltas como Sweet 16', () => {
         await page.goto(`${url}?motion=reduced`, { waitUntil: 'networkidle' });
         await scrollThrough(page);
         const shown = await page.locator('.cl-quince-vueltas').innerText();
-        expect(shown).toContain('Sweet 16');
+        // Sin distinguir mayúsculas: los rótulos se pintan en versalitas.
+        expect(shown).toMatch(/sweet\s*16/i);
         expect(shown).not.toMatch(FIFTEEN);
         expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
         expect(errors).toEqual([]);
