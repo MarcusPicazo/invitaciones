@@ -1,0 +1,41 @@
+{
+  "Meta": {
+    "titleTemplate": "%s · {brand}",
+    "homeTitle": "{brand} · {tagline}"
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "switchTo": "Switch to {language}",
+    "comingSoon": "Coming soon"
+  },
+  "Home": {
+    "kicker": "Cinematic digital invitations",
+    "title": "Your celebration deserves <em>opening credits</em>",
+    "lede": "An animated invitation with each guest's name, a complete event website and a shared album. All in one design, in Spanish and English.",
+    "status": "We are building the platform. Come back soon to see the first collections.",
+    "pillars": {
+      "invitation": {
+        "title": "Personal invitation",
+        "text": "Every guest opens a link with their name and their seats, and RSVPs in two taps."
+      },
+      "site": {
+        "title": "Event website",
+        "text": "Venues, schedule, dress code, registry and lodging in one place."
+      },
+      "album": {
+        "title": "Shared album",
+        "text": "Guests upload photos from a QR code, with no app and no account."
+      }
+    }
+  },
+  "Footer": {
+    "rights": "© {year} {brand}",
+    "contact": "Contact"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "text": "The link may be incomplete, or the page may have moved.",
+    "back": "Back to home"
+  }
+}

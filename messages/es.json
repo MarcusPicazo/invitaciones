@@ -1,0 +1,41 @@
+{
+  "Meta": {
+    "titleTemplate": "%s · {brand}",
+    "homeTitle": "{brand} · {tagline}"
+  },
+  "Common": {
+    "skipToContent": "Saltar al contenido",
+    "language": "Idioma",
+    "switchTo": "Cambiar a {language}",
+    "comingSoon": "Muy pronto"
+  },
+  "Home": {
+    "kicker": "Invitaciones digitales cinematográficas",
+    "title": "Tu fiesta merece <em>créditos de apertura</em>",
+    "lede": "Una invitación animada con el nombre de cada invitado, la página completa del evento y un álbum compartido. Todo con el mismo diseño, en español e inglés.",
+    "status": "Estamos construyendo la plataforma. Vuelve pronto para ver las primeras colecciones.",
+    "pillars": {
+      "invitation": {
+        "title": "Invitación personal",
+        "text": "Cada invitado abre un link con su nombre y sus pases, y confirma en dos toques."
+      },
+      "site": {
+        "title": "Página del evento",
+        "text": "Lugares, itinerario, vestimenta, regalos y hospedaje en un solo lugar."
+      },
+      "album": {
+        "title": "Álbum compartido",
+        "text": "Los invitados suben fotos desde un código QR, sin app y sin cuenta."
+      }
+    }
+  },
+  "Footer": {
+    "rights": "© {year} {brand}",
+    "contact": "Contacto"
+  },
+  "NotFound": {
+    "title": "Esta página no existe",
+    "text": "Puede que el link esté incompleto o que la página haya cambiado de lugar.",
+    "back": "Volver al inicio"
+  }
+}
