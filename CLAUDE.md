@@ -22,17 +22,19 @@ etapas está en `docs/PLAN-MAESTRO.md`.
 
 ## Comandos
 
-| Comando                     | Qué hace                                                       |
-| --------------------------- | -------------------------------------------------------------- |
-| `npm run dev`               | Servidor de desarrollo en `http://localhost:3000`              |
-| `npm run build`             | Compila la versión de producción                               |
-| `npm run lint`              | ESLint                                                         |
-| `npm run format`            | Aplica Prettier (`format:check` solo revisa)                   |
-| `npm run typecheck`         | Genera tipos de rutas y corre TypeScript                       |
-| `npm run test`              | Pruebas unitarias (Vitest)                                     |
-| `npm run test:e2e`          | Pruebas de flujo completo en celular y escritorio (Playwright) |
-| `npm run collections:check` | Verifica todas las colecciones (desde la etapa 1)              |
-| `npm run check`             | Lint + tipos + pruebas unitarias                               |
+| Comando                        | Qué hace                                                         |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `npm run dev`                  | Servidor de desarrollo en `http://localhost:3000`                |
+| `npm run build`                | Compila la versión de producción                                 |
+| `npm run lint`                 | ESLint                                                           |
+| `npm run format`               | Aplica Prettier (`format:check` solo revisa)                     |
+| `npm run typecheck`            | Genera tipos de rutas y corre TypeScript                         |
+| `npm run test`                 | Pruebas unitarias (Vitest)                                       |
+| `npm run test:e2e`             | Pruebas de flujo completo en celular y escritorio (Playwright)   |
+| `npm run collections:check`    | Verifica todas las colecciones (contrato, textos y peso)         |
+| `npm run collections:previews` | Regenera las miniaturas del catálogo (con el servidor encendido) |
+| `npm run lighthouse`           | Mide rendimiento y accesibilidad en celular (después de `build`) |
+| `npm run check`                | Lint + tipos + pruebas unitarias + colecciones                   |
 
 En la nube de Claude Code ya hay un Chromium instalado. Para usarlo con Playwright:
 
@@ -67,14 +69,18 @@ src/
   app/
     (site)/[locale]/      Plataforma: inicio, catálogo, panel (con Tailwind)
     (pieces)/             Piezas públicas a pantalla completa: /e, /i, /a, /vivo y demos
+  assets/fonts/           Tipografías TTF para las imágenes Open Graph
   collections/            Colecciones (diseños). Ver "Colecciones" abajo.
   components/site/        Componentes de la plataforma
   config/brand.ts         Nombre, eslogan, correo y URL de la marca (provisional)
   config/plans.ts         Planes, precios y límites. Fuente única de verdad.
+  content/legal/          Aviso de privacidad y términos (borrador), por idioma
   i18n/                   Idiomas, rutas traducidas y navegación (next-intl)
   lib/                    Lógica de negocio con pruebas unitarias
   proxy.ts                Detección de idioma
   styles/site.css         Estilos de la plataforma (Tailwind)
+scripts/                  Miniaturas de colecciones y medición de Lighthouse
+tests/collections/        Verificador de colecciones (`collections:check`)
 tests/e2e/                Pruebas de Playwright
 tests/unit/               Pruebas de Vitest que cruzan varios módulos
 ```
@@ -98,6 +104,10 @@ una colección nueva en `docs/COMO-AGREGAR-UNA-COLECCION.md`.
 - Componentes de servidor por defecto; de cliente solo con interacción o animación.
 - Sin `any` sin justificar. Lógica de negocio en `src/lib` con pruebas.
 - Los límites de plan se validan en el servidor con `src/config/plans.ts`.
+- Los textos de `messages/es.json` están tipados: una clave que no existe es un error de
+  TypeScript. Al agregar un texto, agrégalo en `es.json` y en `en.json`.
+- Cada página de la plataforma define sus metadatos con `pageMetadata` (`src/lib/seo`),
+  que agrega `hreflang` y conserva la imagen para compartir.
 - Nada a medias: lo que no entra en la etapa no se deja con botones que no hacen nada.
 - Secretos solo en variables de entorno (ver `.env.example`). Nunca un `.env` real en el repo.
 - Fechas, horas y números con `Intl` según el idioma.

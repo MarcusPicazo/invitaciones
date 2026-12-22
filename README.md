@@ -34,5 +34,11 @@ npm run check
 npm run test:e2e
 ```
 
+Rendimiento y accesibilidad en celular (necesita `npm run build` antes):
+
+```bash
+npm run lighthouse
+```
+
 Las demos originales en [`referencias/`](referencias/) son el estándar visual y no se
 modifican.
