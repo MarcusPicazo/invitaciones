@@ -1,8 +1,9 @@
 # Invitaciones cinematográficas
 
-Plataforma de invitaciones digitales por plantillas para bodas y XV años, en español e
-inglés. Cada evento usa una **colección** (un diseño) en cuatro piezas: invitación
-personal por invitado, página del evento, álbum compartido y versión impresa.
+Plataforma de invitaciones digitales por plantillas para bodas, XV años y Sweet 16, en
+inglés y español. Cada evento usa una **colección** (un diseño) en tres piezas: invitación
+personal por invitado, página del evento y álbum compartido. Un solo producto de pago
+único por evento.
 
 - **Estado del proyecto:** [`docs/ESTADO.md`](docs/ESTADO.md)
 - **Plan completo por etapas:** [`docs/PLAN-MAESTRO.md`](docs/PLAN-MAESTRO.md)

@@ -1,8 +1,9 @@
 # Plataforma de invitaciones cinematográficas
 
-MVP de una plataforma de invitaciones digitales por plantillas (bodas y XV años,
-español e inglés). El dueño del producto es Marcus: no programa. Claude Code escribe,
-prueba y sube todo el código.
+MVP de una plataforma de invitaciones digitales por plantillas (bodas, XV años y Sweet
+16). El mercado principal es Estados Unidos: el inglés es el idioma por defecto y el
+español el segundo. Se vende un solo producto de pago único por evento. El dueño del
+producto es Marcus: no programa. Claude Code escribe, prueba y sube todo el código.
 
 **Antes de trabajar, lee `docs/ESTADO.md`** (qué etapa va, qué falta, qué espera a
 Marcus) y `docs/DECISIONES.md` (decisiones técnicas ya tomadas). El plan completo por
@@ -62,7 +63,7 @@ ya nos mordieron:
 ## Arquitectura
 
 ```
-messages/                 Textos de la plataforma (es.json, en.json)
+messages/                 Textos de la plataforma (en.json, es.json)
 referencias/              Demos HTML originales. NO se modifican ni se borran.
 docs/                     Estado, decisiones, plan y guías
 src/
@@ -73,7 +74,7 @@ src/
   collections/            Colecciones (diseños). Ver "Colecciones" abajo.
   components/site/        Componentes de la plataforma
   config/brand.ts         Nombre, eslogan, correo y URL de la marca (provisional)
-  config/plans.ts         Planes, precios y límites. Fuente única de verdad.
+  config/pricing.ts       Producto único y precios. Fuente única de verdad.
   content/legal/          Aviso de privacidad y términos (borrador), por idioma
   i18n/                   Idiomas, rutas traducidas y navegación (next-intl)
   lib/                    Lógica de negocio con pruebas unitarias
@@ -99,13 +100,13 @@ una colección nueva en `docs/COMO-AGREGAR-UNA-COLECCION.md`.
 - Commits pequeños con mensaje claro en español, en imperativo ("Agrega…", "Corrige…").
 - Ningún texto visible escrito directo en un componente: todo sale de `messages/*.json`,
   de los textos de la colección o de los datos del evento.
-- Español de México neutro e inglés de EE. UU. "XV años" en México; "quinceañera" o
-  "quince" en EE. UU.
+- Inglés de EE. UU. (por defecto) y español de México neutro. "XV años" en México;
+  "quinceañera" o "quince" en EE. UU.; "Sweet 16" en ambos.
 - Componentes de servidor por defecto; de cliente solo con interacción o animación.
 - Sin `any` sin justificar. Lógica de negocio en `src/lib` con pruebas.
-- Los límites de plan se validan en el servidor con `src/config/plans.ts`.
-- Los textos de `messages/es.json` están tipados: una clave que no existe es un error de
-  TypeScript. Al agregar un texto, agrégalo en `es.json` y en `en.json`.
+- El precio que se cobra lo calcula siempre el servidor con `src/config/pricing.ts`.
+- Los textos de `messages/en.json` están tipados: una clave que no existe es un error de
+  TypeScript. Al agregar un texto, agrégalo en `en.json` y en `es.json`.
 - Cada página de la plataforma define sus metadatos con `pageMetadata` (`src/lib/seo`),
   que agrega `hreflang` y conserva la imagen para compartir.
 - Nada a medias: lo que no entra en la etapa no se deja con botones que no hacen nada.

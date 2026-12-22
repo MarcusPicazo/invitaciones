@@ -14,19 +14,19 @@ Esta guía sirve igual para una persona que para una sesión de Claude Code.
 2. **Diseña las piezas** `Invitation.tsx` y `EventSite.tsx` siguiendo el contrato
    `PieceProps`. Ningún dato fijo: todo sale del evento, del invitado o de los textos
    de la colección.
-3. **Llena** `manifest.ts`, `sample-data.ts` y los textos en `messages/es.json` y
-   `messages/en.json`.
+3. **Llena** `manifest.ts`, `sample-data.ts` y los textos en `messages/en.json` y
+   `messages/es.json`.
 4. **Regístrala** con una entrada en `src/collections/_contract/registry.ts` y otra en
    `src/collections/_contract/pieces.tsx` (carga diferida).
 5. **Verifícala** con `npm run collections:check`.
 6. **Genera las miniaturas** con `npm run collections:previews -- <slug>` (con la app
-   corriendo) y mírala en `/es/colecciones/<slug>`.
+   corriendo) y mírala en `/en/collections/<slug>`.
 
 ## Qué hay en la carpeta
 
 ```
 src/collections/<slug>/
-  manifest.ts        Nombre, tipos de evento, piezas, nivel de plan, paletas, fuentes
+  manifest.ts        Nombre, tipos de evento, piezas, paletas, fuentes
   Invitation.tsx     Pieza 1: invitación personal (con confirmación de asistencia)
   EventSite.tsx      Pieza 2: página del evento
   shared.tsx         Partes que comparten las piezas (opcional)
@@ -36,7 +36,7 @@ src/collections/<slug>/
   messages/en.json
   messages.ts        Junta los textos y crea el traductor
   sample-data.ts     Evento e invitados de ejemplo, en español e inglés
-  preview/           Miniaturas para el catálogo (se generan solas)
+  preview/           Miniaturas para el catálogo, por idioma (se generan solas)
 ```
 
 Puedes sumar más archivos (por ejemplo `motion.ts` o `art.tsx` con ilustraciones), pero
@@ -67,6 +67,10 @@ Cada pieza recibe `PieceProps`:
 - `mode`: `live`, `preview` o `demo`.
 - `reducedMotion` y `lite`: lo que pide el dispositivo del invitado.
 - `guest` y `rsvp`: solo en la invitación.
+- `branding`: el enlace discreto "Create yours" hacia la plataforma. Llega solo a la
+  invitación y va al final, como `<a href={branding.href} target="_top">`.
+- `data.type`: si la colección admite varios tipos de evento (por ejemplo `quince` y
+  `sweet16`), sus textos fijos deben cambiar con él. Pruébalo con `?event=<tipo>`.
 - `links`: enlaces a las otras piezas. Si falta uno, no muestres ese botón.
 - `branding`: marca de la plataforma; si llega, muéstrala discreta en el pie.
 
@@ -101,9 +105,10 @@ Utilidades listas en `src/collections/_runtime/` (opcionales, salvo `PieceRoot`)
 - La raíz de cada pieza es `<PieceRoot>`. Todo el CSS vive bajo `.cl-<slug>` (usa
   anidamiento de CSS). Sin Tailwind dentro de las colecciones.
 - Las paletas son variables CSS que cambian con `[data-palette='<id>']`.
-- Fuentes con `next/font` en `fonts.ts`. Máximo dos familias precargadas; si el diseño
-  necesita más, las demás con `preload: false`. Si usas una familia nueva, agrégala
-  también en `tests/collections/stubs/next-font.ts`.
+- Fuentes con `next/font` en `fonts.ts`, todas con `preload: false`: Next.js precarga
+  por ruta, no por colección, y con precarga cada invitado descargaría también las
+  fuentes de las demás. Si usas una familia nueva, agrégala también en
+  `tests/collections/stubs/next-font.ts`.
 
 **Movimiento**
 
@@ -140,16 +145,18 @@ Utilidades listas en `src/collections/_runtime/` (opcionales, salvo `PieceRoot`)
 
 Con la app corriendo (`npm run dev`):
 
-| Dirección                               | Qué muestra                    |
-| --------------------------------------- | ------------------------------ |
-| `/demo/es/<slug>/invitation`            | Invitación a pantalla completa |
-| `/demo/es/<slug>/invitation#<invitado>` | Con otro invitado de ejemplo   |
-| `/demo/en/<slug>/site`                  | Página del evento en inglés    |
-| `…?motion=reduced`                      | Movimiento reducido            |
-| `…?lite=1`                              | Modo ligero                    |
-| `…?stress=long`                         | Nombres y lugares muy largos   |
-| `…?stress=minimal`                      | Solo lo obligatorio            |
-| `/es/colecciones/<slug>`                | La colección en el catálogo    |
+| Dirección                               | Qué muestra                                 |
+| --------------------------------------- | ------------------------------------------- |
+| `/demo/es/<slug>/invitation`            | Invitación a pantalla completa              |
+| `/demo/es/<slug>/invitation#<invitado>` | Con otro invitado de ejemplo                |
+| `/demo/en/<slug>/site`                  | Página del evento en inglés                 |
+| `…?motion=reduced`                      | Movimiento reducido                         |
+| `…?lite=1`                              | Modo ligero                                 |
+| `…?stress=long`                         | Nombres y lugares muy largos                |
+| `…?stress=minimal`                      | Solo lo obligatorio                         |
+| `…?palette=<id>`                        | Otra paleta de la colección                 |
+| `…?event=<tipo>`                        | Otro tipo de evento que la colección admita |
+| `/es/colecciones/<slug>`                | La colección en el catálogo                 |
 
 Revísala a 390 px de ancho y en escritorio, en los dos idiomas.
 
@@ -163,6 +170,10 @@ Revísala a 390 px de ancho y en escritorio, en los dos idiomas.
   opcional vacío y con nombres muy largos, sin textos rotos (`undefined`, variables
   sin reemplazar);
 - que con movimiento reducido no se cargue GSAP;
+- que cada pieza se pinte con cada tipo de evento que declara el manifiesto;
+- que la invitación termine con el enlace a la plataforma y el control de idioma diga
+  a qué idioma cambia;
+- que ninguna fuente lleve precarga;
 - que el peso de cada pieza respete el presupuesto.
 
 ## Si el esquema no alcanza

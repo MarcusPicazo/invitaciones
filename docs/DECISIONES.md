@@ -29,7 +29,7 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 - **Movimiento reducido y modo ligero se marcan antes del primer pintado** con un script en `<head>` (`data-motion`, `data-lite` en `<html>`), para que no haya destello.
 - **Fechas del evento sin librerías:** fecha y hora locales más zona horaria IANA; el instante exacto y el formato salen de `Intl` (`src/lib/datetime/zoned.ts`).
 - **Demos a pantalla completa en `/demo/<idioma>/<colección>/<pieza>`**, con su propio layout raíz sin Tailwind. El catálogo las muestra dentro de un marco de teléfono con `iframe`, así la pieza se comporta igual que en un celular.
-- **Tipografías de las colecciones:** se conservan las de las demos (tres familias en Contraluz, cuatro en Quince Vueltas) porque son parte del diseño, pero solo dos se precargan; el resto llega después. El verificador exige "máximo dos precargadas".
+- **Tipografías de las colecciones:** se conservan las de las demos (tres familias en Contraluz, cuatro en Quince Vueltas) porque son parte del diseño. Ninguna se precarga (ver "Cambio de modelo de negocio").
 - **`collections:check` corre con Vitest** (configuración propia) y mide el peso de cada pieza con esbuild: hasta 45 KB de JavaScript y 25 KB de CSS comprimidos, sin contar React, Next.js ni GSAP.
 - **Las miniaturas del catálogo se generan con un script** (`npm run collections:previews`) que toma capturas de la demo.
 - **Fuera por ahora:** el formulario "sugiere una canción" de la demo de XV (necesita servidor y moderación) y los enlaces al álbum (llegan en la etapa 8).
@@ -38,9 +38,7 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 
 - **Sin botón "Crear" todavía.** El editor llega en la etapa 4; hasta entonces los llamados a la acción llevan a ver colecciones y precios. Nada de botones que no hacen nada.
 - **La demo en vivo se carga hasta que la persona la toca.** Antes solo se ve la miniatura dentro del marco de teléfono. Así la página de inicio no descarga una invitación completa que quizá nadie abra.
-- **La tabla de precios no escribe nada a mano:** `src/lib/pricing/plan-features.ts` convierte los límites de `plans.ts` en filas. Cambiar un límite cambia la página.
-- **Moneda por idioma:** en español se muestran pesos (MXN) y en inglés dólares (USD); el visitante puede cambiarla. En la etapa 6 se afinará con el país del visitante.
-- **Plan destacado: Premium.** Se cambia en `POPULAR_PLAN`. _(Decisión de producto provisional.)_
+- **Moneda por idioma:** en inglés se muestran dólares (USD) y en español pesos (MXN); el visitante puede cambiarla. En la etapa 5 se afinará con el país del visitante.
 - **Privacidad y términos viven en `src/content/legal/`** como texto por idioma, con aviso visible de "borrador". Falta la revisión de un abogado (etapa 9).
 - **Imágenes para compartir (Open Graph) generadas con `next/og`:** una de la marca y una por colección con los colores de su paleta. Usan copias TTF de Fraunces y Geist en `src/assets/fonts` porque `next/og` no acepta WOFF2.
 - **Las claves de traducción se revisan con TypeScript** (`src/i18n/types.d.ts`): pedir un texto que no existe es un error de tipos. Además, un texto faltante detiene la compilación.
@@ -49,3 +47,21 @@ Una línea por decisión. Las más recientes van abajo dentro de cada etapa.
 - **Lighthouse con `npm run lighthouse`:** mide inicio, catálogo, precios y las piezas de cada colección como celular con 4G lento. Falla si rendimiento < 85, accesibilidad < 95, LCP > 2.5 s o CLS ≥ 0.1. Corre en la revisión automática.
 - **"JavaScript inicial" de la invitación = todo el JavaScript necesario para verla y usarla**, medido con movimiento reducido (sin la librería de animación, que llega después del primer pintado). Límite: 200 KB comprimidos, verificado por Playwright.
 - **El control de idioma de cada pieza lleva `data-switch-locale` con el idioma al que cambia.** Así las pruebas lo encuentran sin conocer el diseño, sea un botón o un interruptor.
+
+## Cambio de modelo de negocio (22 de diciembre de 2026)
+
+Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO.md`.
+
+- **Un solo producto de pago único por evento.** Precios en `src/config/pricing.ts`: `PRICES` (lanzamiento USD 59 / MXN 790; normal USD 79 / MXN 990) y `ACTIVE_PRICE`, que dice cuál se cobra hoy. Terminar el lanzamiento es cambiar esa línea a `'regular'`.
+- **Se borraron los planes, los niveles de colección (`tier`) y todo lo de organizadores.** No quedan tablas ni huecos en el código.
+- **Inglés por defecto.** `/` abre `/en` salvo que el navegador prefiera español; `x-default` apunta al inglés; los textos se tipan desde `messages/en.json`. Las carpetas internas siguen en español (`/colecciones`): solo cambia lo que ve la gente.
+- **La página de precio avisa "Publicar todavía no está disponible"** hasta que existan los pagos (etapa 5). Sin botón de compra mientras tanto.
+- **Los pagos pasan a la etapa 5 y los invitados a la 6.** Como ya no hay plan gratis, publicar siempre pasa por el pago; así cada etapa deja algo completo.
+- **Enlace "Create yours":** llega a la pieza como `branding` y solo a la invitación, como pidió Marcus. En español dice "Crea la tuya". Lleva al inicio de la plataforma en el idioma de la invitación, con `target="_top"` para salir del marco de las demos.
+- **Sweet 16 es un tipo de evento (`sweet16`) con los mismos campos que XV.** Quince Vueltas lo admite cambiando todo lo que dice "quince" por "dieciséis". Las demos lo muestran con `?event=sweet16`.
+- **La casilla "Would you also like printed invitations?" va en la etapa 4** (panel del anfitrión) y se guarda en `events.wants_print`. No se conecta ninguna imprenta.
+- **Miniaturas del catálogo en cada idioma** (`preview/<pieza>.<idioma>.jpg`): la página en inglés ya no muestra una invitación en español.
+- **La demo en inglés saluda a un invitado con nombre en inglés** (el primero de los datos de ejemplo que habla ese idioma).
+- **Las fuentes de las colecciones ya no se precargan.** Next.js precarga por ruta, no por colección, y la ruta de una pieza sirve a todas: cada invitado descargaba además las fuentes de la otra colección (100 a 140 KB de más). El verificador exige `preload: false`.
+- **GSAP espera un cuadro antes de pedirse.** Al hidratar, el primer render todavía no sabe si el invitado pidió movimiento reducido y la librería alcanzaba a descargarse.
+- **Avisos de contraste que se dejan en Contraluz:** Lighthouse marca el texto duplicado que el sol recorta (no se ve) y las palabras que se encienden al bajar. Son estados del efecto, no texto ilegible. La accesibilidad queda en 96 o más.
