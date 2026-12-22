@@ -3,40 +3,36 @@ import type { CollectionManifest } from '../_contract/types';
 import { thumbnails } from './preview';
 
 /**
- * Manifiesto: lo que la plataforma sabe de la colección sin cargar sus piezas.
- * Cambia cada valor. `slug` debe ser igual al nombre de la carpeta.
+ * Contraluz: un sol que recorta el texto a contraluz. Boda.
+ * Lo que la plataforma sabe de la colección sin cargar sus piezas.
  */
 export const manifest: CollectionManifest = {
   slug: 'contraluz',
   version: '1.0.0',
   name: { es: 'Contraluz', en: 'Contraluz' },
   tagline: {
-    es: 'Punto de partida para una colección nueva',
-    en: 'Starting point for a new collection',
+    es: 'Un sol que recorta sus nombres a contraluz',
+    en: 'A sun that cuts your names out against the light',
   },
   description: {
-    es: 'Colección mínima que cumple el contrato. Cópiala y dale tu propio diseño.',
-    en: 'A minimal collection that meets the contract. Copy it and make the design yours.',
+    es: 'Amanecer de apertura, un sol que sigue al dedo y tipografía editorial. Para bodas al atardecer, frente al agua o en la montaña.',
+    en: 'A sunrise opening, a sun that follows your finger and editorial type. For weddings at sunset, by the water or in the mountains.',
   },
-  eventTypes: ['wedding', 'quince'],
+  eventTypes: ['wedding'],
   pieces: ['invitation', 'site'],
   tier: 'standard',
   palettes: [
     {
-      id: 'noche',
-      name: { es: 'Noche', en: 'Night' },
-      swatches: ['#101418', '#f3efe7', '#d9a441'],
-    },
-    {
-      id: 'dia',
-      name: { es: 'Día', en: 'Day' },
-      swatches: ['#f6f2ea', '#1c1f24', '#b4541f'],
+      id: 'atardecer',
+      name: { es: 'Atardecer', en: 'Sunset' },
+      swatches: ['#0A1210', '#1D362C', '#E7EEE8', '#FFC4B0', '#FF5A36'],
     },
   ],
-  defaultPalette: 'noche',
+  defaultPalette: 'atardecer',
   fonts: [
-    { family: 'Newsreader', role: 'display', preload: true },
-    { family: 'Figtree', role: 'text', preload: true },
+    { family: 'Bodoni Moda', role: 'display', preload: true },
+    { family: 'Hanken Grotesk', role: 'text', preload: true },
+    { family: 'DM Mono', role: 'mono', preload: false },
   ],
   thumbnails,
 };
