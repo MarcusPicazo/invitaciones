@@ -141,6 +141,31 @@ for (const slug of SLUGS) {
       ).toBe(true);
     });
 
+    test('la invitación termina con el enlace "Create yours" y la página del evento no', async ({
+      page,
+    }) => {
+      for (const [locale, label] of [
+        ['en', 'Create yours'],
+        ['es', 'Crea la tuya'],
+      ] as const) {
+        await page.goto(`/demo/${locale}/${slug}/invitation?motion=reduced`);
+        const link = page.getByRole('link', { name: label, exact: true });
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAttribute('href', `/${locale}`);
+        // Dentro del marco de las demos debe abrir la plataforma, no quedarse en el marco.
+        await expect(link).toHaveAttribute('target', '_top');
+        // Es lo último de la invitación: no queda ningún otro enlace después.
+        const isLast = await link.evaluate((element) => {
+          const links = [...document.querySelectorAll('a[href]')];
+          return links[links.length - 1] === element;
+        });
+        expect(isLast).toBe(true);
+      }
+
+      await page.goto(`/demo/en/${slug}/site?motion=reduced`);
+      await expect(page.getByRole('link', { name: 'Create yours', exact: true })).toHaveCount(0);
+    });
+
     test('solo descarga los archivos de su propia colección', async ({ page }) => {
       const assets: string[] = [];
       page.on('response', (response) => {
