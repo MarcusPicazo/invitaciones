@@ -48,10 +48,15 @@
 
   --qv-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --qv-ease2: cubic-bezier(0.83, 0, 0.17, 1);
-  --qv-fd: var(--qv-font-display), 'Bodoni MT', Didot, Georgia, serif;
-  --qv-fi: var(--qv-font-accent), Georgia, serif;
-  --qv-fu: var(--qv-font-label), 'Arial Black', system-ui, sans-serif;
-  --qv-fb: var(--qv-font-text), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /*
+   * Pilas cortas a propósito: `next/font` ya pone en cada variable la fuente y
+   * su respaldo ajustado. Cada familia de más es otra búsqueda en el sistema
+   * durante el primer pintado (se midió: alargaba el primer layout un tercio).
+   */
+  --qv-fd: var(--qv-font-display), serif;
+  --qv-fi: var(--qv-font-accent), serif;
+  --qv-fu: var(--qv-font-label), sans-serif;
+  --qv-fb: var(--qv-font-text), sans-serif;
   --qv-pad: clamp(20px, 5.2vw, 72px);
 
   --qv-bg: var(--qv-ink);
@@ -495,38 +500,41 @@
     opacity: 0.7;
   }
 
+  /* Idioma: un grupo con un botón por idioma y una pastilla que se desliza. */
   .qv-lang {
     position: relative;
     display: inline-flex;
     flex: none;
-    align-items: center;
-    min-width: calc(38px * var(--qv-lang-n, 2));
     height: 44px;
-    padding: 0;
-    border: 1px solid color-mix(in srgb, var(--qv-crema) 30%, transparent);
     border-radius: 999px;
-    color: #fff;
-    font-family: var(--qv-fu);
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    /* El contorno va como sombra interior: así cada botón mide 44 px completos. */
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--qv-crema) 30%, transparent);
 
-    i {
+    button {
       position: relative;
       z-index: 1;
-      flex: 1;
-      padding: 0 10px;
-      font-style: normal;
+      width: 44px;
+      height: 100%;
+      border-radius: 999px;
+      color: #fff;
+      font-family: var(--qv-fu);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-align: center;
+      text-transform: uppercase;
+    }
+
+    button[aria-pressed='true'] {
+      cursor: default;
     }
 
     &::before {
       position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc((100% - 6px) / var(--qv-lang-n, 2));
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / var(--qv-lang-n, 2));
       border-radius: 999px;
       background: var(--qv-rosa);
       content: '';
@@ -644,20 +652,41 @@
 
   /* ── Iris, fantasma y cortina ─────────────────────────────────────────── */
 
-  .qv-s[data-iris] {
-    background: var(--qv-prev, var(--qv-ink));
-
-    > .qv-wrap {
-      position: relative;
-      z-index: 1;
-    }
+  /*
+   * Iris: al bajar, la sección aparece dentro de un círculo que crece desde el
+   * borde inferior de la pantalla. Fuera del círculo, un velo con el color de
+   * la sección anterior tapa el fondo y el contenido, así que ningún texto se
+   * ve sobre un color que no es el suyo. GSAP enciende el velo y mueve
+   * `--qv-iris` de 0 a 1 con el scroll; sin JavaScript, con movimiento reducido
+   * o en modo ligero no hay velo y la sección se ve completa.
+   */
+  .qv-s[data-iris] > .qv-wrap {
+    position: relative;
+    z-index: 1;
   }
 
   .qv-iris-bg {
+    /* Avance del iris. En 1 el velo desaparece entero. */
+    --qv-iris: 0;
+    /* Lo que sube la sección durante el iris y el radio que tapa la pantalla. */
+    --qv-iris-y: 70vh;
+    --qv-iris-r: calc(50vw + 70vh);
+
     position: absolute;
+    z-index: 2;
     inset: 0;
-    background: var(--qv-bg);
+    display: none;
+    background: radial-gradient(
+      circle calc(var(--qv-iris) * var(--qv-iris-r)) at 50% calc(var(--qv-iris) * var(--qv-iris-y)),
+      transparent calc(100% - 1px),
+      var(--qv-prev, var(--qv-ink)) 100%
+    );
+    opacity: calc((1 - var(--qv-iris)) * 1000);
     pointer-events: none;
+
+    @supports (width: hypot(1px, 1px)) {
+      --qv-iris-r: calc(1.05 * hypot(50vw, 70vh));
+    }
   }
 
   .qv-ghost {
@@ -852,6 +881,17 @@
       margin-right: 8px;
     }
   }
+}
+
+/*
+ * Lo que GSAP mueve con el scroll descansa desde el principio con una
+ * transformación neutra. Sin ella, cada elemento "estrena" transformación al
+ * preparar su animación y el navegador rehace el layout: cien veces al cargar.
+ * Va con especificidad cero para no pisar ninguna transformación propia.
+ */
+:where(.cl-quince-vueltas[data-motion='full'])
+  :where([data-char], [data-rv], [data-rv='kids'] > *, [data-par]) {
+  transform: translate(0);
 }
 
 @keyframes qv-mq {

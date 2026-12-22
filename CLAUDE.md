@@ -90,7 +90,7 @@ tests/unit/               Pruebas de Vitest que cruzan varios módulos
 
 Una colección es un conjunto de componentes React que reciben **el mismo esquema de datos**
 (`EventData`, validado con Zod) y lo pintan. No leen la base de datos ni llaman servicios.
-Cada evento guarda una colección por pieza (invitación, página, álbum, impreso), así que
+Cada evento guarda una colección por pieza (invitación, página, álbum), así que
 se pueden mezclar. El contrato vive en `src/collections/_contract/` y la guía para sumar
 una colección nueva en `docs/COMO-AGREGAR-UNA-COLECCION.md`.
 

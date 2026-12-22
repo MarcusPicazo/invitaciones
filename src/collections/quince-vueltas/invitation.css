@@ -4,7 +4,7 @@
  */
 
 .cl-quince-vueltas {
-  /* ── Apertura: del 01 al 15 mientras se dibujan los anillos ───────────── */
+  /* ── Apertura: una vuelta por anillo mientras se dibujan ──────────────── */
 
   .qv-intro {
     position: fixed;
@@ -40,7 +40,12 @@
     justify-items: center;
     gap: 6px;
     text-align: center;
-    animation: qv-pop 0.6s 0.75s var(--qv-ease) backwards;
+    /*
+     * El "01" es lo más grande del primer pantallazo: se pinta desde el primer
+     * cuadro (sube y se aclara, pero nunca parte de invisible) y no espera a
+     * JavaScript. El contador arranca después.
+     */
+    animation: qv-pop 0.9s 0.15s var(--qv-ease) backwards;
 
     .qv-num {
       display: block;
@@ -1092,8 +1097,8 @@
 
 @keyframes qv-pop {
   from {
-    opacity: 0;
-    scale: 0.7;
+    opacity: 0.35;
+    transform: translateY(26px);
   }
 }
 

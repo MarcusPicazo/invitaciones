@@ -1,10 +1,51 @@
 {
   "common": {
-    "mark": "XV",
-    "switchLanguage": "Cambiar idioma a inglés",
+    "language": "Idioma",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
     "openMap": "Abrir en Maps",
     "sample": "Datos de muestra",
     "backToTop": "Volver arriba"
+  },
+  "occasion": {
+    "quince": {
+      "mark": "XV",
+      "of": "de quince",
+      "tagline": "Mis XV años",
+      "laps": "Quince vueltas *al sol.*",
+      "today": "¡Hoy es *la vuelta quince!*",
+      "ticket": {
+        "one": "Tu lugar quedó apartado. Guarda este pase: es tu entrada a la vuelta quince.",
+        "other": "Sus {count} lugares quedaron apartados. Guarden este pase: es su entrada a la vuelta quince."
+      },
+      "lap": "vuelta quince",
+      "sub": "mis quince",
+      "honoree": "La festejada",
+      "honoreeShort": "Festejada",
+      "honoreeTitle": "La *festejada.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "mark": "16",
+      "of": "de dieciséis",
+      "tagline": "Mi Sweet 16",
+      "laps": "Dieciséis vueltas *al sol.*",
+      "today": "¡Hoy es *la vuelta dieciséis!*",
+      "ticket": {
+        "one": "Tu lugar quedó apartado. Guarda este pase: es tu entrada a la vuelta dieciséis.",
+        "other": "Sus {count} lugares quedaron apartados. Guarden este pase: es su entrada a la vuelta dieciséis."
+      },
+      "lap": "vuelta dieciséis",
+      "sub": "mi Sweet 16",
+      "honoree": "La festejada",
+      "honoreeShort": "Festejada",
+      "honoreeTitle": "La *festejada.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    }
   },
   "nav": {
     "pieces": "Piezas",
@@ -17,7 +58,6 @@
     "album": "Álbum",
     "albumLong": "Álbum compartido",
     "short": {
-      "story": "Festejada",
       "court": "Corte",
       "schedule": "Itinerario",
       "venues": "Lugares",
@@ -28,7 +68,6 @@
       "lodging": "Hospedaje"
     },
     "long": {
-      "story": "La festejada",
       "court": "Corte de honor",
       "schedule": "Itinerario",
       "venues": "Lugares",
@@ -40,13 +79,10 @@
     }
   },
   "intro": {
-    "open": "Abrir invitación",
     "lap": "Vuelta al sol",
-    "of": "de quince",
     "tap": "Toca para abrir"
   },
   "hero": {
-    "tagline": "Mis XV años",
     "invited": "Estás invitado",
     "for": "Esta invitación es para",
     "passes": {
@@ -56,7 +92,6 @@
     "drag": "Arrastra los anillos"
   },
   "manifesto": {
-    "title": "Quince vueltas *al sol.*",
     "signature": "— {name}",
     "blessing": {
       "parents": {
@@ -79,8 +114,7 @@
     },
     "hours": "horas",
     "minutes": "minutos",
-    "seconds": "segundos",
-    "done": "¡Hoy es *la vuelta quince!*"
+    "seconds": "segundos"
   },
   "essentials": {
     "label": "Lo esencial",
@@ -143,10 +177,6 @@
   "done": {
     "yesTitle": "¡Nos vemos en la pista!",
     "noTitle": "Te vamos a extrañar",
-    "yesText": {
-      "one": "Tu lugar quedó apartado. Guarda este pase: es tu entrada a la vuelta quince.",
-      "other": "Sus {count} lugares quedaron apartados. Guarden este pase: es su entrada a la vuelta quince."
-    },
     "noText": "Gracias por avisar. {name} recibirá tu mensaje y te guardará un pedazo de pastel.",
     "pass": "Pase de pista",
     "passes": "Pases",
@@ -155,8 +185,8 @@
     "when": "Cuándo",
     "diet": "Alimentación",
     "noDiet": "Sin restricciones",
-    "stampYes": "CONFIRMADO · XV · CONFIRMADO · XV ·",
-    "stampNo": "RECIBIDO · XV · RECIBIDO · XV ·",
+    "stampYes": "CONFIRMADO · {mark} · CONFIRMADO · {mark} ·",
+    "stampNo": "RECIBIDO · {mark} · RECIBIDO · {mark} ·",
     "siteLink": "Ver el evento",
     "edit": "Cambiar mi respuesta"
   },
@@ -166,23 +196,17 @@
     "demoSite": "Personas, lugares y mesa de regalos son ficticios."
   },
   "site": {
-    "kicker": "El evento",
-    "lap": "vuelta quince",
-    "sub": "mis quince"
+    "kicker": "El evento"
   },
   "story": {
-    "label": "La festejada",
     "side": "Lado A",
-    "title": "La *festejada.*",
     "rpm": "33⅓ RPM"
   },
   "court": {
     "label": "Familia y corte de honor",
     "hint": "Sigue bajando",
     "parent": "Padres",
-    "godparent": "Padrinos",
-    "chambelan": "Chambelán",
-    "dama": "Dama"
+    "godparent": "Padrinos"
   },
   "schedule": {
     "label": "Itinerario",

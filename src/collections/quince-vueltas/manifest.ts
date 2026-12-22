@@ -3,22 +3,23 @@ import type { CollectionManifest } from '../_contract/types';
 import { thumbnails } from './preview';
 
 /**
- * Quince Vueltas: quince anillos que giran, uno por cada vuelta al sol.
- * Colección para XV años (invitación y página del evento).
+ * Quince Vueltas: un anillo que gira por cada vuelta al sol.
+ * Colección para XV años y Sweet 16 (invitación y página del evento): con
+ * `type: 'sweet16'` los anillos, el contador y los textos pasan de quince a dieciséis.
  */
 export const manifest: CollectionManifest = {
   slug: 'quince-vueltas',
   version: '1.0.0',
   name: { es: 'Quince Vueltas', en: 'Quince Vueltas' },
   tagline: {
-    es: 'Quince anillos que giran, uno por cada vuelta al sol',
-    en: 'Fifteen spinning rings, one for every lap around the sun',
+    es: 'Anillos que giran, uno por cada vuelta al sol',
+    en: 'Spinning rings, one for every lap around the sun',
   },
   description: {
-    es: 'Rosa mexicano, tipografía enorme y quince anillos de luz que se pueden arrastrar. Abre con un contador del 01 al 15 y cierra con un pase de pista sellado y confeti.',
-    en: 'Mexican pink, oversized type and fifteen rings of light you can drag. It opens with a counter from 01 to 15 and ends with a stamped dance-floor pass and confetti.',
+    es: 'Para XV años y Sweet 16. Rosa mexicano, tipografía enorme y anillos de luz que se pueden arrastrar: quince o dieciséis, uno por cada año. Abre con un contador que sube vuelta por vuelta y cierra con un pase de pista sellado y confeti.',
+    en: 'For quinceañeras and Sweet 16s. Mexican pink, oversized type and rings of light you can drag: fifteen or sixteen, one for every year. It opens with a counter that climbs lap by lap and ends with a stamped dance-floor pass and confetti.',
   },
-  eventTypes: ['quince'],
+  eventTypes: ['quince', 'sweet16'],
   pieces: ['invitation', 'site'],
   palettes: [
     {

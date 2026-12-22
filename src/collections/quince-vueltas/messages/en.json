@@ -1,10 +1,51 @@
 {
   "common": {
-    "mark": "XV",
-    "switchLanguage": "Switch language to Spanish",
+    "language": "Language",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
     "openMap": "Open in Maps",
     "sample": "Sample data",
     "backToTop": "Back to top"
+  },
+  "occasion": {
+    "quince": {
+      "mark": "XV",
+      "of": "of fifteen",
+      "tagline": "My quinceañera",
+      "laps": "Fifteen laps *around the sun.*",
+      "today": "Today is *lap fifteen!*",
+      "ticket": {
+        "one": "Your seat is saved. Keep this pass: it is your ticket to lap fifteen.",
+        "other": "Your {count} seats are saved. Keep this pass: it is your ticket to lap fifteen."
+      },
+      "lap": "lap fifteen",
+      "sub": "my quince",
+      "honoree": "The quinceañera",
+      "honoreeShort": "Quinceañera",
+      "honoreeTitle": "The *quinceañera.*",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "mark": "16",
+      "of": "of sixteen",
+      "tagline": "My Sweet 16",
+      "laps": "Sixteen laps *around the sun.*",
+      "today": "Today is *lap sixteen!*",
+      "ticket": {
+        "one": "Your seat is saved. Keep this pass: it is your ticket to lap sixteen.",
+        "other": "Your {count} seats are saved. Keep this pass: it is your ticket to lap sixteen."
+      },
+      "lap": "lap sixteen",
+      "sub": "my Sweet 16",
+      "honoree": "The birthday girl",
+      "honoreeShort": "Birthday girl",
+      "honoreeTitle": "The *birthday girl.*",
+      "escort": "Escort",
+      "lady": "Court of honor"
+    }
   },
   "nav": {
     "pieces": "Pieces",
@@ -17,7 +58,6 @@
     "album": "Album",
     "albumLong": "Shared album",
     "short": {
-      "story": "Quinceañera",
       "court": "Court",
       "schedule": "Schedule",
       "venues": "Venues",
@@ -28,7 +68,6 @@
       "lodging": "Lodging"
     },
     "long": {
-      "story": "The quinceañera",
       "court": "Court of honor",
       "schedule": "Schedule",
       "venues": "Venues",
@@ -40,13 +79,10 @@
     }
   },
   "intro": {
-    "open": "Open invitation",
     "lap": "Lap around the sun",
-    "of": "of fifteen",
     "tap": "Tap to open"
   },
   "hero": {
-    "tagline": "My quinceañera",
     "invited": "You are invited",
     "for": "This invitation is for",
     "passes": {
@@ -56,7 +92,6 @@
     "drag": "Drag the rings"
   },
   "manifesto": {
-    "title": "Fifteen laps *around the sun.*",
     "signature": "— {name}",
     "blessing": {
       "parents": {
@@ -79,8 +114,7 @@
     },
     "hours": "hours",
     "minutes": "minutes",
-    "seconds": "seconds",
-    "done": "Today is *lap fifteen!*"
+    "seconds": "seconds"
   },
   "essentials": {
     "label": "The essentials",
@@ -143,10 +177,6 @@
   "done": {
     "yesTitle": "See you on the dance floor!",
     "noTitle": "We will miss you",
-    "yesText": {
-      "one": "Your seat is saved. Keep this pass: it is your ticket to lap fifteen.",
-      "other": "Your {count} seats are saved. Keep this pass: it is your ticket to lap fifteen."
-    },
     "noText": "Thank you for letting us know. {name} will get your message and save you a slice of cake.",
     "pass": "Dance-floor pass",
     "passes": "Passes",
@@ -155,8 +185,8 @@
     "when": "When",
     "diet": "Dietary",
     "noDiet": "No restrictions",
-    "stampYes": "CONFIRMED · XV · CONFIRMED · XV ·",
-    "stampNo": "RECEIVED · XV · RECEIVED · XV ·",
+    "stampYes": "CONFIRMED · {mark} · CONFIRMED · {mark} ·",
+    "stampNo": "RECEIVED · {mark} · RECEIVED · {mark} ·",
     "siteLink": "See the event",
     "edit": "Change my answer"
   },
@@ -166,23 +196,17 @@
     "demoSite": "People, places and registry are fictional."
   },
   "site": {
-    "kicker": "The event",
-    "lap": "lap fifteen",
-    "sub": "my quince"
+    "kicker": "The event"
   },
   "story": {
-    "label": "The quinceañera",
     "side": "Side A",
-    "title": "The *quinceañera.*",
     "rpm": "33⅓ RPM"
   },
   "court": {
     "label": "Family and court of honor",
     "hint": "Keep scrolling",
     "parent": "Parents",
-    "godparent": "Godparents",
-    "chambelan": "Chambelán",
-    "dama": "Dama"
+    "godparent": "Godparents"
   },
   "schedule": {
     "label": "Schedule",

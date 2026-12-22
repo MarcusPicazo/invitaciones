@@ -152,14 +152,25 @@ export function FitText({
       element.style.setProperty('--qv-fit', String(roundFit(ratio / plan.width)));
       element.dataset.lines = String(plan.lines);
     };
-    apply();
+    // Se mide en el siguiente cuadro, nunca en el acto: medir obliga al navegador a
+    // recalcular estilos, y hacerlo dentro de la hidratación alargaba esa tarea.
+    // Varias peticiones seguidas (montaje, fuentes listas) dan una sola medida.
+    let frame = 0;
+    const schedule = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(apply);
+    };
+    schedule();
     // Las fuentes cambian el ancho del texto cuando terminan de cargar.
     const fonts = document.fonts;
-    void fonts?.ready.then(apply);
-    fonts?.addEventListener?.('loadingdone', apply);
+    void fonts?.ready.then(() => {
+      if (alive) schedule();
+    });
+    fonts?.addEventListener?.('loadingdone', schedule);
     return () => {
       alive = false;
-      fonts?.removeEventListener?.('loadingdone', apply);
+      window.cancelAnimationFrame(frame);
+      fonts?.removeEventListener?.('loadingdone', schedule);
     };
   }, [text, ratio, maxLines]);
 
@@ -200,9 +211,10 @@ interface RingsProps {
 const round = (value: number) => Math.round(value * 10000) / 10000;
 
 /**
- * Los quince anillos. Siempre pinta una versión estática en SVG (visible sin
- * JavaScript, con movimiento reducido y en modo ligero). Con `live`, un lienzo
- * la reemplaza: los anillos giran, se arrastran y aceleran con un clic.
+ * Los anillos (quince o dieciséis, según `options.count`). Siempre pinta una
+ * versión estática en SVG (visible sin JavaScript, con movimiento reducido y en
+ * modo ligero). Con `live`, un lienzo la reemplaza: los anillos giran, se
+ * arrastran y aceleran con un clic.
  */
 export function Rings({ options, live, onReady, giroRef }: RingsProps) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -227,6 +239,7 @@ export function Rings({ options, live, onReady, giroRef }: RingsProps) {
   const energy = options.energy ?? 0.32;
   const lineWidth = options.lineWidth ?? 1.5;
   const stops = options.colors;
+  const count = options.count ?? RING_COUNT;
 
   return (
     <div
@@ -242,12 +255,12 @@ export function Rings({ options, live, onReady, giroRef }: RingsProps) {
       }
     >
       <svg className="qv-rings-still" viewBox="-1 -1 2 2" fill="none" aria-hidden="true">
-        {Array.from({ length: RING_COUNT }, (_, index) => {
-          const shape = ringShape(index, RING_COUNT, energy, STILL_TIME, STILL_SPIN);
+        {Array.from({ length: count }, (_, index) => {
+          const shape = ringShape(index, count, energy, STILL_TIME, STILL_SPIN);
           const position = shape.f * (stops.length - 1);
           const from = Math.min(stops.length - 2, Math.floor(position));
           const mix = Math.round((position - from) * 100);
-          const outer = index === RING_COUNT - 1;
+          const outer = index === count - 1;
           const width = outer ? lineWidth * 2.2 : lineWidth;
           const beadX = round(shape.rx * Math.cos(shape.bead));
           const beadY = round(shape.ry * Math.sin(shape.bead));
@@ -310,36 +323,48 @@ interface LanguageSwitchProps {
   onLocaleChange: ((locale: Locale) => void) | undefined;
 }
 
-/** Botón de idioma: una pastilla que se desliza. Solo aparece si el evento tiene dos idiomas. */
+/**
+ * Idioma: una pastilla que se desliza entre un botón por idioma. Solo aparece
+ * si el evento tiene más de uno. El nombre accesible de cada botón empieza con
+ * el código que se ve ("EN · English") y el idioma en uso va marcado con
+ * `aria-pressed`. Los demás llevan `data-switch-locale` (lo usan las pruebas).
+ */
 export function LanguageSwitch({ data, locale, t, onLocaleChange }: LanguageSwitchProps) {
   const options = locales.filter((candidate) => data.locales.includes(candidate));
   const current = options.indexOf(locale);
-  const next = options[(current + 1) % options.length];
-  if (!onLocaleChange || options.length < 2 || !next || next === locale) return null;
+  if (!onLocaleChange || options.length < 2 || current < 0) return null;
   return (
-    <button
-      type="button"
+    <div
       className="qv-lang"
-      data-switch-locale={next}
-      aria-label={t('common.switchLanguage')}
-      style={
-        { '--qv-lang-n': options.length, '--qv-lang-i': Math.max(0, current) } as CSSProperties
-      }
-      onClick={() => onLocaleChange(next)}
+      role="group"
+      aria-label={t('common.language')}
+      style={{ '--qv-lang-n': options.length, '--qv-lang-i': current } as CSSProperties}
     >
-      {options.map((option) => (
-        <i key={option} aria-hidden="true" data-on={option === locale ? '' : undefined}>
-          {option}
-        </i>
-      ))}
-    </button>
+      {options.map((option) => {
+        const on = option === locale;
+        return (
+          <button
+            key={option}
+            type="button"
+            lang={option}
+            aria-pressed={on}
+            aria-label={`${option.toUpperCase()} · ${t(`common.languages.${option}`)}`}
+            data-switch-locale={on ? undefined : option}
+            onClick={on ? undefined : () => onLocaleChange(option)}
+          >
+            {option}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
 interface BarProps {
   /** Marca de la esquina: el nombre de la festejada. */
   name: string;
-  t: Translator;
+  /** "XV" o "16". */
+  mark: string;
   nav?: ReactNode;
   language: ReactNode;
   extra?: ReactNode;
@@ -347,13 +372,13 @@ interface BarProps {
 }
 
 /** Barra flotante: emblema, nombre, navegación e idioma. */
-export function Bar({ name, t, nav, language, extra, onHome }: BarProps) {
+export function Bar({ name, mark, nav, language, extra, onHome }: BarProps) {
   return (
     <header className="qv-bar">
       <a className="qv-mk" href="#qv-top" onClick={onHome}>
         <Mark />
         <span className="qv-mk-t">
-          <span>{name}</span> <span className="qv-mk-x">{t('common.mark')}</span>
+          <span>{name}</span> <span className="qv-mk-x">{mark}</span>
         </span>
       </a>
       {nav}

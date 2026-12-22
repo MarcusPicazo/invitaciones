@@ -1,5 +1,6 @@
 /**
- * Giro: los quince anillos de la colección.
+ * Giro: los anillos de la colección, uno por cada vuelta al sol (quince en unos
+ * XV años, dieciséis en un Sweet 16).
  *
  * Cada anillo es una elipse que se inclina y gira; sobre cada una corre una
  * cuenta. Aquí viven la geometría (compartida por el lienzo animado y por la
@@ -8,6 +9,7 @@
  * pestaña está oculta, y no falla si el navegador no entrega un contexto 2D.
  */
 
+/** Anillos cuando no se indica otra cuenta: los de unos XV años. */
 export const RING_COUNT = 15;
 
 /** Instante y giro de la pose estática: el lienzo arranca desde ahí, sin salto. */
@@ -84,6 +86,8 @@ export function readPalette(element: Element, names: readonly string[]): string[
 export interface GiroOptions {
   /** Colores del centro al borde. */
   palette: readonly string[];
+  /** Cuántos anillos: uno por vuelta al sol. */
+  count?: number;
   energy?: number;
   beads?: boolean;
   interactive?: boolean;
@@ -146,7 +150,7 @@ export function createGiro(canvas: HTMLCanvasElement, options: GiroOptions): Gir
     drawn: 1,
     ...options,
   };
-  const n = RING_COUNT;
+  const n = Math.max(1, Math.round(options.count ?? RING_COUNT));
   const colors = colorRamp(o.palette, n);
 
   let width = 0;

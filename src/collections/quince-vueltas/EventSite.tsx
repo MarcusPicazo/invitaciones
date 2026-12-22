@@ -18,10 +18,11 @@ import { Chars, pad, PieceRoot, splitGraphemes, useFinePointer, useMotion } from
 
 import { DressFigure, Envelope, RainEnvelope, VenueOrnament } from './art';
 import { fontClassName } from './fonts';
-import { RING_COUNT, type Giro } from './giro';
+import type { Giro } from './giro';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { setupSharedMotion, setupSiteMotion } from './motion';
+import { runMotion, sharedJobs, siteJobs } from './motion';
+import { lapsOf, occasionOf, occasionText, perOccasion } from './occasion';
 import {
   Bar,
   clockParts,
@@ -47,19 +48,27 @@ import './site.css';
 /**
  * Pieza 2: página del evento de Quince Vueltas.
  *
- * Portada con el "XV" gigante y los anillos, la festejada con su vinilo, la
+ * Portada con la marca gigante ("XV" o "16") y los anillos, la festejada con su vinilo, la
  * corte de honor en scroll horizontal, itinerario, lugares, vestimenta,
  * regalos, playlist y preguntas. Cada sección aparece solo si el evento la usa.
  */
 
-const SITE_RINGS: RingsOptions = {
+const SITE_RINGS = perOccasion<RingsOptions>((count) => ({
   colors: ['--qv-dur', '--qv-berm', '--qv-crema'],
+  count,
   energy: 0.42,
   fill: 0.5,
   fillH: 0.4,
   cy: 0.47,
   lineWidth: 1.4,
-};
+}));
+
+/**
+ * Ancho de la marca gigante con su fuente definitiva, en em. La portada la pinta
+ * antes de que la fuente cargue; con este ancho reservado no brinca al llegar.
+ * Una marca que no esté aquí se centra sola (y puede moverse un poco).
+ */
+const MARK_EM: Record<string, number> = { XV: 1.707, '16': 1.263 };
 
 type Theme = 'ink' | 'crema' | 'rosa' | 'berm';
 
@@ -102,10 +111,12 @@ export default function EventSite(props: PieceProps) {
   const { data, locale, links, branding, mode, reducedMotion, lite, onLocaleChange } = props;
   const t = getTranslator(locale);
   const view = createEventView(data, locale);
+  const occasion = occasionOf(data);
+  const laps = lapsOf(occasion);
+  const o = occasionText(t, occasion);
   const fine = useFinePointer();
   const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<Giro | null>(null);
-  const motionRan = useRef(false);
   const vinylId = useId();
   const menuId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -134,10 +145,9 @@ export default function EventSite(props: PieceProps) {
     rootRef,
     !reducedMotion,
     (tools) => {
-      const again = motionRan.current;
-      motionRan.current = true;
-      setupSiteMotion(tools);
-      return setupSharedMotion(tools, { fine, lite, again });
+      const cleanups: Array<() => void> = [];
+      const jobs = [...siteJobs(tools), ...sharedJobs(tools, { fine, lite }, cleanups)];
+      return runMotion(tools, jobs, cleanups);
     },
     [data, locale, fine, lite],
   );
@@ -149,7 +159,7 @@ export default function EventSite(props: PieceProps) {
   const fullName = lastName ? `${name} ${lastName}` : name;
   const place = view.text(data.place);
   const city = place.split(',')[0] ?? '';
-  const mark = t('common.mark');
+  const mark = o('mark');
   const siteIntro = view.text(data.site.intro);
 
   const storyIntro = view.text(sections.story.intro);
@@ -169,8 +179,8 @@ export default function EventSite(props: PieceProps) {
   const court = [
     ...toCourt(data.parents, 'court.parent', true),
     ...toCourt(data.godparents, 'court.godparent', true),
-    ...toCourt(data.chambelanes, 'court.chambelan', false),
-    ...toCourt(data.damas, 'court.dama', false),
+    ...toCourt(data.chambelanes, `occasion.${occasion}.escort`, false),
+    ...toCourt(data.damas, `occasion.${occasion}.lady`, false),
   ];
 
   const shown: Record<SectionKey, boolean> = {
@@ -234,8 +244,11 @@ export default function EventSite(props: PieceProps) {
 
   const navSections = visible.filter(([key]) => key !== 'closing');
   // En la barra, la festejada va con su nombre si es corto.
-  const shortLabel = (key: SectionKey) =>
-    key === 'story' && splitGraphemes(name).length <= 12 ? name : t(`nav.short.${key}`);
+  const shortLabel = (key: SectionKey) => {
+    if (key !== 'story') return t(`nav.short.${key}`);
+    return splitGraphemes(name).length <= 12 ? name : o('honoreeShort');
+  };
+  const longLabel = (key: SectionKey) => (key === 'story' ? o('honoree') : t(`nav.long.${key}`));
 
   const pieceLinks: FooterLink[] = [
     ...(links.invitation
@@ -285,7 +298,7 @@ export default function EventSite(props: PieceProps) {
 
       <Bar
         name={name}
-        t={t}
+        mark={mark}
         onHome={go('qv-top')}
         nav={
           navSections.length > 0 ? (
@@ -329,7 +342,7 @@ export default function EventSite(props: PieceProps) {
           {navSections.map(([key, , id]) => (
             <li key={key}>
               <a href={`#${id}`} onClick={go(id)}>
-                {t(`nav.long.${key}`)}
+                {longLabel(key)}
               </a>
             </li>
           ))}
@@ -347,17 +360,28 @@ export default function EventSite(props: PieceProps) {
 
       <main>
         <section className="qv-s qv-s-ink qv-ev-hero" id="qv-top">
-          <div className="qv-ev-xv" aria-hidden="true">
+          <div
+            className="qv-ev-xv"
+            aria-hidden="true"
+            style={
+              MARK_EM[mark] ? ({ '--qv-mark-w': `${MARK_EM[mark]}em` } as CSSProperties) : undefined
+            }
+          >
             <span>{mark}</span>
           </div>
           <div className="qv-cv">
-            <Rings options={SITE_RINGS} live={full} onReady={onHeroReady} giroRef={heroRef} />
+            <Rings
+              options={SITE_RINGS[occasion]}
+              live={full}
+              onReady={onHeroReady}
+              giroRef={heroRef}
+            />
           </div>
           <div className="qv-ev-top">
             <p className="qv-k">
               {t('site.kicker')}
               <br />
-              {t('site.lap')}
+              {o('lap')}
             </p>
             <p className="qv-k">
               {view.date({ weekday: 'long' })}
@@ -372,7 +396,7 @@ export default function EventSite(props: PieceProps) {
               </FitText>
             </h1>
             <div className="qv-ev-sub">
-              <p className="qv-it">{lastName ? `${lastName} · ${t('site.sub')}` : t('site.sub')}</p>
+              <p className="qv-it">{lastName ? `${lastName} · ${o('sub')}` : o('sub')}</p>
               {place ? (
                 <p className="qv-k qv-cue">
                   <i />
@@ -388,12 +412,12 @@ export default function EventSite(props: PieceProps) {
           <section className="qv-s qv-s-crema qv-fe" {...story.attrs}>
             {story.iris ? <div className="qv-iris-bg" /> : null}
             <span className="qv-ghost" data-par=".5" aria-hidden="true">
-              {view.number(RING_COUNT)}
+              {view.number(laps)}
             </span>
             <div className="qv-wrap">
-              <SectionHead left={`${story.number} — ${t('story.label')}`} right={t('story.side')} />
+              <SectionHead left={`${story.number} — ${o('honoree')}`} right={t('story.side')} />
               <h2 className="qv-d qv-d-xl qv-h-xl" data-scatter="">
-                <TitleChars text={view.text(sections.story.heading) || t('story.title')} />
+                <TitleChars text={view.text(sections.story.heading) || o('honoreeTitle')} />
               </h2>
               <div className="qv-fe-g" data-cols="">
                 <div className="qv-vin" data-tilt="" data-clip="iris" aria-hidden="true">

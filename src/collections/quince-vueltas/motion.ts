@@ -1,9 +1,16 @@
 import type { MotionTools } from '../_runtime';
 
 /**
- * Movimiento con scroll y puntero que comparten las dos piezas. Corre dentro de
- * `useMotion`: GSAP ya está cargado y todo lo que se crea aquí se deshace solo.
- * Con movimiento reducido nada de esto se ejecuta.
+ * Movimiento con scroll y puntero de las dos piezas. Corre dentro de
+ * `useMotion`: GSAP ya está cargado. Con movimiento reducido nada de esto se
+ * ejecuta.
+ *
+ * Preparar cada animación obliga al navegador a leer y recalcular estilos, y
+ * son más de cien. Hechas de corrido bloqueaban el hilo principal medio segundo
+ * en un celular modesto, justo al cargar. Por eso cada elemento es un "trabajo"
+ * y `runMotion` los despacha en tandas cortas, de arriba hacia abajo de la
+ * página, dejando respirar al navegador entre una y otra. Las entradas de la
+ * portada no dependen de esto: van en CSS.
  */
 
 export interface MotionFlags {
@@ -11,8 +18,57 @@ export interface MotionFlags {
   fine: boolean;
   /** Modo ligero: sin letras dispersas ni recortes con scroll. */
   lite: boolean;
-  /** No es el primer montaje (cambió el idioma): lo que ya se vio no se vuelve a esconder. */
-  again: boolean;
+}
+
+/** Un elemento por preparar. `at` decide el orden: primero lo que está más arriba. */
+export interface MotionJob {
+  at: Element;
+  run: () => void;
+}
+
+/** Lo que dura, como mucho, una tanda de trabajos. */
+const SLICE_MS = 7;
+
+/**
+ * Despacha los trabajos por tandas. Devuelve la limpieza: cancela lo pendiente y
+ * deshace todo lo que GSAP creó (lo creado fuera de la llamada de `useMotion`
+ * no queda en su contexto, así que aquí se lleva uno propio).
+ */
+export function runMotion(
+  { gsap, root }: MotionTools,
+  jobs: MotionJob[],
+  cleanups: Array<() => void> = [],
+): () => void {
+  const queue = jobs
+    .slice()
+    .sort((a, b) =>
+      a.at === b.at
+        ? 0
+        : a.at.compareDocumentPosition(b.at) & Node.DOCUMENT_POSITION_FOLLOWING
+          ? -1
+          : 1,
+    );
+  const context = gsap.context(() => {}, root);
+  let next = 0;
+  let timer = 0;
+
+  const slice = () => {
+    timer = 0;
+    const started = performance.now();
+    context.add(() => {
+      do {
+        queue[next++]?.run();
+      } while (next < queue.length && performance.now() - started < SLICE_MS);
+    });
+    if (next < queue.length) timer = window.setTimeout(slice, 0);
+  };
+  if (queue.length > 0) timer = window.setTimeout(slice, 0);
+
+  return () => {
+    if (timer) window.clearTimeout(timer);
+    cleanups.forEach((cleanup) => cleanup());
+    context.revert();
+  };
 }
 
 const each = <T extends Element>(root: Element, selector: string, run: (element: T) => void) =>
@@ -20,11 +76,18 @@ const each = <T extends Element>(root: Element, selector: string, run: (element:
 
 const around = (range: number) => () => (Math.random() - 0.5) * range;
 
-export function setupSharedMotion(
+/**
+ * Trabajos que comparten las dos piezas. Los escuchas de puntero que se
+ * registran se anotan en `cleanups`.
+ */
+export function sharedJobs(
   { gsap, root }: MotionTools,
-  { fine, lite, again }: MotionFlags,
-): () => void {
-  const cleanups: Array<() => void> = [];
+  { fine, lite }: MotionFlags,
+  cleanups: Array<() => void>,
+): MotionJob[] {
+  const jobs: MotionJob[] = [];
+  const job = <T extends Element>(selector: string, run: (element: T) => void) =>
+    each<T>(root, selector, (element) => jobs.push({ at: element, run: () => run(element) }));
   const listen = <K extends keyof HTMLElementEventMap>(
     element: HTMLElement,
     type: K,
@@ -33,8 +96,10 @@ export function setupSharedMotion(
     element.addEventListener(type, handler, { passive: true });
     cleanups.push(() => element.removeEventListener(type, handler));
   };
+  // Lo que ya pasó por la pantalla cuando le toca su turno (o al cambiar de
+  // idioma) no se vuelve a esconder para revelarlo: se queda como está.
   const seen = (element: Element) =>
-    again && element.getBoundingClientRect().top < window.innerHeight * 0.88;
+    element.getBoundingClientRect().top < window.innerHeight * 0.88;
 
   const charsIn = (element: HTMLElement) => {
     if (seen(element)) return;
@@ -50,7 +115,7 @@ export function setupSharedMotion(
   };
 
   // Revelados al entrar en pantalla.
-  each<HTMLElement>(root, '[data-rv]', (element) => {
+  job<HTMLElement>('[data-rv]', (element) => {
     const kind = element.dataset.rv;
     if (kind === 'chars') return charsIn(element);
     if (seen(element)) return;
@@ -70,7 +135,7 @@ export function setupSharedMotion(
   });
 
   // Texto fantasma de contorno: se desliza más lento que la página.
-  each<HTMLElement>(root, '[data-par]', (element) => {
+  job<HTMLElement>('[data-par]', (element) => {
     const depth = Number(element.dataset.par) || 0.2;
     gsap.fromTo(
       element,
@@ -89,7 +154,7 @@ export function setupSharedMotion(
   });
 
   // Títulos que se arman y se deshacen con el scroll.
-  each<HTMLElement>(root, '[data-scatter]', (element) => {
+  job<HTMLElement>('[data-scatter]', (element) => {
     if (lite) return charsIn(element);
     const chars = element.querySelectorAll('[data-char]');
     if (chars.length === 0) return;
@@ -127,7 +192,7 @@ export function setupSharedMotion(
   });
 
   // Párrafos que se encienden palabra por palabra.
-  each<HTMLElement>(root, '[data-words]', (element) => {
+  job<HTMLElement>('[data-words]', (element) => {
     gsap.fromTo(
       element.querySelectorAll('.qv-w'),
       { opacity: 0.14 },
@@ -141,22 +206,32 @@ export function setupSharedMotion(
   });
 
   if (!lite) {
-    // Iris: la sección nace de un círculo sobre el color de la anterior.
-    each<HTMLElement>(root, '[data-iris]', (section) => {
-      const background = section.querySelector('.qv-iris-bg');
-      if (!background) return;
+    // Iris: la sección aparece dentro de un círculo que crece desde abajo. El
+    // velo (`.qv-iris-bg`) tapa lo que queda fuera; aquí solo se enciende y se
+    // mueve su avance, de 0 a 1, mientras la sección sube.
+    job<HTMLElement>('[data-iris]', (section) => {
+      const veil = section.querySelector('.qv-iris-bg');
+      if (!veil) return;
+      gsap.set(veil, { display: 'block' });
       gsap.fromTo(
-        background,
-        { clipPath: 'circle(0% at 50% 100%)' },
+        veil,
+        { '--qv-iris': 0 },
         {
-          clipPath: 'circle(150% at 50% 100%)',
+          '--qv-iris': 1,
           ease: 'none',
-          scrollTrigger: { trigger: section, start: 'top 100%', end: 'top 30%', scrub: true },
+          // `clamp`: una sección corta al final de la página no llega al 30 % de
+          // la pantalla; el iris termina entonces al tocar el fondo del scroll.
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 100%',
+            end: 'clamp(top 30%)',
+            scrub: true,
+          },
         },
       );
     });
 
-    each<HTMLElement>(root, '[data-clip]', (element) => {
+    job<HTMLElement>('[data-clip]', (element) => {
       if (seen(element)) return;
       const iris = element.dataset.clip === 'iris';
       gsap.fromTo(
@@ -172,10 +247,10 @@ export function setupSharedMotion(
     });
   }
 
-  if (!fine) return () => cleanups.forEach((cleanup) => cleanup());
+  if (!fine) return jobs;
 
   // Letras que huyen del puntero.
-  each<HTMLElement>(root, '[data-repel]', (element) => {
+  job<HTMLElement>('[data-repel]', (element) => {
     const chars = () => Array.from(element.querySelectorAll<HTMLElement>('[data-char]'));
     listen(element, 'pointermove', (event) => {
       for (const char of chars()) {
@@ -207,7 +282,7 @@ export function setupSharedMotion(
   });
 
   // Tarjetas que se inclinan hacia el puntero.
-  each<HTMLElement>(root, '[data-tilt]', (element) => {
+  job<HTMLElement>('[data-tilt]', (element) => {
     listen(element, 'pointermove', (event) => {
       const box = element.getBoundingClientRect();
       gsap.to(element, {
@@ -231,7 +306,7 @@ export function setupSharedMotion(
   });
 
   // Botones magnéticos.
-  each<HTMLElement>(root, '.qv-btn', (element) => {
+  job<HTMLElement>('.qv-btn', (element) => {
     listen(element, 'pointermove', (event) => {
       const box = element.getBoundingClientRect();
       gsap.to(element, {
@@ -253,16 +328,18 @@ export function setupSharedMotion(
     });
   });
 
-  return () => cleanups.forEach((cleanup) => cleanup());
+  return jobs;
 }
 
 /**
- * Movimiento propio de la página del evento: la corte de honor en scroll
+ * Trabajos propios de la página del evento: la corte de honor en scroll
  * horizontal fijo, el avance del itinerario y la portada que se aleja.
  */
-export function setupSiteMotion({ gsap, root }: MotionTools): void {
+export function siteJobs({ gsap, root }: MotionTools): MotionJob[] {
+  const jobs: MotionJob[] = [];
+
   // La corte de honor: la sección se fija (CSS) y los nombres pasan de lado.
-  // Se marca antes de crear lo demás porque cambia el alto de la página.
+  // Se marca aquí mismo, antes de crear nada, porque cambia el alto de la página.
   const court = root.querySelector<HTMLElement>('.qv-hz');
   const track = court?.querySelector<HTMLElement>('.qv-hz-t');
   // Con pocos nombres la fila cabe en la pantalla: se queda como lista normal.
@@ -271,40 +348,57 @@ export function setupSiteMotion({ gsap, root }: MotionTools): void {
   // el scroll) entre una preparación y la siguiente, por ejemplo al cambiar de idioma.
   if (court) court.toggleAttribute('data-pin', pinned);
   if (court && track && pinned) {
-    const scrollTrigger = { trigger: court, start: 'top top', end: 'bottom bottom' };
-    gsap.to(track, {
-      x: () => Math.min(0, window.innerWidth - track.scrollWidth),
-      ease: 'none',
-      scrollTrigger: { ...scrollTrigger, scrub: 0.6, invalidateOnRefresh: true },
-    });
-    gsap.to(court.querySelector('.qv-hz-bar i'), {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: { ...scrollTrigger, scrub: true },
+    jobs.push({
+      at: court,
+      run: () => {
+        const scrollTrigger = { trigger: court, start: 'top top', end: 'bottom bottom' };
+        gsap.to(track, {
+          x: () => Math.min(0, window.innerWidth - track.scrollWidth),
+          ease: 'none',
+          scrollTrigger: { ...scrollTrigger, scrub: 0.6, invalidateOnRefresh: true },
+        });
+        gsap.to(court.querySelector('.qv-hz-bar i'), {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { ...scrollTrigger, scrub: true },
+        });
+      },
     });
   }
 
   each<HTMLElement>(root, '.qv-tl', (timeline) => {
-    gsap.fromTo(
-      timeline.querySelector('.qv-tl-p'),
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: 0.4 },
+    jobs.push({
+      at: timeline,
+      run: () => {
+        gsap.fromTo(
+          timeline.querySelector('.qv-tl-p'),
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: 0.4 },
+          },
+        );
       },
-    );
+    });
   });
 
   const hero = root.querySelector<HTMLElement>('.qv-ev-hero');
   if (hero) {
-    const scrollTrigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to(hero.querySelector('.qv-ev-xv span'), {
-      scale: 2.2,
-      opacity: 0.25,
-      ease: 'none',
-      scrollTrigger,
+    jobs.push({
+      at: hero,
+      run: () => {
+        const scrollTrigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+        gsap.to(hero.querySelector('.qv-ev-xv span'), {
+          scale: 2.2,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger,
+        });
+        gsap.to(hero.querySelector('.qv-ev-bot'), { yPercent: -40, ease: 'none', scrollTrigger });
+      },
     });
-    gsap.to(hero.querySelector('.qv-ev-bot'), { yPercent: -40, ease: 'none', scrollTrigger });
   }
+
+  return jobs;
 }

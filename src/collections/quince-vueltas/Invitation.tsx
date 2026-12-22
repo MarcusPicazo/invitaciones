@@ -21,10 +21,11 @@ import {
 } from '../_runtime';
 
 import { fontClassName } from './fonts';
-import { arcBurst, createGiro, readPalette, RING_COUNT, type Giro } from './giro';
+import { arcBurst, createGiro, readPalette, type Giro } from './giro';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { setupSharedMotion } from './motion';
+import { runMotion, sharedJobs } from './motion';
+import { lapsOf, occasionOf, occasionText, perOccasion, type OccasionText } from './occasion';
 import {
   Bar,
   clockParts,
@@ -54,16 +55,22 @@ import './invitation.css';
 /**
  * Pieza 1: invitación personal de Quince Vueltas.
  *
- * Abre con un contador del 01 al 15 mientras se dibujan los quince anillos,
- * presenta a la festejada, cuenta los días y cierra con la confirmación y su
- * pase de pista. Todo lo visible sale de `data`, de `guest` o de los textos de
- * la colección.
+ * Abre con un contador que sube una vuelta al sol por anillo (del 01 al 15 en
+ * unos XV años, del 01 al 16 en un Sweet 16), presenta a la festejada, cuenta
+ * los días y cierra con la confirmación y su pase de pista. Todo lo visible sale
+ * de `data`, de `guest` o de los textos de la colección.
  */
 
 /** Colores de los anillos sobre fondo oscuro, del centro al borde. */
 const DARK_RING = ['--qv-rosa', '--qv-berm', '--qv-dur'] as const;
 const CONFETTI = ['--qv-rosa', '--qv-berm', '--qv-dur', '--qv-crema', '--qv-rosa2'] as const;
-const HERO_RINGS: RingsOptions = { colors: DARK_RING, energy: 0.3, fill: 0.47, cy: 0.46 };
+const HERO_RINGS = perOccasion<RingsOptions>((count) => ({
+  colors: DARK_RING,
+  count,
+  energy: 0.3,
+  fill: 0.47,
+  cy: 0.46,
+}));
 
 /** `idle`: la apertura cubre la portada. `out`: se cierra en círculo. `gone`: ya no existe. */
 type Phase = 'idle' | 'out' | 'gone';
@@ -75,13 +82,15 @@ export default function Invitation(props: PieceProps) {
     props;
   const t = getTranslator(locale);
   const view = createEventView(data, locale);
+  const occasion = occasionOf(data);
+  const laps = lapsOf(occasion);
+  const o = occasionText(t, occasion);
   const form = useRsvpForm(guest, rsvp);
   const fine = useFinePointer();
   const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<Giro | null>(null);
   const burstRef = useRef<HTMLCanvasElement>(null);
   const stopBurst = useRef<(() => void) | null>(null);
-  const motionRan = useRef(false);
 
   /** Movimiento completo: lienzos animados, apertura y confeti. */
   const full = !reducedMotion && !lite;
@@ -124,9 +133,8 @@ export default function Invitation(props: PieceProps) {
     rootRef,
     !reducedMotion,
     (tools) => {
-      const again = motionRan.current;
-      motionRan.current = true;
-      return setupSharedMotion(tools, { fine, lite, again });
+      const cleanups: Array<() => void> = [];
+      return runMotion(tools, sharedJobs(tools, { fine, lite }, cleanups), cleanups);
     },
     [data, locale, fine, lite, answered],
   );
@@ -134,9 +142,9 @@ export default function Invitation(props: PieceProps) {
   const name = view.names.join(' & ');
   const lastName = data.protagonists.length === 1 ? data.protagonists[0]?.lastName : undefined;
   const place = view.text(data.place);
-  const tagline = view.text(data.invitation.tagline) || t('hero.tagline');
+  const tagline = view.text(data.invitation.tagline) || o('tagline');
   const message = view.text(data.invitation.message);
-  const mark = t('common.mark');
+  const mark = o('mark');
 
   const parents = data.parents.map((person) => person.name);
   const godparents = data.godparents.map((person) => person.name);
@@ -194,11 +202,11 @@ export default function Invitation(props: PieceProps) {
       data-intro={phase}
     >
       <Curtain curtainRef={curtain.ref} />
-      {phase === 'gone' ? null : <Intro t={t} onClose={closeIntro} />}
+      {phase === 'gone' ? null : <Intro t={t} of={o('of')} laps={laps} onClose={closeIntro} />}
 
       <Bar
         name={name}
-        t={t}
+        mark={mark}
         onHome={(event) => {
           event.preventDefault();
           scrollToId('qv-top', !reducedMotion);
@@ -228,7 +236,7 @@ export default function Invitation(props: PieceProps) {
         <section className="qv-s qv-s-ink qv-hero" id="qv-top">
           <div className="qv-cv">
             <Rings
-              options={HERO_RINGS}
+              options={HERO_RINGS[occasion]}
               live={full && phase !== 'idle'}
               onReady={onHeroReady}
               giroRef={heroRef}
@@ -294,11 +302,11 @@ export default function Invitation(props: PieceProps) {
         <section className="qv-s qv-s-crema qv-mani" data-iris="">
           <div className="qv-iris-bg" />
           <span className="qv-ghost" data-par=".5" aria-hidden="true">
-            {view.number(RING_COUNT)}
+            {view.number(laps)}
           </span>
           <div className="qv-wrap">
             <h2 className="qv-d qv-d-xl" data-scatter="">
-              <TitleChars text={t('manifesto.title')} />
+              <TitleChars text={o('laps')} />
             </h2>
             {message ? (
               <p className="qv-mani-p" data-words="">
@@ -329,7 +337,7 @@ export default function Invitation(props: PieceProps) {
                 left={t('countdown.label')}
                 right={t('countdown.sub')}
               />
-              <Countdown view={view} t={t} />
+              <Countdown view={view} t={t} today={o('today')} />
               <p className="qv-d qv-cd-when qv-cap" data-rv="">
                 {fullDate} <span className="qv-it">· {view.time(data.time)}</span>
               </p>
@@ -425,6 +433,7 @@ export default function Invitation(props: PieceProps) {
               guest={guest}
               view={view}
               t={t}
+              o={o}
               data={data}
               fresh={fresh}
               closed={form.closed}
@@ -498,12 +507,24 @@ export default function Invitation(props: PieceProps) {
 
 const easeInOut = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
+interface IntroProps {
+  t: Translator;
+  /** "de quince" o "de dieciséis". */
+  of: string;
+  /** Vueltas al sol que se cuentan. */
+  laps: number;
+  onClose: () => void;
+}
+
 /**
- * Apertura: el contador sube del 01 al 15 mientras se dibujan los anillos, uno
- * por cada vuelta al sol. Se salta con un toque, Enter, Espacio o Escape. Si el
- * navegador no da un lienzo, el contador corre igual.
+ * Apertura: el contador sube del 01 a la última vuelta mientras se dibujan los
+ * anillos, uno por cada vuelta al sol. Se salta con un toque, Enter, Espacio o
+ * Escape. Si el navegador no da un lienzo, el contador corre igual.
+ *
+ * El "01" y sus etiquetas se pintan desde el primer pantallazo (son lo más
+ * grande de la pantalla): el contador arranca después, cuando llega JavaScript.
  */
-function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
+function Intro({ t, of, laps, onClose }: IntroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const numberRef = useRef<HTMLSpanElement>(null);
@@ -518,6 +539,7 @@ function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
     element.dataset.run = 'true';
     const giro = createGiro(canvas, {
       palette: readPalette(canvas, DARK_RING),
+      count: laps,
       interactive: false,
       energy: 0,
       vel: 0.9,
@@ -534,11 +556,11 @@ function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
 
     const step = (now: number) => {
       const time = (now - start) / 1000 - 0.75;
-      const progress = RING_COUNT * easeInOut(clamp((time - 0.1) / 3, 0, 1));
+      const progress = laps * easeInOut(clamp((time - 0.1) / 3, 0, 1));
       if (giro) {
-        for (let i = 0; i < RING_COUNT; i++) giro.draw[i] = clamp(progress - i, 0, 1);
+        for (let i = 0; i < laps; i++) giro.draw[i] = clamp(progress - i, 0, 1);
       }
-      const label = pad(clamp(Math.ceil(progress), 1, RING_COUNT));
+      const label = pad(clamp(Math.ceil(progress), 1, laps));
       if (label !== shown) {
         shown = label;
         number.textContent = label;
@@ -569,15 +591,15 @@ function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
       window.clearTimeout(safety);
       giro?.destroy();
     };
-  }, [onClose]);
+  }, [onClose, laps]);
 
+  // El nombre accesible es el texto visible ("Toca para abrir"); el contador es adorno.
   return (
     <div
       ref={ref}
       className="qv-intro"
       role="button"
       tabIndex={0}
-      aria-label={t('intro.open')}
       onClick={onClose}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
@@ -592,7 +614,7 @@ function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
         <span ref={numberRef} className="qv-num">
           {pad(1)}
         </span>
-        <span className="qv-k">{t('intro.of')}</span>
+        <span className="qv-k">{of}</span>
       </div>
       <p className="qv-k qv-in-s">{t('intro.tap')}</p>
     </div>
@@ -604,13 +626,13 @@ function Intro({ t, onClose }: { t: Translator; onClose: () => void }) {
 const UNITS = ['hours', 'minutes', 'seconds'] as const;
 
 /** Los días en gigante y horas, minutos y segundos debajo. Se actualiza cada segundo. */
-function Countdown({ view, t }: { view: EventView; t: Translator }) {
+function Countdown({ view, t, today }: { view: EventView; t: Translator; today: string }) {
   const left = useCountdown(view.startsAtMs);
 
   if (left?.done) {
     return (
       <p className="qv-d qv-d-l qv-cd-done">
-        <TitleChars text={t('countdown.done')} accent={false} />
+        <TitleChars text={today} accent={false} />
       </p>
     );
   }
@@ -884,6 +906,8 @@ interface DoneProps {
   guest: GuestContext | undefined;
   view: EventView;
   t: Translator;
+  /** Textos que dependen de la edad que se festeja. */
+  o: OccasionText;
   data: EventData;
   /** `true` si se acaba de enviar: la sección entra con animación y confeti. */
   fresh: boolean;
@@ -901,6 +925,7 @@ function Done({
   guest,
   view,
   t,
+  o,
   data,
   fresh,
   closed,
@@ -915,6 +940,7 @@ function Done({
   const yes = answer.attending;
   const name = view.names.join(' & ');
   const diet = composeDiet(parseDiet(answer.diet), t);
+  const mark = o('mark');
 
   useEffect(() => {
     if (!fresh) return;
@@ -942,7 +968,7 @@ function Done({
     >
       <h2 className="qv-d qv-d-xl">{t(yes ? 'done.yesTitle' : 'done.noTitle')}</h2>
       <p className="qv-lead">
-        {yes ? t.plural('done.yesText', answer.passes) : t('done.noText', { name })}
+        {yes ? o.plural('ticket', answer.passes) : t('done.noText', { name })}
       </p>
       <div className="qv-tk">
         <div className="qv-stamp" aria-hidden="true">
@@ -953,11 +979,11 @@ function Done({
             <circle cx="60" cy="60" r="58" stroke="currentColor" strokeWidth="2" />
             <text>
               <textPath href={`#${stampId}`} textLength="282" lengthAdjust="spacing">
-                {t(yes ? 'done.stampYes' : 'done.stampNo')}
+                {t(yes ? 'done.stampYes' : 'done.stampNo', { mark })}
               </textPath>
             </text>
             <text x="60" y="71" textAnchor="middle" className="qv-stamp-xv">
-              {t('common.mark')}
+              {mark}
             </text>
           </svg>
         </div>
