@@ -55,7 +55,12 @@ export function CollectionFilter({
       </div>
 
       {visible.length > 0 ? (
-        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul
+          className={`grid gap-6 md:grid-cols-2 ${
+            // Con pocas colecciones, dos columnas anchas se ven mejor que tres con un hueco.
+            cards.length > 2 ? 'xl:grid-cols-3' : ''
+          }`}
+        >
           {visible.map((item) => (
             <li key={item.slug}>{item.card}</li>
           ))}
