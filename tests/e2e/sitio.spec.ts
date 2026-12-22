@@ -11,7 +11,7 @@ const PAGES = [
   { es: '/es/terminos', en: '/en/terms' },
 ] as const;
 
-/** Así se ve un texto sin traducir: "Home.title", "Pricing.plans.free.name". */
+/** Así se ve un texto sin traducir: "Home.title", "Pricing.features.album.title". */
 const RAW_KEY =
   /\b(Meta|Common|Nav|Home|Footer|NotFound|Pieces|EventTypes|Collections|Pricing|Legal)\.[a-z][A-Za-z]+/;
 
@@ -63,7 +63,7 @@ test.describe('navegación', () => {
     await expect(page).toHaveURL(/\/es\/colecciones$/);
     await page
       .getByRole('navigation', { name: 'Principal' })
-      .getByRole('link', { name: 'Precios' })
+      .getByRole('link', { name: 'Precio' })
       .click();
     await expect(page).toHaveURL(/\/es\/precios$/);
   });
@@ -72,7 +72,7 @@ test.describe('navegación', () => {
     await page.goto('/es/precios');
     await page.getByRole('link', { name: 'Cambiar a English' }).click();
     await expect(page).toHaveURL(/\/en\/pricing$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Pay per event');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('One price');
   });
 
   test('el pie enlaza privacidad y términos', async ({ page }) => {
@@ -107,6 +107,11 @@ test.describe('catálogo', () => {
     await expect(quince).toBeVisible();
     await expect(contraluz).toHaveCount(0);
 
+    // Quince Vueltas también sirve para Sweet 16.
+    await filter.getByRole('button', { name: 'Sweet 16' }).click();
+    await expect(quince).toBeVisible();
+    await expect(contraluz).toHaveCount(0);
+
     await filter.getByRole('button', { name: 'Boda' }).click();
     await expect(contraluz).toBeVisible();
     await expect(quince).toHaveCount(0);
@@ -129,41 +134,61 @@ test.describe('catálogo', () => {
   });
 });
 
-test.describe('precios', () => {
-  test('en español abre en pesos y cambia a dólares', async ({ page }) => {
-    await page.goto('/es/precios');
-    const currency = page.getByRole('group', { name: 'Moneda' });
+test.describe('precio', () => {
+  test('en inglés abre en dólares con el precio de lanzamiento y cambia a pesos', async ({
+    page,
+  }) => {
+    await page.goto('/en/pricing');
+    const currency = page.getByRole('group', { name: 'Currency' });
     const main = page.getByRole('main');
-    await expect(currency.getByRole('button', { name: /MXN/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await expect(main.getByText('$699', { exact: true })).toBeVisible();
-
-    await currency.getByRole('button', { name: /USD/ }).click();
     await expect(currency.getByRole('button', { name: /USD/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    await expect(main.getByText('$39', { exact: true })).toBeVisible();
-    await expect(main.getByText('$699', { exact: true })).toHaveCount(0);
+    await expect(main.getByText('$59', { exact: true })).toBeVisible();
+    await expect(main.getByText('Launch price')).toBeVisible();
+    await expect(main.getByText('Regular price: $79')).toBeVisible();
+
+    await currency.getByRole('button', { name: /MXN/ }).click();
+    await expect(currency.getByRole('button', { name: /MXN/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(main.getByText('$790', { exact: true })).toBeVisible();
+    await expect(main.getByText('Regular price: $990')).toBeVisible();
+    await expect(main.getByText('$59', { exact: true })).toHaveCount(0);
   });
 
-  test('en inglés abre en dólares', async ({ page }) => {
-    await page.goto('/en/pricing');
-    await expect(
-      page.getByRole('group', { name: 'Currency' }).getByRole('button', { name: /USD/ }),
-    ).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('main').getByText('$39', { exact: true })).toBeVisible();
-  });
-
-  test('la tabla compara los cuatro planes', async ({ page }) => {
+  test('en español abre en pesos', async ({ page }) => {
     await page.goto('/es/precios');
-    const table = page.getByRole('table', { name: 'Qué incluye cada plan' });
-    await expect(table.getByRole('columnheader')).toHaveCount(5);
-    const guests = table.getByRole('row', { name: /Invitación personal y confirmación/ });
-    await expect(guests.getByRole('cell', { name: 'Hasta 150 invitados' })).toBeVisible();
-    await expect(guests.getByRole('cell', { name: 'Invitados ilimitados' })).toHaveCount(2);
+    await expect(
+      page.getByRole('group', { name: 'Moneda' }).getByRole('button', { name: /MXN/ }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    const main = page.getByRole('main');
+    await expect(main.getByText('$790', { exact: true })).toBeVisible();
+    await expect(main.getByText('Precio normal: $990')).toBeVisible();
+  });
+
+  test('es un solo producto con sus cuatro cosas incluidas', async ({ page }) => {
+    await page.goto('/en/pricing');
+    const card = page.getByRole('article');
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('listitem')).toHaveCount(4);
+    for (const feature of [
+      'Animated invitation for every guest',
+      'Event website',
+      'Guest list and RSVPs',
+      'Shared album',
+    ]) {
+      await expect(card.getByText(feature)).toBeVisible();
+    }
+    await expect(card.getByText('We keep it for 6 months.')).toBeVisible();
+    await expect(page.getByRole('table')).toHaveCount(0);
+  });
+
+  test('el inicio muestra el mismo precio', async ({ page }) => {
+    await page.goto('/en');
+    await expect(page.getByRole('article').getByText('$59', { exact: true })).toBeVisible();
   });
 });
 

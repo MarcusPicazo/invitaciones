@@ -5,7 +5,7 @@
  * marca debe leerse de este archivo para poder cambiarlo en un minuto.
  */
 
-export type BrandLocale = 'es' | 'en';
+export type BrandLocale = 'en' | 'es';
 
 export const brand = {
   /** Nombre provisional. Cámbialo aquí y cambia en toda la plataforma. */
@@ -17,22 +17,16 @@ export const brand = {
   },
   /** Descripción para buscadores y vistas previas al compartir. */
   description: {
-    es: 'Invitaciones digitales cinematográficas para bodas y XV años: invitación personal por invitado, página del evento y álbum compartido, en español e inglés.',
-    en: 'Cinematic digital invitations for weddings and quinceañeras: a personal invitation for every guest, an event website and a shared album, in Spanish and English.',
+    es: 'Invitaciones digitales cinematográficas para bodas, XV años y Sweet 16: invitación personal por invitado, página del evento y álbum compartido, en inglés y español.',
+    en: 'Cinematic digital invitations for weddings, quinceañeras and Sweet 16s: a personal invitation for every guest, an event website and a shared album, in English and Spanish.',
   },
   /** Correo de contacto provisional (dominio de ejemplo hasta tener el real). */
   contactEmail: 'hola@convite.example',
-  /** Texto de la marca visible en los planes que la muestran. */
-  madeWith: {
-    es: 'Hecho con',
-    en: 'Made with',
-  },
 } as const satisfies {
   name: string;
   tagline: Record<BrandLocale, string>;
   description: Record<BrandLocale, string>;
   contactEmail: string;
-  madeWith: Record<BrandLocale, string>;
 };
 
 /**

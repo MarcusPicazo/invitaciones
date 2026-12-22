@@ -37,7 +37,7 @@ export const privacy: LegalContent = {
           list: [
             'Crear y mostrar la invitación, la página del evento y el álbum.',
             'Enviar la invitación a cada invitado y registrar su confirmación.',
-            'Cobrar el plan elegido y dar soporte.',
+            'Cobrar el pago de tu evento y dar soporte.',
             'Cuidar la seguridad del servicio y prevenir abusos.',
           ],
           paragraphs: [
@@ -55,7 +55,7 @@ export const privacy: LegalContent = {
           heading: 'Cuánto tiempo los guardamos',
           list: [
             'Datos de invitados: se eliminan de forma automática 90 días después de la fecha del evento. Solo se conservan los totales (por ejemplo, cuántas personas confirmaron), sin nombres ni contactos.',
-            'Fotos y videos del álbum: se borran al terminar el periodo del plan contratado.',
+            'Fotos y videos del álbum: se borran 6 meses después del evento.',
             'Cuenta del anfitrión: mientras la cuenta exista. El anfitrión puede borrar un invitado, un evento o su cuenta en cualquier momento.',
           ],
           paragraphs: [
@@ -119,7 +119,7 @@ export const privacy: LegalContent = {
           list: [
             'Creating and displaying the invitation, the event website and the album.',
             'Sending each guest their invitation and recording their RSVP.',
-            'Charging for the selected plan and providing support.',
+            'Charging the payment for your event and providing support.',
             'Keeping the service secure and preventing abuse.',
           ],
           paragraphs: [
@@ -137,7 +137,7 @@ export const privacy: LegalContent = {
           heading: 'How long we keep it',
           list: [
             'Guest data: automatically deleted 90 days after the event date. Only totals are kept (for example, how many people confirmed), with no names or contact details.',
-            'Album photos and videos: deleted when the period included in the plan ends.',
+            'Album photos and videos: deleted 6 months after the event.',
             'Host account: for as long as the account exists. Hosts can delete a guest, an event or their account at any time.',
           ],
           paragraphs: [

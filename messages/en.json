@@ -14,14 +14,15 @@
   "Home": {
     "kicker": "Cinematic digital invitations",
     "title": "Your celebration deserves <em>opening credits</em>",
-    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in Spanish and English.",
+    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in English and Spanish.",
     "ctaCollections": "Browse collections",
     "ctaPricing": "See pricing",
     "heroAlt": "{collection} collection invitation on a phone",
     "strip": {
       "weddings": "Weddings",
       "quince": "Quinceañeras",
-      "bilingual": "Spanish and English",
+      "sweet16": "Sweet 16",
+      "bilingual": "English and Spanish",
       "personal": "One link per guest",
       "noApp": "Nothing to download"
     },
@@ -90,9 +91,9 @@
     },
     "pricing": {
       "kicker": "Pricing",
-      "title": "Pay per event, <em>not per guest</em>",
-      "lede": "Start free and upgrade whenever you like: you only pay the difference.",
-      "compare": "Compare plans"
+      "title": "One price, <em>everything included</em>",
+      "lede": "Design and preview for free. Pay once, when you publish.",
+      "details": "See what’s included"
     },
     "closing": {
       "title": "Watch a collection <em>in motion</em>",
@@ -153,68 +154,79 @@
   },
   "Pricing": {
     "metaTitle": "Pricing",
-    "metaDescription": "Pricing per event, not per guest. Start free and upgrade whenever you like.",
+    "metaDescription": "One price per event with everything included. Design and preview for free, and pay once, when you publish.",
     "kicker": "Pricing",
-    "title": "Pay per event, <em>not per guest</em>",
-    "lede": "Start free. When you want more, upgrade and pay only the difference.",
+    "title": "One price. <em>Everything included.</em>",
+    "lede": "Design your invitation and preview it for free. You pay once, when you publish.",
     "currencyLabel": "Currency",
     "currencies": {
-      "mxn": "Mexican pesos (MXN)",
-      "usd": "US dollars (USD)"
+      "usd": "US dollars (USD)",
+      "mxn": "Mexican pesos (MXN)"
     },
-    "perEvent": "per event",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "pitch": "To try it out and share the basics."
+    "productName": "Everything for your event",
+    "perEvent": "one payment per event",
+    "launchBadge": "Launch price",
+    "regularPrice": "Regular price: <s>{price}</s>",
+    "freeNote": "Free to design and preview. You pay when you publish.",
+    "features": {
+      "invitation": {
+        "title": "Animated invitation for every guest",
+        "text": "Each guest opens their own link, with their name and their seats."
       },
-      "essential": {
-        "name": "Essential",
-        "pitch": "Personal invitations for an intimate celebration."
+      "site": {
+        "title": "Event website",
+        "text": "Venues, schedule, dress code, registry and lodging in one place."
       },
-      "premium": {
-        "name": "Premium",
-        "pitch": "Everything most celebrations need."
+      "guests": {
+        "title": "Guest list and RSVPs",
+        "text": "Upload your list, send each link and watch the replies come in."
       },
-      "gala": {
-        "name": "Gala",
-        "pitch": "The full experience, without our branding."
+      "album": {
+        "title": "Shared album",
+        "text": "Guests add photos and video from a QR code. We keep it for {months} months."
       }
     },
-    "popular": "Most popular",
-    "compareTitle": "Compare plans",
-    "compareCaption": "What each plan includes",
-    "feature": "Feature",
-    "features": {
-      "eventSite": "Event website",
-      "guests": "Personal invitations and RSVP",
-      "locales": "Languages",
-      "collections": "Collections",
-      "album": "Shared album",
-      "liveScreen": "Live screen for projecting",
-      "music": "Music in the invitation",
-      "branding": "No {brand} branding"
+    "how": {
+      "kicker": "How you pay",
+      "title": "Free until <em>you publish</em>",
+      "steps": {
+        "design": {
+          "title": "Design for free",
+          "text": "Pick a collection and enter your details. Take all the time you need."
+        },
+        "preview": {
+          "title": "Preview everything",
+          "text": "See your invitation and your event website exactly as your guests will."
+        },
+        "publish": {
+          "title": "Publish and pay once",
+          "text": "When you love it, publish. One payment per event, with no subscription."
+        }
+      }
     },
-    "values": {
-      "siteBasic": "Basic",
-      "siteFull": "Full",
-      "guestsNone": "Not included",
-      "guestsMax": "Up to {count} guests",
-      "guestsUnlimited": "Unlimited guests",
-      "locales": "{count, plural, one {# language} other {# languages}}",
-      "tiers": {
-        "standard": "Standard",
-        "premium": "Standard and premium",
-        "cinematic": "All"
-      },
-      "albumDays": "Yes, {count} days",
-      "yes": "Yes",
-      "no": "No"
+    "faq": {
+      "title": "Good to know",
+      "items": {
+        "guests": {
+          "q": "Do I pay per guest?",
+          "a": "No. The price is per event, not per guest."
+        },
+        "subscription": {
+          "q": "Is it a subscription?",
+          "a": "No. It is a single payment per event. There are no monthly fees."
+        },
+        "languages": {
+          "q": "Can my invitation be in English and Spanish?",
+          "a": "Yes. Both languages are included, and guests switch with one tap."
+        },
+        "album": {
+          "q": "What happens to the album after {months} months?",
+          "a": "It is deleted. We email you before that happens so you can download everything."
+        }
+      }
     },
-    "customTitle": "Want a design made just for you?",
-    "customText": "We create custom designs starting at {price}. Write to us and let’s talk.",
-    "customCta": "Email {email}",
-    "note": "Payments will be available when the platform opens. Prices may change before launch."
+    "cta": "Browse collections",
+    "note": "Publishing is not open yet. This is the price we will launch with."
   },
   "Legal": {
     "draftNotice": "This text is a draft and has not yet been reviewed by a lawyer.",

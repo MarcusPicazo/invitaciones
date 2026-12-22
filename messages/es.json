@@ -16,12 +16,13 @@
     "title": "Tu fiesta merece <em>créditos de apertura</em>",
     "lede": "Una invitación animada con el nombre de cada invitado, la página completa del evento y un álbum compartido. Todo con el mismo diseño, en español e inglés.",
     "ctaCollections": "Ver colecciones",
-    "ctaPricing": "Ver precios",
+    "ctaPricing": "Ver precio",
     "heroAlt": "Invitación de la colección {collection} en un celular",
     "strip": {
       "weddings": "Bodas",
       "quince": "XV años",
-      "bilingual": "Español e inglés",
+      "sweet16": "Sweet 16",
+      "bilingual": "Inglés y español",
       "personal": "Un link por invitado",
       "noApp": "Sin descargar nada"
     },
@@ -89,10 +90,10 @@
       }
     },
     "pricing": {
-      "kicker": "Precios",
-      "title": "Pagas por evento, <em>no por invitado</em>",
-      "lede": "Empieza gratis y sube de plan cuando quieras: solo pagas la diferencia.",
-      "compare": "Comparar planes"
+      "kicker": "Precio",
+      "title": "Un solo precio, <em>todo incluido</em>",
+      "lede": "Diseña y mira la vista previa gratis. Pagas una sola vez, al publicar.",
+      "details": "Ver qué incluye"
     },
     "closing": {
       "title": "Mira una colección <em>en movimiento</em>",
@@ -147,74 +148,85 @@
   },
   "Nav": {
     "collections": "Colecciones",
-    "pricing": "Precios",
+    "pricing": "Precio",
     "privacy": "Privacidad",
     "terms": "Términos"
   },
   "Pricing": {
-    "metaTitle": "Precios",
-    "metaDescription": "Precios por evento, no por invitado. Empieza gratis y sube de plan cuando quieras.",
-    "kicker": "Precios",
-    "title": "Pagas por evento, <em>no por invitado</em>",
-    "lede": "Empieza gratis. Cuando quieras más, subes de plan y solo pagas la diferencia.",
+    "metaTitle": "Precio",
+    "metaDescription": "Un solo precio por evento con todo incluido. Diseña y mira la vista previa gratis; pagas una sola vez, al publicar.",
+    "kicker": "Precio",
+    "title": "Un solo precio. <em>Todo incluido.</em>",
+    "lede": "Diseña tu invitación y mira la vista previa gratis. Pagas una sola vez, al publicar.",
     "currencyLabel": "Moneda",
     "currencies": {
-      "mxn": "Pesos mexicanos (MXN)",
-      "usd": "Dólares (USD)"
+      "usd": "Dólares (USD)",
+      "mxn": "Pesos mexicanos (MXN)"
     },
-    "perEvent": "por evento",
-    "plans": {
-      "free": {
-        "name": "Gratis",
-        "pitch": "Para probar y compartir lo básico."
+    "productName": "Todo para tu evento",
+    "perEvent": "un solo pago por evento",
+    "launchBadge": "Precio de lanzamiento",
+    "regularPrice": "Precio normal: <s>{price}</s>",
+    "freeNote": "Diseñar y ver la vista previa es gratis. Pagas al publicar.",
+    "features": {
+      "invitation": {
+        "title": "Invitación animada para cada invitado",
+        "text": "Cada invitado abre su propio link, con su nombre y sus pases."
       },
-      "essential": {
-        "name": "Esencial",
-        "pitch": "La invitación personal para una fiesta íntima."
+      "site": {
+        "title": "Página web del evento",
+        "text": "Lugares, itinerario, vestimenta, regalos y hospedaje en un solo lugar."
       },
-      "premium": {
-        "name": "Premium",
-        "pitch": "Todo lo que la mayoría de las fiestas necesita."
+      "guests": {
+        "title": "Lista de invitados y confirmaciones",
+        "text": "Sube tu lista, envía cada link y mira llegar las respuestas."
       },
-      "gala": {
-        "name": "Gala",
-        "pitch": "La experiencia completa, sin nuestra marca."
+      "album": {
+        "title": "Álbum compartido",
+        "text": "Tus invitados suben fotos y video desde un código QR. Lo guardamos {months} meses."
       }
     },
-    "popular": "El más elegido",
-    "compareTitle": "Compara los planes",
-    "compareCaption": "Qué incluye cada plan",
-    "feature": "Característica",
-    "features": {
-      "eventSite": "Página del evento",
-      "guests": "Invitación personal y confirmación",
-      "locales": "Idiomas",
-      "collections": "Colecciones",
-      "album": "Álbum compartido",
-      "liveScreen": "Pantalla en vivo para proyectar",
-      "music": "Música en la invitación",
-      "branding": "Sin la marca {brand}"
+    "how": {
+      "kicker": "Cómo se paga",
+      "title": "Gratis hasta <em>que publiques</em>",
+      "steps": {
+        "design": {
+          "title": "Diseña gratis",
+          "text": "Elige una colección y llena tus datos. Tómate el tiempo que necesites."
+        },
+        "preview": {
+          "title": "Mira la vista previa",
+          "text": "Ve tu invitación y la página de tu evento tal como las verán tus invitados."
+        },
+        "publish": {
+          "title": "Publica y paga una vez",
+          "text": "Cuando te encante, publica. Un solo pago por evento, sin suscripción."
+        }
+      }
     },
-    "values": {
-      "siteBasic": "Básica",
-      "siteFull": "Completa",
-      "guestsNone": "No incluye",
-      "guestsMax": "Hasta {count} invitados",
-      "guestsUnlimited": "Invitados ilimitados",
-      "locales": "{count, plural, one {# idioma} other {# idiomas}}",
-      "tiers": {
-        "standard": "Estándar",
-        "premium": "Estándar y premium",
-        "cinematic": "Todas"
-      },
-      "albumDays": "Sí, {count} días",
-      "yes": "Sí",
-      "no": "No"
+    "faq": {
+      "title": "Bueno saberlo",
+      "items": {
+        "guests": {
+          "q": "¿Pago por invitado?",
+          "a": "No. El precio es por evento, no por invitado."
+        },
+        "subscription": {
+          "q": "¿Es una suscripción?",
+          "a": "No. Es un solo pago por evento. No hay mensualidades."
+        },
+        "languages": {
+          "q": "¿Mi invitación puede estar en inglés y en español?",
+          "a": "Sí. Los dos idiomas están incluidos y tus invitados cambian con un toque."
+        },
+        "album": {
+          "q": "¿Qué pasa con el álbum después de {months} meses?",
+          "a": "Se borra. Antes te avisamos por correo para que descargues todo."
+        }
+      }
     },
-    "customTitle": "¿Quieres un diseño solo para ti?",
-    "customText": "Hacemos diseños a la medida desde {price}. Escríbenos y lo platicamos.",
-    "customCta": "Escribir a {email}",
-    "note": "Los pagos estarán disponibles cuando abramos la plataforma. Los precios pueden cambiar antes del lanzamiento."
+    "cta": "Ver colecciones",
+    "note": "Publicar todavía no está disponible. Este es el precio con el que abriremos."
   },
   "Legal": {
     "draftNotice": "Este texto es un borrador y todavía no ha sido revisado por un abogado.",

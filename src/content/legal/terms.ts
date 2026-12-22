@@ -35,18 +35,18 @@ export const terms: LegalContent = {
           ],
         },
         {
-          heading: 'Planes y pagos',
+          heading: 'Precio y pagos',
           list: [
-            'Los precios se cobran una vez por evento, no por invitado.',
-            'Puedes subir de plan en cualquier momento pagando solo la diferencia.',
-            'El plan Gratis muestra nuestra marca en las piezas.',
+            'Diseñar tu evento y ver la vista previa es gratis. Se paga una sola vez por evento, al publicar.',
+            'El precio es por evento, no por invitado, e incluye la invitación, la página del evento, la lista de invitados con confirmaciones y el álbum compartido.',
+            'Cada invitación termina con un enlace discreto a nuestra plataforma.',
             'Los pagos los procesa un proveedor externo. Las políticas de reembolso se publicarán antes de abrir los pagos.',
           ],
         },
         {
           heading: 'Colecciones y propiedad intelectual',
           paragraphs: [
-            `Los diseños, animaciones y el software de ${brand.name} son nuestros o de quienes nos los licencian. Tu plan te da derecho a usarlos para tu evento; no a copiarlos, revenderlos ni reutilizarlos fuera de la plataforma.`,
+            `Los diseños, animaciones y el software de ${brand.name} son nuestros o de quienes nos los licencian. Tu pago te da derecho a usarlos para tu evento; no a copiarlos, revenderlos ni reutilizarlos fuera de la plataforma.`,
           ],
         },
         {
@@ -58,7 +58,7 @@ export const terms: LegalContent = {
         {
           heading: 'Conservación y borrado',
           paragraphs: [
-            'Los datos de invitados se eliminan 90 días después del evento y el álbum al terminar el periodo de tu plan, como explica el aviso de privacidad. Exporta lo que quieras conservar antes de esas fechas.',
+            'Los datos de invitados se eliminan 90 días después del evento y el álbum 6 meses después del evento, como explica el aviso de privacidad. Exporta lo que quieras conservar antes de esas fechas.',
           ],
         },
         {
@@ -104,18 +104,18 @@ export const terms: LegalContent = {
           ],
         },
         {
-          heading: 'Plans and payments',
+          heading: 'Price and payments',
           list: [
-            'Prices are charged once per event, not per guest.',
-            'You can upgrade at any time by paying only the difference.',
-            'The Free plan shows our branding on the pieces.',
+            'Designing your event and previewing it is free. You pay once per event, when you publish.',
+            'The price is per event, not per guest, and includes the invitation, the event website, the guest list with RSVPs and the shared album.',
+            'Every invitation ends with a discreet link to our platform.',
             'Payments are handled by an external provider. Refund policies will be published before payments open.',
           ],
         },
         {
           heading: 'Collections and intellectual property',
           paragraphs: [
-            `The designs, animations and software of ${brand.name} belong to us or to those who license them to us. Your plan gives you the right to use them for your event, not to copy, resell or reuse them outside the platform.`,
+            `The designs, animations and software of ${brand.name} belong to us or to those who license them to us. Your payment gives you the right to use them for your event, not to copy, resell or reuse them outside the platform.`,
           ],
         },
         {
@@ -127,7 +127,7 @@ export const terms: LegalContent = {
         {
           heading: 'Retention and deletion',
           paragraphs: [
-            'Guest data is deleted 90 days after the event and the album when your plan’s period ends, as explained in the privacy policy. Export anything you want to keep before those dates.',
+            'Guest data is deleted 90 days after the event and the album 6 months after the event, as explained in the privacy policy. Export anything you want to keep before those dates.',
           ],
         },
         {

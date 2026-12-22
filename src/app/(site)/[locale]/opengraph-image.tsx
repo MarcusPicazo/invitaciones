@@ -18,7 +18,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: 'Home' });
   return renderOgImage({
-    kicker: `${t('strip.weddings')} · ${t('strip.quince')}`,
+    kicker: `${t('strip.weddings')} · ${t('strip.quince')} · ${t('strip.sweet16')}`,
     title: brand.tagline[locale],
   });
 }

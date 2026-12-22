@@ -7,7 +7,7 @@ import { collectionSlugs, listCollections } from '@/collections/_contract/regist
 import { CollectionCard } from '@/components/site/CollectionCard';
 import { PhoneFrame } from '@/components/site/PhoneFrame';
 import { PiecePreview } from '@/components/site/PiecePreview';
-import { PlanCards } from '@/components/site/PlanCards';
+import { PriceCard } from '@/components/site/PriceCard';
 import { buttonClass, richEm, SectionHeading } from '@/components/site/SectionHeading';
 import { Link } from '@/i18n/navigation';
 import { defaultLocale, toLocale } from '@/i18n/locales';
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const STRIP = ['weddings', 'quince', 'bilingual', 'personal', 'noApp'] as const;
+const STRIP = ['weddings', 'quince', 'sweet16', 'bilingual', 'personal', 'noApp'] as const;
 const STEPS = ['choose', 'fill', 'share'] as const;
 const PIECES = ['invitation', 'site', 'album'] as const;
 const CULTURE = ['roles', 'bilingual', 'privacy'] as const;
@@ -230,9 +230,9 @@ export default async function HomePage() {
           title={t.rich('pricing.title', richEm)}
           lede={t('pricing.lede')}
         />
-        <PlanCards locale={locale} />
+        <PriceCard locale={locale} />
         <Link href="/precios" className={`${buttonClass.secondary} self-start`}>
-          {t('pricing.compare')}
+          {t('pricing.details')}
         </Link>
       </section>
 
