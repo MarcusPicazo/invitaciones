@@ -1,6 +1,7 @@
 import {
   Fragment,
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -256,10 +257,37 @@ export function useSettled(): boolean {
   return settled;
 }
 
-/** Texto que entra con máscara de línea: la firma de scroll de los títulos de Velo. */
+/**
+ * Texto que entra con máscara de línea: la firma de scroll de los títulos de Velo.
+ *
+ * `SplitReveal` parte el texto (y pide GSAP) en cuanto se monta. Aquí espera a
+ * que el título esté cerca de la pantalla: así la carga inicial no parte todos
+ * los títulos de la página de golpe, y quien pidió menos movimiento no descarga
+ * nada (hasta entonces se pinta en `minimo`, que no usa GSAP).
+ */
 export function Lines(props: Omit<SplitRevealProps, 'by' | 'mask' | 'level'>) {
-  const settled = useSettled();
-  return <SplitReveal {...props} by="lines" mask level={settled ? undefined : 'minimo'} />;
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          watcher.disconnect();
+        }
+      },
+      { rootMargin: '50% 0px' },
+    );
+    watcher.observe(box);
+    return () => watcher.disconnect();
+  }, []);
+  return (
+    <div ref={boxRef} className="vl-lines">
+      <SplitReveal {...props} by="lines" mask level={near ? undefined : 'minimo'} />
+    </div>
+  );
 }
 
 /**
