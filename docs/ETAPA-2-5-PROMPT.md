@@ -166,24 +166,24 @@ Cada colección declara dónde puede ir una foto o un video del cliente:
 ```ts
 mediaSlots: [
   {
-    id: "cover",
-    piece: "site",
-    section: "hero",
-    kind: "image|video",
-    requirement: "required",
-    aspect: "4:5",
+    id: 'cover',
+    piece: 'site',
+    section: 'hero',
+    kind: 'image|video',
+    requirement: 'required',
+    aspect: '4:5',
     maxVideoSeconds: 15,
   },
   {
-    id: "story",
-    piece: "site",
-    section: "story",
-    kind: "image",
-    requirement: "optional",
-    aspect: "3:2",
+    id: 'story',
+    piece: 'site',
+    section: 'story',
+    kind: 'image',
+    requirement: 'optional',
+    aspect: '3:2',
     max: 6,
   },
-  { id: "inviteBg", piece: "invitation", section: "opening", kind: "none" },
+  { id: 'inviteBg', piece: 'invitation', section: 'opening', kind: 'none' },
 ];
 ```
 
