@@ -16,7 +16,7 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema | Terminada |
 | 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
-| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Sigue     |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | En curso  |
 | 5     | Neón Dulce, Promoción, catálogo y portada                          | Pendiente |
 | 6     | Cierre: documentación e informe final                              | Pendiente |
 
