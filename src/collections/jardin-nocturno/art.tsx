@@ -448,17 +448,14 @@ const PLATES: readonly PlateDesign[] = [
 
 const PLATE_ART = PLATES.map((plate) => thicket(plate.plants));
 
+/** Estrellas de una lámina en un solo trazo: cada una es un punto con la punta redonda. */
 function plateStars(seed: number, count: number): ReactNode {
   const random = seeded(seed);
-  return Array.from({ length: count }, (_, index) => (
-    <circle
-      key={index}
-      className="jn-plate__star"
-      cx={Math.round(20 + random() * 360)}
-      cy={Math.round(20 + random() * 240)}
-      r={Math.round((0.8 + random() * 1.6) * 10) / 10}
-    />
-  ));
+  const d = Array.from(
+    { length: count },
+    () => `M${Math.round(20 + random() * 360)} ${Math.round(20 + random() * 240)}h.01`,
+  ).join('');
+  return <path className="jn-plate__star" d={d} />;
 }
 
 function PlateMotifArt({ motif, index }: { motif: PlateMotif; index: number }) {

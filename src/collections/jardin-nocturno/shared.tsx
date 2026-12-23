@@ -50,12 +50,21 @@ const FIREFLY_COLORS = ['var(--jn-glow)', 'var(--jn-gold)'] as const;
  * En nivel `cine` las capas siguen también la inclinación del teléfono (o el
  * mouse). En modo ligero y en `minimo` no hay lienzo.
  */
-export function Garden({ lite, ref }: { lite: boolean; ref?: Ref<GardenHandle> }) {
+export function Garden({
+  lite,
+  awake,
+  ref,
+}: {
+  lite: boolean;
+  /** `false`: el jardín espera quieto (sin lienzo ni vaivén) hasta que toque. */
+  awake: boolean;
+  ref?: Ref<GardenHandle>;
+}) {
   const level = useMotionLevel();
   const gardenRef = useRef<HTMLDivElement>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  useTilt(gardenRef, { max: 16, smoothing: 0.08, disabled: lite });
+  useTilt(gardenRef, { max: 16, smoothing: 0.08, disabled: lite || !awake });
 
   useImperativeHandle(
     ref,
@@ -69,7 +78,8 @@ export function Garden({ lite, ref }: { lite: boolean; ref?: Ref<GardenHandle> }
   // Donde se toca, el jardín se ilumina un momento (y las luciérnagas se apartan).
   useEffect(() => {
     const bloom = bloomRef.current;
-    if (!bloom || level === 'minimo' || lite || typeof bloom.animate !== 'function') return;
+    if (!bloom || !awake || level === 'minimo' || lite || typeof bloom.animate !== 'function')
+      return;
     const onDown = (event: PointerEvent) => {
       const at = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       bloom.animate(
@@ -83,13 +93,18 @@ export function Garden({ lite, ref }: { lite: boolean; ref?: Ref<GardenHandle> }
     };
     window.addEventListener('pointerdown', onDown, { passive: true });
     return () => window.removeEventListener('pointerdown', onDown);
-  }, [level, lite]);
+  }, [awake, level, lite]);
 
   return (
-    <div ref={gardenRef} className="jn-garden" aria-hidden="true">
+    <div
+      ref={gardenRef}
+      className="jn-garden"
+      data-awake={awake ? '' : undefined}
+      aria-hidden="true"
+    >
       <div className="jn-garden__glow" />
       <Foliage />
-      {lite ? null : (
+      {lite || !awake ? null : (
         <Particles
           ref={particles}
           kind="fireflies"

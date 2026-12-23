@@ -283,11 +283,11 @@
   }
 
   /* El jardín respira: cada mata se mece apenas (solo en `cine`). */
-  &[data-level='cine'][data-lite='false'] .jn-cluster svg {
+  &[data-level='cine'][data-lite='false'] .jn-garden[data-awake] .jn-cluster svg {
     animation: jn-sway 11s ease-in-out infinite alternate;
   }
 
-  &[data-level='cine'] .jn-cluster:nth-child(odd) svg {
+  &[data-level='cine'] .jn-garden[data-awake] .jn-cluster:nth-child(odd) svg {
     animation-duration: 14s;
     animation-delay: -5s;
   }
@@ -316,7 +316,6 @@
   .jn-text {
     max-width: 34rem;
     color: var(--jn-muted);
-    text-wrap: pretty;
   }
 
   .jn-text--center {
@@ -629,7 +628,7 @@
 
     &[data-size='long'] {
       font-size: calc(clamp(1.9rem, 8.4vw, 4.4rem) * var(--jn-names-scale));
-      line-height: 1.04;
+      line-height: 1.12;
     }
   }
 
@@ -1251,7 +1250,10 @@
   }
 
   .jn-plate__star {
-    fill: var(--jn-paper);
+    fill: none;
+    stroke: var(--jn-paper);
+    stroke-width: 2.6;
+    stroke-linecap: round;
     opacity: 0.7;
   }
 

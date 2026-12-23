@@ -36,6 +36,40 @@ export function useKitMotion(motion: MotionControl): MotionControl {
   return useMemo(() => (armed ? motion : { ...motion, level: 'minimo' }), [armed, motion]);
 }
 
+const WAKE_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll'];
+
+/**
+ * `true` cuando el jardín ya puede "despertar" (luciérnagas, vaivén de las
+ * hojas): al primer gesto del invitado o, si no hace nada, a los pocos segundos.
+ * Así lo decorativo no compite con la carga de la página.
+ */
+export function useAwake(level: MotionLevel, delayMs = 6000): boolean {
+  const [awake, setAwake] = useState(false);
+  useEffect(() => {
+    if (awake || level === 'minimo') return;
+    const wake = () => setAwake(true);
+    const timer = window.setTimeout(wake, delayMs);
+    const options = { passive: true, capture: true } as const;
+    for (const name of WAKE_EVENTS) window.addEventListener(name, wake, options);
+    return () => {
+      window.clearTimeout(timer);
+      for (const name of WAKE_EVENTS) window.removeEventListener(name, wake, options);
+    };
+  }, [awake, level, delayMs]);
+  return awake && level !== 'minimo';
+}
+
+/**
+ * Pide GSAP con antelación (al primer gesto o tras una pausa) para que la
+ * apertura arranque en cuanto se toque "Entrar". Nunca en nivel `minimo`.
+ */
+export function usePreloadClock(level: MotionLevel, delayMs = 3500): void {
+  const intent = useAwake(level, delayMs);
+  useEffect(() => {
+    if (intent) void loadKitGsap();
+  }, [intent]);
+}
+
 const LEAF = leafOutline(12);
 const LEAF_BOX = boxOutline(LEAF);
 
@@ -58,6 +92,7 @@ export function useJardinMotion(
 
     let cancelled = false;
     let context: { revert: () => void } | undefined;
+    let stopWatching = () => {};
     const cine = level === 'cine';
 
     // La guirnalda se enciende al llegar a ella (no necesita GSAP).
@@ -111,33 +146,32 @@ export function useJardinMotion(
         });
         paint();
 
-        // ── Bloques que suben al entrar ──
+        // ── Entradas: un solo observador reparte bloques, títulos y máscaras ──
         const seconds = durationFor(level, 1.1);
+        const entrances = new Map<Element, () => void>();
+        const viewport = window.innerHeight;
+        const below = (element: Element) => element.getBoundingClientRect().top > viewport * 0.9;
+
         gsap.utils.toArray<HTMLElement>('[data-rise]', root).forEach((element) => {
-          gsap.from(element, {
-            y: cine ? 38 : 18,
-            autoAlpha: 0,
-            duration: seconds,
-            ease: gsapEase('expo'),
-            scrollTrigger: { trigger: element, start: 'top 90%', once: true },
+          // Lo que ya está a la vista no se esconde.
+          if (!below(element)) return;
+          gsap.set(element, { y: cine ? 38 : 18, autoAlpha: 0 });
+          entrances.set(element, () => {
+            gsap.to(element, { y: 0, autoAlpha: 1, duration: seconds, ease: gsapEase('expo') });
           });
         });
         // Títulos: suben desde debajo de su renglón.
         gsap.utils.toArray<HTMLElement>('[data-lift]', root).forEach((element) => {
-          gsap.from(element, {
-            yPercent: 112,
-            duration: seconds,
-            ease: gsapEase('expo'),
-            scrollTrigger: {
-              trigger: element.parentElement ?? element,
-              start: 'top 90%',
-              once: true,
-            },
+          const line = element.parentElement ?? element;
+          if (!below(line)) return;
+          gsap.set(element, { yPercent: 112 });
+          entrances.set(line, () => {
+            gsap.to(element, { yPercent: 0, duration: seconds, ease: gsapEase('expo') });
           });
         });
-
-        // ── Transición propia: la máscara de hoja que descubre cada imagen ──
+        // Transición propia: la máscara de hoja que descubre cada imagen.
         gsap.utils.toArray<HTMLElement>('[data-leaf]', root).forEach((element, index) => {
+          if (!below(element)) return;
           const inner = element.firstElementChild as HTMLElement | null;
           const mask = { progress: 0 };
           const apply = () => {
@@ -145,23 +179,42 @@ export function useJardinMotion(
           };
           apply();
           if (inner && cine) gsap.set(inner, { scale: 1.18 });
-          const timeline = gsap.timeline({
-            scrollTrigger: { trigger: element, start: 'top 86%', once: true },
-            delay: (index % 3) * 0.08,
+          entrances.set(element, () => {
+            gsap.to(mask, {
+              progress: 1,
+              duration: durationFor(level, 1.5),
+              delay: (index % 3) * 0.08,
+              ease: gsapEase('quint'),
+              onUpdate: apply,
+              onComplete: () => {
+                element.style.clipPath = '';
+              },
+            });
+            if (inner && cine) {
+              gsap.to(inner, { scale: 1, duration: 1.9, ease: gsapEase('expo') });
+            }
           });
-          timeline.to(mask, {
-            progress: 1,
-            duration: durationFor(level, 1.5),
-            ease: gsapEase('quint'),
-            onUpdate: apply,
-            onComplete: () => {
-              element.style.clipPath = '';
-            },
-          });
-          if (inner && cine) {
-            timeline.to(inner, { scale: 1, duration: 1.9, ease: gsapEase('expo') }, 0);
-          }
         });
+
+        const late = gsap.context(() => {});
+        const watcher = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const enter = entrances.get(entry.target);
+              watcher.unobserve(entry.target);
+              entrances.delete(entry.target);
+              // Dentro del contexto: lo que se cree aquí también se deshace al desmontar.
+              if (enter) late.add(enter);
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        entrances.forEach((_enter, element) => watcher.observe(element));
+        stopWatching = () => {
+          watcher.disconnect();
+          late.revert();
+        };
       }, root);
       // Las fuentes pueden mover las posiciones al terminar de cargar.
       void document.fonts?.ready.then(() => {
@@ -172,6 +225,7 @@ export function useJardinMotion(
     return () => {
       cancelled = true;
       lighter.disconnect();
+      stopWatching();
       context?.revert();
       // Lo que no es de GSAP se limpia a mano.
       root.querySelectorAll<HTMLElement>('.jn-cluster, .jn-garden__glow').forEach((element) => {

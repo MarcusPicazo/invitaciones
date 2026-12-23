@@ -20,7 +20,7 @@ import { Moon, Plate, StringLights } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { useJardinMotion, useKitMotion } from './motion';
+import { useAwake, useJardinMotion, useKitMotion } from './motion';
 import {
   Controls,
   Countdown,
@@ -84,6 +84,8 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
   const { ref: curtainRef, play: playCurtain, follow: followLink } = useLeafCurtain();
   const { story, schedule, dressCode, gifts, lodging, notes, gallery, closing, countdown } =
     data.sections;
+
+  const awake = useAwake(level);
 
   useJardinMotion(rootRef, level, [locale, data]);
 
@@ -407,7 +409,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
 
   return (
     <>
-      <Garden lite={lite} />
+      <Garden lite={lite} awake={awake} />
       <LeafCurtain ref={curtainRef} />
       <Controls
         data={data}

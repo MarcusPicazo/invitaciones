@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react';
 
 import { createEventView } from '../_contract/event-view';
 import type { PieceProps } from '../_contract/types';
@@ -20,7 +20,7 @@ import { CONFIRM_BRANCH, Moon, StringLights, Veil } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { useJardinMotion, useKitMotion } from './motion';
+import { useJardinMotion, useKitMotion, usePreloadClock } from './motion';
 import {
   Controls,
   Countdown,
@@ -86,7 +86,10 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
   const garden = useRef<GardenHandle>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
-  useJardinMotion(rootRef, level, [locale, data]);
+  // Detrás de la llegada nada se mueve: el jardín despierta al entrar.
+  const [entered, setEntered] = useState(false);
+  usePreloadClock(level);
+  useJardinMotion(rootRef, entered ? level : 'minimo', [locale, data]);
 
   // ── Apertura: las ramas se apartan y la luciérnaga escribe los nombres ──
   const setWriting = useCallback((progress: number | null) => {
@@ -104,6 +107,7 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
   }, []);
 
   const onEnter = (withSound: boolean) => {
+    setEntered(true);
     sound.setEnabled(withSound);
     if (level !== 'minimo') {
       setWriting(0);
@@ -137,7 +141,7 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
 
   return (
     <>
-      <Garden ref={garden} lite={lite} />
+      <Garden ref={garden} lite={lite} awake={entered && level !== 'minimo'} />
       <LeafCurtain ref={curtainRef} />
 
       <Intro
