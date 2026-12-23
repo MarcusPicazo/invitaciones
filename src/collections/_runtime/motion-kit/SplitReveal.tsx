@@ -187,7 +187,10 @@ export function SplitReveal({
     let cancelled = false;
     let revert = () => {};
 
-    void Promise.all([loadKitGsap(), import('gsap/SplitText')]).then(([{ gsap }, module]) => {
+    // En cadena, no a la par: si GSAP no va a llegar (movimiento reducido), SplitText
+    // tampoco se descarga.
+    const tools = loadKitGsap().then(async (kit) => [kit, await import('gsap/SplitText')] as const);
+    void tools.then(([{ gsap }, module]) => {
       if (cancelled) return;
       gsap.registerPlugin(module.SplitText);
 
