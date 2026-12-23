@@ -121,7 +121,9 @@ function InvitationBody(props: PieceProps) {
   const onProgress = (progress: number) => {
     if (stepRef.current === 'wait' && progress >= GATHER_AT && shapeRef.current) {
       stepRef.current = 'gathered';
-      openingRef.current?.formShape(shapeRef.current, { x: 0.5, y: 0.45, fit: 0.66 });
+      // En pantallas anchas el monograma no crece más: disperso deja de leerse.
+      const fit = Math.min(0.86, 560 / Math.max(window.innerWidth, 1));
+      openingRef.current?.formShape(shapeRef.current, { x: 0.5, y: 0.45, fit });
     }
     if (stepRef.current !== 'released' && progress >= RELEASE_AT) {
       stepRef.current = 'released';
@@ -220,10 +222,12 @@ function InvitationBody(props: PieceProps) {
         {({ phase }) =>
           phase === 'opening' ? (
             <div className="pt-opening">
-              <p className="pt-opening-mono" aria-hidden="true">
-                {monogram}
-              </p>
-              {lite ? null : (
+              {lite ? (
+                // Sin lienzo (modo ligero), el monograma aparece y se va con un fundido.
+                <p className="pt-opening-mono" aria-hidden="true">
+                  {monogram}
+                </p>
+              ) : (
                 <Particles
                   key={paletteKey}
                   ref={openingRef}

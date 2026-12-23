@@ -124,7 +124,7 @@
   position: relative;
   min-height: 100dvh;
   overflow-x: clip;
-  background: linear-gradient(180deg, var(--pt-mist) 0, var(--pt-blush) 22rem, var(--pt-bg) 62rem)
+  background: linear-gradient(180deg, var(--pt-mist) 0, var(--pt-blush) 16rem, var(--pt-bg) 40rem)
     var(--pt-bg);
   color: var(--pt-ink);
   font-family: var(--pt-font-text);
@@ -454,10 +454,10 @@
     overflow-wrap: anywhere;
     text-wrap: balance;
 
-    --pt-names-size: clamp(4.2rem, 22vw, 9rem);
+    --pt-names-size: clamp(4.2rem, min(22vw, 15svh), 9rem);
 
     &[data-size='l'] {
-      --pt-names-size: clamp(3.3rem, 16vw, 7.4rem);
+      --pt-names-size: clamp(3.3rem, min(16vw, 14svh), 7.4rem);
     }
     &[data-size='m'] {
       --pt-names-size: clamp(2.5rem, 11vw, 5.2rem);
@@ -477,7 +477,7 @@
     margin-block: 0.06em 0.02em;
     color: var(--pt-accent);
     font-family: var(--pt-font-display);
-    font-size: 0.42em;
+    font-size: max(0.42em, 1.7rem);
     font-style: italic;
     line-height: 1;
   }
@@ -590,17 +590,56 @@
   .pt-album-hero::before {
     position: absolute;
     inset: 0;
+    /* Dos tramas grandes de distinto tamaño: juntas no dejan ver la repetición. */
     background-image:
-      radial-gradient(circle at 12% 18%, var(--pt-petal-2) 0 1.4px, transparent 2px),
-      radial-gradient(circle at 78% 9%, var(--pt-petal-1) 0 2.2px, transparent 3px),
-      radial-gradient(circle at 34% 62%, var(--pt-petal-3) 0 1px, transparent 1.6px),
-      radial-gradient(circle at 91% 54%, var(--pt-petal-2) 0 1.6px, transparent 2.2px),
-      radial-gradient(circle at 57% 33%, #fff 0 1.8px, transparent 2.6px),
-      radial-gradient(circle at 22% 88%, #fff 0 1.2px, transparent 2px),
-      radial-gradient(circle at 68% 79%, var(--pt-petal-1) 0 1.2px, transparent 1.8px);
-    background-size: 13rem 13rem;
+      radial-gradient(circle at 14% 22%, var(--pt-petal-2) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 81% 64%, var(--pt-petal-1) 0 2px, transparent 2.8px),
+      radial-gradient(circle at 47% 86%, #fff 0 1.6px, transparent 2.4px),
+      radial-gradient(circle at 62% 37%, var(--pt-petal-3) 0 0.9px, transparent 1.5px),
+      radial-gradient(circle at 31% 55%, #fff 0 1.2px, transparent 1.9px),
+      radial-gradient(circle at 23% 71%, var(--pt-petal-3) 0 0.9px, transparent 1.5px),
+      radial-gradient(circle at 66% 12%, #fff 0 1.1px, transparent 1.8px),
+      radial-gradient(circle at 92% 41%, var(--pt-petal-2) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 8% 93%, var(--pt-petal-1) 0 1.7px, transparent 2.4px),
+      radial-gradient(circle at 44% 28%, var(--pt-petal-2) 0 1px, transparent 1.6px);
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem;
+    background-size:
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem;
     content: '';
-    opacity: 0.7;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* La flor se pierde en el fondo en lugar de cortarse en el borde de la portada. */
+  .pt-hero:not(.pt-hero-site)::after,
+  .pt-hero-stage::after {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 6.5rem;
+    background: linear-gradient(180deg, transparent, var(--pt-bg));
+    content: '';
     pointer-events: none;
   }
 
@@ -651,6 +690,41 @@
       left: 50%;
       width: min(118vw, 74svh, 46rem);
       margin-left: calc(min(118vw, 74svh, 46rem) / -2);
+    }
+  }
+
+  /* En pantallas anchas: los nombres a la izquierda y la flor entera a la derecha. */
+  @media (min-width: 60rem) {
+    .pt-hero:not(.pt-hero-site),
+    .pt-hero-stage {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: 5rem 3rem;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    .pt-hero-text {
+      flex: 0 1 34rem;
+      min-width: 0;
+    }
+
+    .pt-hero-bloom {
+      flex: 0 0 min(42vw, 76svh, 40rem);
+      width: auto;
+      min-height: 0;
+      margin-top: 0;
+
+      > .pt-bloom {
+        position: relative;
+        left: auto;
+        width: 100%;
+        margin-left: 0;
+      }
     }
   }
 
@@ -767,7 +841,7 @@
     align-content: start;
     gap: 0.5rem;
     justify-items: center;
-    padding: clamp(4.25rem, 22vw, 5.5rem) 1.5rem 1.75rem;
+    padding: clamp(3.5rem, 17vw, 4.5rem) 1.5rem 1.75rem;
     border: 1px solid var(--pt-line);
     border-radius: 14rem 14rem 1.75rem 1.75rem;
     background: var(--pt-paper);

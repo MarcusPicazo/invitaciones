@@ -97,7 +97,7 @@ export default function EventSite(props: PieceProps) {
     const read = (name: string) => style.getPropertyValue(name).trim();
     const next = trailCards({
       base: read('--pt-paper'),
-      petal: read('--pt-petal-1'),
+      petal: read('--pt-petal-2'),
       petal2: read('--pt-petal-0'),
       heart: read('--pt-petal-3'),
     });

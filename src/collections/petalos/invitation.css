@@ -71,10 +71,7 @@
     inset: 0;
   }
 
-  /*
-   * El monograma de verdad, tenue, debajo de los pétalos: aparece cuando ya se
-   * juntaron y se va con ellos. Así se lee aunque el lienzo no llegue.
-   */
+  /* Sin lienzo (modo ligero), el monograma de verdad aparece y se va con un fundido. */
   .pt-opening-mono {
     position: absolute;
     top: 45%;
@@ -83,16 +80,12 @@
     max-width: 92vw;
     color: var(--pt-petal-3);
     font-family: var(--pt-font-names);
-    font-size: clamp(4.5rem, 30vw, 13rem);
+    font-size: clamp(4.5rem, 26vw, 11rem);
     font-style: var(--pt-names-style);
     font-weight: 500;
     line-height: 1;
-    opacity: min(
-      calc((var(--mk-intro-progress) - 0.22) * 2.2),
-      calc((0.7 - var(--mk-intro-progress)) * 7),
-      0.42
-    );
-    transform: translate(-50%, -50%) scale(calc(0.94 + var(--mk-intro-progress) * 0.12));
+    opacity: min(calc(var(--mk-intro-progress) * 5), calc((0.7 - var(--mk-intro-progress)) * 7), 1);
+    transform: translate(-50%, -50%);
     white-space: nowrap;
   }
 

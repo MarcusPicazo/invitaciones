@@ -5,7 +5,7 @@ import {
   type Point,
   type Size,
 } from '../_runtime/motion-kit/curtain.logic';
-import { clamp, ease } from '../_runtime/motion-kit/easings';
+import { clamp } from '../_runtime/motion-kit/easings';
 import { createRandom } from '../_runtime/motion-kit/particles.logic';
 
 /**
@@ -35,19 +35,19 @@ interface GustPetal {
 
 /** Los pétalos de la ráfaga, de izquierda a derecha. El último lo tapa todo. */
 export const GUST: readonly GustPetal[] = [
-  { x: 0.08, y: 0.78, turn: 0.9, size: 0.2, delay: 0 },
-  { x: 0.24, y: 0.22, turn: -0.5, size: 0.24, delay: 0.06 },
-  { x: 0.42, y: 0.66, turn: 1.3, size: 0.26, delay: 0.12 },
-  { x: 0.6, y: 0.16, turn: 0.3, size: 0.22, delay: 0.18 },
-  { x: 0.76, y: 0.7, turn: -1.1, size: 0.25, delay: 0.24 },
-  { x: 0.93, y: 0.34, turn: 0.7, size: 0.2, delay: 0.3 },
-  { x: 0.5, y: 0.5, turn: 0.5, size: 0, delay: 0.16 },
+  { x: 0.1, y: 0.8, turn: 0.9, size: 0.26, delay: 0 },
+  { x: 0.26, y: 0.2, turn: -0.5, size: 0.3, delay: 0.07 },
+  { x: 0.44, y: 0.64, turn: 1.3, size: 0.34, delay: 0.14 },
+  { x: 0.62, y: 0.18, turn: 0.3, size: 0.28, delay: 0.21 },
+  { x: 0.78, y: 0.72, turn: -1.1, size: 0.32, delay: 0.28 },
+  { x: 0.92, y: 0.36, turn: 0.7, size: 0.26, delay: 0.35 },
+  { x: 0.5, y: 0.5, turn: 0.5, size: 0, delay: 0.42 },
 ];
 
 /** Parte del avance que dura el vuelo de cada pétalo (el resto es el escalonado). */
-const FLIGHT = 0.7;
+const FLIGHT = 0.58;
 /** Cuánto viaja con el viento cada pétalo, en anchos de pantalla. */
-const WIND = 0.34;
+const WIND = 0.3;
 
 const px = (value: number) => `${Math.round(value * 10) / 10}px`;
 
@@ -83,14 +83,17 @@ export const gustMask: CurtainMask = (progress, stage, size) => {
   const anchor = `${px(size.width / 2)} ${px(size.height / 2)}`;
   const parts: string[] = [];
   GUST.forEach((petal, index) => {
-    const local = clamp((clamp(progress) - petal.delay) / FLIGHT);
-    // Tapando: 0 → 1 (crece). Destapando: 1 → 0 (se encoge).
-    const grown = stage === 'cover' ? ease.expo(local) : 1 - ease.quint(local);
+    const last = index === GUST.length - 1;
+    // Al destapar, el pétalo grande se va primero y deja ver a los demás, que lo siguen.
+    const delay = stage === 'cover' ? petal.delay : last ? 0 : 0.14 + petal.delay * 0.8;
+    const local = clamp((clamp(progress) - delay) / FLIGHT);
+    // Tapando: 0 → 1 (crece). Destapando: 1 → 0 (se encoge). La cortina ya suaviza el avance.
+    const grown = stage === 'cover' ? local ** 1.4 : 1 - local ** (last ? 0.6 : 1.4);
     if (grown <= 0.001) return;
     const away = stage === 'cover' ? grown - 1 : 1 - grown;
     const cx = (petal.x + away * WIND) * size.width;
     const cy = (petal.y - Math.abs(away) * 0.08) * size.height;
-    const full = index === GUST.length - 1 ? coveringHalf(size, cx, cy) : petal.size * diagonal;
+    const full = last ? coveringHalf(size, cx, cy) : petal.size * diagonal;
     const points = placedPetal(cx, cy, full * grown, petal.turn + away * 1.4);
     const first = points[0];
     if (!first) return;
@@ -162,8 +165,8 @@ export function trailCards(colors: CardColors, count = 4): string[] {
   ];
   return Array.from({ length: Math.max(0, count) }, (_, card) => {
     const petals = 5 + (card % 3);
-    const fill = tones[card % 2] ?? tones[0];
-    const back = tones[(card + 1) % 2] ?? tones[1];
+    const fill = card % 2 === 0 ? tones[0] : tones[2];
+    const back = tones[1];
     const ring = Array.from({ length: petals }, (_unused, index) => {
       const angle = (360 / petals) * index + card * 14;
       return `<path transform="rotate(${angle})" d="M0 0C-22-20-16-52 0-62 16-52 22-20 0 0z"/>`;
@@ -171,9 +174,9 @@ export function trailCards(colors: CardColors, count = 4): string[] {
     return svgUri(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">` +
         `<rect width="200" height="250" fill="${base}"/>` +
-        `<circle cx="${60 + card * 26}" cy="${70 + card * 30}" r="120" fill="${back}" opacity=".45"/>` +
+        `<circle cx="${60 + card * 26}" cy="${70 + card * 30}" r="120" fill="${back}"/>` +
         `<g transform="translate(100 128)" fill="${fill}">${ring}</g>` +
-        `<circle cx="100" cy="128" r="13" fill="${tones[2]}"/>` +
+        `<circle cx="100" cy="128" r="13" fill="${card % 2 === 0 ? tones[2] : tones[1]}"/>` +
         `</svg>`,
     );
   });
