@@ -1,0 +1,380 @@
+/*
+ * Corona de Luz · página del evento: retrato coronado, corte de honor,
+ * padrinos, programa y lo demás.
+ */
+.cl-corona-de-luz {
+  /* ── Portada: el retrato, coronado ─────────────────────────────────────── */
+
+  .cdl-hero--site {
+    gap: clamp(20px, 5vw, 36px);
+    min-height: 0;
+    padding-bottom: clamp(40px, 9vw, 72px);
+  }
+
+  .cdl-portrait {
+    width: min(72vw, 46svh, 330px);
+
+    /* La corona se posa sobre el arco del retrato. */
+    .cdl-crown {
+      width: 82%;
+      margin-bottom: -17%;
+    }
+  }
+
+  .cdl-portrait__frame {
+    overflow: hidden;
+    border: 1px solid var(--cdl-line);
+    border-radius: 999px 999px 16px 16px;
+    aspect-ratio: 4 / 5;
+    background: var(--cdl-surface);
+  }
+
+  .cdl-hero__intro {
+    margin-top: 0.4em;
+  }
+
+  .cdl-parents {
+    display: grid;
+    gap: 6px;
+    margin-top: 0.8em;
+
+    li {
+      font-family: var(--cdl-display);
+      font-size: 1.4rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Corte de honor: tarjetas de colección que se ladean ───────────────── */
+
+  .cdl-collects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 56rem);
+    perspective: 900px;
+  }
+
+  .cdl-collect__card {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    height: 100%;
+    padding: 8px 8px 16px;
+    border: 1px solid var(--cdl-hair);
+    border-radius: 16px;
+    background: var(--cdl-surface);
+    text-align: center;
+  }
+
+  &[data-level='cine'][data-lite='false'] .cdl-collect__card {
+    transform: rotateY(calc(var(--mk-tilt-x, 0) * 11deg)) rotateX(calc(var(--mk-tilt-y, 0) * -8deg));
+  }
+
+  .cdl-collect__art {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 4 / 5;
+    --mk-media-radius: 10px;
+  }
+
+  /* Reflejo que cruza la tarjeta al ladearla. */
+  .cdl-collect__sheen {
+    position: absolute;
+    inset: -30% -60%;
+    background: linear-gradient(
+      112deg,
+      transparent 42%,
+      color-mix(in srgb, var(--cdl-glow) 26%, transparent) 50%,
+      transparent 58%
+    );
+    pointer-events: none;
+    transform: translate3d(calc(var(--mk-tilt-x, 0) * 34% - 20%), 0, 0);
+  }
+
+  .cdl-initial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--cdl-glow);
+      font-family: var(--cdl-display);
+      font-size: clamp(3.4rem, 17vw, 5.6rem);
+      font-style: var(--cdl-name-style);
+      line-height: 1;
+    }
+  }
+
+  .cdl-collect__no {
+    margin-top: 8px;
+    color: var(--cdl-muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .cdl-collect__name {
+    max-width: 100%;
+    font-family: var(--cdl-display);
+    font-size: clamp(1.35rem, 5.6vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .cdl-collect .cdl-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* ── Padrinos: tarjetas que se voltean ─────────────────────────────────── */
+
+  .cdl-flips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 14px;
+    width: min(100%, 46rem);
+  }
+
+  .cdl-flip {
+    display: grid;
+    width: 100%;
+    min-height: 172px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    perspective: 900px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cdl-flip__face {
+    display: grid;
+    grid-area: 1 / 1;
+    gap: 10px;
+    place-content: center;
+    justify-items: center;
+    min-width: 0;
+    padding: 20px 18px;
+    border: 1px solid var(--cdl-line);
+    border-radius: 18px;
+    background: var(--cdl-surface);
+    text-align: center;
+    backface-visibility: hidden;
+    transition:
+      opacity 0.3s linear,
+      transform 0.9s var(--cdl-ease);
+  }
+
+  .cdl-flip__face--back {
+    border-color: var(--cdl-glow);
+  }
+
+  .cdl-flip__role {
+    font-family: var(--cdl-display);
+    font-size: 1.55rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .cdl-flip__name {
+    font-family: var(--cdl-display);
+    font-size: 1.7rem;
+    font-style: var(--cdl-name-style);
+    line-height: 1.15;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Boca abajo (solo ya armada desde JavaScript): se ve de qué son padrinos. */
+  .cdl-flip[data-armed][aria-pressed='false'] .cdl-flip__face--back,
+  .cdl-flip:is(:not([data-armed]), [aria-pressed='true']) .cdl-flip__face--front {
+    opacity: 0;
+  }
+
+  &:not([data-level='minimo']) {
+    .cdl-flip[data-armed][aria-pressed='false'] .cdl-flip__face--back {
+      transform: rotateY(180deg);
+    }
+
+    .cdl-flip:is(:not([data-armed]), [aria-pressed='true']) .cdl-flip__face--front {
+      transform: rotateY(-180deg);
+    }
+  }
+
+  /* ── Programa ──────────────────────────────────────────────────────────── */
+
+  .cdl-schedule {
+    display: grid;
+    width: min(100%, 34rem);
+
+    li {
+      display: grid;
+      grid-template-columns: 5.6rem minmax(0, 1fr);
+      gap: 14px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cdl-hair);
+    }
+
+    time {
+      color: var(--cdl-gold);
+      font-family: var(--cdl-display);
+      font-size: 1.3rem;
+      font-variant-numeric: lining-nums;
+    }
+
+    h3 {
+      font-family: var(--cdl-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      color: var(--cdl-muted);
+      font-size: 0.95rem;
+    }
+
+    [data-highlight] h3 {
+      color: var(--cdl-glow);
+      font-size: 2rem;
+      font-style: var(--cdl-name-style);
+    }
+  }
+
+  /* ── Vestimenta ────────────────────────────────────────────────────────── */
+
+  .cdl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 34rem;
+
+    li {
+      padding: 8px 16px;
+      border: 1px solid var(--cdl-line);
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+  }
+
+  .cdl-swatches {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: center;
+    }
+
+    li {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--cdl-muted);
+      font-size: 0.9rem;
+    }
+  }
+
+  .cdl-swatches__dot {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--cdl-hair);
+    border-radius: 50%;
+    background: var(--cdl-swatch);
+  }
+
+  /* ── Notas ─────────────────────────────────────────────────────────────── */
+
+  .cdl-notes {
+    display: grid;
+    width: min(100%, 34rem);
+  }
+
+  .cdl-note {
+    border-bottom: 1px solid var(--cdl-hair);
+
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 56px;
+      font-family: var(--cdl-display);
+      font-size: 1.35rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    p {
+      padding-bottom: 18px;
+      color: var(--cdl-muted);
+    }
+  }
+
+  /* ── Cierre ────────────────────────────────────────────────────────────── */
+
+  .cdl-closing {
+    text-align: center;
+  }
+
+  .cdl-closing__signature {
+    color: var(--cdl-glow);
+    font-family: var(--cdl-display);
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    font-style: var(--cdl-name-style);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 768px) {
+    .cdl-collects {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .cdl-hero--site {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 30rem);
+      gap: clamp(40px, 7vw, 96px);
+      align-items: center;
+      justify-content: center;
+      padding-top: 110px;
+      text-align: left;
+
+      .cdl-portrait {
+        width: 100%;
+      }
+
+      .cdl-hero__text {
+        justify-items: start;
+      }
+    }
+  }
+}
+
+/* Movimiento reducido: las tarjetas no se ladean ni giran; cambian de cara con un fundido. */
+:is([data-motion='reduced'] .cl-corona-de-luz, .cl-corona-de-luz[data-motion='reduced']) {
+  .cdl-collect__card,
+  .cdl-flip__face {
+    transform: none !important;
+  }
+}

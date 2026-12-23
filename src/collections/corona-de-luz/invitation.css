@@ -1,0 +1,360 @@
+/*
+ * Corona de Luz · invitación: llegada, apertura, carta y confirmación.
+ */
+.cl-corona-de-luz {
+  /* ── Llegada y apertura ────────────────────────────────────────────────── */
+
+  .cdl-intro {
+    font-family: var(--cdl-body);
+
+    /* Al entrar, el fondo se va enseguida: la corona se arma sobre la página. */
+    &:not([data-phase='gate']) {
+      --mk-intro-backdrop: calc(1 - var(--mk-intro-progress) * 9);
+    }
+
+    /* Polvo de luz quieto en la llegada: la noche antes de encender la corona. */
+    .mk-intro__backdrop {
+      background:
+        radial-gradient(1.6px 1.6px at 18% 22%, var(--cdl-glow) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 78% 14%, var(--cdl-glow) 50%, transparent 52%),
+        radial-gradient(2px 2px at 86% 62%, var(--cdl-gold) 50%, transparent 52%),
+        radial-gradient(1.4px 1.4px at 10% 72%, var(--cdl-gold) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 62% 88%, var(--cdl-glow) 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 34% 92%, var(--cdl-glow) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 50% 6%, var(--cdl-gold) 50%, transparent 52%),
+        radial-gradient(
+          90% 50% at 50% 0%,
+          color-mix(in oklab, var(--cdl-ink) 72%, var(--cdl-gold)) 0%,
+          transparent 100%
+        ),
+        var(--cdl-night);
+    }
+
+    .mk-intro__gate {
+      gap: clamp(22px, 5vh, 42px);
+    }
+
+    .mk-intro__content {
+      gap: 0.85em;
+      max-width: 100%;
+    }
+
+    .mk-intro__button {
+      min-height: 52px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+    }
+
+    .mk-intro__button--primary {
+      border-color: var(--cdl-gold);
+      background: var(--cdl-gold);
+      color: var(--cdl-night);
+      font-weight: 600;
+    }
+
+    .mk-intro__skip {
+      border-color: var(--cdl-hair);
+      background: color-mix(in srgb, var(--cdl-night) 70%, transparent);
+    }
+  }
+
+  .cdl-gate__guest {
+    display: grid;
+    gap: 0.35em;
+    justify-items: center;
+    max-width: 100%;
+
+    strong {
+      max-width: 100%;
+      font-family: var(--cdl-display);
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-style: var(--cdl-name-style);
+      font-weight: 400;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .cdl-gate__tagline {
+    margin-top: 0.8em;
+  }
+
+  .cdl-gate__name {
+    --cdl-name-scale: 0.7;
+  }
+
+  &[data-font-pair='fiesta'] .cdl-gate__name {
+    --cdl-name-scale: 0.56;
+  }
+
+  .cdl-gate__date {
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .cdl-gate__hint {
+    color: var(--cdl-muted);
+  }
+
+  /* ── Variante "cúpula": la corona espera bajo un vidrio que se rompe ───── */
+
+  .cdl-gate__dome {
+    position: relative;
+    width: min(46vw, 25svh, 210px);
+    aspect-ratio: 200 / 204;
+
+    > .cdl-still {
+      position: absolute;
+      top: 21.7%;
+      left: 7%;
+      width: 86%;
+      height: auto;
+    }
+  }
+
+  .cdl-dome {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .cdl-dome__shard {
+    fill: color-mix(in srgb, var(--cdl-pearl) 7%, transparent);
+    stroke: color-mix(in srgb, var(--cdl-glow) 62%, transparent);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  .cdl-dome__base {
+    fill: none;
+    stroke: var(--cdl-gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Los trozos que vuelan: `Invitation` los pone donde estaba la cúpula al entrar. */
+  .cdl-shards {
+    --cdl-fly: min(1, var(--mk-intro-progress) * 2.4);
+
+    position: absolute;
+    top: var(--cdl-dome-y, 0);
+    left: var(--cdl-dome-x, 0);
+    width: var(--cdl-dome-w, 0);
+    aspect-ratio: 200 / 204;
+    opacity: 0;
+
+    &[data-flying] {
+      opacity: 1;
+    }
+
+    .cdl-dome__shard {
+      opacity: calc(1 - var(--cdl-fly));
+      transform: translate(
+          calc(var(--cdl-sx) * var(--cdl-fly) * 1.7),
+          calc(var(--cdl-sy) * var(--cdl-fly) * 1.7)
+        )
+        rotate(calc(var(--cdl-st) * var(--cdl-fly)));
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .cdl-dome__base {
+      opacity: calc(1 - var(--cdl-fly));
+    }
+  }
+
+  /* ── La carta ──────────────────────────────────────────────────────────── */
+
+  .cdl-letter {
+    gap: 18px;
+    text-align: center;
+  }
+
+  .cdl-letter__to {
+    max-width: 100%;
+    font-family: var(--cdl-display);
+    font-size: clamp(1.9rem, 8vw, 2.8rem);
+    font-style: var(--cdl-name-style);
+    font-weight: 400;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .cdl-letter__passes {
+    color: var(--cdl-gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .cdl-letter__note {
+    max-width: 30rem;
+    padding: 14px 20px;
+    border-block: 1px solid var(--cdl-line);
+    color: var(--cdl-muted);
+    font-style: italic;
+    text-wrap: pretty;
+  }
+
+  .cdl-letter__parents {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+
+    li {
+      font-family: var(--cdl-display);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Confirmación ──────────────────────────────────────────────────────── */
+
+  .cdl-rsvp__card {
+    gap: 16px;
+    justify-items: center;
+    width: min(100%, 30rem);
+    padding: 32px 22px;
+    text-align: center;
+  }
+
+  .cdl-form {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .cdl-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    button {
+      min-height: 52px;
+      padding: 0 8px;
+      border: 1px solid var(--cdl-line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--cdl-pearl);
+      font: inherit;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+
+      &[aria-pressed='true'] {
+        border-color: var(--cdl-glow);
+        background: var(--cdl-glow);
+        color: var(--cdl-night);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .cdl-stepper {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    color: var(--cdl-muted);
+    font-size: 0.9rem;
+  }
+
+  .cdl-stepper__row {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+
+    button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--cdl-line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cdl-pearl);
+      font: inherit;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+
+    output {
+      min-width: 2ch;
+      color: var(--cdl-pearl);
+      font-family: var(--cdl-display);
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+  }
+
+  .cdl-field {
+    display: grid;
+    gap: 8px;
+    color: var(--cdl-muted);
+    font-size: 0.88rem;
+    text-align: left;
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--cdl-line);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--cdl-night) 60%, transparent);
+      color: var(--cdl-pearl);
+      font: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+  }
+
+  .cdl-form__error {
+    color: var(--cdl-pearl);
+    font-size: 0.9rem;
+  }
+
+  .cdl-done {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+
+  .cdl-done__crown {
+    width: 150px;
+    height: auto;
+    animation: cdl-done-in 0.9s var(--cdl-ease) both;
+  }
+
+  .cdl-done__title {
+    font-family: var(--cdl-display);
+    font-size: 1.7rem;
+    font-style: var(--cdl-name-style);
+    line-height: 1.15;
+  }
+
+  &[data-level='minimo'] .cdl-done__crown {
+    animation-name: cdl-fade-in;
+  }
+}
+
+@keyframes cdl-done-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.86);
+  }
+}
+
+@keyframes cdl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
