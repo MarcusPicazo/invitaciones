@@ -90,13 +90,53 @@ export function PreviewPane({ wide, hiddenHeight }: PreviewPaneProps) {
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('pointerdown', onPointer);
-    // Un toque dentro de la pieza no llega a esta ventana: perder el foco también cierra.
-    const onBlur = () => setGuestOpen(false);
+    // Un toque dentro de la pieza no llega a esta ventana, pero el marco es del mismo
+    // origen: se escucha ahí. Que la ventana pierda el foco no cierra nada.
+    const inside = frame.current?.contentWindow ?? null;
+    const onInsidePointer = () => setGuestOpen(false);
+    try {
+      inside?.addEventListener('pointerdown', onInsidePointer);
+    } catch {
+      // Sin acceso al marco: queda Escape y tocar fuera.
+    }
+    // Algunas piezas ponen el foco en su apertura al pintarse con el invitado nuevo:
+    // sin esto, quien escribe el nombre perdería el cursor a media palabra.
+    let lastField: HTMLElement | null = null;
+    const onFocusIn = (event: FocusEvent) => {
+      if (event.target instanceof HTMLElement) lastField = event.target;
+    };
+    const area = guestArea.current;
+    area?.addEventListener('focusin', onFocusIn);
+    if (document.activeElement instanceof HTMLElement && area?.contains(document.activeElement)) {
+      lastField = document.activeElement;
+    }
+    let pointerInside = false;
+    const markPointer = () => {
+      pointerInside = true;
+    };
+    try {
+      inside?.addEventListener('pointerdown', markPointer, true);
+    } catch {
+      // Igual que arriba.
+    }
+    const onBlur = () => {
+      window.setTimeout(() => {
+        if (pointerInside || document.activeElement !== frame.current) return;
+        lastField?.focus({ preventScroll: true });
+      }, 0);
+    };
     window.addEventListener('blur', onBlur);
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('pointerdown', onPointer);
       window.removeEventListener('blur', onBlur);
+      area?.removeEventListener('focusin', onFocusIn);
+      try {
+        inside?.removeEventListener('pointerdown', onInsidePointer);
+        inside?.removeEventListener('pointerdown', markPointer, true);
+      } catch {
+        // El marco ya no existe.
+      }
     };
   }, [guestOpen]);
 

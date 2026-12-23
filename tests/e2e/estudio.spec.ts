@@ -200,6 +200,7 @@ test.describe('Estudio: vista previa en vivo', () => {
   }) => {
     await openStudio(page);
     await page.getByTestId('studio-guest-toggle').click();
+    await expect(page.getByTestId('studio-guest-panel')).toBeVisible();
     await page.getByTestId('studio-guest-name').fill('Tía Carmen');
     await page.getByTestId('studio-guest-passes').fill('1');
     await expect(piece(page)).toContainText('Tía Carmen');
