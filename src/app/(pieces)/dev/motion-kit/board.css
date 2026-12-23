@@ -1,0 +1,75 @@
+/* Tablero interno de /dev/motion-kit. */
+.mkdev {
+  --mk-ink: #14110f;
+  --mk-base: #f6f1e7;
+  --mk-accent: #c96a4f;
+
+  min-height: 100dvh;
+  background: var(--mk-base);
+  color: var(--mk-ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+.mkdev__bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 10px 20px;
+  background: var(--mk-ink);
+  color: var(--mk-base);
+
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  nav a[aria-current] {
+    background: var(--mk-base);
+    color: var(--mk-ink);
+  }
+}
+
+.mkdev__index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.mkdev__demo {
+  position: relative;
+  padding: 32px 20px 64px;
+  border-top: 1px solid color-mix(in srgb, var(--mk-ink) 15%, transparent);
+}

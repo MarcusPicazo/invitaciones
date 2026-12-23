@@ -1,0 +1,54 @@
+{
+  "motion": {
+    "label": "Animations",
+    "on": "On",
+    "off": "Off"
+  },
+  "intro": {
+    "withSound": "Enter with sound",
+    "withoutSound": "Enter without sound",
+    "enter": "Enter",
+    "skip": "Skip intro",
+    "replay": "Play the opening again"
+  },
+  "sound": {
+    "mute": "Mute music",
+    "unmute": "Play music"
+  },
+  "confirm": {
+    "hold": "Press and hold to confirm",
+    "holding": "Keep holding…",
+    "tap": "Confirm with one tap",
+    "done": "Confirmed"
+  },
+  "stories": {
+    "next": "Next",
+    "previous": "Previous",
+    "pause": "Pause",
+    "play": "Play",
+    "progress": "Card {current} of {total}"
+  },
+  "track": {
+    "hint": "Drag sideways",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "rail": {
+    "label": "Chapters"
+  },
+  "media": {
+    "sample": "Sample image",
+    "play": "Play video",
+    "pause": "Pause video",
+    "fullscreen": "View full screen",
+    "close": "Close"
+  },
+  "anchors": {
+    "cinema": "Cinema mode",
+    "pause": "Pause",
+    "label": "Plays the page on its own"
+  },
+  "tilt": {
+    "allow": "Move with your phone"
+  }
+}
