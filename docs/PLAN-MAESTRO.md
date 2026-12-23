@@ -539,6 +539,23 @@ confirmar, subir al álbum, moderar, proyectar, exportar) pasa en móvil; se cum
 las metas de las secciones 10 y 11; Marcus recibe la lista de lo que falta para vender al
 primer cliente real.
 
+### Etapa 2.5 — Biblioteca de movimiento, colecciones nuevas y Estudio
+
+Se intercala después de la etapa 2 y **pausa las etapas 3 a 9** hasta terminar. El encargo
+completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMPT.md); el avance, en
+[`ESTADO.md`](ESTADO.md). Todo funciona sin servidor (borradores en el navegador).
+
+1. **Cimientos:** biblioteca de movimiento (`motion-kit`), 23 paletas, 7 pares
+   tipográficos, espacios de medios, tres niveles de movimiento y manifiesto ampliado.
+2. **Estudio:** menú de personalización con vista previa en vivo (`/en/studio`).
+3. **Bodas I:** Velo, Jardín Nocturno, Carta, Marea.
+4. **Bodas II y XV:** Constelación, Pétalos, Piedra, Corona de Luz.
+5. **Sweet 16 y graduación:** Neón Dulce, Promoción; catálogo y portada con las 12.
+6. **Cierre:** documentación e informe final. Entonces se retoma la etapa 3.
+
+Cancela la nota de "quedan fuera más colecciones" de la sección 13. Contraluz y Quince
+Vueltas no cambian a la vista: solo ganan paletas y entran al Estudio.
+
 ## 15. Calidad del código
 
 - TypeScript estricto, sin `any` sin justificar. Componentes de servidor por defecto;

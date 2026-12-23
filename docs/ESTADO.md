@@ -1,15 +1,39 @@
 # Estado del proyecto
 
-Última actualización: 22 de diciembre de 2026.
+Última actualización: 23 de diciembre de 2026.
 
 Una sesión nueva debe poder leer este archivo y continuar. El plan completo está en
 [`PLAN-MAESTRO.md`](PLAN-MAESTRO.md) y las decisiones en [`DECISIONES.md`](DECISIONES.md).
 
 ## Etapa actual
 
-**Etapas 0, 1 y 2 terminadas.** La siguiente es la **etapa 3 — Supabase, cuentas y
-despliegue**, que está detenida hasta que Marcus cree las cuentas de Supabase y Vercel
-(pasos en [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md)).
+**Etapa 2.5 — Biblioteca de movimiento, colecciones nuevas y Estudio** (encargo completo
+en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMPT.md)). Las etapas 3 a 9 están en pausa hasta
+terminarla. Todo funciona sin servidor.
+
+| Tanda | Qué es                                              | Estado    |
+| ----- | --------------------------------------------------- | --------- |
+| 1     | Cimientos: motion-kit, paletas, tipografías, medios | Terminada |
+| 2     | Estudio (menú de personalización)                   | Pendiente |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                 | Pendiente |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz        | Pendiente |
+| 5     | Neón Dulce, Promoción, catálogo y portada           | Pendiente |
+| 6     | Cierre: documentación e informe final               | Pendiente |
+
+**Sigue la tanda 2.** Una rama `etapa25/<tanda>` y un PR por tanda.
+
+### Qué dejó la tanda 1
+
+- `src/collections/_runtime/motion-kit/`: los 19 módulos de movimiento con su `README.md`
+  (la guía para construir colecciones), y la página interna `/dev/motion-kit`.
+- `src/collections/_contract/`: 23 paletas (`palettes.ts`), 7 pares tipográficos
+  (`fontPairs.ts`), espacios de medios (`media.ts`), secciones (`appearance.ts`), niveles
+  de movimiento (`motion-level.ts`) y el manifiesto y el esquema ampliados.
+- Contraluz suma 5 paletas y Quince Vueltas 4, sin ningún cambio visible con su paleta
+  original (24 capturas idénticas: `docs/capturas/etapa-2-5/tanda-1/comparativa/`).
+- Las demos aceptan `?palette=`, `?accent=`, `?font=`, `?intro=` y `?motion=`.
+- En la nube de Claude Code se compila con `node scripts/fuentes-sin-red.mjs npm run build`
+  (y lo mismo para `npm run test:e2e`), porque no hay acceso a Google Fonts.
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -72,11 +96,11 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 
 ## Qué espera una acción de Marcus
 
-- **Aprobar el pull request** (botón verde "Merge pull request" y luego "Confirm merge"):
-  <https://github.com/MarcusPicazo/invitaciones/pull/1>.
 - **Crear las cuentas de Supabase y Vercel** con los pasos de
-  [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md). Sin eso no arranca la
-  etapa 3.
+  [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md). No urge: la etapa 3
+  espera a que termine la etapa 2.5.
+- **Decir si Contraluz y Quince Vueltas también deben mostrar el interruptor
+  "Animaciones ON/OFF"** (hoy no, para no cambiarlas a la vista).
 - **Confirmar decisiones provisionales** (no bloquean):
   - Nombre de marca "Convite" (el mercado principal ahora es Estados Unidos).
   - "Create yours" aparece solo en la invitación personal, no en la página del evento.

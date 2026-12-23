@@ -70,3 +70,22 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **Lo primero que se ve nunca entra desde transparente.** Chromium cuenta un texto que aparece desde opacidad 0 hasta que termina su animación, y eso subía el LCP de Quince Vueltas a 4.5 s. Ahora entra con movimiento y se pinta desde el primer cuadro (LCP de 1 s).
 - **Quince Vueltas prepara su movimiento por tandas de 7 ms** (`runMotion`), de arriba hacia abajo, para no congelar un celular modesto al cargar. El ancho final del "XV" gigante se reserva (`MARK_EM`) para que no brinque al llegar la fuente.
 - **El control de idioma de Quince Vueltas son dos botones** ("EN", "ES") de 44 px, en el orden de los idiomas de la plataforma.
+
+## Etapa 2.5 — Tanda 1: cimientos de movimiento y datos
+
+- **La tarea programada arrancó aunque había un commit reciente en `main`.** Era el commit de Marcus que dejó listo el encargo (formato del prompt), no otra sesión trabajando: no había ramas `etapa25/…` ni PR abiertos.
+- **Compilar sin Google Fonts:** la nube de Claude Code no llega a `fonts.googleapis.com`. `node scripts/fuentes-sin-red.mjs <comando>` instala las familias desde npm (Fontsource) y las sirve en local. Solo para compilar y probar aquí; en GitHub Actions y producción vienen de Google.
+- **Paletas de la biblioteca como variables `--p-*`.** `PieceRoot` las pone en el `style` de la pieza (`data-palette-mode="tokens"`) y cada colección las mapea a sus colores en un bloque CSS. Incluye tonos ya corregidos para texto (`--p-accent-on-ink`, `--p-accent-on-base`, `--p-on-accent`, `--p-accent-fill`, `--p-on-soft`).
+- **Cuatro paletas no llegan a 4.5 de contraste con texto sobre su acento** (`salvia`, `rubor-terracota`, `piedra-cobre`, `esmeralda-oro`). No se cambió ningún color de la tabla: para texto chico sobre relleno se usa `--p-accent-fill`, que sí pasa.
+- **"Mi color" solo se aplica sobre una paleta de la biblioteca** (conserva su fondo y su texto, cambia el acento y deriva los tonos de apoyo). El Estudio cambia a una de biblioteca antes de activarlo.
+- **La versión de los datos (`EVENT_DATA_VERSION`) sigue en 1:** todo lo nuevo de `appearance` es opcional o tiene valor por defecto.
+- **Las colecciones existentes obedecen los tres niveles sin tocar su código:** `minimo` les llega como movimiento reducido y `suave` como modo ligero. Con `cine` (por defecto) nada cambia.
+- **Contraluz y Quince Vueltas NO muestran el interruptor "Animaciones ON/OFF"** porque sería un cambio visible. Las colecciones nuevas sí. _(Pregunta para Marcus: ¿se agrega también a esas dos?)_
+- **En esas dos colecciones el Estudio podrá ocultar secciones pero no reordenarlas** (`sectionOrder: false`): reordenar exigiría tocar su diseño.
+- **El atributo de la variante de apertura es `data-intro-variant`**, porque Contraluz y Quince Vueltas ya usan `data-intro` para la fase de su apertura.
+- **Sol de Contraluz con paletas nuevas:** usa el acento aclarado hasta que se lea sobre el fondo (en `vino-rosa-viejo` queda frambuesa, en `salvia` verde salvia). _(Marcus puede pedir otro tono por paleta.)_
+- **Límites de medios:** video ≤ 15 s y ≤ 6 MB, imagen ≤ 12 MB antes de redimensionar, audio ≤ 60 s y ≤ 3 MB (el audio no venía en el encargo).
+- **motion-kit:** un archivo por módulo en `src/collections/_runtime/motion-kit/` (el kit entero pesa 17.8 KB de JS comprimido); su guía es el `README.md` de esa carpeta. `Track` y `Stories` son carruseles nativos con `scroll-snap` (funcionan sin JavaScript); `Scene` y `FrameSequence` se fijan con `position: sticky`.
+- **`/dev/motion-kit` solo existe en desarrollo** o al compilar con `NEXT_PUBLIC_DEV_PAGES=1` (lo usan las pruebas). En producción responde 404.
+- **Capturas comparativas:** `scripts/capturas-comparativas.mjs` (reloj detenido, azar con semilla, movimiento reducido). Resultado de la tanda 1 en `docs/capturas/etapa-2-5/tanda-1/comparativa/`.
+- **Pendiente de revisar:** intermitencia que ya existía en `main`: en la página del evento de Quince Vueltas en celular, con movimiento reducido, el nombre de la portada a veces tarda en pintarse.

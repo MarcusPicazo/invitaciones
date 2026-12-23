@@ -237,6 +237,11 @@ mediaSlots: [
 - `fills: 'storyMilestones'` es para colecciones que pintan `sections.story.milestones[].photo`
   (Contraluz): la plataforma reparte ahí las fotos del espacio.
 
+**Biblioteca de movimiento.** Aperturas, texto que se arma, partículas, pistas, rituales de
+confirmación, sonido y el interruptor de animaciones ya existen en
+`src/collections/_runtime/motion-kit/`. Lee su `README.md` antes de animar nada a mano e
+importa cada módulo por su archivo (`_runtime/motion-kit/Intro`), no por un índice.
+
 ## Reglas que no se negocian
 
 **Datos**
