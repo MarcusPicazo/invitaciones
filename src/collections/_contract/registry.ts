@@ -1,6 +1,7 @@
 import { manifest as carta } from '../carta/manifest';
 import { manifest as constelacion } from '../constelacion/manifest';
 import { manifest as contraluz } from '../contraluz/manifest';
+import { manifest as coronaDeLuz } from '../corona-de-luz/manifest';
 import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as marea } from '../marea/manifest';
 import { manifest as petalos } from '../petalos/manifest';
@@ -57,6 +58,10 @@ export const registry = {
   piedra: {
     manifest: piedra,
     loadSample: () => import('../piedra/sample-data').then((module) => module.sample),
+  },
+  'corona-de-luz': {
+    manifest: coronaDeLuz,
+    loadSample: () => import('../corona-de-luz/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

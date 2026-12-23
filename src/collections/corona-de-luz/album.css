@@ -1,0 +1,37 @@
+/*
+ * Corona de Luz · álbum de muestra.
+ */
+.cl-corona-de-luz {
+  .cdl-hero--album {
+    min-height: 0;
+    padding-bottom: clamp(24px, 6vw, 48px);
+
+    .cdl-crown {
+      width: min(58vw, 30svh, 300px);
+    }
+  }
+
+  .cdl-album {
+    padding-top: clamp(28px, 7vw, 56px);
+    text-align: center;
+  }
+
+  .cdl-frame__tag {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cdl-night) 82%, transparent);
+    color: var(--cdl-pearl);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .cdl-wall--album {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

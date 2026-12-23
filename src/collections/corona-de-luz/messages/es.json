@@ -1,0 +1,148 @@
+{
+  "common": {
+    "and": "&",
+    "controls": "Controles de la página"
+  },
+  "occasion": {
+    "quince": {
+      "tagline": "Mis XV años",
+      "countdown": "Falta poco para mis XV años",
+      "today": "Hoy son mis XV años",
+      "rsvpMessage": "Unas palabras para la quinceañera (opcional)",
+      "closing": "Nos vemos en mis XV años",
+      "albumIntro": "El álbum se abre la noche de los XV años y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "tagline": "Mi Sweet 16",
+      "countdown": "Falta poco para mi Sweet 16",
+      "today": "Hoy es mi Sweet 16",
+      "rsvpMessage": "Unas palabras para la festejada (opcional)",
+      "closing": "Nos vemos en mi Sweet 16",
+      "albumIntro": "El álbum se abre la noche del Sweet 16 y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    }
+  },
+  "gate": {
+    "for": "Una invitación para",
+    "hint": "La corona se enciende al entrar"
+  },
+  "crown": {
+    "spin": "Girar la corona",
+    "hint": "Inclina tu teléfono o toca la corona",
+    "hintPointer": "Mueve el cursor o haz clic en la corona"
+  },
+  "hero": {
+    "scroll": "Desliza",
+    "at": "{date} · {time}"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "Te guardo un lugar en mi noche.",
+      "other": "Les guardo {count} lugares en mi noche."
+    },
+    "parents": "Con la bendición de mis padres",
+    "siteLink": "Ver todos los detalles",
+    "albumLink": "Ver el álbum",
+    "linksTitle": "Hay más por descubrir"
+  },
+  "countdown": {
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos"
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "lead": "Los lugares",
+    "religious": "Misa",
+    "civil": "Ceremonia",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir mapa",
+    "mapOf": "Abrir mapa: {name}"
+  },
+  "people": {
+    "parents": "Mis padres"
+  },
+  "court": {
+    "title": "Mi corte de honor",
+    "lead": "Quienes bailan conmigo",
+    "number": "{number} de {total}",
+    "photo": "Foto de {name}"
+  },
+  "godparents": {
+    "title": "Mis padrinos",
+    "lead": "Toca una tarjeta para voltearla",
+    "card": "Padrinos"
+  },
+  "schedule": {
+    "title": "La noche",
+    "surprise": "Sorpresa"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que me encantan",
+    "avoid": "Por favor evita"
+  },
+  "gallery": {
+    "title": "Momentos",
+    "photo": "Foto {number}"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir",
+    "openOf": "Abrir: {name}"
+  },
+  "lodging": {
+    "title": "Dónde quedarse",
+    "code": "Código de reserva: {code}",
+    "book": "Reservar",
+    "bookOf": "Reservar: {name}"
+  },
+  "notes": {
+    "title": "Para tomar en cuenta"
+  },
+  "rsvp": {
+    "title": "¿Me acompañas?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "send": "Enviar mi respuesta",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneTitle": "Tu lugar ya brilla",
+    "doneYes": {
+      "one": "¡Gracias! Un lugar te espera.",
+      "other": "¡Gracias! {count} lugares los esperan."
+    },
+    "doneNo": "Gracias por avisarme. Te voy a extrañar.",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "label": "La celebración",
+    "portrait": "Retrato de {name}",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Ver el álbum"
+  },
+  "album": {
+    "label": "Álbum",
+    "title": "La noche, en imágenes",
+    "sample": "Imagen de muestra",
+    "photo": "Imagen de muestra {number} de {total}",
+    "count": {
+      "one": "{count} imagen de muestra",
+      "other": "{count} imágenes de muestra"
+    },
+    "siteLink": "Ver la celebración",
+    "invitationLink": "Volver a mi invitación"
+  }
+}
