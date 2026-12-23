@@ -14,8 +14,8 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | Tanda | Qué entrega                                                        | Estado    |
 | ----- | ------------------------------------------------------------------ | --------- |
 | 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema | Terminada |
-| 2     | Estudio (menú de personalización) con las dos colecciones          | Sigue     |
-| 3     | Velo, Jardín Nocturno, Carta, Marea                                | Pendiente |
+| 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                                | Sigue     |
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Pendiente |
 | 5     | Neón Dulce, Promoción, catálogo y portada                          | Pendiente |
 | 6     | Cierre: documentación e informe final                              | Pendiente |
@@ -46,16 +46,32 @@ sola cuando las seis estén en `main`.
   nuevas.
 - `npm run build:offline` y `npm run dev:offline` compilan sin salida a Google Fonts.
 
-### Tanda 2 — qué sigue
+### Tanda 2 — qué quedó
 
-El Estudio (sección 6 del encargo): rutas `/en/studio/[collection]` y
-`/es/estudio/[collection]`, borrador en `localStorage` + IndexedDB, vista previa en vivo
-con la pieza real, los pasos 0 a 9, exportar e importar, y la prueba de Playwright que
-pide el encargo. Ojo: esa prueba nombra a Velo, que llega en la tanda 3; en la tanda 2
-se escribe con las dos colecciones existentes y se amplía a Velo al terminar la 3.
-Puntos de apoyo ya listos: `resolveAppearance`, `resolveSections`, `mediaForSlot`,
-`missingRequiredMedia`, `mediaLostOnSwitch`, `checkCustomAccent`, `validateMediaFile`
-(en `motion-kit/mediaFrame.logic.ts`) y `PieceHost` con `forceLevel`.
+- **Estudio** en `/en/studio` y `/es/estudio` (con `/<colección>` abre esa colección): sin
+  cuenta ni servidor. El borrador se guarda solo en el navegador (`localStorage` para los
+  datos, IndexedDB para fotos, videos y música).
+- **Vista previa en vivo** con la pieza real: cambia al instante y deja alternar
+  invitación / página del evento, celular / escritorio, idioma e invitado de muestra.
+- **Los diez pasos:** Guíame (5 preguntas y 3 recomendaciones), Colección, Datos, Paleta
+  (con "Mi color"), Tipografía, Apertura y movimiento (con música opt-in), Secciones,
+  Fotos y video, Idiomas y Revisar (pendientes, enlace de vista previa y Publicar, que
+  lleva al precio).
+- **Exportar, importar y enlace de vista previa** (el borrador viaja en la dirección, no
+  pasa por ningún servidor).
+- **Pruebas:** `tests/e2e/estudio.spec.ts` (armazón) y
+  `tests/e2e/estudio-personalizar.spec.ts` (la prueba de la sección 6 del encargo), en
+  celular y escritorio. Capturas de los pasos en `docs/capturas/etapa-2-5/tanda-2/`
+  (`node scripts/studio-captures.mjs` las repite).
+
+### Tanda 3 — qué sigue
+
+Velo, Jardín Nocturno, Carta y Marea (sección 7 del encargo), cada una con invitación,
+página del evento, confirmación y álbum de muestra, datos de ejemplo en dos idiomas,
+`collections:check`, Lighthouse ≥ 90 / ≥ 95 y capturas en celular y escritorio. La guía es
+`COMO-AGREGAR-UNA-COLECCION.md` y el modelo es `src/collections/_template/`.
+Al entrar Velo, la prueba `estudio-personalizar.spec.ts` deja de saltarse su plan (ya lo
+trae escrito: paleta `salvia`, par `romantica`, foto en `cover`, nivel `suave`).
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -72,7 +88,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (tanda 1 de 6 terminada)                 |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (2 de 6 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -152,6 +168,7 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
   `bosque-oro`, `vino-rosa-viejo`, `salvia`, `marfil-champana`) y
   `/demo/en/quince-vueltas/invitation?palette=oro-rosa-perla` (también `lila-plata`,
   `rojo-oro`, `esmeralda-oro`). "Mi color": `?accent=0057B8`.
+- Estudio: `/en/studio/contraluz` o `/es/estudio/quince-vueltas`.
 - Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
 - Páginas: `/en`, `/en/collections`, `/en/pricing` y sus versiones en `/es`.
 - Demos a pantalla completa: `/demo/en/contraluz/invitation`,

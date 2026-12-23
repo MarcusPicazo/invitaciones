@@ -11,3 +11,14 @@
 
 Para repetir la comparación: `node scripts/visual-compare.mjs capture <carpeta>` con la
 app corriendo, antes y después del cambio, y luego `compare <antes> <después>`.
+
+## Tanda 2 — Estudio
+
+- `tanda-2/<colección>-vista-<pantalla>.png`: el Estudio recién abierto, con la vista
+  previa.
+- `tanda-2/<colección>-<n>-<paso>-<pantalla>.png`: cada paso del panel (0 Guíame …
+  9 Revisar), en celular (390 px) y escritorio (1280 px). Contraluz está en español y
+  Quince Vueltas en inglés.
+
+Para repetirlas: `node scripts/studio-captures.mjs <carpeta> <colección> <idioma>` con la
+app corriendo en el puerto 3100.
