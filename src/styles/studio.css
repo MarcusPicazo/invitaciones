@@ -1,0 +1,22 @@
+/*
+ * Estilos propios del Estudio que Tailwind no cubre. El Estudio usa movimiento
+ * mínimo: lo único que se anima es este fundido al cambiar de paso.
+ */
+@keyframes studio-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.studio-fade {
+  animation: studio-fade-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-fade {
+    animation: none;
+  }
+}

@@ -20,7 +20,15 @@ export const routing = defineRouting({
     '/precios': { es: '/precios', en: '/pricing' },
     '/privacidad': { es: '/privacidad', en: '/privacy' },
     '/terminos': { es: '/terminos', en: '/terms' },
+    '/estudio': { es: '/estudio', en: '/studio' },
+    '/estudio/[collection]': { es: '/estudio/[collection]', en: '/studio/[collection]' },
   },
 });
+
+/**
+ * Rutas que son una herramienta y no contenido: llevan `noindex` y no van en
+ * el mapa del sitio.
+ */
+export const toolPathnames: readonly string[] = ['/estudio', '/estudio/[collection]'];
 
 export type AppPathname = keyof typeof routing.pathnames;

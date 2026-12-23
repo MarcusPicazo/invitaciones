@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { collectionSlugs } from '@/collections/_contract/registry';
 import { defaultLocale } from '@/i18n/locales';
-import { routing } from '@/i18n/routing';
+import { routing, toolPathnames } from '@/i18n/routing';
 import { localizedPaths } from '@/lib/seo/metadata';
 
 describe('mapa del sitio', () => {
@@ -11,7 +11,10 @@ describe('mapa del sitio', () => {
 
   it('incluye cada página pública de la plataforma', () => {
     // Una página nueva en `routing.pathnames` debe sumarse también a `sitemap.ts`.
-    const staticPaths = Object.keys(routing.pathnames).filter((path) => !path.includes('['));
+    // Las herramientas (el Estudio) no son contenido: llevan `noindex` y no se listan.
+    const staticPaths = Object.keys(routing.pathnames).filter(
+      (path) => !path.includes('[') && !toolPathnames.includes(path),
+    );
     for (const path of staticPaths) {
       const expected = localizedPaths(path as '/')[defaultLocale];
       expect(urls, `falta ${path} en el mapa del sitio`).toContain(expected);
@@ -34,7 +37,13 @@ describe('mapa del sitio', () => {
 
   it('no publica demos ni páginas con token', () => {
     for (const url of urls) {
-      expect(url).not.toMatch(/^\/(demo|e|i|a|vivo)\//);
+      expect(url).not.toMatch(/^\/(demo|preview|e|i|a|vivo)\//);
+    }
+  });
+
+  it('no publica el Estudio', () => {
+    for (const url of urls) {
+      expect(url).not.toMatch(/\/(studio|estudio)(\/|$)/);
     }
   });
 });

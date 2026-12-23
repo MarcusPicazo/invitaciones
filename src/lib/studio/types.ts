@@ -56,6 +56,13 @@ export interface StudioDraft {
   /** Fechas ISO. */
   createdAt: string;
   updatedAt: string;
+  /**
+   * `true` mientras los datos del evento siguen siendo los de ejemplo, sin
+   * tocar. Con eso, cambiar de colección muestra el ejemplo de la colección
+   * nueva en lugar de arrastrar el de la anterior; en cuanto el anfitrión
+   * escribe algo suyo pasa a `false` y sus datos se conservan siempre.
+   */
+  fromSample?: boolean;
 }
 
 export type PreviewPiece = 'invitation' | 'site' | 'album';
@@ -85,6 +92,9 @@ export type MediaResult = { ok: true; item: MediaItem } | { ok: false; error: Me
 
 export type ImportResult = { ok: true } | { ok: false; error: 'not-json' | 'invalid' | 'version' };
 
+/** Estado del guardado local, para el aviso "Guardado en este navegador". */
+export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+
 /** Un pendiente de la lista "Revisar". */
 export interface ChecklistItem {
   id: string;
@@ -108,6 +118,8 @@ export interface StudioApi {
   manifest: CollectionManifest;
   /** Idioma de la interfaz del Estudio. */
   uiLocale: Locale;
+  /** Estado del guardado en este navegador. */
+  saveState: SaveState;
 
   step: StudioStep;
   setStep: (step: StudioStep) => void;
@@ -154,4 +166,9 @@ export interface StudioApi {
   importDraft: (json: string) => ImportResult;
   /** Enlace local que reconstruye el borrador desde la dirección. */
   shareUrl: () => string;
+  /**
+   * El mismo enlace, comprimido cuando el navegador puede (queda mucho más
+   * corto). Es el que usa "Copiar enlace de vista previa".
+   */
+  createShareUrl: () => Promise<string>;
 }
