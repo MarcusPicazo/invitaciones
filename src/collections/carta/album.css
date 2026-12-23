@@ -12,7 +12,8 @@
     font-size: 0.82rem;
   }
 
-  .ca-spread .ca-sheet {
+  .ca-spread .ca-sheet-body {
+    min-height: 0;
     padding-inline: 0;
   }
 
@@ -54,7 +55,7 @@
     aspect-ratio: var(--r);
   }
 
-  .ca-page-closing .ca-sheet {
+  .ca-page-closing .ca-sheet-body {
     min-height: 60svh;
   }
 }

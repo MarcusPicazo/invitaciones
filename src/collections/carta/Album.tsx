@@ -104,40 +104,45 @@ export default function Album(props: PieceProps) {
                 style={{ zIndex: SPREADS.length - spreadIndex }}
               >
                 <div className="ca-sheet">
-                  <PageHead label={t('album.spread', { number })} title={title} />
-                  <p className="ca-label ca-spread-count">
-                    {t.plural('album.count', spread.photos.length)}
-                  </p>
-                  <ul className="ca-strip" tabIndex={0} aria-label={title}>
-                    {spread.photos.map((ratio, index) => {
-                      const photo = (firstPhoto[spreadIndex] ?? 0) + index + 1;
-                      return (
-                        <li
-                          key={index}
-                          style={
-                            {
-                              '--r': ratio,
-                              '--strip-tilt': `${TILTS[photo % TILTS.length]}deg`,
-                            } as CSSProperties
-                          }
-                        >
-                          <figure className="ca-polaroid">
-                            <div className="ca-polaroid-photo">
-                              <Sketch index={photo + spreadIndex} warmth={((photo * 3) % 7) / 6} />
-                            </div>
-                            <figcaption>
-                              <span aria-hidden="true">
-                                {view.number(photo, { minimumIntegerDigits: 2 })}
-                              </span>
-                              <span className="mk-sr">
-                                {t('album.photo', { number: view.number(photo) })}
-                              </span>
-                            </figcaption>
-                          </figure>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <div className="ca-sheet-body">
+                    <PageHead label={t('album.spread', { number })} title={title} />
+                    <p className="ca-label ca-spread-count">
+                      {t.plural('album.count', spread.photos.length)}
+                    </p>
+                    <ul className="ca-strip" tabIndex={0} aria-label={title}>
+                      {spread.photos.map((ratio, index) => {
+                        const photo = (firstPhoto[spreadIndex] ?? 0) + index + 1;
+                        return (
+                          <li
+                            key={index}
+                            style={
+                              {
+                                '--r': ratio,
+                                '--strip-tilt': `${TILTS[photo % TILTS.length]}deg`,
+                              } as CSSProperties
+                            }
+                          >
+                            <figure className="ca-polaroid">
+                              <div className="ca-polaroid-photo">
+                                <Sketch
+                                  index={photo + spreadIndex}
+                                  warmth={((photo * 3) % 7) / 6}
+                                />
+                              </div>
+                              <figcaption>
+                                <span aria-hidden="true">
+                                  {view.number(photo, { minimumIntegerDigits: 2 })}
+                                </span>
+                                <span className="mk-sr">
+                                  {t('album.photo', { number: view.number(photo) })}
+                                </span>
+                              </figcaption>
+                            </figure>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                   <p className="ca-folio" aria-hidden="true">
                     {number}
                   </p>
@@ -150,14 +155,16 @@ export default function Album(props: PieceProps) {
 
           <section className="ca-page ca-page-closing" data-ca-leaf="" style={{ zIndex: 0 }}>
             <div className="ca-sheet">
-              <Seal initials={initials} className="ca-closing-seal" />
-              {links.site ? (
-                <nav className="ca-more" aria-label={t('album.kicker')}>
-                  <a className="ca-button" href={links.site}>
-                    {t('album.siteLink')}
-                  </a>
-                </nav>
-              ) : null}
+              <div className="ca-sheet-body">
+                <Seal initials={initials} className="ca-closing-seal" />
+                {links.site ? (
+                  <nav className="ca-more" aria-label={t('album.kicker')}>
+                    <a className="ca-button" href={links.site}>
+                      {t('album.siteLink')}
+                    </a>
+                  </nav>
+                ) : null}
+              </div>
             </div>
           </section>
         </main>

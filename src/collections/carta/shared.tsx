@@ -263,24 +263,25 @@ export function useCartaMotion(
     const items = Array.from(
       root.querySelectorAll<HTMLElement>('[data-ca-rise], .ca-ink, .ca-polaroid'),
     );
-    const fold = window.innerHeight * 0.94;
-    const waiting = items.filter((element) => {
-      if (element.getBoundingClientRect().top >= fold) return true;
-      element.dataset.caIn = 'now';
-      return false;
-    });
-    root.dataset.caArmed = '';
+    // El primer aviso del observador dice qué está ya en pantalla: eso no se
+    // esconde. Solo entonces se arma el resto. (No se mide nada a mano: las
+    // secciones lejanas ni siquiera tienen su diseño calculado todavía.)
+    let armed = false;
     const watcher = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          (entry.target as HTMLElement).dataset.caIn = '';
+          (entry.target as HTMLElement).dataset.caIn = armed ? '' : 'now';
           watcher.unobserve(entry.target);
         }
+        if (!armed) {
+          armed = true;
+          root.dataset.caArmed = '';
+        }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px -6% 0px' },
     );
-    waiting.forEach((element) => watcher.observe(element));
+    items.forEach((element) => watcher.observe(element));
     return () => {
       watcher.disconnect();
       delete root.dataset.caArmed;
@@ -309,6 +310,7 @@ export function useCartaMotion(
         const cast = sheet.querySelector<HTMLElement>('.ca-sheet-cast');
         let height = leaf.offsetHeight;
         const paint = (progress: number) => {
+          sheet.style.willChange = progress > 0 && progress < 1 ? 'transform' : '';
           if (progress <= 0) {
             sheet.style.transform = '';
             sheet.style.opacity = '';
@@ -356,12 +358,25 @@ export function useCartaMotion(
         );
       });
 
+      // Las hojas lejanas se pintan al acercarse y entonces toman su alto real:
+      // los giros se vuelven a medir.
+      let timer = 0;
+      const resized = new ResizeObserver(() => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+      });
+      const notebook = root.querySelector('.ca-notebook');
+      if (notebook) resized.observe(notebook);
+
       return () => {
+        window.clearTimeout(timer);
+        resized.disconnect();
         leaves.forEach((leaf) => {
           const sheet = leaf.querySelector<HTMLElement>('.ca-sheet');
           sheet?.style.removeProperty('transform');
           sheet?.style.removeProperty('transform-origin');
           sheet?.style.removeProperty('opacity');
+          sheet?.style.removeProperty('will-change');
           leaf
             .querySelectorAll<HTMLElement>('.ca-sheet-shade, .ca-sheet-cast')
             .forEach((element) => element.style.removeProperty('opacity'));

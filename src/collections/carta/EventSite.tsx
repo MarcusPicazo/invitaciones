@@ -114,6 +114,9 @@ export default function EventSite(props: PieceProps) {
     event.preventDefault();
     setIndexOpen(false);
     void playCurtain(() => {
+      // Con la hoja tapando la pantalla se calculan todas las páginas (las
+      // lejanas estaban en espera): así el salto cae justo donde debe.
+      if (rootRef.current) rootRef.current.dataset.caAll = '';
       target.scrollIntoView({ block: 'start' });
       target.focus({ preventScroll: true });
     });
@@ -132,7 +135,7 @@ export default function EventSite(props: PieceProps) {
       style={{ zIndex: shown.length - shown.indexOf(id) }}
     >
       <div className="ca-sheet">
-        {children}
+        <div className="ca-sheet-body">{children}</div>
         {id === 'hero' ? null : (
           <p className="ca-folio" aria-hidden="true">
             {numberOf(id)}

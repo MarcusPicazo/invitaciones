@@ -479,16 +479,6 @@
     }
   }
 
-  @keyframes ca-plumb {
-    0% {
-      transform: scaleY(0);
-    }
-    55%,
-    100% {
-      transform: scaleY(1);
-    }
-  }
-
   /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
 
   .ca-count {
@@ -616,6 +606,17 @@
   /* Modo ligero: sin sombras grandes. */
   &[data-lite='true'] {
     --ca-shadow: transparent;
+  }
+}
+
+/* La plomada de "sigue leyendo". */
+@keyframes ca-plumb {
+  0% {
+    transform: scaleY(0);
+  }
+  55%,
+  100% {
+    transform: scaleY(1);
   }
 }
 

@@ -14,12 +14,16 @@
     --mk-intro-backdrop: calc((1 - var(--mk-intro-progress)) * 7);
   }
 
+  .ca-intro .mk-intro__content {
+    width: 100%;
+  }
+
   /* El sobre, con el nombre del invitado. */
   .ca-envelope {
     position: relative;
     display: grid;
     gap: clamp(1.2rem, 5vh, 2.4rem);
-    width: min(100%, 27rem);
+    width: min(100%, 29rem);
     padding: 1.1rem 1.2rem 1.3rem;
     border: 7px solid transparent;
     border-image: repeating-linear-gradient(
@@ -104,7 +108,7 @@
 
   .ca-fold-stack {
     position: relative;
-    width: min(84vw, 25rem, 46vh);
+    width: min(84vw, 30rem, 56vh);
     aspect-ratio: 100 / 50;
     transform: scale(calc(1 + var(--ca-land) * 0.1));
   }
@@ -296,6 +300,12 @@
       );
       pointer-events: none;
     }
+  }
+
+  /* Lo que queda lejos no se calcula ni se pinta hasta que se acerca. */
+  .ca-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 38rem;
   }
 
   .ca-letter {

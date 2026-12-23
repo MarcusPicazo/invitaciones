@@ -56,13 +56,28 @@
   .ca-sheet {
     position: relative;
     display: flow-root;
-    min-height: 74svh;
-    padding: clamp(4.6rem, 13vw, 6rem) var(--ca-gutter) clamp(4rem, 12vw, 5rem);
     border-bottom: 1px solid var(--ca-line);
     background:
       radial-gradient(circle, var(--ca-dot) 1px, transparent 1.5px) 0.75rem 0.75rem / 1.5rem 1.5rem,
       var(--ca-paper);
     backface-visibility: hidden;
+  }
+
+  /*
+   * El contenido de la hoja. Las hojas lejanas no se calculan ni se pintan
+   * hasta que se acercan (`content-visibility`): la carga inicial solo trabaja
+   * lo que se ve.
+   */
+  .ca-sheet-body {
+    position: relative;
+    min-height: 74svh;
+    padding: clamp(4.6rem, 13vw, 6rem) var(--ca-gutter) clamp(4rem, 12vw, 5rem);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 46rem;
+  }
+
+  &[data-ca-all] .ca-sheet-body {
+    content-visibility: visible;
   }
 
   /* Sombras pintadas del giro: la hoja se oscurece al levantarse y sombrea a la de abajo. */
@@ -125,6 +140,15 @@
       linear-gradient(160deg, color-mix(in srgb, var(--ca-cover) 86%, #fff), var(--ca-cover) 60%);
   }
 
+  .ca-cover .ca-sheet-body {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    content-visibility: visible;
+  }
+
   /* La etiqueta pegada en la portada. */
   .ca-cover-label {
     position: relative;
@@ -178,7 +202,7 @@
 
   /* ── Hojas ────────────────────────────────────────────────────────────── */
 
-  .ca-page-countdown .ca-sheet {
+  .ca-page-countdown .ca-sheet-body {
     display: grid;
     align-content: center;
     justify-items: center;
@@ -220,6 +244,10 @@
 
   .ca-page-story :is(.ca-head, .ca-story) {
     position: relative;
+  }
+
+  .ca-page-story .ca-sheet-body {
+    contain-intrinsic-size: auto 150rem;
   }
 
   .ca-story {
@@ -504,7 +532,7 @@
     }
   }
 
-  .ca-page-closing .ca-sheet {
+  .ca-page-closing .ca-sheet-body {
     display: grid;
     align-content: center;
     justify-items: center;
@@ -634,11 +662,6 @@
 
   &[data-level='suave'][data-ca-armed] .ca-polaroid[data-ca-in] {
     transform: rotate(var(--tilt));
-  }
-
-  /* En `cine` las hojas giran: se preparan para moverse solas. */
-  &[data-level='cine'] .ca-sheet {
-    will-change: transform;
   }
 
   @media (min-width: 48rem) {
