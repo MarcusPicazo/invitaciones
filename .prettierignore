@@ -16,9 +16,5 @@ next-env.d.ts
 # Bloque que Next.js reescribe solo
 AGENTS.md
 
-# Documentos de encargo e inspiración: se conservan como los escribió Marcus
-/docs/ETAPA-2-5-PROMPT.md
-/docs/inspiracion/
-
 # Copias locales de fuentes
 /.cache/
