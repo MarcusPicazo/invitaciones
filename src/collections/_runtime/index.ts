@@ -11,6 +11,12 @@ export {
   useMotionSwitch,
   usePrefersReducedMotion,
 } from './environment';
-export { loadGsap, useMotion, type MotionTools } from './motion';
+export {
+  loadGsap,
+  loadGsapPlugin,
+  useMotion,
+  type GsapPluginName,
+  type MotionTools,
+} from './motion';
 export { PieceRoot } from './PieceRoot';
 export { useRsvpForm, type RsvpForm, type RsvpStatus } from './rsvp';

@@ -12,7 +12,8 @@ export const config = {
   // Aplica a todo excepto:
   // - rutas de servidor y archivos internos (`/api`, `/_next`, `/_vercel`)
   // - rutas públicas de invitados, que resuelven su propio idioma
-  //   (`/e`, `/i`, `/a`, `/vivo`) y demos a pantalla completa (`/demo`)
+  //   (`/e`, `/i`, `/a`, `/vivo`), demos a pantalla completa (`/demo`)
+  //   y páginas internas de desarrollo (`/dev`)
   // - archivos con extensión (por ejemplo `favicon.ico`)
-  matcher: '/((?!api|_next|_vercel|demo/|e/|i/|a/|vivo/|.*\\..*).*)',
+  matcher: '/((?!api|_next|_vercel|demo/|dev/|e/|i/|a/|vivo/|.*\\..*).*)',
 };

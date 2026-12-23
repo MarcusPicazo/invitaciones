@@ -40,9 +40,13 @@ export default defineConfig({
     ? undefined
     : {
         // Las pruebas corren contra la versión de producción, no contra `next dev`.
+        // `NEXT_PUBLIC_DEV_PAGES=1` deja compiladas las páginas internas (`/dev/...`)
+        // para poder probarlas; con `PLAYWRIGHT_SKIP_BUILD` la compilación previa
+        // debe haberse hecho con esa misma variable (así lo hace el CI).
         command: process.env.PLAYWRIGHT_SKIP_BUILD
           ? `npm run start -- --port ${PORT}`
           : `npm run build && npm run start -- --port ${PORT}`,
+        env: { NEXT_PUBLIC_DEV_PAGES: '1' },
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,

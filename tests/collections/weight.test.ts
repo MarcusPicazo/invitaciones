@@ -45,7 +45,7 @@ describe.each(folders)('peso de %s', (folder) => {
         jsx: 'automatic',
         platform: 'browser',
         target: 'es2022',
-        external: ['react', 'react-dom', 'react/*', 'next/*', 'gsap', 'gsap/*'],
+        external: ['react', 'react-dom', 'react/*', 'next/*', 'gsap', 'gsap/*', 'lenis'],
         loader: {
           '.jpg': 'empty',
           '.jpeg': 'empty',

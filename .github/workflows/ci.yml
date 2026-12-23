@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: '1'
+      # Compila también las páginas internas (`/dev/...`) para poder probarlas.
+      NEXT_PUBLIC_DEV_PAGES: '1'
     steps:
       - uses: actions/checkout@v7
 
