@@ -1,0 +1,983 @@
+/*
+ * Estilos mínimos de motion-kit.
+ *
+ * - Todas las clases empiezan con `mk-`. Cada colección las viste con las
+ *   variables `--mk-*` (colores, tamaños, radios) desde su `theme.css`.
+ * - Solo se anima `transform`, `opacity` y `clip-path`. La única excepción es
+ *   el anillo de "mantener presionado" (`--mk-hold`, un elemento pequeño).
+ * - El bloque final apaga todo lo que no sea un fundido en el nivel `minimo`
+ *   y con movimiento reducido.
+ */
+
+@property --mk-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ---------- Base ---------- */
+
+.mk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.7em 1.5em;
+  font: inherit;
+  color: var(--mk-btn-ink, inherit);
+  background: var(--mk-btn-bg, transparent);
+  border: 1px solid var(--mk-btn-border, currentColor);
+  border-radius: var(--mk-radius, 999px);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+:is(.mk-btn, .mk-toggle, .mk-confirm-main, .mk-stories-nav, .mk-rail-link):focus-visible,
+:is(.mk-track-viewport, .mk-stories-viewport):focus-visible {
+  outline: 2px solid var(--mk-focus, currentColor);
+  outline-offset: 3px;
+}
+
+/* ---------- MotionToggle y SoundToggle ---------- */
+
+.mk-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4em 0.9em;
+  font: inherit;
+  color: inherit;
+  background: var(--mk-toggle-bg, transparent);
+  border: 1px solid var(--mk-toggle-border, currentColor);
+  border-radius: var(--mk-radius, 999px);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-toggle-track {
+  position: relative;
+  flex: none;
+  width: 2.2em;
+  height: 1.2em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.mk-toggle-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.15em;
+  width: 0.8em;
+  height: 0.8em;
+  margin-top: -0.4em;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s;
+}
+
+.mk-toggle[aria-pressed='true'] .mk-toggle-thumb {
+  opacity: 1;
+  transform: translateX(1em);
+}
+
+/* ---------- Intro ---------- */
+
+.mk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mk-intro-z, 1000);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  color: var(--mk-intro-ink, #fff);
+  text-align: center;
+  background: var(--mk-intro-bg, #14110f);
+  overscroll-behavior: contain;
+  /* Respaldo: si JavaScript no llega en 6 s, la pantalla se retira sola. */
+  animation: mk-intro-failsafe 0.6s ease 6s forwards;
+}
+
+.mk-intro[data-contained] {
+  position: absolute;
+  z-index: 5;
+}
+
+.mk-intro[data-ready] {
+  animation: none;
+}
+
+@keyframes mk-intro-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.mk-intro[data-variant='iris'] {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.mk-intro[data-variant='curtain'] {
+  clip-path: inset(0 0 0 0);
+}
+
+.mk-intro[data-phase='leaving'] {
+  pointer-events: none;
+  transition:
+    opacity var(--mk-intro-leave, 0.6s) ease,
+    transform var(--mk-intro-leave, 0.6s) cubic-bezier(0.83, 0, 0.17, 1),
+    clip-path var(--mk-intro-leave, 0.6s) cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.mk-intro[data-phase='leaving'][data-variant='fade'] {
+  opacity: 0;
+}
+
+.mk-intro[data-phase='leaving'][data-variant='rise'] {
+  transform: translateY(-100%);
+}
+
+.mk-intro[data-phase='leaving'][data-variant='iris'] {
+  clip-path: circle(0% at 50% 50%);
+}
+
+.mk-intro[data-phase='leaving'][data-variant='curtain'] {
+  clip-path: inset(0 50% 0 50%);
+}
+
+.mk-intro[data-phase='opening'] .mk-intro-stage {
+  animation: mk-intro-stage var(--mk-intro-duration, 4s) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mk-intro-stage {
+  from {
+    opacity: 0.4;
+    transform: scale(0.94);
+  }
+}
+
+.mk-intro-arrival {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.mk-intro-guest {
+  display: grid;
+  gap: 0.35em;
+  margin: 0;
+}
+
+.mk-intro-greeting {
+  font-size: 0.8em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.mk-intro-name {
+  font-size: 1.5em;
+  overflow-wrap: anywhere;
+}
+
+.mk-intro-actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.mk-intro-skip {
+  position: absolute;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.mk-intro[data-mk-level='minimo'] {
+  clip-path: none;
+  transform: none;
+}
+
+.mk-intro[data-mk-level='minimo'][data-phase='leaving'] {
+  opacity: 0;
+  transition: opacity var(--mk-intro-leave, 0.2s) ease;
+}
+
+/* ---------- Curtain ---------- */
+
+.mk-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mk-curtain-z, 900);
+  display: flex;
+  overflow: hidden;
+  color: var(--mk-curtain-color, #14110f);
+  pointer-events: none;
+}
+
+.mk-curtain[data-contained] {
+  position: absolute;
+  z-index: 4;
+}
+
+.mk-curtain:is([data-state='cover'], [data-state='covered']) {
+  pointer-events: auto;
+}
+
+.mk-curtain-band {
+  flex: 1;
+  margin-inline: -0.5px;
+  background: currentColor;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.mk-curtain:is([data-state='cover'], [data-state='covered']) .mk-curtain-band {
+  transform: scaleY(1);
+  transition: transform var(--mk-curtain-ms) cubic-bezier(0.75, 0, 0, 1) var(--mk-band-delay, 0ms);
+}
+
+.mk-curtain[data-state='reveal'] .mk-curtain-band {
+  transform-origin: 50% 100%;
+  transition: transform var(--mk-curtain-ms) cubic-bezier(0.75, 0, 0, 1) var(--mk-band-delay, 0ms);
+}
+
+.mk-curtain[data-variant='iris'] {
+  background: currentColor;
+  clip-path: circle(0% at var(--mk-curtain-x, 50%) var(--mk-curtain-y, 50%));
+}
+
+.mk-curtain[data-variant='iris']:not([data-state='idle']) {
+  transition: clip-path var(--mk-curtain-ms) cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.mk-curtain[data-variant='iris']:is([data-state='cover'], [data-state='covered']) {
+  clip-path: circle(150% at var(--mk-curtain-x, 50%) var(--mk-curtain-y, 50%));
+}
+
+.mk-curtain[data-variant='diagonal']::before {
+  position: absolute;
+  inset: 0 -30%;
+  content: '';
+  background: currentColor;
+  transform: translateX(-115%) skewX(-14deg);
+}
+
+.mk-curtain[data-variant='diagonal']:not([data-state='idle'])::before {
+  transition: transform var(--mk-curtain-ms) cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.mk-curtain[data-variant='diagonal']:is([data-state='cover'], [data-state='covered'])::before {
+  transform: translateX(0) skewX(-14deg);
+}
+
+.mk-curtain[data-variant='diagonal'][data-state='reveal']::before {
+  transform: translateX(115%) skewX(-14deg);
+}
+
+.mk-curtain-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.mk-curtain-shape path {
+  transform: scale(0);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.mk-curtain:not([data-state='idle']) .mk-curtain-shape path {
+  transform: scale(var(--mk-curtain-scale, 40));
+  transition:
+    transform var(--mk-curtain-ms) cubic-bezier(0.83, 0, 0.17, 1),
+    opacity var(--mk-curtain-ms) ease;
+}
+
+.mk-curtain[data-state='reveal'] .mk-curtain-shape path {
+  opacity: 0;
+}
+
+/* En `minimo` toda cortina es un fundido. */
+.mk-curtain[data-mk-level='minimo'] {
+  background: currentColor;
+  clip-path: none;
+  opacity: 0;
+  transition: opacity var(--mk-curtain-ms, 0.2s) ease;
+}
+
+.mk-curtain[data-mk-level='minimo']:is([data-state='cover'], [data-state='covered']) {
+  opacity: 1;
+}
+
+.mk-curtain[data-mk-level='minimo'] > *,
+.mk-curtain[data-mk-level='minimo']::before {
+  display: none;
+}
+
+/* Con View Transitions: la página nueva entra recortada sobre la anterior. */
+html[data-mk-curtain]::view-transition-old(root) {
+  z-index: 0;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-mk-curtain]::view-transition-new(root) {
+  z-index: 1;
+  animation: mk-vt-iris var(--mk-curtain-ms, 0.9s) cubic-bezier(0.83, 0, 0.17, 1) both;
+  mix-blend-mode: normal;
+}
+
+html[data-mk-curtain='diagonal']::view-transition-new(root) {
+  animation-name: mk-vt-diagonal;
+}
+
+@keyframes mk-vt-iris {
+  from {
+    clip-path: circle(0% at var(--mk-curtain-x, 50%) var(--mk-curtain-y, 50%));
+  }
+
+  to {
+    clip-path: circle(150% at var(--mk-curtain-x, 50%) var(--mk-curtain-y, 50%));
+  }
+}
+
+@keyframes mk-vt-diagonal {
+  from {
+    clip-path: polygon(0% 0%, -30% 0%, -60% 100%, 0% 100%);
+  }
+
+  to {
+    clip-path: polygon(0% 0%, 160% 0%, 130% 100%, 0% 100%);
+  }
+}
+
+/* ---------- Scene y FrameSequence ---------- */
+
+.mk-scene {
+  position: relative;
+  height: calc(var(--mk-scene-length, 2.5) * 100vh);
+  height: calc(var(--mk-scene-length, 2.5) * 100svh);
+}
+
+.mk-frames {
+  position: relative;
+  height: calc(var(--mk-frames-length, 3) * 100vh);
+  height: calc(var(--mk-frames-length, 3) * 100svh);
+}
+
+.mk-scene-pin,
+.mk-frames-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.mk-scene-layer {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  will-change: transform;
+}
+
+.mk-frames-poster,
+.mk-frames-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--mk-media-fit, cover);
+}
+
+.mk-frames[data-live] .mk-frames-poster {
+  visibility: hidden;
+}
+
+.mk-frames-content {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+}
+
+:is(.mk-scene, .mk-frames)[data-mk-level='minimo'] {
+  height: auto;
+}
+
+:is(.mk-scene, .mk-frames)[data-mk-level='minimo'] > :is(.mk-scene-pin, .mk-frames-pin) {
+  position: relative;
+  height: auto;
+  min-height: var(--mk-static-height, 70svh);
+}
+
+/* ---------- Rail ---------- */
+
+.mk-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+}
+
+.mk-rail-track {
+  position: relative;
+  width: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 2px;
+}
+
+.mk-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--mk-accent, currentColor);
+  border-radius: inherit;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.mk-rail-list {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mk-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.mk-rail-list [data-state='reached'] .mk-rail-link {
+  opacity: 1;
+}
+
+.mk-rail-dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.mk-rail-list [data-state='reached'] .mk-rail-dot {
+  background: var(--mk-accent, currentColor);
+}
+
+.mk-rail-link[aria-current] .mk-rail-label {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Track ---------- */
+
+.mk-track,
+.mk-stories {
+  /* Dentro de un grid o flex, que el contenido ancho no estire al padre. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mk-track-viewport {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.mk-track-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.mk-track-strip {
+  display: flex;
+  gap: var(--mk-track-gap, 1rem);
+  width: max-content;
+  padding-inline: var(--mk-track-pad, 1.25rem);
+}
+
+.mk-track-strip > * {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.mk-track-viewport[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}
+
+.mk-track[data-mode='pin'] .mk-track-viewport {
+  overflow: hidden;
+}
+
+/* ---------- Magnetic, Cursor, Tilt ---------- */
+
+.mk-magnetic,
+.mk-magnetic-inner {
+  display: inline-block;
+}
+
+.mk-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--mk-cursor-z, 2000);
+  width: var(--mk-cursor-size, 28px);
+  height: var(--mk-cursor-size, 28px);
+  margin: calc(var(--mk-cursor-size, 28px) / -2);
+  pointer-events: none;
+  border: 1px solid var(--mk-cursor-color, currentColor);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mk-cursor[data-visible] {
+  opacity: 1;
+}
+
+.mk-cursor[data-active] {
+  scale: 1.9;
+}
+
+.mk-tilt {
+  --mk-tilt-x: 0;
+  --mk-tilt-y: 0;
+
+  touch-action: pan-y;
+}
+
+.mk-tilt[data-rotate] {
+  transform: perspective(var(--mk-tilt-perspective, 800px))
+    rotateY(calc(var(--mk-tilt-x) * var(--mk-tilt-max, 12deg)))
+    rotateX(calc(var(--mk-tilt-y) * var(--mk-tilt-max, 12deg) * -1));
+  transform-style: preserve-3d;
+}
+
+/* ---------- ImageTrail ---------- */
+
+.mk-trail {
+  position: relative;
+}
+
+.mk-trail-pool {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mk-trail-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--mk-trail-size, 9rem);
+  aspect-ratio: var(--mk-trail-ratio, 4 / 5);
+  object-fit: cover;
+  border-radius: var(--mk-trail-radius, 4px);
+  opacity: 0;
+}
+
+.mk-trail-content {
+  position: relative;
+}
+
+/* ---------- Particles y ParticleMonogram ---------- */
+
+.mk-particles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mk-monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+
+.mk-monogram-art {
+  transition: opacity 0.4s ease;
+}
+
+.mk-monogram[data-live] .mk-monogram-art {
+  opacity: 0;
+}
+
+.mk-monogram-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- MediaFrame ---------- */
+
+.mk-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--mk-media-bg, transparent);
+}
+
+.mk-media-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--mk-media-fit, cover);
+  object-position: var(--mk-media-position, 50% 50%);
+}
+
+.mk-media-video {
+  position: absolute;
+  inset: 0;
+}
+
+.mk-media[data-kind='fallback'] > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Stories ---------- */
+
+.mk-stories {
+  position: relative;
+  height: var(--mk-stories-height, 100svh);
+  overflow: hidden;
+}
+
+.mk-stories-bar {
+  position: absolute;
+  top: max(0.6rem, env(safe-area-inset-top));
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  inset-inline: 0.6rem;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  list-style: none;
+}
+
+.mk-stories-bar li {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 3px;
+}
+
+.mk-stories-fill {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.mk-stories-bar :is([data-state='done'], [data-state='active']) .mk-stories-fill {
+  transform: scaleX(1);
+}
+
+.mk-stories[data-auto] .mk-stories-bar [data-state='active'] .mk-stories-fill {
+  animation: mk-stories-fill var(--mk-stories-ms) linear both;
+}
+
+.mk-stories[data-paused] .mk-stories-fill {
+  animation-play-state: paused;
+}
+
+@keyframes mk-stories-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.mk-stories-viewport {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mk-stories-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.mk-stories-card {
+  position: relative;
+  flex: 0 0 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.mk-stories-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-top: -22px;
+  color: inherit;
+  cursor: pointer;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border: 0;
+  border-radius: 50%;
+}
+
+.mk-stories-nav[data-dir='previous'] {
+  left: 0.5rem;
+}
+
+.mk-stories-nav[data-dir='next'] {
+  right: 0.5rem;
+}
+
+.mk-stories-nav::before {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: auto;
+  content: '';
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.mk-stories-nav[data-dir='previous']::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.mk-stories-nav:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+@media (hover: none) {
+  /* En táctil los toques laterales ya navegan: las flechas solo aparecen con teclado. */
+  .mk-stories-nav:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+
+/* ---------- Confirm ---------- */
+
+.mk-confirm {
+  --mk-hold: 0;
+
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.mk-confirm-main {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  background: none;
+  border: 0;
+  -webkit-touch-callout: none;
+}
+
+.mk-confirm-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mk-confirm-size, 7.5rem);
+  aspect-ratio: 1;
+}
+
+.mk-confirm-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.mk-confirm-hint {
+  margin: 0;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+/* Mantener presionado: el anillo se llena con `--mk-hold` (0 → 1). */
+.mk-confirm[data-ritual='hold'] {
+  transition: --mk-hold 0.25s ease;
+}
+
+.mk-confirm[data-ritual='hold'] .mk-confirm-main {
+  touch-action: none;
+}
+
+.mk-confirm[data-ritual='hold'][data-state='holding'] {
+  --mk-hold: 1;
+
+  transition: --mk-hold var(--mk-hold-ms, 1.4s) linear;
+}
+
+.mk-confirm[data-ritual='hold'][data-state='done'] {
+  --mk-hold: 1;
+
+  transition: none;
+}
+
+.mk-confirm[data-ritual='hold'] .mk-confirm-fx {
+  background: conic-gradient(
+    from calc(var(--mk-hold) * 0.5turn),
+    var(--mk-accent, currentColor) calc(var(--mk-hold) * 360deg),
+    color-mix(in srgb, currentColor 18%, transparent) 0
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+
+/* Sello: flota desvanecido y se imprime al confirmar. */
+.mk-confirm[data-ritual='stamp'] .mk-confirm-fx {
+  border: 2px solid currentColor;
+}
+
+.mk-confirm[data-ritual='stamp'] .mk-confirm-art {
+  opacity: 0.45;
+  transform: rotate(-14deg);
+}
+
+.mk-confirm[data-ritual='stamp'][data-state='done'] .mk-confirm-art {
+  opacity: 1;
+  transform: rotate(-8deg);
+  animation: mk-stamp 0.55s cubic-bezier(0.75, 0, 0, 1) both;
+}
+
+@keyframes mk-stamp {
+  from {
+    opacity: 0.2;
+    transform: scale(1.7) rotate(-20deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-8deg);
+  }
+}
+
+/* Boleto: el talón (a la derecha) se separa al arrastrar o al tocar. */
+.mk-confirm[data-ritual='ticket'] .mk-confirm-main {
+  touch-action: pan-y;
+}
+
+.mk-confirm[data-ritual='ticket'] .mk-confirm-art {
+  width: var(--mk-confirm-size, 15rem);
+  aspect-ratio: 5 / 2;
+  border: 1px solid currentColor;
+  border-radius: var(--mk-ticket-radius, 10px);
+}
+
+.mk-confirm[data-ritual='ticket'] .mk-confirm-fx {
+  inset: -1px -1px -1px 72%;
+  background: var(--mk-ticket-stub, color-mix(in srgb, currentColor 16%, transparent));
+  border: 1px solid currentColor;
+  border-left: 2px dashed currentColor;
+  border-radius: 0 var(--mk-ticket-radius, 10px) var(--mk-ticket-radius, 10px) 0;
+  transform: translateX(calc(var(--mk-tear, 0) * 14px)) rotate(calc(var(--mk-tear, 0) * 7deg));
+  transform-origin: 0 100%;
+}
+
+.mk-confirm[data-ritual='ticket'][data-state='done'] .mk-confirm-fx {
+  opacity: 0;
+  transform: translate(46px, 34px) rotate(26deg);
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.7s ease;
+}
+
+/* Estrella: apagada hasta confirmar. */
+.mk-confirm[data-ritual='star'] .mk-confirm-fx {
+  background: radial-gradient(circle, var(--mk-accent, currentColor) 0%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease;
+}
+
+.mk-confirm[data-ritual='star'] .mk-confirm-art > :not(.mk-confirm-fx) {
+  position: relative;
+  opacity: 0.4;
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mk-confirm[data-ritual='star'][data-state='done'] .mk-confirm-fx {
+  opacity: 0.55;
+  transform: scale(1.25);
+}
+
+.mk-confirm[data-ritual='star'][data-state='done'] .mk-confirm-art > :not(.mk-confirm-fx) {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* ---------- Nivel `minimo` y movimiento reducido: solo fundidos ---------- */
+
+[data-mk-level='minimo']:not(.mk-intro),
+[data-mk-level='minimo'] [class*='mk-'],
+:is([data-motion='reduced'], [data-motion-level='minimo']) [class*='mk-']:not(.mk-intro) {
+  scroll-behavior: auto !important;
+  transition-delay: 0s !important;
+  transition-duration: 0.2s !important;
+  transition-property: opacity, visibility !important;
+  animation: none !important;
+}
