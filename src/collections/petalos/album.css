@@ -1,0 +1,123 @@
+/*
+ * Pétalos · álbum (vista estática de muestra): un ramo de fotos en abanico y
+ * páginas con las fotos "prensadas", sujetas con cinta y un poco inclinadas.
+ */
+.cl-petalos {
+  .pt-album-hero {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    padding: 6rem var(--pt-gutter) 2rem;
+    text-align: center;
+
+    > * {
+      position: relative;
+    }
+  }
+
+  .pt-sample-note {
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--pt-paper);
+    font-size: 0.85rem;
+  }
+
+  /* El ramo: cinco tarjetas en abanico, con una flor donde se atan. */
+  .pt-bouquet {
+    padding: 1rem var(--pt-gutter) 3rem;
+    overflow: clip;
+  }
+
+  .pt-bouquet-fan {
+    --card: clamp(6.6rem, 27vw, 11.5rem);
+
+    position: relative;
+    width: var(--card);
+    height: calc(var(--card) * 1.25 + 4rem);
+    margin: 0 auto;
+  }
+
+  .pt-bouquet-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 0.35rem solid var(--pt-paper);
+    border-radius: 1.4rem;
+    box-shadow: var(--pt-shadow);
+    transform: rotate(calc(var(--n) * 13deg)) translate3d(calc(var(--n) * 30%), 0, 0);
+    transform-origin: 50% 150%;
+  }
+
+  .pt-bouquet-bloom {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 5rem;
+    margin-left: -2.5rem;
+  }
+
+  .pt-page {
+    gap: 1.25rem;
+  }
+
+  .pt-page-count {
+    margin-top: -0.5rem;
+  }
+
+  /* Fotos prensadas: se acomodan en renglones, cada una con su proporción. */
+  .pt-pressed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 4vw, 2.25rem) clamp(1rem, 3vw, 2rem);
+    padding-top: 1rem;
+
+    li {
+      --h: clamp(9rem, 38vw, 14rem);
+
+      width: calc(var(--h) * var(--r));
+    }
+
+    figure {
+      position: relative;
+      padding: 0.45rem 0.45rem 0;
+      border-radius: 0.6rem;
+      background: var(--pt-paper);
+      box-shadow: var(--pt-shadow);
+      transform: rotate(calc(var(--tilt) * 1.1deg));
+
+      /* La cinta que la sujeta a la página. */
+      &::before {
+        position: absolute;
+        z-index: 1;
+        top: -0.55rem;
+        left: 50%;
+        width: 3.4rem;
+        height: 1.15rem;
+        background: color-mix(in srgb, var(--pt-petal-1) 72%, transparent);
+        content: '';
+        transform: translateX(-50%) rotate(calc(var(--tilt) * -2deg));
+      }
+    }
+
+    figcaption {
+      padding: 0.3rem 0 0.4rem;
+      color: var(--pt-muted);
+      font-family: var(--pt-font-display);
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.2;
+    }
+  }
+
+  .pt-pressed-photo {
+    aspect-ratio: var(--r);
+    overflow: hidden;
+    border-radius: 0.3rem;
+  }
+}
