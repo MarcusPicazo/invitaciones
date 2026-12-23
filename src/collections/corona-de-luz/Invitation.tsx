@@ -237,7 +237,9 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
             <Honoree data={data} view={view} and={t('common.and')} />
             <p className="cdl-hero__date">{dateLine}</p>
             {place ? <p className="cdl-hero__place">{place}</p> : null}
-            {awake && !lite ? <p className="cdl-hero__hint">{t('crown.hint')}</p> : null}
+            {entered && level === 'cine' && !lite ? (
+              <p className="cdl-hero__hint">{t('crown.hint')}</p>
+            ) : null}
           </div>
           <p className="cdl-hero__scroll" aria-hidden="true">
             <span>{t('hero.scroll')}</span>
