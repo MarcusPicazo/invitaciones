@@ -1,6 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 
 import { mediaForSlot, resolveSections } from '../_contract/appearance';
 import { createEventView } from '../_contract/event-view';
@@ -46,6 +53,28 @@ const isSample = (media: MediaItem | undefined) =>
 /** Un medio del evento como lo pide `MediaFrame` (los audios no se pintan). */
 const frameMedia = (media: MediaItem | undefined, alt: string): FrameMedia | undefined =>
   media && media.kind !== 'audio' ? { ...media, kind: media.kind, alt } : undefined;
+
+/**
+ * Un marco de 3:4. Con foto o video del anfitrión lo pinta `MediaFrame`; vacío,
+ * va directo el arte de la colección (sin montar nada que hidratar).
+ */
+function Frame({
+  media,
+  art,
+  ...frame
+}: {
+  media: FrameMedia | undefined;
+  art: ReactNode;
+} & Pick<
+  ComponentProps<typeof MediaFrame>,
+  'lite' | 'priority' | 'labels' | 'sample' | 'sampleLabel'
+>) {
+  return media ? (
+    <MediaFrame media={media} fallback={art} aspect="3:4" {...frame} />
+  ) : (
+    <div className="pd-frame">{art}</div>
+  );
+}
 
 /** Dónde para el modo cine y dónde aterrizan las anclas: el inicio de cada sección. */
 const STOPS = '.cl-piedra [data-section]';
@@ -183,10 +212,9 @@ export default function EventSite(props: PieceProps) {
           ) : null}
         </div>
         <figure className="pd-cover" data-pd-drift="">
-          <MediaFrame
+          <Frame
             media={frameMedia(cover, t('site.coverAlt', { title: view.title }))}
-            fallback={<CoverArt />}
-            aspect="3:4"
+            art={<CoverArt />}
             priority
             lite={lite}
             labels={mediaLabels}
@@ -257,7 +285,7 @@ export default function EventSite(props: PieceProps) {
               {/* Cuadro en tres capas: el fondo, el sujeto y la luz se mueven a distinto paso. */}
               <div className="pd-niche" data-pd-niche="" data-pd-rise="">
                 <div className="pd-niche-subject">
-                  <MediaFrame
+                  <Frame
                     media={
                       milestone.photo
                         ? {
@@ -269,8 +297,7 @@ export default function EventSite(props: PieceProps) {
                           }
                         : undefined
                     }
-                    fallback={<SampleArt index={index + 1} />}
-                    aspect="3:4"
+                    art={<SampleArt index={index + 1} />}
                     lite={lite}
                   />
                 </div>
@@ -374,12 +401,7 @@ export default function EventSite(props: PieceProps) {
             (photo, index) => (
               <li key={index}>
                 <figure>
-                  <MediaFrame
-                    media={photo}
-                    fallback={<SampleArt index={index} />}
-                    aspect="3:4"
-                    lite={lite}
-                  />
+                  <Frame media={photo} art={<SampleArt index={index} />} lite={lite} />
                   <figcaption>
                     <span aria-hidden="true">{roman(index + 1)}</span>
                     {photo ? null : (

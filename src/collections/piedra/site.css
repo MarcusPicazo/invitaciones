@@ -73,6 +73,11 @@
     }
   }
 
+  /* Marco vacío: el arte de la colección, a 3:4 (lo mismo que reserva `MediaFrame`). */
+  .pd-frame {
+    aspect-ratio: 3 / 4;
+  }
+
   /* ── La nave ──────────────────────────────────────────────────────────── */
 
   .pd-nave-wrap {
@@ -514,7 +519,8 @@
       scroll-snap-align: center;
     }
 
-    .mk-media {
+    .mk-media,
+    .pd-frame {
       overflow: clip;
       border-radius: 999px 999px 0 0;
       box-shadow:
