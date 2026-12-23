@@ -178,7 +178,9 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
                 <CrownStill />
                 <Dome />
               </div>
-            ) : null}
+            ) : (
+              <CrownStill className="cdl-gate__crown" />
+            )}
             {guest ? (
               <p className="cdl-gate__guest">
                 <span className="cdl-label">{t('gate.for')}</span>

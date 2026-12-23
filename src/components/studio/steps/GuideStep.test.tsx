@@ -128,7 +128,10 @@ describe('GuideStep', () => {
     fireEvent.click(screen.getByTestId('guide-back'));
     expect(step()).toBe('eventType');
     pick('quince');
-    expect(studio.manifest().slug).toBe('quince-vueltas');
+    // Conserva el estilo ya elegido ("romántica"): entre las colecciones de XV
+    // años, esa respuesta lleva a Corona de Luz.
+    expect(studio.manifest().eventTypes).toContain('quince');
+    expect(studio.manifest().slug).toBe('corona-de-luz');
     expect(step()).toBe('mood');
   });
 

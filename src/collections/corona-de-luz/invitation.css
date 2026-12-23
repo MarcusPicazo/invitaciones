@@ -30,8 +30,10 @@
         var(--cdl-night);
     }
 
+    /* Arriba deja libres los controles fijos. */
     .mk-intro__gate {
       gap: clamp(22px, 5vh, 42px);
+      padding-top: max(64px, env(safe-area-inset-top));
     }
 
     .mk-intro__content {
@@ -55,6 +57,35 @@
     .mk-intro__skip {
       border-color: var(--cdl-hair);
       background: color-mix(in srgb, var(--cdl-night) 70%, transparent);
+    }
+  }
+
+  /* La corona apagada: solo su contorno, a la espera de la luz. */
+  .cdl-gate__crown {
+    width: min(46vw, 22svh, 190px);
+    height: auto;
+    margin-bottom: 0.4em;
+
+    .cdl-still__front {
+      stroke: var(--cdl-gold);
+      stroke-width: 1.1;
+      opacity: 0.6;
+    }
+
+    .cdl-still__back {
+      opacity: 0.22;
+    }
+
+    .cdl-still__halo,
+    .cdl-still__gem {
+      display: none;
+    }
+  }
+
+  /* En pantallas bajas el texto necesita el lugar. */
+  @media (max-height: 700px) {
+    .cdl-gate__crown {
+      display: none;
     }
   }
 
