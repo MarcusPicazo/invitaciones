@@ -1,15 +1,61 @@
 # Estado del proyecto
 
-Última actualización: 22 de diciembre de 2026.
+Última actualización: 23 de diciembre de 2026.
 
 Una sesión nueva debe poder leer este archivo y continuar. El plan completo está en
 [`PLAN-MAESTRO.md`](PLAN-MAESTRO.md) y las decisiones en [`DECISIONES.md`](DECISIONES.md).
 
 ## Etapa actual
 
-**Etapas 0, 1 y 2 terminadas.** La siguiente es la **etapa 3 — Supabase, cuentas y
-despliegue**, que está detenida hasta que Marcus cree las cuentas de Supabase y Vercel
-(pasos en [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md)).
+**Etapa 2.5 — Biblioteca de movimiento, colecciones nuevas y Estudio.** Va antes de la
+etapa 3: las etapas 3 a 9 (Supabase, pagos, invitados, envío, álbum) están en pausa hasta
+terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMPT.md).
+
+| Tanda | Qué entrega                                                        | Estado    |
+| ----- | ------------------------------------------------------------------ | --------- |
+| 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema | Terminada |
+| 2     | Estudio (menú de personalización) con las dos colecciones          | Sigue     |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                                | Pendiente |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Pendiente |
+| 5     | Neón Dulce, Promoción, catálogo y portada                          | Pendiente |
+| 6     | Cierre: documentación e informe final                              | Pendiente |
+
+Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
+relanza una sesión cada 6 horas para seguir desde la primera tanda sin terminar. Se apaga
+sola cuando las seis estén en `main`.
+
+### Tanda 1 — qué quedó
+
+- **Biblioteca de movimiento** en `src/collections/_runtime/motion-kit/` (léase su
+  `README.md`): 16 módulos (`Intro`, `Curtain`, `SplitReveal`, `Scene`, `Rail`, `Track`,
+  `Magnetic` y `Cursor`, `Tilt`, `Anchors`, `Stories`, `Particles`, `ImageTrail`,
+  `MediaFrame`, `Sound`, `FrameSequence`, `Confirm`), tres niveles de movimiento, un solo
+  reloj, interruptor "Animaciones" y sonido siempre opt-in. Tablero de pruebas en
+  `/dev/motion-kit` (solo al desarrollar).
+- **Paletas** (`_contract/palettes.ts`): 23, con prueba de contraste AA, y "Mi color".
+  **Pares tipográficos** (`_contract/fontPairs.ts`): 7.
+- **Esquema y manifiesto** ampliados: paleta, color propio, tipografía, apertura, nivel de
+  movimiento, secciones, medios y música en el evento; paletas de la biblioteca, espacios
+  de medios, niveles, WebGL y etiquetas de estilo en cada colección. Ayudantes en
+  `_contract/appearance.ts`.
+- **Contraluz** suma 5 paletas y **Quince Vueltas** 4, sin cambiar la suya por defecto:
+  24 capturas antes/después idénticas píxel por píxel
+  (`docs/capturas/etapa-2-5/tanda-1/COMPARACION.md`).
+- `collections:check` revisa lo nuevo (espacios de medios, paletas, pares, niveles,
+  interruptor) y la plantilla `_template` ya usa todo, como modelo para las colecciones
+  nuevas.
+- `npm run build:offline` y `npm run dev:offline` compilan sin salida a Google Fonts.
+
+### Tanda 2 — qué sigue
+
+El Estudio (sección 6 del encargo): rutas `/en/studio/[collection]` y
+`/es/estudio/[collection]`, borrador en `localStorage` + IndexedDB, vista previa en vivo
+con la pieza real, los pasos 0 a 9, exportar e importar, y la prueba de Playwright que
+pide el encargo. Ojo: esa prueba nombra a Velo, que llega en la tanda 3; en la tanda 2
+se escribe con las dos colecciones existentes y se amplía a Velo al terminar la 3.
+Puntos de apoyo ya listos: `resolveAppearance`, `resolveSections`, `mediaForSlot`,
+`missingRequiredMedia`, `mediaLostOnSwitch`, `checkCustomAccent`, `validateMediaFile`
+(en `motion-kit/mediaFrame.logic.ts`) y `PieceHost` con `forceLevel`.
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -26,6 +72,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (tanda 1 de 6 terminada)                 |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -72,11 +119,14 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 
 ## Qué espera una acción de Marcus
 
-- **Aprobar el pull request** (botón verde "Merge pull request" y luego "Confirm merge"):
-  <https://github.com/MarcusPicazo/invitaciones/pull/1>.
+- **Nada urgente para la etapa 2.5.** Una pregunta abierta: ¿quiere el interruptor visible
+  "Animaciones sí/no" también en Contraluz y Quince Vueltas? Hoy no lo llevan porque
+  sería un cambio visible en ellas.
+- **Opcional:** permitir `fonts.googleapis.com` y `fonts.gstatic.com` en la nube de Claude
+  (claude.ai → Settings → Capabilities). Sin eso se compila con `npm run build:offline`.
 - **Crear las cuentas de Supabase y Vercel** con los pasos de
-  [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md). Sin eso no arranca la
-  etapa 3.
+  [`CUENTAS-SUPABASE-Y-VERCEL.md`](CUENTAS-SUPABASE-Y-VERCEL.md). Hará falta al retomar
+  la etapa 3, cuando termine la 2.5.
 - **Confirmar decisiones provisionales** (no bloquean):
   - Nombre de marca "Convite" (el mercado principal ahora es Estados Unidos).
   - "Create yours" aparece solo en la invitación personal, no en la página del evento.
@@ -96,8 +146,13 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
 
 ## Cómo ver lo que hay
 
-- En la nube de Claude Code o en una computadora: `npm install` y `npm run dev`, y abrir
-  `http://localhost:3000`.
+- En una computadora: `npm install` y `npm run dev`, y abrir `http://localhost:3000`. En
+  la nube de Claude Code: `npm run dev:offline` (no hay salida a Google Fonts).
+- Paletas nuevas: `/demo/en/contraluz/invitation?palette=medianoche-oro` (también
+  `bosque-oro`, `vino-rosa-viejo`, `salvia`, `marfil-champana`) y
+  `/demo/en/quince-vueltas/invitation?palette=oro-rosa-perla` (también `lila-plata`,
+  `rojo-oro`, `esmeralda-oro`). "Mi color": `?accent=0057B8`.
+- Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
 - Páginas: `/en`, `/en/collections`, `/en/pricing` y sus versiones en `/es`.
 - Demos a pantalla completa: `/demo/en/contraluz/invitation`,
   `/demo/en/quince-vueltas/invitation` y `/demo/en/quince-vueltas/invitation/sweet16`.

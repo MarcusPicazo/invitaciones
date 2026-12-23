@@ -120,15 +120,20 @@ async function compare(a, b) {
   for (const name of names) {
     const same = left.get(name) && left.get(name) === right.get(name);
     if (!same) different += 1;
-    lines.push(`| ${name} | ${same ? 'idéntica' : 'DISTINTA'} |`);
+    const short = (hash) => (hash ? hash.slice(0, 16) : '—');
+    lines.push(
+      `| ${name} | ${short(left.get(name))} | ${short(right.get(name))} | ${same ? 'idéntica' : 'DISTINTA'} |`,
+    );
   }
   const report = [
     `# Comparación de capturas`,
     ``,
     `\`${a}\` contra \`${b}\`: ${names.length} capturas, ${different} distintas.`,
     ``,
-    `| Captura | Resultado |`,
-    `| --- | --- |`,
+    `Cada huella es el SHA-256 del PNG (primeros 16 caracteres): si coincide, no cambió ni un píxel.`,
+    ``,
+    `| Captura | Antes | Después | Resultado |`,
+    `| --- | --- | --- | --- |`,
     ...lines,
     ``,
   ].join('\n');

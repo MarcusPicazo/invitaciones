@@ -79,3 +79,24 @@ Se prueba en `/dev/motion-kit` (solo en desarrollo o con `ENABLE_DEV_PAGES=1`):
 | `Sound`               | `Sound.tsx`         | Audio opt-in: música, cues cortos, control de silencio                                             |
 | `FrameSequence`       | `FrameSequence.tsx` | Secuencia de cuadros controlada por el scroll                                                      |
 | `Confirm`             | `Confirm.tsx`       | Rituales de confirmación: mantener presionado, sello, boleto, estrella                             |
+
+Archivos de apoyo: `internal.ts` (ganchos y utilidades que comparten los módulos),
+`particles.draw.ts` y `particles.shape.ts` (dibujo y muestreo de figuras; el segundo se
+carga con `import()` solo cuando se forma un monograma) y `cues.logic.ts` (recetas de los
+sonidos cortos).
+
+## Lo que conviene saber al usarla
+
+- `Scene` y `Track` se fijan con `position: sticky`; si un antepasado tiene
+  `overflow: hidden/auto`, caen solos al "pin" de ScrollTrigger.
+- `Intro` acepta `contained` para vivir dentro de un marco (Estudio, demos) en lugar de
+  tapar toda la pantalla, y se retira sola a los 6 s si JavaScript no llega.
+- `SplitReveal` no debe usarse con `prepaint` en el texto que es el LCP de la pieza.
+- `Particles`: `formShape(await sampleShape(...))` forma un monograma con puntos extra
+  (hasta 3,000 en móvil) y suelta la mitad sola si el dispositivo no da el ritmo.
+- `Confirm` solo sustituye al botón de enviar: el formulario lo sigue llevando
+  `useRsvpForm`. Conecta sus sonidos con `onCue={useSound().playCue}`.
+- `Sound`: en iPhone el volumen no se puede cambiar por código, así que la música entra
+  y sale sin fundido.
+- Sin verificar todavía en dispositivos reales: giroscopio y permiso de iOS (`Tilt`),
+  Safari y Firefox en general. Todo se probó en Chromium, con toque simulado.

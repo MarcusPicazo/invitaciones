@@ -26,7 +26,8 @@ Esta guía sirve igual para una persona que para una sesión de Claude Code.
 
 ```
 src/collections/<slug>/
-  manifest.ts        Nombre, tipos de evento, piezas, paletas, fuentes
+  manifest.ts        Nombre, tipos de evento, piezas, paletas, tipografías, aperturas,
+                     secciones, espacios de medios, niveles de movimiento, estilo
   Invitation.tsx     Pieza 1: invitación personal (con confirmación de asistencia)
   EventSite.tsx      Pieza 2: página del evento
   shared.tsx         Partes que comparten las piezas (opcional)
@@ -55,6 +56,9 @@ Está en `src/collections/_contract/`. Lo esencial:
 | `registry.ts`   | Lista de colecciones (manifiestos y datos de ejemplo)                |
 | `pieces.tsx`    | Piezas con carga diferida                                            |
 | `check.ts`      | Reglas del verificador y variantes de datos de prueba                |
+| `palettes.ts`   | Biblioteca de 23 paletas, contraste y "Mi color"                     |
+| `fontPairs.ts`  | Los 7 pares tipográficos (títulos + texto)                           |
+| `appearance.ts` | Qué paleta, tipografía, secciones y medios se pintan de verdad       |
 
 Cada pieza recibe `PieceProps`:
 
@@ -66,6 +70,9 @@ Cada pieza recibe `PieceProps`:
   diseño. Si tiene `aria-label`, este debe contener el texto visible del botón.
 - `mode`: `live`, `preview` o `demo`.
 - `reducedMotion` y `lite`: lo que pide el dispositivo del invitado.
+- `motion`: nivel de movimiento (`cine`, `suave`, `minimo`) y el interruptor
+  "Animaciones". Léelo con `motionFromProps(props)` y repártelo con
+  `<MotionLevelProvider>`. `reducedMotion` equivale a `motion.level === 'minimo'`.
 - `guest` y `rsvp`: solo en la invitación.
 - `branding`: el enlace discreto "Create yours" hacia la plataforma. Llega solo a la
   invitación y va al final, como `<a href={branding.href} target="_top">`.
@@ -80,6 +87,119 @@ Cada pieza recibe `PieceProps`:
 Utilidades listas en `src/collections/_runtime/` (opcionales, salvo `PieceRoot`):
 `PieceRoot`, `Chars`, `Emphasis`, `useMotion`, `useCountdown`, `useRsvpForm`,
 `useFinePointer`.
+
+## Lo que declara el manifiesto
+
+Además de nombre, tipos de evento, piezas y miniaturas, `manifest.ts` declara lo que el
+Estudio (el menú de personalización) le deja cambiar al cliente. La plantilla
+`_template` trae un ejemplo de cada campo.
+
+| Campo                             | Qué es                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `palettes`                        | Paletas propias de la colección (pueden ser cero)                                                            |
+| `libraryPalettes`                 | Ids de la biblioteca (`_contract/palettes.ts`) que ofrece                                                    |
+| `defaultPalette`                  | La que se ve si el evento no eligió otra                                                                     |
+| `tone`                            | `dark` o `light`: el fondo principal. Contra él se revisa "Mi color"                                         |
+| `customAccent`                    | `true` si admite "Mi color" (necesita al menos una paleta de la biblioteca)                                  |
+| `fontPairs`, `defaultFontPair`    | De 1 a 3 pares de `_contract/fontPairs.ts`. Sus familias deben estar en `fonts`                              |
+| `intros`, `defaultIntro`          | Variantes de apertura de la invitación (al menos una)                                                        |
+| `sections`, `sectionsReorderable` | Secciones de la página del evento en su orden por defecto; `fixed` = no se oculta ni se mueve                |
+| `mediaSlots`                      | Dónde va una foto, video o audio del cliente (ver abajo)                                                     |
+| `webgl`                           | `true` solo si carga WebGL (siempre con respaldo y solo en nivel `cine`)                                     |
+| `motionLevels`                    | Niveles que el diseño distingue. `minimo` es obligatorio; las colecciones nuevas declaran los tres           |
+| `motionToggle`                    | `true` si muestra el interruptor "Animaciones" (todas las nuevas)                                            |
+| `style`                           | Etiquetas para el filtro del catálogo: `editorial`, `botanica`, `clasica`, `playa`, `nocturna`, `romantica`… |
+
+### Paletas
+
+- Una paleta de la biblioteca llega a la pieza como variables CSS en su elemento raíz
+  (las pone `PieceRoot`): `--pal-ink`, `--pal-base`, `--pal-accent`, `--pal-accent2`,
+  `--pal-soft`, y colores ya ajustados para leerse con contraste AA:
+  `--pal-accent-on-base`, `--pal-accent-on-ink` (el acento como texto sobre cada fondo),
+  `--pal-on-accent`, `--pal-on-accent2`, `--pal-on-soft` (texto sobre esos fondos) y
+  `--pal-glow` (un color de luz que siempre se ve sobre `ink`).
+- Tu CSS las reparte en las variables de la colección dentro de un bloque
+  `&[data-palette-source]` (vale para la biblioteca y para "Mi color"). Una colección
+  oscura usa `ink` de fondo; una clara, `base`. **Para texto usa siempre las variantes
+  ajustadas**, no `--pal-accent` a secas.
+- El fondo del documento (`:root:has(.cl-<slug>[data-palette='<id>'])`) se declara por
+  paleta: es lo que se ve al rebotar el scroll.
+- Pruébalas con `?palette=<id>` y `?accent=RRGGBB`.
+
+### Tipografías
+
+Cada par que declares lleva sus familias en `fonts.ts` (con `next/font`, `preload: false`,
+`display: 'swap'`) y una regla `[data-font-pair='<id>']` en el CSS que cambia las variables
+de fuente. Declarar una familia no la descarga: el navegador solo baja las del par en uso.
+Pruébalo con `?font=<id>`.
+
+### Espacios de medios
+
+```ts
+mediaSlots: [
+  {
+    id: 'cover',
+    piece: 'site',
+    section: 'hero',
+    kind: 'image|video',
+    requirement: 'required',
+    aspect: '4:5',
+    maxVideoSeconds: 15,
+    label: { es: 'Portada', en: 'Cover' },
+  },
+  {
+    id: 'story',
+    piece: 'site',
+    section: 'story',
+    kind: 'image',
+    requirement: 'optional',
+    aspect: '3:2',
+    max: 6,
+    label: { es: 'Fotos de la historia', en: 'Story photos' },
+  },
+  {
+    id: 'opening',
+    piece: 'invitation',
+    section: 'opening',
+    kind: 'none',
+    requirement: 'none',
+    label: { es: 'Apertura (arte de la colección)', en: 'Opening (collection artwork)' },
+  },
+];
+```
+
+- `required`: la colección no se ve completa sin él. **Los datos de ejemplo deben
+  llenarlo con una ilustración de muestra** (un SVG propio de la colección, nunca una
+  foto real) y la pieza la etiqueta "Imagen de muestra".
+- `optional`: si está vacío, la colección pinta su propio arte ahí. Nunca un hueco gris.
+- `none`: solo arte de la colección.
+- Lee los medios con `mediaForSlot(manifest, data.appearance, 'cover')` y píntalos con
+  `<MediaFrame>` de la biblioteca de movimiento (póster, punto focal, modo ligero, video
+  sin audio en bucle, respaldo a tu arte).
+
+### Secciones
+
+`resolveSections(manifest, data.appearance)` devuelve las secciones en el orden y con la
+visibilidad que eligió el cliente. Una sección visible igual se omite si no tiene datos.
+
+## Biblioteca de movimiento
+
+Todo el movimiento sale de `src/collections/_runtime/motion-kit/` (lee su `README.md`):
+`Intro` (ritual de entrada con "Entrar con/sin sonido"), `Curtain` (transiciones),
+`SplitReveal` (texto que se arma), `Scene`, `Rail`, `Track`, `Magnetic` y `Cursor`,
+`Tilt`, `Anchors`, `Stories`, `Particles`, `ImageTrail`, `MediaFrame`, `Sound`,
+`FrameSequence` y `Confirm` (rituales de confirmación). Se ven en `/dev/motion-kit`.
+
+- Cada módulo se importa por su archivo (`../_runtime/motion-kit/Particles`) y se degrada
+  solo según el nivel. Tu CSS propio también: usa `[data-level='suave']` y
+  `[data-level='minimo']` en la raíz.
+- Los textos comunes ("Entrar con sonido", "Saltar", "Animaciones") salen de
+  `getKitTranslator(locale)`.
+- Nada de `requestAnimationFrame` directo: `onTick` / `onVisibleTick` de
+  `motion-kit/clock`. Solo se animan `transform`, `opacity` y `clip-path`.
+- Toda colección nueva muestra el interruptor `<MotionToggle>` y, si tiene música o
+  sonidos, el botón "Entrar con sonido / sin sonido" en la apertura. Nunca suena nada sin
+  un gesto del invitado.
 
 ## Reglas que no se negocian
 
@@ -107,7 +227,8 @@ Utilidades listas en `src/collections/_runtime/` (opcionales, salvo `PieceRoot`)
 
 - La raíz de cada pieza es `<PieceRoot>`. Todo el CSS vive bajo `.cl-<slug>` (usa
   anidamiento de CSS). Sin Tailwind dentro de las colecciones.
-- Las paletas son variables CSS que cambian con `[data-palette='<id>']`.
+- Las paletas propias son variables CSS que cambian con `[data-palette='<id>']`; las de
+  la biblioteca llegan como `--pal-*` (ver "Paletas" arriba).
 - Fuentes con `next/font` en `fonts.ts`, todas con `preload: false`: Next.js precarga
   por ruta, no por colección, y con precarga cada invitado descargaría también las
   fuentes de las demás. Si usas una familia nueva, agrégala también en
@@ -119,6 +240,8 @@ Utilidades listas en `src/collections/_runtime/` (opcionales, salvo `PieceRoot`)
 - Lo que depende del scroll o del puntero va con `useMotion` (GSAP + ScrollTrigger,
   cargado después del primer pintado). Pasa el idioma en las dependencias para que se
   rehaga al cambiarlo.
+- **Tres niveles:** `cine` (todo), `suave` (sin partículas pesadas ni escenas con
+  profundidad, transiciones más cortas, sin WebGL) y `minimo` (solo fundidos).
 - **Movimiento reducido es obligatorio.** Con `reducedMotion`, `useMotion` no carga
   nada, y `theme.css` debe tener un bloque
   `:is([data-motion='reduced'] .cl-<slug>, .cl-<slug>[data-motion='reduced'])` que deje
@@ -158,6 +281,9 @@ Con la app corriendo (`npm run dev`):
 | `…?stress=long`                         | Nombres y lugares muy largos                |
 | `…?stress=minimal`                      | Solo lo obligatorio                         |
 | `…?palette=<id>`                        | Otra paleta de la colección                 |
+| `…?accent=RRGGBB`                       | "Mi color"                                  |
+| `…?font=<id>`                           | Otro par tipográfico                        |
+| `…?level=cine`, `suave` o `minimo`      | Fuerza el nivel de movimiento               |
 | `/demo/en/<slug>/invitation/<tipo>`     | Otro tipo de evento que la colección admita |
 | `/es/colecciones/<slug>`                | La colección en el catálogo                 |
 
@@ -173,6 +299,11 @@ Revísala a 390 px de ancho y en escritorio, en los dos idiomas.
   opcional vacío y con nombres muy largos, sin textos rotos (`undefined`, variables
   sin reemplazar);
 - que con movimiento reducido no se cargue GSAP;
+- que cada pieza se pinte con cada paleta (propias, de la biblioteca y "Mi color"), cada
+  par tipográfico y cada nivel de movimiento, y que el CSS reparta las variables `--pal-*`;
+- que los espacios de medios obligatorios vengan llenos en los datos de ejemplo y que
+  ningún medio caiga en un espacio que no lo admite;
+- que la pieza muestre el interruptor "Animaciones" si el manifiesto lo declara;
 - que cada pieza se pinte con cada tipo de evento que declara el manifiesto;
 - que la invitación termine con el enlace a la plataforma y el control de idioma diga
   a qué idioma cambia;
