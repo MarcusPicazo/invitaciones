@@ -1,0 +1,127 @@
+{
+  "types": {
+    "wedding": "We're getting married",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "common": {
+    "and": "&",
+    "controls": "Page controls",
+    "sample": "Collection artwork"
+  },
+  "gate": {
+    "for": "An invitation for",
+    "hint": "The garden opens at dusk"
+  },
+  "hero": {
+    "scroll": "Walk into the garden",
+    "at": "{date} · {time}"
+  },
+  "invitation": {
+    "greeting": "Dear {name},",
+    "invite": {
+      "one": "We saved one seat for you under the lights.",
+      "other": "We saved {count} seats for you under the lights."
+    },
+    "siteLink": "See all the details",
+    "albumLink": "Peek at the album",
+    "linksTitle": "There is more along the path"
+  },
+  "countdown": {
+    "title": "Until the lights come on",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Tonight is the night"
+  },
+  "venues": {
+    "title": "The path",
+    "lead": "Follow the lanterns",
+    "religious": "Ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open map",
+    "mapOf": "Open map: {name}"
+  },
+  "people": {
+    "parents": "With the love of our parents",
+    "godparents": "And our godparents"
+  },
+  "story": {
+    "title": "Our story",
+    "chapter": "Chapter {number}"
+  },
+  "schedule": {
+    "title": "The evening"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors we love",
+    "avoid": "Please avoid"
+  },
+  "gallery": {
+    "title": "Moments",
+    "photo": "Photo {number}"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open",
+    "openOf": "Open: {name}"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code: {code}",
+    "book": "Book",
+    "bookOf": "Book: {name}"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "closing": {
+    "title": "See you in the garden"
+  },
+  "rsvp": {
+    "title": "Will you join us?",
+    "deadline": "Please reply by {date}",
+    "yes": "I'll be there",
+    "no": "I can't make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "A note for the couple (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn't send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneTitle": "Your light is on",
+    "doneYes": {
+      "one": "Thank you! One seat is waiting for you.",
+      "other": "Thank you! {count} seats are waiting for you."
+    },
+    "doneNo": "Thank you for letting us know. We'll miss you.",
+    "edit": "Change my answer"
+  },
+  "site": {
+    "invitationLink": "Back to my invitation",
+    "albumLink": "Peek at the album",
+    "label": "The celebration"
+  },
+  "album": {
+    "label": "Album",
+    "title": "The night, in pictures",
+    "intro": "The album opens on the night of the wedding, and every guest will be able to add their photos. Until then, these are sample images.",
+    "sample": "Sample image",
+    "photo": "Sample image {number} of {total}",
+    "count": {
+      "one": "{count} sample image",
+      "other": "{count} sample images"
+    },
+    "siteLink": "See the celebration",
+    "invitationLink": "Back to my invitation"
+  }
+}

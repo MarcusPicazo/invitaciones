@@ -16,7 +16,8 @@ import { join } from 'node:path';
 
 import { chromium } from '@playwright/test';
 
-const PIECES = ['invitation', 'site'];
+// El álbum solo existe en las colecciones que lo declaran: las demás responden 404 y se saltan.
+const PIECES = ['invitation', 'site', 'album'];
 /** Los mismos idiomas que `src/i18n/locales.ts`. */
 const LOCALES = ['en', 'es'];
 const baseUrl = process.env.PREVIEW_BASE_URL ?? 'http://localhost:3000';

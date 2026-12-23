@@ -1,4 +1,5 @@
 import { manifest as contraluz } from '../contraluz/manifest';
+import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as quinceVueltas } from '../quince-vueltas/manifest';
 
 import type { EventType, PieceId } from './schema';
@@ -22,6 +23,10 @@ export const registry = {
   'quince-vueltas': {
     manifest: quinceVueltas,
     loadSample: () => import('../quince-vueltas/sample-data').then((module) => module.sample),
+  },
+  'jardin-nocturno': {
+    manifest: jardinNocturno,
+    loadSample: () => import('../jardin-nocturno/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

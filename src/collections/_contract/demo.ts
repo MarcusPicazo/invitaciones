@@ -4,8 +4,12 @@ import type { CollectionSlug } from './registry';
 import type { EventType, PieceId } from './schema';
 import type { CollectionManifest, CollectionSample, EventDataInput, SampleGuest } from './types';
 
-/** Piezas que ya se pueden ver en la demo. El álbum llega en la etapa 8. */
-export const DEMO_PIECES = ['invitation', 'site'] as const satisfies readonly PieceId[];
+/**
+ * Piezas que se pueden ver en la demo. El álbum es, por ahora, una vista estática
+ * con imágenes de muestra (el real llega en la etapa 8) y solo existe en las
+ * colecciones que lo declaran en su manifiesto.
+ */
+export const DEMO_PIECES = ['invitation', 'site', 'album'] as const satisfies readonly PieceId[];
 
 export type DemoPiece = (typeof DEMO_PIECES)[number];
 

@@ -24,4 +24,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     invitation: dynamic(() => import('../quince-vueltas/Invitation')),
     site: dynamic(() => import('../quince-vueltas/EventSite')),
   },
+  'jardin-nocturno': {
+    invitation: dynamic(() => import('../jardin-nocturno/Invitation')),
+    site: dynamic(() => import('../jardin-nocturno/EventSite')),
+    album: dynamic(() => import('../jardin-nocturno/Album')),
+  },
 };
