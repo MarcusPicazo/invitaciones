@@ -20,7 +20,7 @@ import { Moon, Plate, StringLights } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { useAwake, useJardinMotion, useKitMotion } from './motion';
+import { useJardinMotion, useKitMotion } from './motion';
 import {
   Controls,
   Countdown,
@@ -85,8 +85,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
   const { story, schedule, dressCode, gifts, lodging, notes, gallery, closing, countdown } =
     data.sections;
 
-  const awake = useAwake(level);
-
+  // `level` vale `minimo` hasta que el jardín despierta (ver `useKitMotion`).
   useJardinMotion(rootRef, level, [locale, data]);
 
   const mediaLabels = { play: kit('media.play'), pause: kit('media.pause') };
@@ -409,7 +408,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
 
   return (
     <>
-      <Garden lite={lite} awake={awake} />
+      <Garden lite={lite} awake={level !== 'minimo'} />
       <LeafCurtain ref={curtainRef} />
       <Controls
         data={data}

@@ -15,7 +15,7 @@ import { Moon, Plate, PLATE_COUNT } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { useAwake, useJardinMotion, useKitMotion } from './motion';
+import { useJardinMotion, useKitMotion } from './motion';
 import { Controls, eventDateLine, Garden, LeafCurtain, Names, useLeafCurtain } from './shared';
 
 import './theme.css';
@@ -55,15 +55,14 @@ function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | nul
   const view = createEventView(data, locale);
   const { ref: curtainRef, play: playCurtain, follow: followLink } = useLeafCurtain();
 
-  const awake = useAwake(level);
-
+  // `level` vale `minimo` hasta que el jardín despierta (ver `useKitMotion`).
   useJardinMotion(rootRef, level, [locale, data]);
 
   const plates = Array.from({ length: PLATE_COUNT }, (_, index) => index);
 
   return (
     <>
-      <Garden lite={lite} awake={awake} />
+      <Garden lite={lite} awake={level !== 'minimo'} />
       <LeafCurtain ref={curtainRef} />
       <Controls
         data={data}

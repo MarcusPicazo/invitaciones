@@ -20,33 +20,17 @@ import { boxOutline, leafClip, leafOutline } from './foliage';
  * Todo se arma desde JavaScript: si no carga, la página se lee completa.
  */
 
-/**
- * El nivel de movimiento que reciben los módulos de la biblioteca. Durante el
- * primer instante vale `minimo`: al hidratar, la pieza todavía no sabe si el
- * invitado pidió menos movimiento (se corrige enseguida), y así nadie descarga
- * GSAP ni monta un lienzo que no va a usar. El aspecto no cambia: `data-level`
- * de la raíz lleva el nivel real desde el primer pintado.
- */
-export function useKitMotion(motion: MotionControl): MotionControl {
-  const [armed, setArmed] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setArmed(true), 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-  return useMemo(() => (armed ? motion : { ...motion, level: 'minimo' }), [armed, motion]);
-}
-
 const WAKE_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll'];
 
 /**
- * `true` cuando el jardín ya puede "despertar" (luciérnagas, vaivén de las
- * hojas): al primer gesto del invitado o, si no hace nada, a los pocos segundos.
- * Así lo decorativo no compite con la carga de la página.
+ * `true` cuando el jardín ya puede "despertar": al primer gesto del invitado
+ * (tocar, mover el cursor, hacer scroll, una tecla) o, si no hace nada, a los
+ * pocos segundos. Con `enabled` en `false` no despierta nunca.
  */
-export function useAwake(level: MotionLevel, delayMs = 6000): boolean {
+function useAwake(enabled: boolean, delayMs: number): boolean {
   const [awake, setAwake] = useState(false);
   useEffect(() => {
-    if (awake || level === 'minimo') return;
+    if (awake || !enabled) return;
     const wake = () => setAwake(true);
     const timer = window.setTimeout(wake, delayMs);
     const options = { passive: true, capture: true } as const;
@@ -55,19 +39,37 @@ export function useAwake(level: MotionLevel, delayMs = 6000): boolean {
       window.clearTimeout(timer);
       for (const name of WAKE_EVENTS) window.removeEventListener(name, wake, options);
     };
-  }, [awake, level, delayMs]);
-  return awake && level !== 'minimo';
+  }, [awake, enabled, delayMs]);
+  return awake && enabled;
 }
 
 /**
- * Pide GSAP con antelación (al primer gesto o tras una pausa) para que la
- * apertura arranque en cuanto se toque "Entrar". Nunca en nivel `minimo`.
+ * El nivel de movimiento que reciben los módulos de la biblioteca y el
+ * movimiento propio de la colección. Vale `minimo` hasta que el jardín
+ * despierta (primer gesto o unos segundos después de cargar):
+ *
+ * - al hidratar, la pieza todavía no sabe si el invitado pidió menos movimiento
+ *   (se corrige enseguida), y así nadie descarga GSAP ni monta un lienzo que no
+ *   va a usar;
+ * - lo decorativo (luciérnagas, parallax, entradas) no compite con la carga: la
+ *   página se lee completa desde el primer pintado y lo demás llega después.
+ *
+ * El aspecto no cambia: `data-level` de la raíz lleva el nivel real desde el
+ * primer pintado. El interruptor "Animaciones" tampoco: solo se toca `level`.
  */
-export function usePreloadClock(level: MotionLevel, delayMs = 3500): void {
-  const intent = useAwake(level, delayMs);
+export function useKitMotion(motion: MotionControl, delayMs = 10_000): MotionControl {
+  const awake = useAwake(motion.level !== 'minimo', delayMs);
+  return useMemo(() => (awake ? motion : { ...motion, level: 'minimo' }), [awake, motion]);
+}
+
+/**
+ * Pide GSAP en cuanto el jardín despierta, para que la apertura arranque sin
+ * espera al tocar "Entrar". Nunca en nivel `minimo`.
+ */
+export function usePreloadClock(level: MotionLevel): void {
   useEffect(() => {
-    if (intent) void loadKitGsap();
-  }, [intent]);
+    if (level !== 'minimo') void loadKitGsap();
+  }, [level]);
 }
 
 const LEAF = leafOutline(12);

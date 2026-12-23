@@ -696,6 +696,9 @@
     margin-inline: auto;
     padding: clamp(52px, 9vh, 104px) 22px;
     text-align: center;
+    /* Lo que queda lejos de la pantalla no se calcula ni se pinta hasta acercarse. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
   }
 
   .jn-section__head {
