@@ -2,11 +2,11 @@
 
 Barrido de los sitios ganadores (Webby Winner y People's Voice) y nominados destacados, hecho el 22 de diciembre de 2026 para la plataforma de invitaciones. Una ficha por sitio: apertura, scroll, transiciones, tipografía en movimiento, cursor y toque, WebGL, color, sonido, móvil, efecto "wow" y cómo aplicarlo a una invitación.
 
-| Archivo | Tramo | Fichas | Leídos en vivo | Secciones finales |
-|---|---|---|---|---|
-| `01-features-design.md` | Features & Design + Mobile Features & Design | 49 completas + ~15 breves | 8 parciales | Patrones (25), Top 15 para invitaciones, Paletas y tipografía |
-| `02-generales-a-f.md` | General: Activism … Food & Drink | 57 | 16 | Patrones (15), Top 10, Paletas y tipografía |
-| `03-generales-g-z.md` | General: Government … Weird + Responsible Technology | 76 | 8 | Patrones (18), Top 10, Paletas y tipografía |
+| Archivo                 | Tramo                                                | Fichas                    | Leídos en vivo | Secciones finales                                             |
+| ----------------------- | ---------------------------------------------------- | ------------------------- | -------------- | ------------------------------------------------------------- |
+| `01-features-design.md` | Features & Design + Mobile Features & Design         | 49 completas + ~15 breves | 8 parciales    | Patrones (25), Top 15 para invitaciones, Paletas y tipografía |
+| `02-generales-a-f.md`   | General: Activism … Food & Drink                     | 57                        | 16             | Patrones (15), Top 10, Paletas y tipografía                   |
+| `03-generales-g-z.md`   | General: Government … Weird + Responsible Technology | 76                        | 8              | Patrones (18), Top 10, Paletas y tipografía                   |
 
 **Cómo se hizo y qué le falta.** Cada ficha cita sus fuentes: el sitio en vivo cuando se pudo leer, y si no, la página del sitio en Awwwards (tecnologías y etiquetas), case studies en Codrops o del propio estudio, y las entrevistas "Crafted with Code" de los Webby. Casi todos los ganadores son aplicaciones de una sola página con WebGL, así que la mayoría se documentó por esas fuentes. Lo que no se pudo verificar está marcado como tal; no se inventó ninguna técnica. Quedaron sin identificar algunos ganadores de Mobile 2026 (Mobile UX, Mobile Innovation y los Webby de Mobile Function/Responsive) y los rosters de Events, Blog/Website y Charitable National & Global.
 

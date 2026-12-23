@@ -13,6 +13,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Warhol Art — BL/S® (Blacklead Studio)
+
 - Premio: Webby Winner · Architecture, Art & Design · 2026
 - URL del sitio: https://warhol-arts.webflow.io/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/architecture-art-design/363955/warhol-art) · Awwwards SOTD 15-mar-2025 (https://www.awwwards.com/sites/warhol-arts) · case study en Codrops escrito por el fundador de BL/S (https://tympanus.net/codrops/?p=90869) · Webflow Awards 2025
@@ -31,6 +32,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **apertura de la invitación**: nombre de los novios/quinceañera que entra letra por letra con SplitText y un ciclo de color o de brillo; **álbum**: estela de fotos que sigue al dedo/cursor sobre el footer o la sección de galería; **página del evento**: revelado de texto por caracteres al scroll y máscara de línea con scrub para el itinerario. Todo es GSAP puro (barato y corre en móvil).
 
 ## The Fabulous and Terrible Real Monsters (Monstruos fabulosos y terribles) — Prodigioso Volcán
+
 - Premio: People's Voice · Architecture, Art & Design · 2026
 - URL del sitio: https://www.prodigiosovolcan.com/pv/monstruos
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/architecture-art-design/383587/the-fabulous-and-terrible-real-monsters)
@@ -44,6 +46,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): solo como referencia de concepto (narrativa ilustrada capítulo a capítulo). Sin evidencia técnica.
 
 ## Composites.archi — SPARKK (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2026
 - URL del sitio: https://www.composites.archi
 - Fuentes consultadas: ficha Webby · Awwwards SOTD 8-abr-2025 (https://www.awwwards.com/sites/composites-archi)
@@ -62,6 +65,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **apertura + transiciones**: un objeto 3D liviano (pétalo, pluma, anillo, mariposa) que cae con el scroll y sirve de transición compartida entre portada → historia → RSVP. Patrón "hero object" persistente.
 
 ## Quadplex 80 — Outpost (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2026
 - URL del sitio: https://quadplex80.com/
 - Fuentes consultadas: ficha Webby · case study del desarrollador en Contra (https://contra.com/p/AQQksNOA-quadplex80-3-d-web-experience-development)
@@ -80,6 +84,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **página del evento / venue**: un plano o maqueta 3D ligera del lugar con distorsión suave al mover el dedo. Costo alto; solo para plantilla premium.
 
 ## YODEZEEN — The First The Last (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2026
 - URL del sitio: https://yodezeen.com/
 - Fuentes consultadas: sitio en vivo · ficha Webby · Awwwards Honorable Mention 23-oct-2025 (https://www.awwwards.com/sites/yodezeen)
@@ -100,6 +105,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2025
 
 ## includi — Junction creative + digital agency
+
 - Premio: Webby Winner · Architecture, Art & Design · 2025
 - URL del sitio: https://www.includi.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/architecture-art-design/324148/includi, con video vertical de presentación) · Awwwards del estudio Junction (stack habitual: GSAP + Barba.js + WordPress)
@@ -111,6 +117,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (—): sin evidencia.
 
 ## Schumacher House (3D House) — L+R con Anderson Mancini (Neotix)
+
 - Premio: People's Voice · Architecture, Art & Design · 2025
 - URL del sitio: https://3dhouse.schumacher.com/
 - Fuentes consultadas: ficha Webby con créditos (3D Designer, Creative Developer Anderson Mancini) · case study L+R (https://levinriegner.netlify.app/work/schumacher-house)
@@ -129,6 +136,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **menú de personalización**: previsualizar la invitación en una "habitación/mesa 3D" con luz de día/noche según la hora del evento; **página del evento**: vista 3D del salón con mesas (versión muy simplificada).
 
 ## Olson Kundig — Civilization (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2025
 - URL del sitio: https://olsonkundig.com/
 - Fuentes consultadas: sitio en vivo (/practice/) · Crafted with Code de los Webby (https://www.webbyawards.com/crafted-with-code/olson-kundig/) · case study WP Engine
@@ -147,6 +155,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **página del evento**: "nuestra historia" como timeline scrolleable con años; **accesibilidad**: toggle de motion y placeholders de color dominante en el álbum (percepción de carga instantánea).
 
 ## Robin de Puy — American — WeTransfer (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2025
 - URL del sitio: https://robin-de-puy-american.wetransfer.com/
 - Fuentes consultadas: ficha Webby · case study del diseñador Robbie Kerr (https://www.robbiekerr.com/cases/american) · portfolio de Sofia Zymnis (creative developer)
@@ -160,13 +169,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): concepto de **álbum como road trip** (mapa + retratos con audio de invitados). Sin evidencia técnica.
 
 ## The Tremaine Collection — Synoptic Office (nominee)
+
 - Premio: Nominee · Architecture, Art & Design · 2025
 - URL del sitio: https://www.tremainecollection.org/
 - Fuentes consultadas: ficha Webby
 - Pudo leerse el sitio en vivo: no (no apareció en búsqueda)
 - Todo lo demás: no pude verificar. Es un archivo digital de la colección de arte Tremaine (fundación); por el estudio (Synoptic Office, tipografía editorial) se espera sitio editorial de archivo, no efectista.
 - Aplicable a invitaciones (1).
-
 
 ---
 
@@ -175,6 +184,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## National Gallery Imaginarium — Fabrique & Q42 (Eidra)
+
 - Premio: Webby Winner · Cultural Institutions · 2026
 - URL del sitio: https://imaginarium.nationalgallery.org.uk/
 - Fuentes consultadas: ficha Webby (créditos: 3D Developer Malou Sandig, Animation Development Joey Schouten, Sound Design Nick Ryan, poesía original Sir Ben Okri) · case study Q42 (https://q42.nl/en/work/imaginarium-national-gallery) · página oficial National Gallery (https://nationalgallery.org.uk/visiting/virtual-gallery/national-gallery-imaginarium)
@@ -193,6 +203,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **apertura de la invitación**: "entrar" a un salón/jardín virtual donde las fotos de la pareja flotan y al tocarlas la cámara vuela hacia dentro de la foto (R3F + Micrio-style zoom); **narración en voz** de los anfitriones como intro con soundscape; **álbum**: galería flotante 3D en lugar de grid.
 
 ## National Gallery of Art Website — National Gallery of Art (con Bluecadet)
+
 - Premio: People's Voice · Cultural Institutions · 2026
 - URL del sitio: https://www.nga.gov/
 - Fuentes consultadas: sitio en vivo (subpágina de prensa) · case study Bluecadet (https://www.bluecadet.com/work/national-gallery-of-art) · nota de prensa NGA sobre los Webby
@@ -211,6 +222,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **menú de personalización**: generador de mood board (elige 3 adjetivos → paleta + tipografía + fotos sugeridas de la plantilla), inspirado en ArtVibes; IIIF/zoom profundo para fotos de alta resolución en el álbum.
 
 ## Tracing Art — Getty & Resn (nominee)
+
 - Premio: Nominee · Cultural Institutions · 2026
 - URL del sitio: https://www.getty.edu/tracingart/
 - Fuentes consultadas: sitio en vivo · case study Resn en Awwwards (https://www.awwwards.com/tracing-art.html) · ficha Webby
@@ -229,6 +241,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **página del evento**: "nuestra historia" como timeline por años con ScrollTrigger + Lenis y barra de progreso vertical con capítulos (Conócenos / Ceremonia / Fiesta / RSVP); **álbum**: esfera 3D de fotos (spritesheet) como portada del álbum compartido.
 
 ## Mouthful of Dust — State Library Victoria (nominee)
+
 - Premio: Nominee · Cultural Institutions · 2026
 - URL del sitio: https://mouthfulofdust.slv.vic.gov.au/ (también https://www.slv.vic.gov.au/mouthful-of-dust/)
 - Fuentes consultadas: sitio en vivo · ficha Webby · SLV Lab
@@ -247,6 +260,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **apertura de la invitación**: la secuencia completa de entrada (pantalla "enter" + "usa audífonos" + intro con skip + música en loop) es exactamente el ritual de una invitación cinematográfica; **modo Cinema**: recorrido automático de cámara por la invitación para quien no quiere scrollear; **objeto 3D**: el anillo o la tiara escaneados (Polycam) girando con el dedo.
 
 ## Oculi Mundi — Q42 & Fabrique (honoree; incluido por su carga visual)
+
 - Premio: Honoree · Cultural Institutions · 2026
 - URL del sitio: https://oculi-mundi.com/
 - Fuentes consultadas: case study Q42 (https://q42.nl/en/work/oculimundi) · ficha Webby
@@ -267,6 +281,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2025
 
 ## Nordiska Museet — Bazooka AB
+
 - Premio: Webby Winner · Cultural Institutions · 2025
 - URL del sitio: https://www.nordiskamuseet.se/
 - Fuentes consultadas: sitio en vivo (/en/about-us/) · Awwwards inspiration "Highlights" (cards) · ficha Webby · D&AD
@@ -285,6 +300,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): paleta papel cálido #faf5eb + fotografía grande + línea de tiempo de hitos (para "nuestra historia").
 
 ## National Park Service — Life at Lewis Mountain: Shenandoah in the Jim Crow Era — Alexander & Tom
+
 - Premio: People's Voice · Cultural Institutions · 2025
 - URL del sitio: https://apps.for-review.com/nps-lewis-mountain/ (URL de la ficha Webby; también enlazado desde nps.gov/shen interactive features)
 - Fuentes consultadas: ficha Webby · nota de prensa NPS (https://www.nps.gov/shen/learn/news/shenandoah-national-park-announces-new-online-interactive.htm)
@@ -294,6 +310,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (1).
 
 ## Nominados 2025 (New Museum, Becoming Visible, Yitskhok Rudashevski)
+
 - No investigados en vivo por tiempo; sitios institucionales/editoriales. Se anotan para completitud del roster: New Museum Website (New Museum), Becoming Visible (Smithsonian American Women's History Museum), Yitskhok Rudashevski (YIVO). No pude verificar técnicas.
 
 ---
@@ -303,6 +320,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Dropbox Dash × McLaren F1 Partnership Website — Dropbox con Daybreak Studio
+
 - Premio: Webby Winner · Entertainment · 2026 (además Honoree en Best Mobile Visual Design – Aesthetic y nominado en Mobile UX / Mobile Function / Mobile Innovation)
 - URL del sitio: https://dash.dropbox.com/mclarenf1 (la URL de la ficha, /mclarenf1-awards, hoy redirige a dropbox.com)
 - Fuentes consultadas: ficha Webby · Awwwards Honorable Mention 16-sep-2025 (https://www.awwwards.com/sites/dropbox-dash-x-mclaren-f1-team) · intento en vivo (redirige: el microsite fue retirado)
@@ -321,6 +339,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **página del evento como "pista"**: el scroll recorre un camino ilustrado (de la casa de la novia a la iglesia y al salón) con un indicador de progreso tipo velocímetro/odómetro y "meta" en el RSVP. Hecho en Webflow/GSAP, corre bien en móvil.
 
 ## The Hollywood Reporter — The Hollywood Reporter
+
 - Premio: People's Voice · Entertainment · 2026
 - URL del sitio: https://www.hollywoodreporter.com/
 - Fuentes consultadas: ficha Webby; intento de lectura en vivo bloqueado por el muro anti-bots del sitio (redirige a tollbit)
@@ -329,6 +348,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (1).
 
 ## Foundation Theatres — Chook (nominee)
+
 - Premio: Nominee · Entertainment (y Best Practices) · 2026
 - URL del sitio: https://www.foundationtheatres.com.au/
 - Fuentes consultadas: sitio en vivo (/about) · ficha Webby
@@ -340,6 +360,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): pipeline de imágenes con recorte automático (imgix/Cloudinary) para el álbum compartido.
 
 ## Ludeo® — Kue Studio (nominee)
+
 - Premio: Nominee · Entertainment · 2026
 - URL del sitio: https://business.ludeo.com (la ficha Webby apunta al case study https://www.kue.studio/ludeo)
 - Fuentes consultadas: ficha Webby · case studies en Contra del equipo de Kue (https://contra.com/p/XsclLmrk-bringing-ludeos-brand-to-life-with-motion)
@@ -349,12 +370,14 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): Lotties de marca (monograma animado, flores que se abren) exportados desde After Effects: la vía más barata para "cine" en una invitación.
 
 ## TCKR Systems × Black Mirror — Make it Social (honoree, muy visual)
+
 - Premio: Honoree · Entertainment · 2026
 - Fuentes: solo roster de la ficha de categoría. No investigado en vivo por tiempo. No pude verificar.
 
 ## 2025
 
 ## Lady Gaga — A Digital Home for a Global Pop Icon — Morningview, Commerce-UI & Yung Studio
+
 - Premio: Webby Winner + People's Voice · Entertainment · 2025 (y People's Voice en Music)
 - URL del sitio: https://www.ladygaga.com/us-en/
 - Fuentes consultadas: ficha Webby · case study Commerce-UI (https://commerce-ui.com/work/official-lady-gaga-shopify-hydrogen-website) · Mux blog · GDUSA (https://gdusa.com/rebuilding-ladygaga-com-for-deeper-fan-engagment/) · Communication Arts webpick
@@ -373,6 +396,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **sistema de "eras" = sistema de temas** por plantilla (la misma estructura cambia paleta, tipografía y video según el tema del evento); **álbum/música**: carrusel 3D de "discos" = playlist de la boda con reproductor; **"mood lighting"**: toggle de luz cálida/fría sobre las fotos; **video como UI** (loop corto en el hero que cambia por sección, servido por Mux/Cloudflare Stream).
 
 ## 100 Best Albums — Apple (nominee)
+
 - Premio: Nominee · Entertainment · 2025
 - URL del sitio: https://100best.music.apple.com/
 - Fuentes consultadas: sitio en vivo (página de álbum #11) · newsroom Apple
@@ -391,6 +415,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **cuenta regresiva editorial** (un recuerdo/foto por día hasta la boda, con "NEXT") y mute global persistente.
 
 ## Google I/O Demos — HELLO MONDAY/DEPT® (nominee)
+
 - Premio: Nominee · Entertainment · 2025
 - URL del sitio: https://sweetjellybeans.com/award-cases/google-io-demos/ (case) · showcase https://thewebshowcase.withgoogle.com
 - Fuentes consultadas: ficha Webby · artículo Hello Monday "The web can do what?!"
@@ -400,6 +425,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **Web Share API** para que el invitado comparta la invitación con la hoja nativa del teléfono; clips de video/audio generados en el navegador (p. ej. tu "video-RSVP").
 
 ## Official Star Wars Website (Lucasfilm) y WOW Media (WONDERLAND) — nominees 2025
+
 - No investigados en vivo por tiempo. Star Wars: portal de contenido; WOW Media: estudio WONDERLAND (Ámsterdam) conocido por WebGL, pero sin evidencia para este sitio. No pude verificar.
 
 ---
@@ -407,9 +433,11 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 # Events
 
 ## Roster
+
 - La página de categoría Events no apareció en ningún resultado de búsqueda (la galería Webby carga por JS y las URLs no se pueden componer). Verifiqué por fuentes externas que **Telefónica — 100 years (Hanzo Studio) fue Webby Winner de Events 2025** (blog oficial de Telefónica); su ficha completa está en Corporate Communications 2025. Además un nominado 2025 (abajo). El People's Voice 2025 y los ganadores 2026 de Events quedan **pendientes de verificar**.
 
 ## Safe Events Global — GRANITE (nominee)
+
 - Premio: Nominee · Events · 2025
 - URL del sitio: https://safeevents.ie/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/events/324325/safe-events-global-by-granite)
@@ -424,6 +452,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Audemars Piguet — The House of Wonders — makemepulse
+
 - Premio: Webby Winner · Fashion, Style & Beauty · 2026
 - URL del sitio: https://150years.audemarspiguet.com/ (rooms: /en#/rooms)
 - Fuentes consultadas: ficha Webby · case study makemepulse (https://www.makemepulse.com/case-study/audemars-piguet-the-house-of-wonders) · Awwwards SOTD 20-dic-2025 + Developer Award (https://www.awwwards.com/sites/the-house-of-wonders) · LBB · Codrops (perfil makemepulse 2026)
@@ -442,6 +471,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **invitación como "casa"**: cada piso/habitación = sección (Historia, Ceremonia, Fiesta, Mesa de regalos, RSVP) recorrida por scroll vertical con cámara; **gamificación**: parches/insignias que el invitado colecciona (confirmó asistencia, eligió menú, subió foto) y se muestran en su "pase"; paleta azul noche + blanco para bodas de noche.
 
 ## lululemon — BASIC/DEPT®
+
 - Premio: People's Voice · Fashion, Style & Beauty · 2026
 - URL del sitio: https://www.lululemon.com/
 - Fuentes consultadas: ficha de categoría Webby · reseña DesignRush (actualizada 2025)
@@ -454,6 +484,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): hover-cycle de fotos en tarjetas del álbum (desktop) y reveal ascendente por fila.
 
 ## Nite Riot — BL/S® (nominee)
+
 - Premio: Nominee · Fashion, Style & Beauty · 2026
 - URL del sitio: https://www.nite-riot.com/
 - Fuentes consultadas: Awwwards SOTD 23-abr-2025 (https://www.awwwards.com/sites/nite-riot) · case study Codrops por el fundador de BL/S (https://tympanus.net/codrops/2025/04/15/nite-riot-minimalism-gets-a-wild-side/) · ficha Webby
@@ -472,6 +503,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **transición entre invitación → página del evento → álbum** con Barba + GSAP y scroll infinito (la invitación "no termina", fluye a la galería); **mix-blend-mode difference** para el monograma sobre fotos; **Device Orientation** para que el monograma o el confeti se incline con el teléfono; librería de easings propia (copiar los tres cubic-bezier).
 
 ## Saint Laurent — AREA 17 (nominee)
+
 - Premio: Nominee · Fashion, Style & Beauty · 2026
 - URL del sitio: https://www.ysl.com/
 - Fuentes consultadas: ficha de categoría Webby; búsqueda sin case study localizable
@@ -480,6 +512,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2).
 
 ## Urban Jürgensen — DLG (Digital Luxury Group) con Numbered (nominee)
+
 - Premio: Nominee · Fashion, Style & Beauty · 2026
 - URL del sitio: https://urbanjurgensen.com/
 - Fuentes consultadas: Awwwards SOTD 30-oct-2025 (https://www.awwwards.com/sites/urban-jurgensen) · ficha Webby
@@ -500,6 +533,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2025
 
 ## ARK8 — Build in Amsterdam
+
 - Premio: Webby Winner · Fashion, Style & Beauty · 2025 (también premiado 2024 en Best Navigation/Structure)
 - URL del sitio: https://ark8.net/
 - Fuentes consultadas: Dutch Digital Design (https://dutchdigital.design/cases/ark8-by-build-in-amsterdam) · Awwwards inspiration "product cards interaction" · Build in Amsterdam case · ficha Webby
@@ -518,6 +552,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **RSVP como "selección de personaje"** (cada invitado elige su avatar/mesa/menú en una pantalla tipo videojuego, para XV años); texto que aparece con stagger tipo terminal para invitaciones con tema gamer/anime; paneles que morfan al abrirse (GSAP + máscaras).
 
 ## telfar.net — TELFAR
+
 - Premio: People's Voice · Fashion, Style & Beauty · 2025
 - URL del sitio: https://telfar.net/
 - Fuentes consultadas: ficha de categoría Webby; búsquedas (Telfar TV en Webflow, notas de prensa)
@@ -526,6 +561,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): idea de "canal de TV" en loop con momentos de la pareja (sin evidencia técnica).
 
 ## Moncler — City of Genius — R/GA (nominee)
+
 - Premio: Nominee · Fashion, Style & Beauty · 2025
 - URL del sitio: https://www.moncler.com/en-it/genius.html
 - Fuentes consultadas: LBB (https://lbbonline.com/news/rga-emea-partners-with-moncler-on-launch-of-the-city-of-genius) · iF Design · ficha Webby
@@ -536,6 +572,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **mapa/ciudad ilustrada** del evento que crece conforme se acerca la fecha (se "encienden" lugares: despedida, ceremonia, fiesta).
 
 ## He Spoke Style (Article) e InStyle (People Inc.) — nominees 2025
+
 - Sitios editoriales/medios; no investigados en vivo. No pude verificar.
 
 ---
@@ -545,6 +582,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Savor — Resn
+
 - Premio: Webby Winner · Food & Drink · 2026
 - URL del sitio: https://savor.it/
 - Fuentes consultadas: ficha Webby · case study Resn en Awwwards "Savor: Reimagining the Future of Fat" 3-dic-2025 (https://www.awwwards.com/savor-reimagining-the-future-of-fat.html) · Codrops perfil Resn 2026
@@ -563,6 +601,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **transición de burbuja/líquido entre secciones** (champaña, miel, cera de sello) con un shader 2D barato en un solo canvas; **monograma que "cuaja"** con SDF para la apertura; **Rive** para ilustraciones narrativas (flores, anillos) controladas por scroll sin JS pesado; todo sobre GSAP + Lenis.
 
 ## Seedlip Drinks — UNRVLD (nominee)
+
 - Premio: Nominee · Food & Drink · 2026
 - URL del sitio: https://www.seedlipdrinks.com/
 - Fuentes consultadas: ficha Webby (créditos UNRVLD: UX, UI, frontend, solution architect) · case study UNRVLD (https://www.unrvld.com/work/seedlip) · Awwwards (la ficha existente es del sitio 2018 de Rotate°, no del rediseño de UNRVLD)
@@ -574,6 +613,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2025
 
 ## Gelato La Boca — Matchbox Studio (con Cos.Codes)
+
 - Premio: Webby Winner · Food & Drink · 2025
 - URL del sitio: https://gelatolaboca.com/
 - Fuentes consultadas: ficha Webby (créditos: ilustrador Kyle Steed, dev Cosme Olivas) · Crafted with Code (https://www.webbyawards.com/crafted-with-code/gelato-la-boca/) · WP Engine case study · Awwwards inspiration "Cursor trail" y "Layered cards"
@@ -592,6 +632,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **tarjetas en capas** (stack cards con ScrollTrigger pin) para el itinerario del evento; **estela de cursor** festiva (confeti, pétalos) en la portada.
 
 ## Din Tai Fung — Planetary
+
 - Premio: People's Voice · Food & Drink · 2025
 - URL del sitio: https://dtf.com/us
 - Fuentes consultadas: sitio en vivo · ficha Webby
@@ -604,6 +645,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): estructura clara hero → ubicaciones (tarjetas con teléfono/dirección) → formulario; buen modelo para la "página del evento" en versión sobria.
 
 ## Simply Recipes (nominee 2025)
+
 - Sitio editorial de recetas (People Inc.). No investigado. No pude verificar.
 
 ---
@@ -613,6 +655,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## ComPsych Brand Hub — Konpo
+
 - Premio: Webby Winner · Corporate Communications · 2026
 - URL del sitio: https://compsych.konpo.co/
 - Fuentes consultadas: Awwwards SOTD 26-ago-2025 + Dev Award (https://www.awwwards.com/sites/compsych-brand-hub) · ficha Webby · DesignRush
@@ -631,6 +674,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **menú de personalización / "brand hub" de la boda**: una página horizontal con la paleta, tipografías, monograma y moodboard del evento que los novios comparten con proveedores; scroll horizontal con gestos (arrastre) en móvil.
 
 ## KOKUYO — Curiosity is Life (120 aniversario) — mount inc.
+
 - Premio: People's Voice · Corporate Communications · 2026
 - URL del sitio: https://www.kokuyo.com/en/special/curiosity-is-life/
 - Fuentes consultadas: Awwwards SOTD 14-dic-2025 + Dev Award (https://www.awwwards.com/sites/kokuyo) · Codrops perfil mount inc. 14-oct-2026 (https://tympanus.net/codrops/2026/10/14/mount-inc/) · sitio corporativo kokuyo.com/en en vivo
@@ -649,11 +693,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **la invitación como libro pop-up**: cada "página" es una sección (portada, historia, ceremonia, fiesta, RSVP) con ilustraciones planas en capas 3D que se levantan al pasar la hoja; el giro de página con superficie de Bézier es un patrón replicable (en Three.js o incluso con CSS 3D si es más sencillo). Ideal para XV años y bodas con ilustración.
 
 ## Nominados/honorees 2026 breves
+
 - **Jemini** (change design consultancy) · **Page** (Happy Cog) · **The House of Body Autonomy – XQ Piercing Jewelry** (Götterfunken) · honorees PepsiCo Rebrand (Huge), Salesforce Agentforce 360 (Noomo Agency: estudio conocido por WebGL/3D), SoftBank Vision Fund (Orchestra), Carnival, Fincantieri, IN FOCUS. No investigados en vivo por tiempo; no pude verificar técnicas.
 
 ## 2025
 
 ## e.l.f. Beauty Corporate Website — Kettle
+
 - Premio: Webby Winner + People's Voice · Corporate Communications · 2025
 - URL del sitio: https://elfbeauty.com/
 - Fuentes consultadas: sitio en vivo · ficha Webby
@@ -672,6 +718,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **toggle "Animation On/Off"** (accesibilidad y batería); **hero de tres líneas con mini-loops** (GIF/MP4) al lado de cada frase ("Nos conocimos / Nos enamoramos / Nos casamos"); **caja de mensaje con contador de caracteres** para dedicatorias en el RSVP.
 
 ## Telefónica — 100 years — Hanzo Studio (nominee en Corporate Communications; **Webby Winner en Events 2025**)
+
 - Premio: Nominee · Corporate Communications · 2025 (y Webby Winner · Events · 2025 según el blog oficial de Telefónica)
 - URL del sitio: https://www.telefonica100.com/en
 - Fuentes consultadas: Awwwards SOTD 17-jul-2024 (https://awwwards.com/sites/telefonica-100) · blog Telefónica (https://www.telefonica.com/en/communication-room/blog/the-telefonica-centenary-website-wins-a-webby-award/) · Red Dot · European Design Awards (Silver 2025)
@@ -690,6 +737,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **"nuestra historia" por décadas/años** con navegación no convencional (rueda de años, scroll por capítulos) y **testimonios en video de familiares/amigos** incrustados en la línea de tiempo; es el modelo exacto para una sección de "voces" en la página del evento.
 
 ## The Unmistakably Original Studio — ToyFight (nominee)
+
 - Premio: Nominee · Corporate Communications · 2025
 - URL del sitio: https://toyfight.co/
 - Fuentes consultadas: case study Codrops "ToyFight 2024" (https://tympanus.net/codrops/2024/06/11/case-study-toyfight-2024/) · Awwwards · ficha Webby
@@ -708,6 +756,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **mensajes de voz de los novios/familia en un "juguete" 3D** con cordón o botón (R3F + Spline) y visualizador de onda en canvas; **modo fiesta** ("techno mode") que cambia luces y música en la página del evento.
 
 ## Ferrara — Inspiring Sweetness (121 Corp) y HUMAN MADE Inc. (IN FOCUS) — nominees 2025
+
 - No investigados en vivo por tiempo. No pude verificar.
 
 ---
@@ -717,6 +766,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Intrusion Project — Radio Alice (Voices of Alice) — Adoratorio Studio
+
 - Premio: Webby Winner · Activism · 2026
 - URL del sitio: https://intrusionproject.com/
 - Fuentes consultadas: Awwwards SOTD 19-abr-2024 + Dev Award (https://www.awwwards.com/sites/intrusion-voices-of-alice) · ficha Webby
@@ -735,11 +785,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **visual audio-reactivo** (AnalyserNode de Web Audio → partículas/ondas) sobre la canción de la pareja en la apertura o en la página del evento; **tracklist como menú** = playlist de la fiesta; paleta de un solo color fuerte + blanco.
 
 ## Plan C — Plan C (People's Voice 2026) · Bright Matter · Southern Poverty Law Center (Wide Eye) · The Alabama Solution (Tubik & Zealous)
+
 - No investigados en vivo. Plan C es un sitio informativo de salud reproductiva; SPLC y Alabama Solution son sitios editoriales/documentales. No pude verificar técnicas.
 
 ## 2025
 
 ## BIG PLASTIC. BIG OIL. BIG EMISSIONS. — Jory&Co (Webby Winner 2025) · TransLash Media — Briteweb (People's Voice 2025)
+
 - Fuentes: ficha de categoría Webby; búsqueda sin case study localizable para el sitio (solo el informe de Greenpeace relacionado).
 - Pudo leerse en vivo: no. No pude verificar técnicas. (Jory&Co también hizo Cavex, nominado en CSR 2025: estudio de data-storytelling.)
 - Aplicable a invitaciones (1–2).
@@ -751,6 +803,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Antigravity — DEPT® (para Google)
+
 - Premio: Webby Winner + People's Voice · Business · 2026
 - URL del sitio: https://antigravity.google
 - Fuentes consultadas: ficha de categoría Webby · descripción en SaaSFrame (https://www.saasframe.io/examples/antigravity-landing-page) · DEPT (Network of the Year)
@@ -765,12 +818,14 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **esfera de partículas** (puntos de colores = confeti) como fondo del hero, barata en Three.js/OGL o incluso canvas 2D.
 
 ## Nominados 2026: Chaleit (Humaan) · Kyu (Upstatement) · Wisk Aero · Apple Ads
+
 - **Chaleit**: headless Payload CMS + React/Next.js; rebranding; sin detalles de motion en el case study (https://www.humaan.com/work/chaleit). No pude verificar efectos.
 - Resto: no investigados.
 
 ## 2025
 
 ## Behind the Scenes: Docusign Rebrand — BASIC/DEPT® (con MetaLab)
+
 - Premio: Webby Winner + People's Voice · Business · 2025
 - URL del sitio: https://brand.docusign.com/
 - Fuentes consultadas: Awwwards SOTD 3-may-2024 + Dev Award (https://www.awwwards.com/sites/docusign-brand) · case study BASIC (https://basicagency.com/case-studies/docusign) · Webflow Awards
@@ -789,6 +844,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **"tour" de una sola página con intro** y capítulos (tipografía/colores/música del evento) para el **menú de personalización** o para una página "cómo hicimos la boda"; **audio cues** en el RSVP (sonido de sello/firma al confirmar); paleta morado profundo + violeta eléctrico para XV.
 
 ## Nominados 2025: Changer (Josephmark) · Good Things Vending (Secco Studio) · NOBL · Ferrara
+
 - No investigados en vivo. No pude verificar.
 
 ---
@@ -798,6 +854,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Through Sliding Doors — Distil Immersive (para Rosie's Place)
+
 - Premio: Webby Winner · Charitable Organizations/Non-Profit · 2026
 - URL del sitio: https://through-sliding-doors.rosiesplace.org.au/
 - Fuentes consultadas: Awwwards Honorable Mention 26-feb-2026 (https://www.awwwards.com/sites/through-sliding-doors) · ficha Webby · Coroflot (ilustración)
@@ -816,11 +873,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **historia de la pareja como cómic ilustrado por scroll** con efectos de shader ligeros (grano, desplazamiento, luz) sobre viñetas planas; muy apto para XV años ilustrados.
 
 ## Maui Food Bank (Technology Aloha, People's Voice 2026) · James Beard Foundation (Siberia) · Play to thrive (Cossette) · World Map of Soil Heroes
+
 - No investigados en vivo. No pude verificar.
 
 ## 2025
 
 ## Obama Foundation — Accenture Song / Work & Co
+
 - Premio: Webby Winner + People's Voice · Charitable Organizations/Non-Profit · 2025
 - URL del sitio: https://obama.org/
 - Fuentes consultadas: Work & Co (https://work.co/news/obama-foundation-built-in/) · ficha Webby · Fast Company (rebrand)
@@ -830,11 +889,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): referencia de sistema de componentes Svelte/Tailwind (no de efectos).
 
 ## Nominados 2025: Childhelp (Smith Design) · Farm Africa (The Web Kitchen) · Kiva · Paul & Daisy Soros Fellowships (Modern Tribe)
+
 - No investigados. No pude verificar.
 
 ---
 
 # Charitable & Non-Profit: National & Global Organizations
+
 - No pude localizar la página de esta categoría (no apareció en búsquedas, y las URLs no se pueden componer desde este entorno). **Roster 2025/2026 pendiente de verificar.**
 
 ---
@@ -844,6 +905,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## The Lot Radio — Decimal
+
 - Premio: Webby Winner + People's Voice · Community · 2026
 - URL del sitio: https://www.thelotradio.com/
 - Fuentes consultadas: sitio en vivo (/about) · Electronic Groove · Substack de The Lot Radio · ficha Webby · Awwwards inspiration (desktop, schedule)
@@ -863,11 +925,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **reproductor persistente** (la canción de la pareja sigue sonando al cambiar de sección/página de la invitación; Next.js layout + estado global); **pared de stickers** como sección de "firmas"/mensajes de invitados en el álbum compartido.
 
 ## Nominados/honorees 2026: 2025 Metro Rewind (WMATA) · American Craft Council (KNOCK) · Creative Capital (Madeo) · Jadey (Mostly Sunny) · NY Robotics (Milkshake Studio)
+
 - No investigados en vivo. "2025 Metro Rewind" es un "wrapped" anual (patrón de resumen compartible, útil para un "recap" de la boda). No pude verificar técnicas.
 
 ## 2025
 
 ## Brooklyn.org — Teal Media (Webby Winner) · NYU Casa Italiana — Takt (People's Voice)
+
 - Fuentes: ficha de categoría Webby · Crafted with Code de Brooklyn.org (listado en búsqueda, no abierto por tiempo) · WP Engine (WordPress).
 - Pudo leerse en vivo: no. Brooklyn.org es WordPress en WP Engine (fundación comunitaria). No pude verificar efectos.
 - Aplicable a invitaciones (1–2).
@@ -879,19 +943,23 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Aquent / All in on Earth — Aquent (Webby Winner) · Taste Good. Feel Good. — Farms of the Future AR — Gravity Road (People's Voice)
+
 - Fuentes: ficha de categoría Webby; búsquedas sin case study localizable para "All in on Earth" (solo páginas corporativas de Aquent Climate Action).
 - Pudo leerse en vivo: no. **Farms of the Future AR** es una experiencia **AR web** (WebAR), relevante como patrón: ver la granja/producto en tu mesa con la cámara. No pude verificar técnicas.
 - Aplicable a invitaciones (3): WebAR (8th Wall / model-viewer) para "ver el pastel/la mesa/el vestido" en tu sala desde la invitación.
 
 ## Nominados 2026: Possible Finance Credit Corner (SISU) · VRBO More Access (Code and Theory) · Vimeo Short Film Program (SBS Comms)
+
 - No investigados.
 
 ## 2025
 
 ## Doodle for Google — Google (Webby Winner) · Animal Alerts — Serviceplan (People's Voice)
+
 - Fuentes: ficha de categoría Webby. No investigados en vivo por tiempo. Doodle for Google: concurso con galería de doodles (patrón de **galería de dibujos enviados por usuarios**, útil para un "muro de deseos" dibujados). Animal Alerts: campaña de Serviceplan. No pude verificar técnicas.
 
 ## Nominados 2025: Cavex (Jory&Co) · Elephant XD Academy · Mozilla Builders (Upstatement)
+
 - No investigados.
 
 ---
@@ -901,6 +969,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## National Gallery of Art — Stories — National Gallery of Art
+
 - Premio: Webby Winner + People's Voice · Cultural Blog/Website · 2026
 - URL del sitio: https://www.nga.gov/stories
 - Fuentes consultadas: nota de prensa NGA (https://www.nga.gov/press/webby-award-wins) · case study Bluecadet · sitio en vivo (subpágina de prensa, Drupal 11)
@@ -910,11 +979,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): plantilla de artículo "story" con imagen protagonista para la sección blog/"nuestra historia".
 
 ## Nominados 2026: Byline · Shinpaku (Shhh inc.) · The Obscura Society (New Canvas) · Traces of China (CGTN Europe)
+
 - No investigados en vivo. Shinpaku (estudio japonés Shhh) y The Obscura Society suelen ser muy visuales, pero no pude verificar.
 
 ## 2025
 
 ## Peace Post — Selman
+
 - Premio: Webby Winner + People's Voice · Cultural Blog/Website · 2025 (y nominee en Activism)
 - URL del sitio: https://peace-post.com/
 - Fuentes consultadas: sitio en vivo (/about) · ficha Webby
@@ -933,6 +1004,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **álbum/mensajes como estampillas**: cada invitado o cada momento es una estampilla con dentado, matasellos y "país"; pared de estampillas filtrable; video en loop mudo como fondo editorial.
 
 ## Nominados 2025: i-D (Antinomy Studio / 27b) · Sons & Daughters (So so much) · Banana Craze
+
 - **i-D**: rediseño por 27b (hermana de Antinomy) + Bedford Media; archivo de 56k artículos migrado a **WordPress**, 6 idiomas; "visually driven". Sin datos de motion (Codrops 2026). No pude verificar efectos.
 - Resto: no investigados.
 
@@ -943,14 +1015,17 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Glisten.org — Madeo (Webby Winner) · Finding Freedom — Museum of the American Revolution (People's Voice)
+
 - Fuentes: ficha de categoría Webby. No investigados en vivo por tiempo. Madeo (NYC) hace sitios editoriales accesibles; Finding Freedom es una narrativa interactiva de museo. No pude verificar técnicas.
 
 ## Nominados 2026: Britain's Ethnicity Bill (Worth Your While) · Carl's Collections (Jollywise/PBS Kids) · TransLash Media (Briteweb)
+
 - No investigados.
 
 ## 2025
 
 ## Elders Project — Huncwot (para INCITE, Columbia)
+
 - Premio: Webby Winner · DEI · 2025
 - URL del sitio: https://eldersproject.incite.columbia.edu/
 - Fuentes consultadas: Awwwards Honorable Mention 28-may-2024 (https://www.awwwards.com/sites/elders-project) · D&AD (Elders Project v2) · ficha Webby
@@ -969,10 +1044,12 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (4): **"voces" de abuelos/padrinos**: audio con transcripción que se resalta palabra por palabra (karaoke-style) en la página del evento; tipografía grande sobre fondo casi blanco.
 
 ## Pink Chip — AKQA Amsterdam (People's Voice 2025)
+
 - URL: https://pinkchip.org/ · Fuentes: case study AKQA (https://akqa.com/work/degiro/pink-chip), D&AD, Cannes.
 - Plataforma financiera (índice de empresas lideradas por mujeres) "pulida y accionable"; sin datos de motion. No pude verificar efectos. Aplicable (1).
 
 ## Nominados 2025: Ahadi Foundation (FCINQ) · KOFI'S FIRE (Blue Telescope) · Roger West
+
 - FCINQ (París) es estudio de WebGL; Ahadi Foundation probablemente visual, pero no verificado. No investigados.
 
 ---
@@ -982,6 +1059,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Little Language Lessons — Google (Labs)
+
 - Premio: Webby Winner · Education · 2026
 - URL del sitio: https://labs.google/lll
 - Fuentes consultadas: Google Developers Blog "How it's made" (https://developers.googleblog.com/en/how-its-made-little-language-lessons-to-personalize-learning) · blog.google · ficha Webby
@@ -997,18 +1075,22 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): patrón de **revelar un mensaje a la vez** (chat de los novios contando su historia, tipo conversación); **TTS** para leer la invitación en voz alta en el idioma del invitado (bodas bilingües).
 
 ## 25 Years of Wikipedia — Wikimedia Foundation (People's Voice 2026)
+
 - No investigado en vivo. Sitio aniversario con línea de tiempo. No pude verificar.
 
 ## Nominados 2026: Car-making Meister (HAKUHODO i-studio) · MicrobeXplorer (Granyon) · Stanford Engineering Centennial
+
 - HAKUHODO i-studio y Granyon hacen piezas muy visuales (WebGL); no verificadas. No investigados.
 
 ## 2025
 
 ## Writing Examples — Perell Media (Webby Winner) · Sesame Grief Project — HELLO MONDAY/DEPT® (People's Voice)
+
 - Fuentes: ficha de categoría Webby; sesameworkshop.org/topics/grief (recursos). No pude verificar técnicas. Writing Examples es un sitio editorial de análisis de escritura (tipografía y lectura, no efectos). Sesame Grief Project: recurso para niños con ilustraciones de Sesame Street (Hello Monday suele usar animación suave y accesible).
 - Aplicable a invitaciones (2).
 
 ## Nominados 2025: Google for Education (Huge) · Magic Tale (Boldium) · Short courses NHM
+
 - No investigados.
 
 ---
@@ -1018,6 +1100,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Everything Starts With A Conversation — Manychat Careers — Manychat
+
 - Premio: Webby Winner · Employment · 2026
 - URL del sitio: https://careers.manychat.com
 - Fuentes consultadas: sitio en vivo · ficha Webby
@@ -1034,11 +1117,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (3): **hero con mosaico de fotos de invitados/familia + video** y bloques "por qué nos amamos" con foto + cita; contadores "by the numbers" (días juntos, km recorridos, cafés tomados).
 
 ## Freelancer (People's Voice 2026 y 2025) · Cyera Career Page (Deutsch&Co) · Sharebite · Skill (Aquent)
+
 - No investigados en vivo. No pude verificar.
 
 ## 2025
 
 ## ON Recruitment Website — S5 Studios (Webby Winner)
+
 - Fuentes: ficha de categoría Webby. No investigado en vivo por tiempo. No pude verificar.
 - Nominados: CodeUA (Linkup ST) · Orano (LNR) · Robert Half — no investigados.
 
@@ -1049,6 +1134,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 ## 2026
 
 ## Cash App Brand Guidelines — Cash App (con Index / "indexstd")
+
 - Premio: Webby Winner + People's Voice · Financial Services & Banking · 2026
 - URL del sitio: https://cash.app/brand (según referencias; no verificada en vivo)
 - Fuentes consultadas: Creative Bloq 3-mar-2025 (https://www.creativebloq.com/design/branding/cash-apps-new-brand-guidelines-make-style-guides-fun) · Awwwards inspiration "Cash App product section" · standards.site · ficha Webby
@@ -1067,6 +1153,7 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **álbum como grid infinito con zoom y física** (fotos como "coleccionables" que flotan, se arrastran con inercia y se abren al tocar): es exactamente lo que la gente graba con el celular; easter eggs escondidos (una foto secreta de la pareja) para el álbum compartido.
 
 ## MetaMask — Antinomy Studio (nominee)
+
 - Premio: Nominee · Financial Services & Banking · 2026
 - URL del sitio: https://metamask.io/
 - Fuentes consultadas: Awwwards SOTD 13-ago-2025 + Dev Award 8.14 (https://www.awwwards.com/sites/metamask) · ficha Webby
@@ -1085,12 +1172,14 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (5): **mascota/objeto 3D que sigue el cursor o el giroscopio** (el anillo, un corazón, la tiara de XV, el perrito de la pareja) en la apertura; **bento box con hover** para la página del evento (fecha, lugar, dress code, hospedaje, regalos); paleta lila + morado profundo para XV.
 
 ## Cleo AI — OddCommon (nominee) · Up — Woolly Mammoth · Keytom — adelt
+
 - **Cleo AI** (https://web.meetcleo.com/): también nominado a Best Navigation/Structure; elemento Awwwards "Homepage entry… built with scroll" (video, sin descripción). OddCommon es un estudio de motion fuerte; no pude verificar técnicas.
 - Up y Keytom: no investigados.
 
 ## 2025
 
 ## Reown — Norgram® (Webby Winner)
+
 - Premio: Webby Winner · Financial Services & Banking · 2025
 - URL del sitio: https://reown.com/
 - Fuentes consultadas: sitio en vivo (/home) · ficha Webby · Creative Circle DK
@@ -1102,11 +1191,13 @@ Leyenda de "Pudo leerse en vivo": **sí** = abrí la URL real y obtuve estructur
 - Aplicable a invitaciones (2): marquee de logos → marquee de "hashtags"/nombres de invitados; video WebM transparente para elementos decorativos.
 
 ## Lighthouse Credit Union — Anchour (People's Voice 2025) · Limited (Boundary) · Pacific Partners (Woolly Mammoth) · HomeFundr
+
 - No investigados. No pude verificar.
 
 ---
 
 # Blog/Website (general)
+
 - No pude localizar la página de esta categoría (no apareció en búsquedas; las URLs no se pueden componer desde este entorno). **Roster 2025/2026 pendiente de verificar.** (Sí cubrí Business Blog/Website y Cultural Blog/Website.)
 
 ---
@@ -1133,24 +1224,25 @@ Conteo sobre los ~40 sitios con evidencia técnica (en vivo o por fuente secunda
 
 # Top 10 para invitaciones
 
-| # | Sitio | Técnica exacta | Pieza de la plataforma donde iría |
-|---|---|---|---|
-| 1 | **KOKUYO — Curiosity is Life** (mount inc.) | Libro pop-up: ilustraciones planas en capas 3D que se levantan al pasar la página; giro de página con superficie de Bézier de 16 puntos (ligera y estable) | **Apertura de la invitación**: el sobre/libro se abre y cada página es una sección (XV años y bodas ilustradas) |
-| 2 | **Mouthful of Dust** (SLV) | Ritual de entrada: pantalla "enter" + "usa audífonos" + intro con skip + música en loop + modo "Cinema" (cámara automática) vs "Manual" | **Apertura** y **página del evento**: recorrido automático para quien no quiere scrollear |
-| 3 | **Warhol Art** (BL/S) | Nombre que entra letra por letra con SplitText + ciclo de color; estela de imágenes que sigue al cursor/dedo; revelado por caracteres con ScrollTrigger (Webflow + GSAP, sin WebGL) | **Apertura** (nombres), **álbum** (estela de fotos), **página del evento** (reveals) |
-| 4 | **Savor** (Resn) | Transición "burbuja" orgánica entre secciones en un solo canvas WebGL (TWGL) sincronizada con Lenis; logo que "cuaja" con SDF en shader; Rive para diagramas por scroll | **Transiciones entre secciones** (champaña/miel/cera), **monograma animado** de apertura |
-| 5 | **Tracing Art** (Getty & Resn) | Timeline por años con GSAP ScrollTrigger + Lenis, barra de progreso vertical con capítulos; esfera 3D de cientos de fotos con spritesheets | **"Nuestra historia"** en la página del evento; **portada del álbum** (esfera de fotos) |
-| 6 | **Nite Riot** (BL/S) | Barba.js + GSAP para transiciones y scroll infinito entre páginas; mix-blend-mode difference en logo/tipografía; Device Orientation API para que un elemento se mueva con el teléfono; easings propios (`cubic-bezier(0.75,0,0,1)`) | **Flujo invitación → evento → álbum** sin cortes; **monograma** sobre fotos; **móvil** |
-| 7 | **Cash App Brand Guidelines** (Index) | Grid infinito de "coleccionables" con física, arrastre y zoom; easter egg escondido | **Álbum compartido**: fotos como coleccionables flotantes; foto secreta como easter egg |
-| 8 | **MetaMask** (Antinomy) | Mascota 3D (Blender → WebGL en Next.js) que sigue al mouse; parallax 3D por mouse; bento box con hover | **Apertura** (anillo/tiara/mascota que mira al invitado), **página del evento** (bento de datos) |
-| 9 | **Telefónica 100** (Hanzo) + **Elders Project** (Huncwot) | Línea de tiempo por décadas con testimonios en video; audio con transcripción resaltada | **Sección "voces"** de familia/padrinos en la página del evento |
-| 10 | **Docusign Brand** (BASIC/DEPT) + **ToyFight** | Tour de una página con intro y audio cues al "firmar"; juguete 3D con cordón que reproduce un mensaje de voz (R3F + Spline + AudioContext) | **RSVP** (sonido de sello al confirmar) y **mensaje de voz de los anfitriones** |
+| #   | Sitio                                                     | Técnica exacta                                                                                                                                                                                                                      | Pieza de la plataforma donde iría                                                                               |
+| --- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | **KOKUYO — Curiosity is Life** (mount inc.)               | Libro pop-up: ilustraciones planas en capas 3D que se levantan al pasar la página; giro de página con superficie de Bézier de 16 puntos (ligera y estable)                                                                          | **Apertura de la invitación**: el sobre/libro se abre y cada página es una sección (XV años y bodas ilustradas) |
+| 2   | **Mouthful of Dust** (SLV)                                | Ritual de entrada: pantalla "enter" + "usa audífonos" + intro con skip + música en loop + modo "Cinema" (cámara automática) vs "Manual"                                                                                             | **Apertura** y **página del evento**: recorrido automático para quien no quiere scrollear                       |
+| 3   | **Warhol Art** (BL/S)                                     | Nombre que entra letra por letra con SplitText + ciclo de color; estela de imágenes que sigue al cursor/dedo; revelado por caracteres con ScrollTrigger (Webflow + GSAP, sin WebGL)                                                 | **Apertura** (nombres), **álbum** (estela de fotos), **página del evento** (reveals)                            |
+| 4   | **Savor** (Resn)                                          | Transición "burbuja" orgánica entre secciones en un solo canvas WebGL (TWGL) sincronizada con Lenis; logo que "cuaja" con SDF en shader; Rive para diagramas por scroll                                                             | **Transiciones entre secciones** (champaña/miel/cera), **monograma animado** de apertura                        |
+| 5   | **Tracing Art** (Getty & Resn)                            | Timeline por años con GSAP ScrollTrigger + Lenis, barra de progreso vertical con capítulos; esfera 3D de cientos de fotos con spritesheets                                                                                          | **"Nuestra historia"** en la página del evento; **portada del álbum** (esfera de fotos)                         |
+| 6   | **Nite Riot** (BL/S)                                      | Barba.js + GSAP para transiciones y scroll infinito entre páginas; mix-blend-mode difference en logo/tipografía; Device Orientation API para que un elemento se mueva con el teléfono; easings propios (`cubic-bezier(0.75,0,0,1)`) | **Flujo invitación → evento → álbum** sin cortes; **monograma** sobre fotos; **móvil**                          |
+| 7   | **Cash App Brand Guidelines** (Index)                     | Grid infinito de "coleccionables" con física, arrastre y zoom; easter egg escondido                                                                                                                                                 | **Álbum compartido**: fotos como coleccionables flotantes; foto secreta como easter egg                         |
+| 8   | **MetaMask** (Antinomy)                                   | Mascota 3D (Blender → WebGL en Next.js) que sigue al mouse; parallax 3D por mouse; bento box con hover                                                                                                                              | **Apertura** (anillo/tiara/mascota que mira al invitado), **página del evento** (bento de datos)                |
+| 9   | **Telefónica 100** (Hanzo) + **Elders Project** (Huncwot) | Línea de tiempo por décadas con testimonios en video; audio con transcripción resaltada                                                                                                                                             | **Sección "voces"** de familia/padrinos en la página del evento                                                 |
+| 10  | **Docusign Brand** (BASIC/DEPT) + **ToyFight**            | Tour de una página con intro y audio cues al "firmar"; juguete 3D con cordón que reproduce un mensaje de voz (R3F + Spline + AudioContext)                                                                                          | **RSVP** (sonido de sello al confirmar) y **mensaje de voz de los anfitriones**                                 |
 
 Menciones extra que valen la pena: **Audemars Piguet House of Wonders** (parches coleccionables por completar acciones = insignias del invitado), **Oculi Mundi** (fotos que vuelan hacia la cámara al scrollear + doble modo experiencia/info), **Lady Gaga** (sistema de "eras" = temas; mood lighting sobre merch), **e.l.f. / Olson Kundig / KOKUYO** (toggle de animación), **The Lot Radio** (player persistente entre páginas), **Peace Post** (mensajes como estampillas), **Dropbox×McLaren** (velocímetro de progreso de scroll), **Through Sliding Doors** (historia como cómic WebGL).
 
 # Paletas y tipografía vistas
 
 **Paletas documentadas (hex de Awwwards o del HTML):**
+
 - Marfil/hueso + negro (la combinación más repetida en lujo): Nite Riot **#FCFAF5 / #000000**; Urban Jürgensen **#f8f5f0 / #040810**; YODEZEEN **#F2F0F0 / #2D2A2A**; Elders Project **#F8F7F7 / #1B1B1B**; Nordiska Museet **#faf5eb** (papel cálido).
 - Azul noche + blanco: Audemars Piguet **#152A43 / #FFFFFF**.
 - Morados: Docusign **#26065D / #4C00FF**; MetaMask **#E9C1FF / #3D065F** (lila + morado profundo, ideal XV).
@@ -1160,15 +1252,17 @@ Menciones extra que valen la pena: **Audemars Piguet House of Wonders** (parches
 - Pop saturado: Warhol Art (serigrafía multicolor), KOKUYO (ilustración colorida), Through Sliding Doors ("vibrant").
 
 **Tipografía:**
+
 - Grotescas en mayúsculas gigantes para titulares (YODEZEEN, The Lot Radio, Antigravity footer wordmark); **Acid Grotesk** aparece asociado a Intrusion en Awwwards (no confirmado en código).
 - Display/pop con letras que cambian de color (Warhol); tipografía "retro con formas angulares de HUD" y texto que aparece con stagger tipo terminal (ARK8).
 - Tipografía propia de marca: **Cash Sans** (Cash App); Urban Jürgensen premiado en D&AD por tipografía; MetaMask con tag "Typography".
 - **Texto en movimiento recurrente**: SplitText por caracteres (Warhol), "unconventional text loading" (Urban Jürgensen), mix-blend-mode difference (Nite Riot), texto dentro de Rive controlado por scroll (Savor), transcripción sincronizada con audio (Elders Project).
-- Recomendación derivada: pareja **serif editorial de alto contraste para nombres + grotesca para datos** no aparece documentada en estos ganadores (dominan las grotescas); si Marcus quiere diferenciarse en bodas puede usar serif para nombres y copiar el *comportamiento* (SplitText, máscaras, difference) de los ganadores.
+- Recomendación derivada: pareja **serif editorial de alto contraste para nombres + grotesca para datos** no aparece documentada en estos ganadores (dominan las grotescas); si Marcus quiere diferenciarse en bodas puede usar serif para nombres y copiar el _comportamiento_ (SplitText, máscaras, difference) de los ganadores.
 
 ---
 
 # Balance final
+
 - **57 fichas con línea "Premio"** (ganadores Webby, People's Voice y nominados destacados de 2025 y 2026), más entradas de roster agrupadas para nominados no investigados.
 - Leídos **en vivo: 12 completos + 4 parciales = 16** — YODEZEEN, Tracing Art, Mouthful of Dust, 100 Best Albums, Foundation Theatres, e.l.f., Din Tai Fung, The Lot Radio, Peace Post, Manychat Careers, Reown, Nordiska (subpágina); parciales: Olson Kundig, NGA, KOKUYO corporativo (no el especial), NGA Stories.
 - **40 fichas** descansan en fuentes secundarias citadas (Awwwards, Codrops, case studies de agencia, prensa) o quedaron como "no pude verificar". De esas 40, unas **26 tienen evidencia técnica sólida** (Codrops/case study/Awwwards con tags y Dev Award) y ~14 quedan sin técnicas confirmadas.

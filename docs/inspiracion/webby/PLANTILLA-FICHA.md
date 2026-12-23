@@ -1,6 +1,7 @@
 # Ficha por sitio ganador (usar este formato exacto, una ficha por sitio)
 
 ## <Nombre del sitio> — <Agencia/autor>
+
 - Premio: <Webby Winner | People's Voice> · <Categoría> · <2025 | 2026>
 - URL del sitio: <https://...>
 - Fuentes consultadas: <sitio en vivo | ficha Webby | Awwwards | Codrops | case study agencia | video> (links)

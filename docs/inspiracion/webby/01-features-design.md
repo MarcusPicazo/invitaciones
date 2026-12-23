@@ -1,4 +1,5 @@
 # Webby Awards 2025–2026 · Websites and Mobile Sites · Features & Design + Mobile Features & Design
+
 ## Fichas técnicas de ganadores (qué hace cada sitio en pantalla)
 
 Investigación para la plataforma de invitaciones digitales cinematográficas. Una ficha por sitio, con el formato de PLANTILLA-FICHA.md. Las categorías prioritarias (Animation, Visual Design Aesthetic/Function, Home Page, UX, UI, Navigation, Technical Achievement y Mobile) llevan fichas más profundas; las demás llevan ficha breve.
@@ -10,6 +11,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Best Use of Animation or Motion Graphics
 
 ## Aether 1 — OFF+BRAND.
+
 - Premio: Webby Winner · Best Use of Animation or Motion Graphics · 2026 (también Honoree Best Home Page 2026)
 - URL del sitio: https://www.aether1.ai/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/364444/aether-1) | Codrops case study "Building Aether 1: Sound Without Boundaries" (https://tympanus.net/codrops/2025/08/06/building-aether-1-sound-without-boundaries/) | Awwwards SOTD 14 ago 2025 (https://www.awwwards.com/sites/aether-1)
@@ -28,6 +30,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. Para la **apertura de la invitación**: un objeto hero (anillo, corona de XV, sobre) en vidrio/metal con partículas que reaccionan a la música de los novios, y el "low-pass al hacer hover" para dar sensación de intimidad. Para la **página del evento**: scroll con anclas suaves (snap guiado) entre secciones. La estela de fluido en el cursor es copiable con una sim 2D a baja resolución.
 
 ## The Spark — The Digital Panda
+
 - Premio: People's Voice · Best Use of Animation or Motion Graphics · 2026 (también Honoree Best Visual Design – Aesthetic 2026)
 - URL del sitio: https://spark.thedigitalpanda.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/374106/the-spark) | Codrops "The Spark: Engineering an Immersive Story-First Web Experience" (https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/) | One Page Love (https://onepagelove.com/the-spark) | UI UX Showcase (https://uiuxshowcase.com/resources/spark-the-digital-panda)
@@ -46,6 +49,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. La idea de **arco narrativo con cambio de modo visual** (frío → cálido; tipografía dura → tipografía humana) es perfecta para una invitación: "antes de conocerse" en blanco y negro/tipografía neutra, "el sí" en color cálido y serif romántica. También: audio ambiental por capítulo y texto que se teclea como "feed en vivo" para la cuenta regresiva o el programa del día. Precarga de la primera escena + loaders entre capítulos es un patrón honesto para invitaciones pesadas en video.
 
 ## LMI: The Vincent van Gogh Experience ("Elimar") — OddCommon
+
 - Premio: Webby Winner · Best Use of Animation or Motion Graphics · 2025 (también Webby Winner y People's Voice en Best Individual Editorial Feature – Ind/Brand/Org 2025, y People's Voice en Best Visual Design – Aesthetic 2025: 4 premios)
 - URL del sitio: https://elimar.lmigroupintl.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/336324/lmi-the-vincent-van-gogh-experience) | Awwwards SOTD 22 abr 2025 (https://www.awwwards.com/sites/elimar)
@@ -64,6 +68,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3 (provisional). Modelo de **"historia de pareja" editorial** con scroll, filtros sobre fotos (efecto pintura/óleo) y transiciones entre capítulos. Vale la pena que Marcus lo abra en el navegador para registrar lo que no pude verificar.
 
 ## Noomo Labs — Noomo Agency
+
 - Premio: People's Voice · Best Use of Animation or Motion Graphics · 2025 (también Webby Winner · Technical Achievement · 2025)
 - URL del sitio: https://labs.noomoagency.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/324856/noomo-labs) | Case study Awwwards "Noomo Labs: a hub for cutting-edge immersive experiences" (https://www.awwwards.com/noomo-labs-a-hub-for-cutting-edge-immersive-experiences.html) | D&AD archive (https://www.dandad.org/work/d-ad-awards-archive/noomo-labs)
@@ -82,14 +87,15 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. Para la **apertura de la invitación**: un objeto en una esfera/cúpula de vidrio (anillo, zapatilla de XV) que se rompe al tocar y cuyos fragmentos acompañan el scroll. Para el **menú de personalización** de la plataforma: el patrón "customizador que persiste en sesión" (color del vidrio/acento) es exactamente lo que Marcus necesita para que cada pareja elija su paleta. Para **álbum**: bolas/fotos físicas que se arrastran.
 
 ### Nominees destacados (Animation, nota breve)
-- **Madar — Vide Infra (Nominee 2026)** y **Ribbit — Nyance (Nominee 2026)**: tienen ficha propia en la sección "Nominees destacados con ficha" al final. **Synthetic Theatre — Daniele Buffa (Nominee 2025)**: ficha en Mobile Visual Design – Aesthetic (donde ganó). Sin revisar: **Arina's Story — ISD Group/UNITED24 (Nominee 2026)**, **WHO IS GUILTY — Reboot Digital Studio (Nominee 2025)**, **WaPo: Simone Biles — Kapwa (Nominee 2025)**.
 
+- **Madar — Vide Infra (Nominee 2026)** y **Ribbit — Nyance (Nominee 2026)**: tienen ficha propia en la sección "Nominees destacados con ficha" al final. **Synthetic Theatre — Daniele Buffa (Nominee 2025)**: ficha en Mobile Visual Design – Aesthetic (donde ganó). Sin revisar: **Arina's Story — ISD Group/UNITED24 (Nominee 2026)**, **WHO IS GUILTY — Reboot Digital Studio (Nominee 2025)**, **WaPo: Simone Biles — Kapwa (Nominee 2025)**.
 
 ---
 
 # CATEGORÍA: Best Visual Design – Aesthetic
 
 ## Igloo Inc — Bureaux (+ Abeto, arte técnico)
+
 - Premio: Webby Winner · Best Visual Design – Aesthetic · 2026 (también Nominee Technical Achievement 2026; Awwwards Site of the Year 2024 y SOTD 23 jul 2024)
 - URL del sitio: https://www.igloo.inc/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/361001/igloo-inc) | Awwwards case study por Abeto (https://awwwards.com/igloo-inc-case-study.html) | Awwwards site (https://www.awwwards.com/sites/igloo-inc) | Awwwards Annual 2024 Site of the Year (https://www.awwwards.com/annual-awards-2024/site-of-the-year)
@@ -108,6 +114,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. **Apertura**: partículas que se reorganizan para formar los nombres/monograma de los novios (brillo según velocidad) es un "wow" barato en GPU (sprites + atractores). **Transición entre secciones**: "frost + aberración cromática" se puede emular con un plano full-screen y un shader simple. **Menú de personalización**: text scramble para revelar nombres/fecha.
 
 ## The Renaissance Edition (Shopify Editions Winter '26) — Shopify (in-house)
+
 - Premio: People's Voice · Best Visual Design – Aesthetic · 2026 + Webby Winner · Best Home Page · 2026 (Awwwards SOTD 9 feb 2026; RGD In-House Award 2026)
 - URL del sitio: https://www.shopify.com/editions/winter2026
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/372642/the-renaissance-edition) | RGD award write-up (https://rgd.ca/hiring-designers/award-winners/2026-in-house-award-winners/the-renaissance-edition) | Awwwards (https://www.awwwards.com/sites/the-renaissance-edition) | Webby Winner Stories Shopify Editions (edición Winter '24, para el stack base: https://www.webbyawards.com/winner-stories-shopify-editions)
@@ -126,6 +133,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 5. Es casi el brief de una invitación de lujo: **página del evento** como galería de "cuadros" (fotos de la pareja tratadas como óleo con parallax por capas), **transición de pincelada** entre capítulos (clip-path/máscara con textura de brocha animada), **easter egg** (una llave o anillo flotante que abre una sección secreta: mensaje privado de los novios). Theatre.js es una excelente herramienta para que Marcus "dirija" las animaciones como en un editor de video.
 
 ## Immersive Garden (sitio de la agencia) — Immersive Garden
+
 - Premio: Webby Winner · Best Visual Design – Aesthetic · 2025 (Awwwards SOTD 7 ene 2025; el estudio fue Awwwards Studio of the Year 2024)
 - URL del sitio: https://www.immersive-g.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/333859/immersive-garden) | Awwwards case study (https://www.awwwards.com/case-study-immersive-gardens-new-website.html) | Awwwards site (https://www.awwwards.com/sites/immersive-garden-website)
@@ -146,6 +154,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 (LMI/Elimar – OddCommon, People's Voice 2025 en esta categoría: ver ficha en Animation.)
 
 ### Nominees destacados (Aesthetic, nota breve)
+
 - **Phantom.Land — Phantom (Nominee 2026, también Nominee Best Home Page)** y **Kaizen — makemepulse (Nominee 2025)**: ficha propia en la sección "Nominees destacados con ficha" al final. Sin ficha: **Exat Typeface — Studio Size (Nominee 2026)**, **CURB CPH — Baseborn (Nominee 2026)**, **Daylight Computer Store — basement.studio (Nominee 2025; también Nominee Video 2025)**, **iPad Air M2 — Apple (Nominee 2025)**. Daylight (basement.studio) es referencia fuerte de WebGL + scroll y vale la pena verlo.
 
 ---
@@ -153,6 +162,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Best Visual Design – Function
 
 ## FOLLOW.ART — Vide Infra
+
 - Premio: Webby Winner · Best Visual Design – Function · 2026 (Awwwards SOTD 29 ene 2026 + Dev Award; CSSDA WOTD; FWA of the Day)
 - URL del sitio: https://follow.art/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-visual-design-function/383443/followart) | case study de la agencia (https://videinfra.com/work/follow-art) | Awwwards (https://www.awwwards.com/sites/follow-art)
@@ -171,6 +181,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. **Álbum compartido**: anillo 3D de fotos de los invitados girando alrededor del monograma (carrusel cilíndrico en WebGL o incluso CSS 3D). **Hover de pincelada** en botones (RSVP, "Ver ubicación") usando un sprite sheet o una máscara SVG animada. **Nexus Card**: la idea de tarjeta digital que se guarda en Apple/Google Wallet es ideal para el pase de invitado/QR de acceso.
 
 ## Affinity Studio Website — Canva (in-house; identidad con Design by Twist, tipografía de Ohno, logo con Rob Clarke)
+
 - Premio: People's Voice · Best Visual Design – Function · 2026
 - URL del sitio: https://public.canva.site/affinity-case-study (case study enviado) · producto: affinity.studio
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-visual-design-function/373954/affinity-studio-website) | It's Nice That sobre el rebrand (https://www.itsnicethat.com/articles/affinity-rebrand-canva-graphic-design-product-design-project-301025)
@@ -189,6 +200,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3. La **paleta neutra cálida (papel/masilla/grafito) + un acento inesperado** y una **serif con personalidad** es receta directa para invitaciones de boda modernas; el morph "forma → letra → wordmark" sirve para animar el monograma de los novios en la apertura (SVG path morph con Flubber/GSAP MorphSVG).
 
 ## Bézier — Build in Amsterdam
+
 - Premio: Webby Winner · Best Visual Design – Function · 2025 (también Lovie Gold y Silver)
 - URL del sitio: https://bezier.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-function/324140/bzier) | case study agencia (https://www.buildinamsterdam.com/case/bezier) | Dutch Digital Design (https://www.dutchdigital.design/cases/bezier-by-build-in-amsterdam)
@@ -207,6 +219,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. **Menú de personalización**: un "type tester" para que la pareja pruebe su nombre en distintas tipografías y pesos en vivo (fuentes variables + Opentype.js). **Apertura**: animar el eje de peso/anchura de una fuente variable (de hairline a bold) al revelar los nombres es un efecto elegante, barato y 100 % CSS/JS.
 
 ## iMac — Apple
+
 - Premio: People's Voice · Best Visual Design – Function · 2025
 - URL del sitio: https://www.apple.com/imac/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-function/332645/imac) | sitio en vivo, edición regional (https://www.apple.com/md/imac/)
@@ -225,6 +238,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. **Menú de personalización**: el selector de color por pestañas que re-tiñe la escena entera es el modelo exacto para que la pareja elija la paleta de su invitación. **Página del evento**: secuencias de cuadros (video exportado a WebP/JPG) con scrub por scroll para mostrar el venue o el vestido girando; titulares de una sola palabra gigante por sección.
 
 ### Nominees destacados (Function, nota breve)
+
 - **Fondation Cartier — AREA 17 (Nominee 2026)**, **Clay — Clay Global (Nominee 2026)**, **Centre for Future Generations — Cast from Clay (Nominee 2026)**, **Cabot Cape Breton (Nominee 2025)**, **Dropbox Brand Website (Nominee 2025; ganador en UX, ver ficha ahí)**, **Shopify Summer '24 Edition (Nominee 2025)**: sin ficha propia.
 
 ---
@@ -234,6 +248,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 (The Renaissance Edition – Shopify, Webby Winner 2026 en esta categoría: ver ficha en Visual Design – Aesthetic.)
 
 ## Jesko Jets — The First The Last
+
 - Premio: People's Voice · Best Home Page · 2026 (Awwwards SOTD 20 ene 2026)
 - URL del sitio: https://jeskojets.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-home-page/363546/jesko-jets) | Awwwards (https://www.awwwards.com/sites/jesko-jets) | UI UX Showcase (https://uiuxshowcase.com/industrial-design/jesko-jets-modern-private-aviation) | listado Made in Webflow (https://webflow.com/made-in-webflow/website/jeskojets)
@@ -252,6 +267,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. La **paleta marrón-chocolate + crema** y la tipografía gigante son una receta de lujo sobrio perfecta para bodas. Estructura de **portada**: preloader corto → hero fullscreen con video/foto + nombre gigante → secciones fullscreen con snap. Demuestra que con Webflow/GSAP (sin WebGL) se puede ganar un Webby de Home Page.
 
 ## AW Portfolio — Antoine Wodniack
+
 - Premio: Webby Winner · Best Home Page · 2025 (Awwwards SOTD 12 dic 2024 + Dev Award + Portfolio Honors nov 2024)
 - URL del sitio: https://wodniack.dev
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-home-page/332383/aw-portfolio) | Awwwards (https://awwwards.com/sites/aw-portfolio) | perfil Awwwards (https://www.awwwards.com/antoinewodniack/) | UI UX Showcase (https://uiuxshowcase.com/portfolio/antoine-wodniack)
@@ -270,6 +286,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3. **Álbum**: galería 3D de imágenes como pieza de exploración. **Apertura**: intro de carga que se convierte en la animación del hero (no hay "pantalla de carga" separada: la carga ES el inicio de la animación), patrón recomendable para invitaciones.
 
 ## YOU=US (destigmatize.ca) — Locomotive
+
 - Premio: People's Voice · Best Home Page · 2025 (Awwwards SOTD; FWA of the Day)
 - URL del sitio: https://destigmatize.ca/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-home-page/332472/youus) | case study Locomotive (https://locomotive.ca/en/work/destigmatize) | Lapa Ninja (https://www.lapa.ninja/post/destigmatize)
@@ -288,6 +305,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 4. **RSVP**: el patrón de quiz con tarjetas apiladas (una pregunta por tarjeta: ¿asistes?, ¿acompañante?, ¿alergias?, ¿canción?) es el modelo más humano para un RSVP cinematográfico. **Tipografía**: mezcla grotesca + serif + extendida es una combinación editorial elegante para invitaciones.
 
 ### Nominees destacados (Home Page, nota breve)
+
 - **Phantom.Land — Phantom (Nominee 2026)**, **Mission Control — Clay Global (Nominee 2026)**, **Siena Film Foundation — Revelium Studio (Nominee 2026)**, **OddCommon Website (Nominee 2025)**, **Superpower.com — Daybreak Studio (Nominee 2025)**, **aircord Website (Nominee 2025)**. Honorees 2026 con interés estético: Explora Journeys (Skywire, cruceros de lujo), Norgram (Set Snail), Mark Woodland (Uncommon). Sin ficha propia.
 
 ---
@@ -295,6 +313,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Best User Experience
 
 ## Pentagram Archive — AREA 17 & Pentagram
+
 - Premio: Webby Winner · Best User Experience · 2026
 - URL del sitio: https://www.pentagram.com/archive
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-user-experience/363516/pentagram-archive) | sitio en vivo (sólo metadatos: https://www.pentagram.com/archive y páginas de ítem como https://www.pentagram.com/archive/item/41181)
@@ -313,6 +332,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3 (provisional). Modelo para el **álbum compartido**: un lienzo explorable de fotos agrupadas por similitud/color/momento en lugar de una grilla. Marcus debería abrirlo en el navegador para confirmar la mecánica.
 
 ## The Wildlife Society (wildlife.org) — Chariot
+
 - Premio: People's Voice · Best User Experience · 2026
 - URL del sitio: https://wildlife.org
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-user-experience/381848/the-wildlife-society) | anuncio de lanzamiento TWS 5 feb 2026 (https://wildlife.org/tws-launches-new-website/)
@@ -331,6 +351,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 2. Lección de UX, no de motion: **menú de 5 ítems máximo** y contenido personalizado tras login (el invitado ve "su" mesa, "su" menú, "su" hotel).
 
 ## Dropbox Brand Website (brand.dropbox.com) — Dropbox Brand Studio + Daybreak Studio
+
 - Premio: Webby Winner · Best User Experience · 2025 + Webby Winner · Best Responsive/Adaptive Design for Mobile · 2025 (+ Nominee Visual Design – Function 2025; Awwwards; Webflow Awards)
 - URL del sitio: https://brand.dropbox.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-experience/333662/dropbox-brand-website) | sitio en vivo (https://brand.dropbox.com/) | Awwwards case study Daybreak (https://www.awwwards.com/case-study-dropbox-brand-guidelines.html) | Rive blog (https://rive.app/blog/dropbox-launches-interactive-brand-guidelines-site-using-rive) | Creative Bloq (https://creativebloq.com/design/dropboxs-new-brand-identity-website-puts-boring-style-guides-to-shame)
@@ -349,6 +370,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 5 para el **menú de personalización** de la plataforma: chips de color con easing, widget de tipografía variable con sliders, tiles de imagen redimensionables = exactamente el editor que necesita la pareja para personalizar su invitación. Y el principio "ritmo: picos y pausas" es la mejor regla para una invitación cinematográfica (no todo tiene que moverse). Rive + Webflow demuestra que no hace falta WebGL para ganar UX y Mobile.
 
 ## 10 Years of Wrapped — Spotify (in-house)
+
 - Premio: People's Voice · Best User Experience · 2025 + People's Voice · Best Data Visualization · 2025
 - URL del sitio: https://ourcasestudy.byspotify.com/wrapped-10year (case study); experiencia: Spotify Wrapped 2024 (app + web)
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-experience/338531/10-years-of-wrapped) | It's Nice That (https://itsnicethat.com/features/spotify-wrapped-2024-graphic-design-041224) | Spotify Engineering sobre animación de Wrapped (https://engineering.atspotify.com/2024/1/exploring-the-animation-landscape-of-2023-wrapped)
@@ -367,6 +389,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 5. El formato **"historias" de tarjetas verticales con tap** es el modelo natural para la invitación móvil (tarjeta 1: nombres; 2: fecha con cuenta regresiva; 3: lugar; 4: dress code; 5: RSVP) y para un "Wrapped de la boda" post-evento en el álbum (cuántas fotos, canción más bailada, invitado más fotografiado). Técnica: Lottie para lo genérico + animación nativa/JS para lo personalizado (nombres, números).
 
 ### Nominees destacados (UX, nota breve)
+
 - **Terminal Industries — REJOUICE (Nominee 2026)**, **Paul Smith Collectors Club — Limesharp (Nominee 2026)**, **Cash App Brand Guidelines (Nominee 2026)**, **Language Inclusion — Hook (Nominee 2025)**, **NatGeo Ancient Practice, Future Promise (Nominee 2025)**, **Webex Workplace Designer — Cisco (Nominee 2025)**: sin ficha propia. REJOUICE (Terminal Industries) es una agencia de alto nivel en motion; vale la pena verla.
 
 ---
@@ -374,6 +397,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Best User Interface
 
 ## DICH™ Fashion — BL/S® (Blacklead Studio)
+
 - Premio: Webby Winner · Best User Interface · 2026 (Awwwards SOTD 9 jun 2025)
 - URL del sitio: https://dich-fashion.webflow.io/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-user-interface/363972/dich-fashion) | Codrops case study (https://tympanus.net/codrops/2025/06/02/dich-fashion-a-new-era-of-futuristic-fashion/) | Awwwards (https://www.awwwards.com/sites/dichtm-fashion)
@@ -392,6 +416,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 5. **Apertura de la invitación**: el patrón "preloader → botón Enter que desbloquea la música" es EXACTAMENTE lo que necesita una invitación con canción (los navegadores exigen gesto del usuario para audio). Timeline de 5 s con líneas que entran. **Paleta pastel cálida con degradados y "polvo"** para XV años. **Indicador de sección con scramble** para "Ceremonia / Recepción / Fiesta". El canvas que revela texto con líneas al hover sirve para los nombres de los novios.
 
 ## Google Store — BASIC/DEPT®
+
 - Premio: People's Voice · Best User Interface · 2026 + People's Voice · Best Mobile Visual Design – Function · 2026 (+ Nominee Best Mobile UX 2026; Best Practices 2025)
 - URL del sitio: https://store.google.com (entrada: https://www.deptagency.com/awards/google-store-translating-hardware-into-human-terms/)
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-user-interface/378591/google-store) | BASIC/DEPT case study (https://basicagency.com/case-studies/google-ecommerce-web-design) | 9to5Google sobre el rediseño nov 2025 (https://9to5google.com/2025/11/12/google-store-black-friday-2025-redesign/)
@@ -410,6 +435,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 2. **Nav en píldora flotante** con menú al tocar: patrón útil para la página del evento en móvil (Ceremonia · Recepción · Hospedaje · RSVP).
 
 ## Rijksmuseum Collection Online — Fabrique & Q42
+
 - Premio: Webby Winner + People's Voice · Best User Interface · 2025 (European Design Awards Gold 2025)
 - URL del sitio: https://www.rijksmuseum.nl/en/collection
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-interface/333807/rijksmuseum-collection-online) | European Design Awards (https://awards.europeandesign.org/winner/261930) | Q42 Engineering (https://engineering.q42.nl/rijksmuseum-collection-online/) | nota de prensa Rijksmuseum (https://www.rijksmuseum.nl/en/press/press-releases/rijksmuseum-launches-collection-online)
@@ -428,6 +454,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3. **Álbum compartido**: "Galería de Honor" personal = cada invitado crea su propia selección de fotos del evento; búsqueda por relaciones (personas, mesa, momento) con grafo. La idea de "exploración sin fin por temas relacionados" también sirve para el álbum.
 
 ### Nominees destacados (UI, nota breve)
+
 - **Porsche Motorsport — AKQA (Nominee 2026, también Honoree Aesthetic)**, **X, The Moonshot Factory (Nominee 2026)**, **50 States 50 Stories — Google Workspace (Nominee 2026)**, **Harvard Innovation Labs — Upstatement (Nominee 2025)**, **Learn About — Google (Nominee 2025)**, **Radio Free Europe — WDG (Nominee 2025)**, **strategy+business — PwC (Nominee 2025)**: sin ficha propia.
 
 ---
@@ -435,6 +462,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Best Navigation/Structure
 
 ## Ottografie (2025) — Exo Ape
+
 - Premio: Webby Winner · Best Navigation/Structure · 2026 (Awwwards SOTD 18 feb 2025 + Dev Award)
 - URL del sitio: https://www.ottografie.nl/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-navigationstructure/363523/ottografie) | Awwwards case study "Ottografie reinvented" (https://www.awwwards.com/ottografie-reinvented.html) | Awwwards site (https://www.awwwards.com/sites/ottografie-2025) | Codrops Exo Ape (https://tympanus.net/codrops/2026/02/09/exo-ape-crafting-unforgettable-digital-journeys/)
@@ -453,6 +481,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 5. **Álbum compartido y página del evento**: un solo control flotante que cambia de función (menú → lupa sobre la foto → "siguiente") y **"tap para siguiente"** en móvil. **Selector de fondo (claro/oscuro/contraste)** para ver las fotos. Y la regla de Exo Ape: "el carácter digital y el toque humano son el lujo definitivo": menos efectos, mejor ejecutados.
 
 ## Netflix Ads — BASIC/DEPT®
+
 - Premio: People's Voice · Best Navigation/Structure · 2026 (+ Honoree Best Responsive/Adaptive Design for Mobile 2026)
 - URL del sitio: https://advertising.netflix.com/en-us
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-navigationstructure/378594/netflix-ads)
@@ -463,6 +492,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 1 (sin datos). Marcus puede abrirlo para ver cómo estructuran mucho contenido corporativo con la estética oscura de Netflix.
 
 ## Reown — Not a Number (con Norgram y Modem)
+
 - Premio: Webby Winner · Best Navigation/Structure · 2025
 - URL del sitio: https://reown.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-navigationstructure/324151/reown) | sitio en vivo (https://reown.com/home)
@@ -481,6 +511,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 2. Arquitectura clara por bloques y footer de 4 columnas; lección: cada bloque = una promesa + un medio (video) + un CTA.
 
 ## Ricola ("Our Story") — DEPT®
+
 - Premio: People's Voice · Best Navigation/Structure · 2025
 - URL del sitio: https://www.ricola.com/en-gb/discover/our-story/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-navigationstructure/333037/ricola) | DatoCMS showcase (https://datocms.com/partners/dept/showcase/ricola) | nota de prensa Ricola sobre el rebrand (https://ricola.com/en/about/press-releases/traditional-swiss-brand-ricola-launches-new-global-brand-design)
@@ -499,6 +530,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3. **Página del evento**: "Our Story" como narrativa de scroll con ilustración botánica (muy usada en bodas: flores, hojas) y arquitectura Astro (estático + islas) = rendimiento excelente en móvil para invitaciones con mucha imagen.
 
 ### Nominees destacados (Navigation, nota breve)
+
 - **Cleo AI — OddCommon (Nominee 2026)**, **ShieldAI — TinyWins (Nominee 2026)**, **Vestwell (Nominee 2026)**, **Andre Bato Corp (Nominee 2025)**, **TLC Healthcare — Frank Digital (Nominee 2025)**, **Ubisoft x Google Paris AR Geospatial — Monks (Nominee 2025)**. Honorees 2026: Flanders DC (Base Design), Moncler.com (R/GA): sin ficha propia.
 
 ---
@@ -506,6 +538,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 # CATEGORÍA: Technical Achievement
 
 ## Bruno's Portfolio (bruno-simon.com, versión 2025) — Bruno Simon / Creative Journey
+
 - Premio: Webby Winner + People's Voice · Technical Achievement · 2026
 - URL del sitio: https://bruno-simon.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/technical-achievement/370083/brunos-portfolio) | Awwwards case study escrito por Bruno Simon (https://www.awwwards.com/brunos-portfolio-case-study.html)
@@ -524,6 +557,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 - Aplicable a invitaciones (1–5) y cómo: 3 como pieza completa (demasiado pesada), pero 5 en ideas puntuales: **Álbum/página del evento**: "Whispers" = mensajes de los invitados flotando en el escenario 3D con su nombre; **clima sincronizado** = la invitación cambia de día a noche según la hora real del invitado o se nieva en diciembre; **presets de calidad automáticos** para móvil; **un solo sonido de UI con pitch variable** para RSVP. Y la técnica de nombrar objetos en Blender para definir comportamiento es oro para una plantilla 3D reutilizable por evento.
 
 ## SIGNS — HELLO MONDAY/DEPT® & NVIDIA
+
 - Premio: People's Voice · Technical Achievement · 2025 (+ Webby Winner · Responsible Innovation · 2025)
 - URL del sitio: https://sweetjellybeans.com/award-cases/signs/ (case) · plataforma: signs-ai.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/technical-achievement/342885/signs) | blog NVIDIA (https://blogs.nvidia.com/blog/ai-sign-language)
@@ -541,6 +575,7 @@ Nota de método: WebFetch sólo abre URLs que aparecieron antes en una búsqueda
 (Noomo Labs – Noomo Agency, Webby Winner 2025 en esta categoría: ver ficha en Animation.)
 
 ### Nominees destacados (Technical Achievement, nota breve)
+
 - **Aurel's Grand Theater — Aurelien Vigne (Nominee 2026)**: ficha propia en "Nominees destacados con ficha"; **Igloo Inc (Nominee 2026)**: ver Aesthetic; **StringTune — Fiddle.Digital (Nominee 2026)**; **First AI-ID Kit — Accenture Song (Nominee 2026)**; Honorees 2026: **Noomo ValenTime** (Noomo), **basement.studio New Website**. 2025: **Android XR — Huge**, **Into the Amazon — NatGeo**, **Paralympics Australia Virtual Stadium — SLIK**. Sin ficha propia.
 
 ---
@@ -552,6 +587,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 # CATEGORÍA: Best Mobile User Experience
 
 ## Sing Sing (singsing.movie) — 27b + Antinomy Studio para A24
+
 - Premio: Webby Winner · Best Mobile User Experience · 2025 (Awwwards Honorable Mention 14 oct 2024)
 - URL del sitio: https://singsing.movie
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing) | Awwwards (https://www.awwwards.com/sites/sing-sing)
@@ -565,6 +601,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 3 (provisional). Un sitio de película que es básicamente un feed vertical infinito tipográfico y colorido es el formato de "invitación-revista" móvil.
 
 ## Song Psychic — Spotify
+
 - Premio: People's Voice · Best Mobile User Experience · 2025
 - URL del sitio: https://ourcasestudy.byspotify.com/songpsychic (case) · experiencia: spotify.com/songpsychic (mobile web, feb 2024)
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/338529/song-psychic) | TechCrunch (https://techcrunch.com/2024/02/29/spotifys-new-song-psychic-is-like-a-magic-8-ball-that-answers-your-questions-with-music) | Spotify Newsroom (https://newsroom.spotify.com/2024-02-29/spotifys-song-psychic-is-ready-to-answer-your-burning-questions/)
@@ -585,6 +622,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 # CATEGORÍA: Best Mobile Visual Design – Aesthetic
 
 ## Dunes & Stars – Brand Experience — Ryze Agency UK (la prensa local acredita a Driving Growth, Dubái)
+
 - Premio: Webby Winner · Best Mobile Visual Design – Aesthetic · 2026
 - URL del sitio: https://www.dunesandstars.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic/365026/dunes--stars--brand-experience) | Times of Oman (https://timesofoman.com/article/172030-salalah-based-luxury-desert-expedition-company-recognised-at-new-york-citys-webby-awards)
@@ -596,6 +634,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 3 (provisional). "Cinematográfico, emocional, escala y silencio" es literalmente el brief de una invitación de destino; vale la pena que Marcus lo abra en el celular.
 
 ## Lady Gaga – A Digital Home for a Pop Icon (ladygaga.com) — Morningview + Commerce-UI + Yung Studio
+
 - Premio: People's Voice · Best Mobile Visual Design – Aesthetic · 2026 + People's Voice · Best Responsive/Adaptive Design for Mobile · 2026 (+ Webby Winner y People's Voice · Music · 2026; 3 Webbys en 2025 en Entertainment/Music)
 - URL del sitio: https://www.ladygaga.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic/374444/lady-gaga-a-digital-home-for-a-pop-icon) | case study Commerce-UI (https://commerce-ui.com/work/official-lady-gaga-shopify-hydrogen-website) | Mux case study (https://www.mux.com/case-studies/commerce-ui) | sitio en vivo (https://www.ladygaga.com/en)
@@ -616,6 +655,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 (Synthetic Theatre – Daniele Buffa + Unna Studio, Webby Winner 2025 en esta categoría: ficha abajo. Good Things Vending – Secco Studio, People's Voice 2025: ficha abajo.)
 
 ## Synthetic Theatre — Daniele Buffa (dirección creativa) + Andreas Antonsson / Unna Studio (desarrollo)
+
 - Premio: Webby Winner · Best Mobile Visual Design – Aesthetic · 2025 (+ Honoree Visual Design – Aesthetic 2025, Nominee Animation 2025; Awwwards SOTD, FWA, 2 Lovies)
 - URL del sitio: https://www.synthetictheatre.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/328658/synthetic-theatre) | landing.love (https://landing.love/sites/synthetictheatre) | Codrops sobre Daniele Buffa (https://tympanus.net/codrops/2026/01/30/from-art-on-the-walls-to-motion-on-the-screen-daniele-buffas-approach-to-design/)
@@ -634,6 +674,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. **Álbum/"nuestra historia"**: tira de película horizontal con pasos y pistas de progreso; **transición pixel-wipe** (fácil con una grilla de divs + GSAP stagger) entre capítulos; **loader con monograma en line-art que hace morph** hacia los nombres. Paleta negro/oliva/ciruela/ámbar para bodas nocturnas.
 
 ## Good Things Vending — Secco Studio
+
 - Premio: People's Voice · Best Mobile Visual Design – Aesthetic · 2025 (+ Nominee Business Blog/Website 2025)
 - URL del sitio: http://goodthingsvending.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/333783/good-things-vending)
@@ -644,6 +685,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 # CATEGORÍA: Best Mobile Visual Design – Function
 
 ## Mac mini — Apple
+
 - Premio: Webby Winner · Best Mobile Visual Design – Function · 2025
 - URL del sitio: https://www.apple.com/mac-mini/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/332646/mac-mini) | sitio en vivo, edición regional (https://www.apple.com/lae/mac-mini/) — nota: la página actual ya es la del modelo 2026 (M6), la premiada fue la del M4 (2024), misma plantilla.
@@ -668,6 +710,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 (Dropbox Brand Website – Webby Winner 2025: ver ficha en UX. Lady Gaga – People's Voice 2026: ficha arriba.)
 
 ## Kraft Heinz (kraftheinz.com) — Kraft Heinz Digital Experience + Apply Digital
+
 - Premio: People's Voice · Best Responsive/Adaptive Design for Mobile · 2025
 - URL del sitio: https://www.kraftheinz.com/en-us/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-responsiveadaptive-design-for-mobile-mobile-features/338281/kraft-heinz)
@@ -677,9 +720,11 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 1.
 
 # CATEGORÍA: Mobile Innovation & Emerging Tech (2026, nueva)
+
 - Ganadores 2026: **no identificados** (ver nota de cobertura). Nominees/Honorees detectados: Dropbox/McLaren F1 (Daybreak Studio; Nominee), smartPart (Green Stone; Honoree).
 
 ### Nominees Mobile destacados (nota breve)
+
 - 2025 Aesthetic: **Interstellar Aviation — Ryze Agency UK**, **Shopify Black Friday Live Globe — Shopify** (globo 3D en vivo con ventas), **Utsubo** (estudio creativo japonés, WebGL). 2025 Function: **Rothy's — Pattern**, **Tipalti — Clay**, **Peacock Fight Night — Trailer Park**. 2025 UX: **Apple Intelligence Landing Page**, **Benefit Cosmetics — Pattern**, **The Ringer — Above/Spotify**. 2025 Responsive: **Flow Studio**, **Ford M-Sport Raptor — Ryze**, **Volvo Trucks — Code and Theory**. 2026: **eero — Idol** (Nominee Aesthetic + Responsive), **Dropbox x McLaren F1 — Daybreak** (4 menciones móviles).
 
 ---
@@ -689,6 +734,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 # CATEGORÍA: Best Individual Editorial Feature – Ind/Brand/Org
 
 ## The Blue Desert — Adoratorio Studio
+
 - Premio: Webby Winner · Best Individual Editorial Feature – Ind/Brand/Org · 2026
 - URL del sitio: http://thebluedesert.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-individual-editorial-feature-indbrandorg/370702/the-blue-desert) | Awwwards case study (https://awwwards.com/the-blue-desert.html)
@@ -707,16 +753,19 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. **Apertura**: "atravesar las nubes" hacia el lugar del evento (cámara que desciende sobre un paisaje 3D low-poly del venue). **Interacción táctil**: flores que brotan donde toca el invitado (ideal para XV/boda); audio por capítulo con Howler.js.
 
 ## Otros ganadores de la categoría (nota breve)
+
 - **2025 Pictures of the Year — National Geographic (People's Voice 2026; también People's Voice Best Use of Photography 2026)**: galería editorial anual de NatGeo (25 imágenes) con piezas interactivas, entre ellas el "Day to Night" del río Boteti de Stephen Wilkes (ficha abajo). URL: nationalgeographic.com/photography/pictures-of-the-year-2025. No leído en vivo.
 - **LMI: The Vincent van Gogh Experience — OddCommon (Webby Winner + People's Voice 2025)**: ver ficha en Animation.
 - Nominees 2026: Side Hustle Gallery (Kelly Wearstler), Software Is Culture (Figma), Seven Stops Down the Blue Line (Novartis). 2025: Marriott Bonvoy Traveler Kyoto, Docuwebs Thyssen, Century Scale Storage.
 
 # CATEGORÍA: Best Individual Editorial Feature – Media Company
+
 - No pude abrir la página de categoría (ruta no indexada). Según el boletín de Long Lead (https://newsletter.longlead.com/p/webby-awards-winner-journalism-long-lead), **Long Lead ganó el Webby de Best Individual Editorial Feature cuatro años seguidos (2023–2026)**: 2025 con **"Home of the Brave"** (investigación multipartes sobre veteranos sin hogar en LA) y 2026 con **"The Age of Incarceration"** (retratos y entrevistas con sobrevivientes de los campos de detención de japoneses-estadounidenses en la Segunda Guerra). Los People's Voice de 2025 y 2026 quedaron sin identificar. Técnicas no verificadas (Long Lead hace "scrollytelling" fotográfico de formato largo). Aplicable: 2 (modelo editorial de retrato + entrevista para "nuestra historia").
 
 # CATEGORÍA: Best Data Visualization
 
 ## WWF – Blue Corridors (bluecorridors.org) — Ode
+
 - Premio: Webby Winner · Best Data Visualization · 2026
 - URL del sitio: https://bluecorridors.org/explore/species#tracks
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/364937/wwf--blue-corridors) | WWF Whales (https://wwfwhales.org/news-stories/webby-award-bluecorridors)
@@ -725,6 +774,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 2. Idea: mapa animado con las rutas de los invitados que viajan al evento ("de dónde vienen") como pieza del álbum.
 
 ## Searching for Birds — Visual Cinnamon (Nadieh Bremer) para Google Trends
+
 - Premio: People's Voice · Best Data Visualization · 2026
 - URL del sitio: https://searchingforbirds.visualcinnamon.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/384216/searching-for-birds) | portafolio Visual Cinnamon (https://www.visualcinnamon.com/portfolio/searching-for-birds/) | FlowingData (https://flowingdata.com/2026/03/09/bird-search-patterns/)
@@ -734,12 +784,14 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. Modelo para el **"Wrapped" post-boda del álbum**: datos del evento (fotos por hora, canciones, invitados por ciudad) contados con ilustraciones a mano (flores, anillos, copas) como contenedores de datos, no como adorno.
 
 ## Otros ganadores de la categoría (nota breve)
+
 - **NBC Big Board – Powering Data Journalism — Code and Theory (Webby Winner 2025)**: tablero de datos electorales de NBC News (TV + web). Ficha Webby: https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-data-visualization/338330/nbc-big-board---powering-data-journalism. No verificado. Aplicable: 1.
 - **10 Years of Wrapped — Spotify (People's Voice 2025)**: ver ficha en UX.
 
 # CATEGORÍA: Best Use of Video or Moving Image
 
 ## iPhone 17 Pro / 17 Pro Max Product Site — Apple
+
 - Premio: Webby Winner · Best Use of Video or Moving Image · 2026
 - URL del sitio: https://www.apple.com/iphone-17-pro/ (a dic 2026 las ediciones regionales redirigen: "Apple - Redirect"; la página premiada ya fue reemplazada)
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/374085/iphone-17-pro--17-pro-max-product-site) | intento de lectura en vivo (https://www.apple.com/za/iphone-17-pro/ → redirect)
@@ -747,6 +799,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 3 (por patrón): video hero en HLS + secuencias por scroll.
 
 ## A Closer Look: The Boteti River, from sunrise to sunset — National Geographic (foto: Stephen Wilkes)
+
 - Premio: People's Voice · Best Use of Video or Moving Image · 2026
 - URL del sitio: https://www.nationalgeographic.com/photography/pictures-of-the-year-2025/graphics/day-to-night-stephen-wilkes
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/368229/a-closer-look-the-boteti-river-from-sunrise-to-sunset) | PetaPixel sobre la técnica (https://petapixel.com/2025/11/23/how-stephen-wilkes-day-to-night-photos-capture-wildlife-in-an-entirely-different-way)
@@ -755,6 +808,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. **Álbum / página del evento**: una sola foto panorámica del venue o de la fiesta recorrida de izquierda a derecha con el scroll, con el cielo cambiando de día a noche (gradient overlay + pan). Idea fuerte y barata.
 
 ## Into the Amazon — National Geographic + Gladeye
+
 - Premio: Webby Winner + People's Voice · Best Use of Video or Moving Image · 2025 (+ Nominee Technical Achievement 2025; también premio en Immersive)
 - URL del sitio: https://www.nationalgeographic.com/into-the-amazon/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/324928/into-the-amazon) | case study Gladeye (https://www.gladeye.com/work/into-the-amazon) | Communication Arts (https://www.commarts.com/webpicks/into-the-amazon)
@@ -766,26 +820,31 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. **Página del evento de destino**: terreno 3D del lugar con la ruta hacia el venue; scroll lateral + capítulos con transición; y el easter egg de loop infinito como guiño.
 
 # CATEGORÍA: Best Use of Photography
+
 - **Foam Talent 2024-2025 — Build in Amsterdam (Webby Winner 2026)**: exposición digital de fotografía. Según el "Crafted with Code" de la edición 2021 (https://webbyawards.com/crafted-with-code/foam-talent-2021) y Dutch Digital Design (https://dutchdigital.design/cases/foam-talent-digital-exhibition): Next.js + Vercel + Storyblok, React Three Fiber para una pieza de tela 3D, **Framer Motion** para "animaciones complejas e interpoladas"; "el scroll horizontal imita las paredes de la exposición"; "nunca recortamos una obra: usamos todo el ancho/alto de la pantalla"; **la portada muestra un artista distinto en cada visita** ("abrazar el azar para fomentar el descubrimiento"); transiciones y layouts a medida por artista; contador de visitantes en vivo y reacciones con emoji (hook React consultando un endpoint serverless cada 10 s). Ficha Webby: https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-photography/364540/foam-talent-20242025. No leído en vivo (edición 2024-25). Aplicable: 5 para el **álbum compartido**: paredes de galería con scroll horizontal, fotos sin recortar, portada aleatoria y reacciones en vivo.
 - **2025 Pictures of the Year — National Geographic (People's Voice 2026)** y **Best Pictures of the Year 2024 — National Geographic (Webby Winner + People's Voice 2025)**: galerías editoriales anuales a sangre con piezas interactivas. No verificado en detalle. Aplicable: 3 (galería "25 fotos del año" → "25 fotos de nuestra historia").
 - Nominees de interés: Leica – Witness to a Century (The Good Shit Land, 2026), Mark Clennon (Blackpepper, 2026), Jordan Roth (The Unquantifiable, 2026), 250 Years of Birkenstock (AKQA, 2025), iPhone 16 (Apple, 2025).
 
 # CATEGORÍA: Best Use of AI
+
 - **Suno Studio — Suno (Webby Winner 2026)**: DAW web con generación musical por IA. Ficha: https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-ai/374416/suno-studio. No verificado. Aplicable: 3 (generar la canción de la pareja / jingle de la invitación con IA).
 - **Google Cloud: A Generative Web Experience — Google (People's Voice 2026)**: cloud.google.com con experiencia generativa (páginas/respuestas generadas por IA según el visitante). Ficha: https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-use-of-ai/360388/google-cloud-a-generative-web-experience. No verificado. Aplicable: 3 (texto de la invitación/itinerario generado por IA a partir de unas preguntas).
 - **Shopify Winter '25 Edition — Shopify (Webby Winner 2025)**: edición de Shopify con asistente IA; mismo linaje técnico que la Renaissance Edition (Hydrogen, View Transitions, CSS scroll-driven, Rive). Ficha: https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-ai/331432/shopify-winter-25-edition. No verificado.
 - **Noomo Beat — Noomo Agency (People's Voice 2025)**: URL https://beat.noomoagency.com. Case study Awwwards (https://awwwards.com/case-study-noomo-beat-personalized-ai-audiovisual-experience.html): quiz (género, mood, tempo, tema, color) → "conforme avanzas, más detalles y luz revelan la escena" (hero: chaqueta 3D) → música generada con Soundraw.io → **escena 3D subterránea que reacciona en tiempo real al ritmo**, outfits que "bailan" al hacer scroll (Clo3D + Wiggle Bones para tela), personalizas paleta y portada de álbum y compartes. Three.js + WebGL + GSAP, DRACO, KTX (−60 % de peso), mobile-first. Aplicable: 5 para el **menú de personalización**: quiz de 5 preguntas que va "iluminando" la escena de la invitación conforme la pareja responde, y escena que reacciona a su canción.
 
 # CATEGORÍA: Best Practices
+
 - **Docusign — BASIC/DEPT® (Webby Winner + People's Voice 2026)**: rediseño corporativo. Ficha: https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-practices/372657/docusign. No verificado. Aplicable: 1.
 - **OddCommon Website — OddCommon (Webby Winner 2025; Nominee Best Home Page 2025; Awwwards SOTD 13 mar 2025)**: URL http://oddcommon.com. Awwwards (https://www.awwwards.com/sites/oddcommon-website) destaca: **animación de cursor sobre el logo**, menú, **navegación con scroll horizontal**, sección "Meet the team"; etiquetas Clean, Interaction Design; color de tema #3ea094 (el mismo teal de Elimar). No leído en vivo. Aplicable: 3 (scroll horizontal para "nuestra historia", logo que reacciona al cursor).
 - **Google Store — BASIC/DEPT (People's Voice 2025)**: ver ficha en UI.
 
 # CATEGORÍA: Best Trend, Insights or Impact Report
+
 - **Pinterest Predicts 2026 — Pinterest (Webby Winner + People's Voice 2026)** y **Pinterest Predicts 2025 (Webby Winner + People's Voice 2025)**: URL https://business.pinterest.com/pinterest-predicts/ (2026: /pinterest-predicts/2026/). Sólo pude leer metadatos (SPA sobre Contentful). Reporte anual de 21 tendencias ("88 % se han cumplido en 6 años") con nombres como Glamoratti, Gimme Gummy, Mystic Outlands, Cool Blue, Glitchy Glam, Vamp Romantic; grid de visuales de tendencia con panel azul oscuro. Técnicas de motion no verificadas. Aplicable: 3 (las tendencias estéticas 2026 —"Vamp Romantic", "Glamoratti", "Mystic Outlands"— son directamente útiles como nombres/moods de plantillas de invitación).
 - Nominees de interés 2026: State of Create (Patreon), Acumen Annual Report (Madeo), TED Fellows Impact Report (Friendly Design Co). 2025: Tinder Year in Swipe: Vision Board (PRZM).
 
 # CATEGORÍA: Best Writing (Editorial)
+
 - **Chronically Online Magazine by Manychat (Webby Winner 2026)**, **Lonely Planet's guide to overtourism in Venice (People's Voice 2026)**, **Pat Tillman: The Battle Within — ESPN (Webby Winner 2025)**, **How Women's Sports Uniforms Became One Of The Biggest Controversies At The 2024 Paris Olympics — Women's Health (People's Voice 2025)**. Categoría de escritura; no se investigaron técnicas visuales. Fichas Webby en https://winners.webbyawards.com/winners/websites-and-mobile-sites/features-design/best-writing-editorial. Aplicable: lección de copy: títulos largos y concretos, voz humana; útil para los textos de la invitación ("Five Word Speech" de los Webby como ejercicio: resumir la boda en cinco palabras).
 
 ---
@@ -793,6 +852,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 # NOMINEES DESTACADOS CON FICHA (técnicas muy relevantes para invitaciones)
 
 ## Phantom.Land — Phantom (Nominee 2026 · Best Visual Design – Aesthetic y Best Home Page)
+
 - URL del sitio: https://phantom.land
 - Fuentes consultadas: Codrops "Invisible Forces: The Making of Phantom.land's Interactive Grid and 3D Face Particle System" (https://tympanus.net/codrops/2025/06/30/invisible-forces-the-making-of-phantom-lands-interactive-grid-and-3d-face-particle-system/) | Awwwards (https://www.awwwards.com/sites/phantom-land)
 - Pudo leerse el sitio en vivo: no; case study técnico de la agencia muy detallado.
@@ -802,6 +862,7 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 5. **Apertura**: los rostros de los novios/quinceañera como nube de partículas que respira (foto + depth map generado con IA tipo Depth Anything: barato, 30 KB) y se transforma de uno a otro; **álbum**: grilla arrastrable con inercia y distorsión de lente.
 
 ## Kaizen — makemepulse (Nominee 2025 · Best Visual Design – Aesthetic; Webby Winner Best Narrative Experience en Immersive 2025; Awwwards SOTD 26 jun 2024 y SOTM)
+
 - URL del sitio: https://kaizen.makemepulse.com
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/kaizen) | case study makemepulse (https://www.makemepulse.com/case-study/kaizen)
 - Pudo leerse el sitio en vivo: no.
@@ -809,24 +870,28 @@ Nota de cobertura: las páginas de categoría Mobile 2026 del sitio de los Webby
 - Aplicable a invitaciones (1–5) y cómo: 4. Estructura **"cuatro capítulos con voz guía"** = invitación narrada (voz de los novios) por capítulos: Cómo nos conocimos · La propuesta · El día · Te esperamos. Paleta crema + azul profundo es muy "boda elegante".
 
 ## Madar — Vide Infra (Nominee 2026 · Best Use of Animation or Motion Graphics)
-- URL del sitio: https://madar.sa (según case study) 
+
+- URL del sitio: https://madar.sa (según case study)
 - Fuentes consultadas: case study Vide Infra (https://videinfra.com/blog/saas-startup-corporate-website-development-madar-case-study) | Awwwards (https://www.awwwards.com/sites/madar)
 - Qué hace: home como **viaje 3D por capítulos**: cada capítulo es una ilustración interactiva tipo póster y "líneas brillantes que los conectan funcionan como un camino"; Three.js + shaders propios para las líneas luminosas; animaciones WebGL y de componentes web sincronizadas; **la trayectoria de cámara se calculó para buenos ángulos en todos los tamaños de pantalla, contando con el contenido HTML superpuesto al canvas**; escalado automático de efectos pesados según el hardware; totalmente bilingüe con layout espejado RTL (árabe); fondo navy (#191B1D). Aviso "rota tu dispositivo" en móvil.
 - Aplicable a invitaciones (1–5) y cómo: 4. **Página del evento**: capítulos-póster unidos por una línea luminosa (el "hilo" de la historia) que la cámara recorre; degradación automática por hardware; soporte RTL útil si Marcus vende a mercados árabes/hebreos.
 
 ## Ribbit — Nyance (Nominee 2026 · Best Use of Animation or Motion Graphics)
+
 - URL del sitio: https://ribbit.dk (estudio de motion de Copenhague)
 - Fuentes consultadas: Awwwards case study (https://www.awwwards.com/ribbit-case-study.html) | Communication Arts (https://www.commarts.com/webpicks/ribbit)
 - Qué hace: personajes (arquetipos Jester, Explorer, Sage, Outlaw, Creator) que en la home "empujan y jalan" los elementos de UI hasta su lugar y luego quedan en loop idle; el scroll (dirección + progreso) controla esa animación. **Probaron WebGL + spritesheets y lo descartaron** ("no logramos la suavidad en algunos navegadores, sobre todo los de Apple"): cargan cada cuadro como PNG y alternan visibilidad. Página Process = libro/revista que se abre progresivamente con el scroll (transforms CSS manejadas por GSAP y ancladas a la posición de scroll), layout de tira cómica inclinada y menú lateral como índice. Footer: los personajes se esconden en agujeros de ratón y sólo salen al hacer hover sobre el único botón de color (para empujar a "agendar reunión"). GSAP para text reveals, Mux HLS para video, Lottie para íconos, sitio estático desde CMS headless.
 - Aplicable a invitaciones (1–5) y cómo: 5. **Personajes ilustrados de los novios** que "colocan" los textos de la invitación (secuencia PNG/WebP controlada por scroll: simple y 100 % compatible con iOS); **"libro que se abre con el scroll"** para el programa del día; personajes que se asoman sólo al hover del botón RSVP.
 
 ## Aurel's Grand Theater — Aurelien Vigne (Nominee 2026 · Technical Achievement)
-- URL del sitio: https://aurelsgrandtheater.com (según Codrops) 
+
+- URL del sitio: https://aurelsgrandtheater.com (según Codrops)
 - Fuentes consultadas: Codrops "Behind the Curtain" (https://tympanus.net/codrops/2025/05/20/behind-the-curtain-building-aurels-grand-theater-from-design-to-code/) | Awwwards (https://www.awwwards.com/sites/aurels-grand-theater)
 - Qué hace: portafolio como **teatro 3D explorable** con un personajito que salta y rompe objetos, misterios que desbloquean páginas secretas y case studies convencionales. Three.js + Vue/Vite/Pinia + **GSAP (ScrollTrigger, MotionPath, timelines) + Lenis** + Cannon.js (física; 150 ítems físicos, 100+ modelos) + Blender + Substance Painter; shaders GLSL para la cuerda (20 esferas con más densidad física abajo). **Transiciones "inspiradas en el cine"**: timeline de cámara con ease elástico del sótano al teatro y luego un camino CatmullRom con MotionPath y lookAt suave. Galería de libros en About: umbrales de scroll rotan el libro activo hacia la cámara y apilan los demás. Detalle por texturas, no por geometría ("cada polígono cuenta"); FPS limitados a 60/30/10 por sistema; instancing; SFX de colisiones y de "rasgar el boleto" (partículas con CSS keyframes). Mood "nostálgico, pre-digital, Ghibli/Harry Potter".
 - Aplicable a invitaciones (1–5) y cómo: 4. **Apertura**: cámara con MotionPath (CatmullRom) que entra al "teatro"/salón del evento; **boleto que se rasga** como gesto de RSVP (partículas CSS); galería de "libros" por scroll para la historia de la pareja; misterios/easter eggs que desbloquean contenido (p. ej. la dirección exacta sólo tras resolver una pista).
 
 ## Explora Journeys — Skywire (Honoree 2026 · Best Home Page; Awwwards Nominee may 2026)
+
 - URL del sitio: https://explorajourneys.com
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/explora-journeys-1) | nota de prensa Explora (https://explorajourneys.com/il/en/press-and-media/press/explora-journeys-unveils-enhanced-website-and-visual-identity)
 - Qué hace: cruceros de lujo; "UI, UX y e-commerce de lujo best-in-class", rediseño del funnel de reserva (selección de suites, huéspedes, confirmación), "Find Your Journey", tarjetas de viaje ("journey cards"); CSS + JavaScript, etiquetas Luxury, Responsive, Interaction Design. Sin WebGL documentado.
@@ -908,10 +973,10 @@ Menciones extra que vale la pena robar: **Boteti River (NatGeo)**: una sola foto
 
 **Tipografía recurrente** (los sitios de Awwwards casi nunca publican las fuentes; esto es lo documentado):
 
-- **Serif con personalidad para lo emocional**: Affinity serif (adaptación de *Swear* de Ohno; "ligera y pequeña es súper precisa y premium"), *Ayer* en YOU=US, y la "tipografía más humana" que reemplaza a la de máquina en The Spark. Regla de Vide Infra: "donde el tipo expresivo compitió con la legibilidad, ganó la legibilidad".
-- **Combinación grotesca + serif + extendida**: YOU=US usa *TWK Everett* (grotesca) + *Ayer* (serif) + *PP Monument Extended* (display ancha). Tres voces: cuerpo, emoción, titular.
-- **Mono/pixel como contrapunto narrativo o "técnico"**: *VT323* (pixel mono) en The Spark; letras pixel gruesas + leyendas monoespaciadas diminutas en Synthetic Theatre; *T-12* con ligaduras numéricas en DICH. Útil para cuenta regresiva, coordenadas, hora y fecha.
+- **Serif con personalidad para lo emocional**: Affinity serif (adaptación de _Swear_ de Ohno; "ligera y pequeña es súper precisa y premium"), _Ayer_ en YOU=US, y la "tipografía más humana" que reemplaza a la de máquina en The Spark. Regla de Vide Infra: "donde el tipo expresivo compitió con la legibilidad, ganó la legibilidad".
+- **Combinación grotesca + serif + extendida**: YOU=US usa _TWK Everett_ (grotesca) + _Ayer_ (serif) + _PP Monument Extended_ (display ancha). Tres voces: cuerpo, emoción, titular.
+- **Mono/pixel como contrapunto narrativo o "técnico"**: _VT323_ (pixel mono) en The Spark; letras pixel gruesas + leyendas monoespaciadas diminutas en Synthetic Theatre; _T-12_ con ligaduras numéricas en DICH. Útil para cuenta regresiva, coordenadas, hora y fecha.
 - **Titular de una sola palabra gigante + remate en negritas**: Apple ("Brilliant.", "Little do-it-all.", "Looks small. Lives large.") y Jesko Jets ("Huge Type"). En invitaciones: "Sí." / "Nos casamos." / "Ven."
 - **Fuentes variables animadas**: Bézier (ejes en vivo en el type tester) y Dropbox (widget con sliders). Animar peso/anchura de hairline a bold al revelar los nombres es elegante y 100 % CSS.
-- **Tipografía como gráfico principal, repetida y remodelada**: Spotify Wrapped con *Spotify Mix* bespoke; Igloo renderiza el texto en WebGL por SDF para poder hacer scramble barato.
+- **Tipografía como gráfico principal, repetida y remodelada**: Spotify Wrapped con _Spotify Mix_ bespoke; Igloo renderiza el texto en WebGL por SDF para poder hacer scramble barato.
 - **Tipografía escultórica**: numerales romanos en bajorrelieve 3D (Immersive Garden); UI entera hecha de modelos 3D (Bruno's).
