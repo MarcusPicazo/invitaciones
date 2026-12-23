@@ -1,38 +1,24 @@
 import type { CollectionSample, EventDataInput, SampleGuest } from '../_contract/types';
 
+import portraitFile from './sample-portrait.svg';
+
 /**
  * Datos de ejemplo de Corona de Luz: los XV años ficticios de Isabela. Personas,
  * lugares y enlaces son inventados, en español e inglés.
  *
  * El retrato es un espacio obligatorio: la muestra lo llena con una ilustración
- * propia (un SVG en línea, nunca una foto ni una persona real) que la pieza
+ * propia (`sample-portrait.svg`, nunca una foto ni una persona real) que la pieza
  * etiqueta como "Imagen de muestra".
  */
 
-/** SVG como dirección `data:`: solo se escapa lo que rompe una URL. */
-const svgUri = (svg: string) =>
-  `data:image/svg+xml,${svg.replace(/"/g, "'").replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E').replace(/\s+/g, ' ')}`;
-
-/** Retrato de muestra: una figura de vestido largo y tiara, de espaldas a un ventanal de luz. */
-const SAMPLE_PORTRAIT = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f33"/><stop offset="1" stop-color="#1d1214"/></linearGradient>
-<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee8" stop-opacity=".95"/><stop offset="1" stop-color="#e9b9a8" stop-opacity=".25"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ddd3"/><stop offset="1" stop-color="#c98f7d"/></linearGradient></defs>
-<rect width="400" height="500" fill="url(#n)"/>
-<path d="M96 500V214a104 104 0 0 1 208 0v286z" fill="url(#w)"/>
-<path d="M200 110v390M148 124v376M252 124v376M96 300h208" stroke="#4a2f33" stroke-opacity=".28" stroke-width="3" fill="none"/>
-<circle cx="70" cy="120" r="34" fill="#f3cdbf" opacity=".12"/><circle cx="338" cy="84" r="50" fill="#f3cdbf" opacity=".1"/><circle cx="346" cy="300" r="26" fill="#f3cdbf" opacity=".14"/><circle cx="48" cy="330" r="20" fill="#f3cdbf" opacity=".16"/>
-<path d="M200 262C150 300 84 420 58 500h284C316 420 250 300 200 262z" fill="url(#g)"/>
-<path d="M200 270C176 340 150 430 138 500M200 270c24 70 50 160 62 230M200 270v230" stroke="#a8705f" stroke-opacity=".45" stroke-width="2" fill="none"/>
-<path d="M176 204c8-6 40-6 48 0l-4 62h-40z" fill="#f6ddd3"/>
-<path d="M176 206c-18 8-28 30-30 64l14 2c4-24 10-38 20-46zM224 206c18 8 28 30 30 64l-14 2c-4-24-10-38-20-46z" fill="#d9a694"/>
-<rect x="191" y="176" width="18" height="30" rx="8" fill="#d9a694"/>
-<path d="M170 150c0-22 13-36 30-36s30 14 30 36c0 20-13 34-30 34s-30-14-30-34z" fill="#5a3a35"/>
-<circle cx="200" cy="112" r="17" fill="#5a3a35"/>
-<path d="M176 128l8-15 8 11 8-18 8 18 8-11 8 15" stroke="#f3cf8e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="200" cy="104" r="3" fill="#fff6dc"/>
-<path d="M312 176q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14zM84 226q1.500 9 10 10-8.500 1-10 10-1.500-9-10-10 8.500-1 10-10z" fill="#fff6dc"/>
-</svg>`);
+/**
+ * Dirección del retrato de muestra. Es un archivo aparte (no una dirección
+ * `data:`) para que cargue como cargará la foto de verdad: una petición de
+ * imagen. Al compilar, la importación es un objeto con `src`; en las pruebas,
+ * la dirección sola.
+ */
+const samplePortrait: string =
+  typeof portraitFile === 'string' ? portraitFile : (portraitFile as { src: string }).src;
 
 const mapSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -261,7 +247,7 @@ const data: EventDataInput = {
       portrait: [
         {
           kind: 'image',
-          src: SAMPLE_PORTRAIT,
+          src: samplePortrait,
           width: 400,
           height: 500,
           focal: { x: 0.5, y: 0.34 },
