@@ -60,3 +60,4 @@ next-env.d.ts
 
 # copias locales de fuentes para compilar sin red
 /.cache/
+.claude/worktrees/
