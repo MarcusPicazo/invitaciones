@@ -12,7 +12,6 @@ import { MediaFrame } from '../_runtime/motion-kit/MediaFrame';
 import type { MediaItem as FrameMedia } from '../_runtime/motion-kit/mediaFrame.logic';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionLevelProvider, motionFromProps } from '../_runtime/motion-kit/MotionLevel';
-import { SplitReveal } from '../_runtime/motion-kit/SplitReveal';
 
 import { BrushEdge, CoverArt, Monogram, StoryArt } from './art';
 import { brushMask } from './brush';
@@ -24,9 +23,11 @@ import {
   Countdown,
   initialsOf,
   LanguageButton,
+  Lines,
   MotionSwitch,
   Names,
   numericDate,
+  useSettled,
   useVeloMotion,
   VenueList,
 } from './shared';
@@ -64,6 +65,7 @@ export default function EventSite(props: PieceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const { ref: curtainRef, play: playCurtain } = useCurtain();
   const [indexOpen, setIndexOpen] = useState(false);
+  const settled = useSettled();
   const initials = initialsOf(view);
   const { story, schedule, dressCode, lodging, gifts, notes, closing, countdown } = data.sections;
 
@@ -157,6 +159,9 @@ export default function EventSite(props: PieceProps) {
           {view.text(data.site.intro) ? (
             <p className="vl-hero-intro">{view.text(data.site.intro)}</p>
           ) : null}
+          <p className="vl-scroll" aria-hidden="true">
+            {t('common.scroll')}
+          </p>
         </div>
         <div className="vl-cover">
           <MediaFrame
@@ -165,7 +170,7 @@ export default function EventSite(props: PieceProps) {
             aspect="4:5"
             priority
             lite={lite}
-            variant="pip"
+            variant={settled ? 'pip' : 'inline'}
             pip={
               pipEnd
                 ? { until: `#vl-${pipEnd}`, corner: 'bottom-right', margin: 14 }
@@ -344,7 +349,7 @@ export default function EventSite(props: PieceProps) {
       >
         <ChapterHead number={numberOf('dressCode')} title={titles.dressCode ?? ''} />
         {view.text(dressCode.code) ? (
-          <SplitReveal as="p" className="vl-big" text={view.text(dressCode.code)} by="lines" mask />
+          <Lines as="p" className="vl-big" text={view.text(dressCode.code)} />
         ) : null}
         {view.text(dressCode.detail) ? (
           <p className="vl-lede" data-vl-rise="">
@@ -475,13 +480,7 @@ export default function EventSite(props: PieceProps) {
         <BrushEdge />
         <Monogram initials={initials} />
         {view.text(closing.message) ? (
-          <SplitReveal
-            as="p"
-            className="vl-closing-text"
-            text={view.text(closing.message)}
-            by="lines"
-            mask
-          />
+          <Lines as="p" className="vl-closing-text" text={view.text(closing.message)} />
         ) : null}
         {view.text(closing.signature) ? (
           <p className="vl-signature" data-vl-rise="">
@@ -556,9 +555,11 @@ export default function EventSite(props: PieceProps) {
           </nav>
         ) : null}
 
-        <Curtain ref={curtainRef} variant="mask" mask={brushMask} className="vl-curtain">
-          <Monogram initials={initials} />
-        </Curtain>
+        {settled ? (
+          <Curtain ref={curtainRef} variant="mask" mask={brushMask} className="vl-curtain">
+            <Monogram initials={initials} />
+          </Curtain>
+        ) : null}
       </MotionLevelProvider>
     </PieceRoot>
   );

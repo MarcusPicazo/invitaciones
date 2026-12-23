@@ -12,7 +12,7 @@ import { useSound } from '../_runtime/motion-kit/Sound';
 
 import { Monogram } from './art';
 import { brushMask } from './brush';
-import { ChapterHead } from './shared';
+import { ChapterHead, useSettled } from './shared';
 
 interface RsvpProps {
   data: EventData;
@@ -33,6 +33,7 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
   const { ref: curtainRef, play: playCurtain } = useCurtain();
   const { playCue } = useSound();
   const ids = useId();
+  const settled = useSettled();
   const wasSending = useRef(false);
 
   // El cue suena solo si el invitado entró con sonido.
@@ -55,9 +56,11 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
       ) : null}
 
       <div className="vl-card" data-done={done ? '' : undefined}>
-        <Curtain ref={curtainRef} variant="mask" mask={brushMask} contained duration={0.7}>
-          <Monogram initials={initials} />
-        </Curtain>
+        {settled ? (
+          <Curtain ref={curtainRef} variant="mask" mask={brushMask} contained duration={0.7}>
+            <Monogram initials={initials} />
+          </Curtain>
+        ) : null}
 
         {done && form.saved ? (
           <div className="vl-thanks" role="status">

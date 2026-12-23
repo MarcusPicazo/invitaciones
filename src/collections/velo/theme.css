@@ -461,6 +461,24 @@
     text-transform: uppercase;
   }
 
+  /* Pista de scroll al pie de la primera pantalla. */
+  .vl-scroll {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    color: var(--vl-muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+
+    &::after {
+      width: 1px;
+      height: 2.5rem;
+      background: currentColor;
+      content: '';
+    }
+  }
+
   /* ── Secciones y capítulos ────────────────────────────────────────────── */
 
   .vl-section {
@@ -647,6 +665,48 @@
     min-height: 44px;
     color: var(--vl-muted);
     font-size: 0.8125rem;
+  }
+
+  /* ── Entradas con scroll (las arma `useVeloMotion`; sin JavaScript todo se ve) ── */
+
+  &[data-vl-armed] [data-vl-rise] {
+    opacity: 0;
+    transform: translate3d(0, 2.1rem, 0);
+    transition:
+      opacity 1.1s var(--vl-ease),
+      transform 1.1s var(--vl-ease);
+  }
+
+  &[data-vl-armed] [data-vl-rise][data-vl-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  &[data-vl-armed] .vl-stroke {
+    --vl-brush: 0;
+
+    transition: --vl-brush 1.3s var(--vl-ease-quint);
+  }
+
+  &[data-vl-armed] .vl-stroke[data-vl-in] {
+    --vl-brush: 1;
+  }
+
+  &[data-vl-armed] [data-vl-in='now'] {
+    transition: none;
+  }
+
+  &[data-level='suave'][data-vl-armed] [data-vl-rise] {
+    transform: translate3d(0, 0.8rem, 0);
+    transition-duration: 0.6s;
+  }
+
+  &[data-level='suave'][data-vl-armed] [data-vl-rise][data-vl-in] {
+    transform: none;
+  }
+
+  &[data-level='suave'][data-vl-armed] .vl-stroke {
+    transition-duration: 0.7s;
   }
 
   /* ── Niveles ──────────────────────────────────────────────────────────── */

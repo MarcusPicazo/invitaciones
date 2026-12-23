@@ -203,23 +203,6 @@
     justify-items: center;
   }
 
-  .vl-scroll {
-    display: grid;
-    justify-items: center;
-    gap: 0.6rem;
-    color: var(--vl-muted);
-    font-size: 0.66rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-
-    &::after {
-      width: 1px;
-      height: 2.5rem;
-      background: currentColor;
-      content: '';
-    }
-  }
-
   /* ── La carta ─────────────────────────────────────────────────────────── */
 
   .vl-letter {

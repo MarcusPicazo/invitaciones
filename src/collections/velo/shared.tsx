@@ -1,4 +1,11 @@
-import { Fragment, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 
 import type { Locale } from '@/i18n/locales';
 import { locales, localeNames } from '@/i18n/locales';
@@ -10,7 +17,7 @@ import { pad, splitGraphemes, useCountdown, useMotion } from '../_runtime';
 import type { MotionLevel } from '../_runtime/motion-kit/levels';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionToggle } from '../_runtime/motion-kit/MotionLevel';
-import { SplitReveal } from '../_runtime/motion-kit/SplitReveal';
+import { SplitReveal, type SplitRevealProps } from '../_runtime/motion-kit/SplitReveal';
 
 import { Stroke } from './art';
 
@@ -155,7 +162,7 @@ export function ChapterHead({
           <span className="vl-mark-n">{number}</span>
         </p>
       ) : null}
-      <SplitReveal as="h2" className="vl-h2" text={title} by="lines" mask />
+      <Lines as="h2" className="vl-h2" text={title} />
       {intro ? (
         <p className="vl-lede" data-vl-rise="">
           {intro}
@@ -234,51 +241,82 @@ export function Footer({
 }
 
 /**
- * Movimiento con scroll de Velo (GSAP llega después del primer pintado y nunca
- * en `minimo`):
+ * `true` un instante después de montar. Al hidratar, el primer render todavía no
+ * sabe si el invitado pidió menos movimiento (se corrige enseguida); los módulos
+ * de la biblioteca que piden GSAP al montarse (`Curtain`, `MediaFrame` en modo
+ * miniatura) se montan después de esa espera, para que nadie que no lo va a
+ * usar lo descargue.
+ */
+export function useSettled(): boolean {
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSettled(true), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return settled;
+}
+
+/** Texto que entra con máscara de línea: la firma de scroll de los títulos de Velo. */
+export function Lines(props: Omit<SplitRevealProps, 'by' | 'mask' | 'level'>) {
+  const settled = useSettled();
+  return <SplitReveal {...props} by="lines" mask level={settled ? undefined : 'minimo'} />;
+}
+
+/**
+ * Movimiento con scroll de Velo. Nunca corre en `minimo`.
  *
- * - `[data-vl-rise]`: bloques que suben al entrar.
- * - `[data-vl-stroke]`: pinceladas que se pintan de izquierda a derecha.
- * - `[data-vl-depth]` (solo `cine`): capas de un cuadro con parallax.
- * - `[data-vl-window]` (solo `cine`): la ventana de la portada se abre al bajar.
- * - `[data-vl-drift]` (solo `cine`): los nombres se van despacio al bajar.
+ * - `[data-vl-rise]` (bloques que suben), `.vl-stroke` (pinceladas que se pintan)
+ *   y `.vl-cover` (la portada bajo su velo) entran con CSS: un solo observador
+ *   les pone `data-vl-in` al asomarse.
+ *   Lo que ya está en pantalla al armar no se esconde.
+ * - Solo en `cine`, con GSAP (llega después del primer pintado):
+ *   `[data-vl-depth]` capas de un cuadro con parallax, `[data-vl-window]` la
+ *   ventana de la portada que se abre al bajar y `[data-vl-drift]` los nombres
+ *   que se van despacio.
  */
 export function useVeloMotion(
   rootRef: RefObject<HTMLElement | null>,
   level: MotionLevel,
   deps: readonly unknown[],
 ): void {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || level === 'minimo') return;
+    const items = Array.from(
+      root.querySelectorAll<HTMLElement>('[data-vl-rise], .vl-stroke, .vl-cover'),
+    );
+    const fold = window.innerHeight * 0.94;
+    const waiting = items.filter((element) => {
+      if (element.getBoundingClientRect().top >= fold) return true;
+      element.dataset.vlIn = 'now';
+      return false;
+    });
+    root.dataset.vlArmed = '';
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.vlIn = '';
+          watcher.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    waiting.forEach((element) => watcher.observe(element));
+    return () => {
+      watcher.disconnect();
+      delete root.dataset.vlArmed;
+      items.forEach((element) => delete element.dataset.vlIn);
+    };
+    // Las dependencias las decide quien llama (idioma, apertura terminada).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rootRef, level, ...deps]);
+
   useMotion(
     rootRef,
-    level !== 'minimo',
+    level === 'cine',
     ({ gsap, root }) => {
-      const cine = level === 'cine';
       const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, root);
-
-      all('[data-vl-rise]').forEach((element) => {
-        gsap.from(element, {
-          y: cine ? 34 : 14,
-          autoAlpha: 0,
-          duration: cine ? 1.1 : 0.6,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: element, start: 'top 90%' },
-        });
-      });
-
-      all('.vl-stroke').forEach((element) => {
-        gsap.fromTo(
-          element,
-          { '--vl-brush': 0 },
-          {
-            '--vl-brush': 1,
-            duration: cine ? 1.3 : 0.7,
-            ease: 'power3.inOut',
-            scrollTrigger: { trigger: element, start: 'top 88%' },
-          },
-        );
-      });
-
-      if (!cine) return;
 
       all('[data-vl-depth]').forEach((element) => {
         const depth = Number(element.dataset.vlDepth) || 0;

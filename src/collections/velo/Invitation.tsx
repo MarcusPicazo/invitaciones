@@ -10,7 +10,6 @@ import { Intro, type IntroHandle } from '../_runtime/motion-kit/Intro';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionLevelProvider, motionFromProps } from '../_runtime/motion-kit/MotionLevel';
 import { SoundProvider, SoundToggle, useSound } from '../_runtime/motion-kit/Sound';
-import { SplitReveal } from '../_runtime/motion-kit/SplitReveal';
 
 import { Monogram } from './art';
 import { fontClassName } from './fonts';
@@ -23,6 +22,7 @@ import {
   Footer,
   initialsOf,
   LanguageButton,
+  Lines,
   MotionSwitch,
   Names,
   numericDate,
@@ -82,6 +82,8 @@ function InvitationBody(props: PieceProps) {
   const replay = () => {
     writeVeil(0);
     if (introRef.current?.replay()) {
+      // El velo cubre la pantalla: debajo, la pieza vuelve a su portada.
+      window.scrollTo(0, 0);
       sound.playCue('whoosh');
       setRuns((count) => count + 1);
     }
@@ -180,12 +182,10 @@ function InvitationBody(props: PieceProps) {
 
         <section className="vl-section vl-letter">
           {guest ? (
-            <SplitReveal
+            <Lines
               as="h2"
               className="vl-greeting"
               text={t('invitation.greeting', { name: guest.name })}
-              by="lines"
-              mask
             />
           ) : null}
           {message ? (

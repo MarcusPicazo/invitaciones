@@ -13,11 +13,21 @@
     padding: 6rem var(--vl-gutter) clamp(3rem, 8vw, 5rem);
   }
 
+  /*
+   * En celular la primera pantalla es solo tipografía (lo primero que se pinta
+   * es texto, no una imagen); la portada espera justo debajo, bajo su velo.
+   */
   .vl-hero-text {
     display: grid;
     align-content: center;
     gap: clamp(1.25rem, 3.5vw, 2rem);
     min-width: 0;
+    min-height: calc(100svh - 6rem);
+  }
+
+  .vl-hero .vl-scroll {
+    justify-items: start;
+    margin-top: 1rem;
   }
 
   .vl-hero-intro {
@@ -40,6 +50,14 @@
       min-height: 100svh;
       padding-block: 6.5rem 3.5rem;
       padding-inline: max(var(--vl-gutter), calc((100% - 82rem) / 2));
+    }
+
+    .vl-hero-text {
+      min-height: 0;
+    }
+
+    .vl-hero .vl-scroll {
+      display: none;
     }
 
     .vl-cover {
@@ -95,7 +113,19 @@
       ),
       linear-gradient(165deg, var(--vl-paper), var(--vl-bg) 45%, var(--vl-soft));
     pointer-events: none;
-    animation: vl-unveil 1.7s var(--vl-ease-quint) 0.25s both;
+    /* Sin JavaScript, el velo se levanta solo a los cuatro segundos. */
+    animation: vl-unveil 1.7s var(--vl-ease-quint) 4s both;
+  }
+
+  /* Con JavaScript: se levanta cuando la portada entra en pantalla. */
+  &[data-vl-armed] .vl-cover:not([data-vl-in]) .vl-cover-veil {
+    animation: none;
+  }
+
+  /* Otro nombre de animación: así empieza de cero y no a medio camino del respaldo. */
+  &[data-vl-armed] .vl-cover[data-vl-in] .vl-cover-veil {
+    animation-name: vl-unveil-seen;
+    animation-delay: 0.15s;
   }
 
   &[data-level='suave'] .vl-cover-veil {
@@ -482,6 +512,15 @@
 }
 
 @keyframes vl-unveil {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 101%, 66% 102%, 33% 102%, 0 101%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% -4%, 66% -8%, 33% -18%, 0 -40%);
+  }
+}
+
+@keyframes vl-unveil-seen {
   from {
     clip-path: polygon(0 0, 100% 0, 100% 101%, 66% 102%, 33% 102%, 0 101%);
   }
