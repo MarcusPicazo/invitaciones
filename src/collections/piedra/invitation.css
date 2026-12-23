@@ -16,7 +16,7 @@
     font-family: var(--pd-font-text), system-ui, sans-serif;
 
     .mk-intro__backdrop {
-      background-image: var(--pd-grain);
+      background: var(--pd-stone-2) var(--pd-grain);
     }
 
     /* El nicho donde espera el monograma: un arco de luz tenue sobre el muro. */
@@ -28,15 +28,11 @@
       border: 1px solid var(--pd-line);
       border-bottom: 0;
       border-radius: 999px 999px 0 0;
-      background: linear-gradient(
-        to bottom,
-        var(--pd-lit),
-        color-mix(in srgb, var(--pd-lit) 45%, var(--pd-base)) 55%,
-        transparent
-      );
+      background: linear-gradient(to bottom, var(--pd-lit), var(--pd-base) 60%);
       box-shadow:
         inset 0.9rem 0 1.8rem -1.2rem color-mix(in srgb, var(--pd-ink) 30%, transparent),
-        0 0 0 0.5rem var(--pd-stone-1);
+        0 0 0 0.5rem var(--pd-stone-1),
+        0 0 0 calc(0.5rem + 1px) var(--pd-line);
       content: '';
     }
 
@@ -54,6 +50,10 @@
     .mk-intro__skip {
       border-radius: 2px;
       letter-spacing: 0.16em;
+    }
+
+    .mk-intro__button--primary {
+      color: var(--pd-base);
     }
 
     /* Durante la apertura el botón de saltar se lee sobre la penumbra y sobre la luz. */
@@ -93,7 +93,7 @@
     --pd-names: 0;
     --pd-beam: 0;
     --pd-push: 1;
-    --pd-wall: 1;
+    --pd-wall: 0;
 
     position: absolute;
     inset: 0;
@@ -216,6 +216,7 @@
     min-height: 100svh;
     padding: 6.5rem var(--pd-gutter) 6rem;
     overflow: clip;
+    background: var(--pd-stone-2) var(--pd-grain);
     text-align: center;
   }
 
@@ -226,12 +227,7 @@
     margin-inline: auto;
     overflow: clip;
     border-radius: 999px 999px 0 0;
-    background: linear-gradient(
-      to bottom,
-      var(--pd-lit),
-      color-mix(in srgb, var(--pd-lit) 55%, var(--pd-base)) 58%,
-      var(--pd-stone-1)
-    );
+    background: linear-gradient(to bottom, var(--pd-lit), var(--pd-base) 60%);
     box-shadow:
       inset 0 0 0 1px var(--pd-line),
       inset 1rem 0 2rem -1.3rem color-mix(in srgb, var(--pd-ink) 34%, transparent),

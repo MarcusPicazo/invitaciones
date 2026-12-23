@@ -60,6 +60,7 @@ describe('openingStage', () => {
   it('empieza con la llegada a la vista y termina sin tapar nada', () => {
     const start = openingStage(0);
     expect(start.night).toBe(0);
+    expect(start.wall).toBe(0);
     expect(start.backdrop).toBe(1);
     expect(start.push).toBe(1);
     const end = openingStage(1);
@@ -72,13 +73,13 @@ describe('openingStage', () => {
   });
 
   it('la luz entra antes de que aparezcan los nombres y de cruzar el arco', () => {
-    const lit = openingStage(0.45);
+    const lit = openingStage(0.5);
     expect(lit.night).toBe(1);
     expect(lit.light).toBe(1);
     expect(lit.slit).toBeGreaterThan(0.5);
     expect(lit.push).toBe(1);
-    expect(openingStage(0.6).names).toBe(1);
-    expect(openingStage(0.6).slit).toBe(1);
+    expect(openingStage(0.62).names).toBe(1);
+    expect(openingStage(0.62).slit).toBe(1);
   });
 
   it('el fondo de la llegada solo se quita cuando la luz ya llena el vano', () => {
@@ -100,13 +101,13 @@ describe('archCamera', () => {
     expect(archCamera(0)).toEqual(ARCH_REST.map((scale) => ({ scale, opacity: 1 })));
   });
 
-  it('se cruzan en orden: primero el de enfrente, al final el del fondo', () => {
+  it('se cruzan en orden y el último queda enmarcando el altar', () => {
     const crossed = (progress: number) =>
       archCamera(progress).map((arch) => (arch.opacity === 0 ? 1 : 0));
     expect(crossed(0.3)).toEqual([0, 0, 0]);
-    expect(crossed(0.6)).toEqual([1, 0, 0]);
-    expect(crossed(0.85)).toEqual([1, 1, 0]);
-    expect(crossed(1)).toEqual([1, 1, 1]);
+    expect(crossed(0.7)).toEqual([1, 0, 0]);
+    expect(crossed(1)).toEqual([1, 1, 0]);
+    expect(archCamera(1)[2]?.opacity).toBeGreaterThan(0.5);
   });
 
   it('la escala nunca retrocede', () => {

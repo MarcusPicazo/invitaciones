@@ -46,7 +46,7 @@ const SEAL = sealPath();
 const WALL = wallPath(HOLE);
 const VOUSSOIRS = voussoirPath();
 /** Segundos de la apertura en `cine`. */
-const OPENING_SECONDS = 5.6;
+const OPENING_SECONDS = 6;
 
 /**
  * Pieza 1: invitación personal de Piedra.
@@ -123,7 +123,7 @@ function InvitationBody(props: PieceProps) {
     stopMorph.current?.();
     // El sello redondo del monograma se estira hasta ser el arco.
     const pace = level === 'suave' ? 0.65 : 1;
-    stopMorph.current = morphOutline(outlineRef.current, SEAL, HOLE, 1.25 * pace, 0.7 * pace);
+    stopMorph.current = morphOutline(outlineRef.current, SEAL, HOLE, 1.2 * pace, 1.15 * pace);
     setLit(true);
     setRuns((count) => count + 1);
   };

@@ -169,30 +169,36 @@ const PUSH = 9;
  */
 export function openingStage(progress: number): OpeningStage {
   const p = clamp01(progress);
-  const slit = 1 - (1 - ramp(p, 0.3, 0.52)) ** 3;
-  const push = ramp(p, 0.64, 1) ** 2.4;
+  const slit = 1 - (1 - ramp(p, 0.36, 0.56)) ** 3;
+  const push = ramp(p, 0.68, 1) ** 2.4;
+  const dusk = ramp(p, 0, 0.05);
   return {
-    night: round(ramp(p, 0, 0.06) * (1 - ramp(p, 0.54, 0.6))),
-    seal: round(ramp(p, 0.03, 0.1) * (1 - ramp(p, 0.16, 0.26))),
-    outline: round(ramp(p, 0.02, 0.1) * (1 - ramp(p, 0.56, 0.7))),
+    night: round(dusk * (1 - ramp(p, 0.58, 0.64))),
+    seal: round(ramp(p, 0.03, 0.09) * (1 - ramp(p, 0.2, 0.28))),
+    outline: round(ramp(p, 0.03, 0.09) * (1 - ramp(p, 0.6, 0.72))),
     slit: round(slit),
-    light: round(ramp(p, 0.3, 0.34) * (1 - ramp(p, 0.68, 0.86))),
-    names: round(ramp(p, 0.4, 0.54) * (1 - ramp(p, 0.7, 0.84))),
-    beam: round(ramp(p, 0.36, 0.6) * (1 - ramp(p, 0.72, 0.9))),
+    light: round(ramp(p, 0.36, 0.4) * (1 - ramp(p, 0.72, 0.88))),
+    names: round(ramp(p, 0.46, 0.58) * (1 - ramp(p, 0.74, 0.86))),
+    beam: round(ramp(p, 0.42, 0.62) * (1 - ramp(p, 0.74, 0.9))),
     push: round(1 + push * PUSH),
-    wall: round(1 - ramp(p, 0.9, 1)),
-    backdrop: p < 0.54 ? 1 : 0,
+    wall: round(dusk * (1 - ramp(p, 0.9, 1))),
+    backdrop: p < 0.58 ? 1 : 0,
   };
 }
 
 // ── La nave: la cámara avanza por tres arcos ────────────────────────────────
 
 /** Tamaño de cada arco en reposo: el primero está encima, el tercero al fondo. */
-export const ARCH_REST = [1, 0.54, 0.29] as const;
+export const ARCH_REST = [1, 0.635, 0.403] as const;
 /** Cuánto crece todo de principio a fin del recorrido. */
-const TRAVEL = 15;
-/** Escala a la que un arco empieza a salir de cuadro y a la que ya se cruzó. */
-const PASS = [2.6, 4.2] as const;
+const TRAVEL = 4.55;
+/**
+ * Escala a la que un arco empieza a salir de cuadro y a la que ya se cruzó. En
+ * un teléfono vertical el vano llena el ancho poco después de 1.4; con estas
+ * medidas los arcos se cruzan hacia el 35 %, el 65 % y el final del recorrido,
+ * y el último queda enmarcando el altar.
+ */
+const PASS = [1.7, 2.6] as const;
 
 export interface ArchView {
   scale: number;

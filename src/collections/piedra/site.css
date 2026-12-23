@@ -146,11 +146,11 @@
     }
     &[data-arch='2'] {
       opacity: var(--pd-o2, 1);
-      transform: scale(var(--pd-s2, 0.54));
+      transform: scale(var(--pd-s2, 0.635));
     }
     &[data-arch='3'] {
       opacity: var(--pd-o3, 1);
-      transform: scale(var(--pd-s3, 0.29));
+      transform: scale(var(--pd-s3, 0.403));
     }
   }
 
