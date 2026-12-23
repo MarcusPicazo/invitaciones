@@ -91,6 +91,12 @@
     --mr-tint: color-mix(in srgb, var(--mr-fg) 6%, var(--mr-here));
   }
 
+  /* Sobre una tarjeta teñida el acento ya no alcanza el contraste: las etiquetas van en tinta. */
+  .mr-venues li,
+  .mr-cards > li {
+    --mr-tag: var(--mr-fg);
+  }
+
   /* Biblioteca de movimiento: sus controles toman los colores de Marea. */
   --mk-ink: var(--mr-ink);
   --mk-base: var(--mr-sand);

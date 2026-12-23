@@ -604,9 +604,8 @@
     }
   }
 
+  /* La lista se abre desde la esquina del muelle (no del botón): así nunca se sale de la pantalla. */
   .mr-index {
-    position: relative;
-
     ol {
       position: absolute;
       bottom: calc(100% + 0.6rem);
