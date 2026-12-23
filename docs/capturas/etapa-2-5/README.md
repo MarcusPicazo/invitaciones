@@ -22,3 +22,8 @@ app corriendo, antes y después del cambio, y luego `compare <antes> <después>`
 
 Para repetirlas: `node scripts/studio-captures.mjs <carpeta> <colección> <idioma>` con la
 app corriendo en el puerto 3100.
+
+## Tanda 3 — Velo, Jardín Nocturno, Carta y Marea
+
+`tanda-3/<colección>/`: invitación (llegada, apertura y ya abierta), página del evento y
+álbum, en celular (390 px) y escritorio (1280 px), más alguna con otra paleta.
