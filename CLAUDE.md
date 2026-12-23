@@ -27,6 +27,8 @@ etapas está en `docs/PLAN-MAESTRO.md`.
 | ------------------------------ | ---------------------------------------------------------------- |
 | `npm run dev`                  | Servidor de desarrollo en `http://localhost:3000`                |
 | `npm run build`                | Compila la versión de producción                                 |
+| `npm run build:offline`        | Igual, sin salida a Google Fonts (nube de Claude Code)           |
+| `npm run dev:offline`          | Servidor de desarrollo sin salida a Google Fonts                 |
 | `npm run lint`                 | ESLint                                                           |
 | `npm run format`               | Aplica Prettier (`format:check` solo revisa)                     |
 | `npm run typecheck`            | Genera tipos de rutas y corre TypeScript                         |
@@ -40,14 +42,19 @@ etapas está en `docs/PLAN-MAESTRO.md`.
 En la nube de Claude Code ya hay un Chromium instalado. Para usarlo con Playwright:
 
 ```bash
+PLAYWRIGHT_BUILD_SCRIPT=build:offline \
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm run test:e2e
 ```
+
+La nube no deja bajar las fuentes de Google al compilar: ahí usa siempre `build:offline` y
+`dev:offline` (copias locales de las fuentes; ver `scripts/offline-fonts/`). En desarrollo
+abre `http://localhost:…`, no `127.0.0.1` (Next.js no hidrata desde ese origen).
 
 ## Stack
 
 Next.js 16 (App Router, Turbopack, `cacheComponents`) · React 19 · TypeScript estricto ·
 Tailwind CSS 4 · next-intl 4 · Zod 4 · GSAP + ScrollTrigger (solo dentro de las
-colecciones) · Vitest · Playwright. Más adelante: Supabase, Stripe, Resend, Vercel.
+colecciones) · Lenis · Vitest · Playwright. Más adelante: Supabase, Stripe, Resend, Vercel.
 
 **Esta versión de Next.js cambió mucho.** Antes de escribir código que use sus APIs, lee
 la guía correspondiente en `node_modules/next/dist/docs/` (ver `AGENTS.md`). Puntos que
@@ -93,6 +100,12 @@ Una colección es un conjunto de componentes React que reciben **el mismo esquem
 Cada evento guarda una colección por pieza (invitación, página, álbum), así que
 se pueden mezclar. El contrato vive en `src/collections/_contract/` y la guía para sumar
 una colección nueva en `docs/COMO-AGREGAR-UNA-COLECCION.md`.
+
+Las colecciones comparten la **biblioteca de movimiento** (`src/collections/_runtime/motion-kit/`,
+con su `README.md`): aperturas, transiciones, partículas, medios y sonido con tres niveles
+(`cine`, `suave`, `minimo`). Las **paletas** (`_contract/palettes.ts`), los **pares
+tipográficos** (`_contract/fontPairs.ts`) y los ayudantes de apariencia
+(`_contract/appearance.ts`) también son comunes. Se prueba en `/dev/motion-kit`.
 
 ## Convenciones
 

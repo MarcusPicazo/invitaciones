@@ -14,6 +14,15 @@
   background: #101418;
   color-scheme: dark;
 }
+:root:has(.cl-plantilla[data-palette='medianoche-oro']) {
+  background: #0c1222;
+}
+:root:has(.cl-plantilla[data-palette='bosque-oro']) {
+  background: #0f1f18;
+}
+:root:has(.cl-plantilla[data-palette='marfil-champana']) {
+  background: #1c1a17;
+}
 :root:has(.cl-plantilla[data-palette='dia']) {
   background: #f6f2ea;
   color-scheme: light;
@@ -42,6 +51,35 @@
     --tpl-muted: #5d5a54;
     --tpl-accent: #b4541f;
     --tpl-line: rgb(28 31 36 / 0.16);
+  }
+
+  /*
+   * Paletas de la biblioteca y "Mi color": la pieza recibe `--pal-*` en su
+   * elemento raíz y aquí se reparten en las variables de la colección. Esta
+   * colección es oscura: `ink` es el fondo y `base` el texto.
+   */
+  &[data-palette-source] {
+    --tpl-bg: var(--pal-ink);
+    --tpl-fg: var(--pal-base);
+    --tpl-muted: color-mix(in srgb, var(--pal-base) 68%, var(--pal-ink));
+    --tpl-accent: var(--pal-accent-on-ink);
+    --tpl-line: color-mix(in srgb, var(--pal-base) 16%, transparent);
+  }
+
+  /* Pares tipográficos: uno por id declarado en el manifiesto. */
+  --tpl-font-display: var(--tpl-font-romantica-display);
+  --tpl-font-text: var(--tpl-font-romantica-text);
+
+  &[data-font-pair='moderna'] {
+    --tpl-font-display: var(--tpl-font-moderna-display);
+    --tpl-font-text: var(--tpl-font-moderna-text);
+  }
+
+  .tpl-motion {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 5;
   }
 
   h1,

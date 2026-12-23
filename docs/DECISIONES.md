@@ -70,3 +70,25 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **Lo primero que se ve nunca entra desde transparente.** Chromium cuenta un texto que aparece desde opacidad 0 hasta que termina su animación, y eso subía el LCP de Quince Vueltas a 4.5 s. Ahora entra con movimiento y se pinta desde el primer cuadro (LCP de 1 s).
 - **Quince Vueltas prepara su movimiento por tandas de 7 ms** (`runMotion`), de arriba hacia abajo, para no congelar un celular modesto al cargar. El ancho final del "XV" gigante se reserva (`MARK_EM`) para que no brinque al llegar la fuente.
 - **El control de idioma de Quince Vueltas son dos botones** ("EN", "ES") de 44 px, en el orden de los idiomas de la plataforma.
+
+## Etapa 2.5 — Tanda 1: cimientos de movimiento y datos
+
+- **La tarea programada arrancó aunque había un commit reciente en `main`.** Era el de Marcus con el encargo de esta etapa (sin ramas ni PR de otra sesión), no otra sesión trabajando.
+- **Compilar sin red: `npm run build:offline` y `npm run dev:offline`.** La nube de Claude Code no deja bajar las fuentes de Google, así que se usan copias locales (Fontsource, desde npm) solo para probar. GitHub Actions y producción siguen usando las fuentes reales.
+- **Lenis es la única dependencia nueva** (scroll suave). GSAP y sus plugins ya estaban; se cargan siempre después del primer pintado.
+- **Un solo reloj:** todo lo animado pide su cuadro con `onTick` (sobre `gsap.ticker`). En nivel `minimo` no se carga GSAP ni corre ningún cuadro; una prueba de Playwright lo verifica.
+- **Los textos de la biblioteca viven en la propia biblioteca** (`motion-kit/messages`): "Entrar con sonido", "Saltar", "Animaciones"… Así las 12 colecciones dicen lo mismo.
+- **`/dev/motion-kit` solo existe al desarrollar o con `ENABLE_DEV_PAGES=1`** (la revisión automática lo activa para sus pruebas). En producción responde 404.
+- **`Scene` y `Track` se fijan con `position: sticky`** y GSAP solo lleva el avance: es más suave en celulares que el "pin" de ScrollTrigger, que queda de respaldo.
+- **Los sonidos cortos (sello, campanita) se generan en el navegador**, sin archivos de audio. En iPhone la música entra y sale sin fundido (Safari no deja cambiar el volumen).
+- **Las paletas llegan a la pieza como variables `--pal-*`** y cada colección las reparte en las suyas. Junto con los cinco colores viajan versiones ya ajustadas para leerse (`--pal-accent-on-ink`, `--pal-on-accent`…): así el contraste AA se resuelve una vez, con prueba.
+- **El manifiesto separa `palettes` (propias) y `libraryPalettes` (ids de la biblioteca)** en lugar de mezclarlas en una lista: se valida mejor y el catálogo las junta con `collectionPalettes()`.
+- **Campos nuevos de `appearance` opcionales o con valor por defecto**, para que los eventos ya guardados sigan valiendo. `motion` vale `cine` si no se dice otra cosa.
+- **"Mi color" parte de una paleta de la biblioteca** (de ahí salen el fondo y el texto) y deriva el color de apoyo y el tono suave con el mismo tono. Si el color no se distingue del fondo, se propone el más cercano que sí.
+- **Contraluz con paletas nuevas:** el sol toma el color de firma, aclarado lo justo para que el texto oscuro se lea encima. En "Vino y rosa viejo" eso lo vuelve un rosa intenso: un sol color vino sobre fondo vino no se vería.
+- **Quince Vueltas con paletas nuevas:** el color principal es el de firma, oscurecido lo justo para que el texto claro se lea encima (el oro rosa queda terracota; el lila, violeta).
+- **Contraluz y Quince Vueltas no muestran el interruptor "Animaciones"** ni cambian el orden de sus secciones: sería un cambio visible. Las 10 colecciones nuevas sí lo llevan. _(Pregunta para Marcus: ¿lo quiere también en esas dos?)_
+- **Contraluz y Quince Vueltas declaran solo dos niveles de movimiento** (`cine` y `minimo`): su diseño no distingue `suave`. Un celular modesto las ve completas, como hasta hoy.
+- **"Idéntico" se demuestra con huellas:** `scripts/visual-compare.mjs` captura cada pieza con el reloj congelado y compara el SHA-256 de cada imagen antes y después. El informe está en `docs/capturas/etapa-2-5/tanda-1/COMPARACION.md`; en el repositorio se guarda una copia ligera de las capturas, no las 48 originales (36 MB).
+- **Lighthouse se queda con el umbral de 85 para las dos colecciones existentes** (Contraluz mide 85–90 y no se puede tocar). Las colecciones nuevas deberán dar 90 o más.
+- **Dos sesiones coincidieron en la tanda 1.** La tarea programada lanzó otra a las 6 horas porque esta aún no había subido nada. Quedó el trabajo de esta (completo y probado); de la otra se retiraron tres archivos que repetían lo mismo. Desde ahora cada avance se sube enseguida y el pull request se abre al empezar la tanda.

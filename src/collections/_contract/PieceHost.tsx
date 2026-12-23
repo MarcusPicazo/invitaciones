@@ -4,7 +4,9 @@ import { useEffect } from 'react';
 
 import type { Locale } from '@/i18n/locales';
 
-import { useLiteMode, usePrefersReducedMotion } from '../_runtime/environment';
+import { useLiteMode } from '../_runtime/environment';
+import type { MotionLevel } from '../_runtime/motion-kit/levels';
+import { useMotionControl } from '../_runtime/motion-kit/MotionLevel';
 
 import { pieces } from './pieces';
 import type { CollectionSlug } from './registry';
@@ -12,7 +14,7 @@ import type { PieceId, PieceProps } from './types';
 
 export interface PieceHostProps extends Omit<
   PieceProps,
-  'reducedMotion' | 'lite' | 'onLocaleChange'
+  'reducedMotion' | 'lite' | 'onLocaleChange' | 'motion'
 > {
   collection: CollectionSlug;
   piece: PieceId;
@@ -21,6 +23,10 @@ export interface PieceHostProps extends Omit<
   /** Fuerza movimiento reducido o modo ligero aunque el dispositivo no lo pida. */
   forceReducedMotion?: boolean;
   forceLite?: boolean;
+  /** Niveles de movimiento que la colección distingue (`motionLevels` del manifiesto). */
+  motionLevels?: readonly MotionLevel[];
+  /** Fuerza un nivel concreto sin mirar el dispositivo (Estudio, `?level=`). */
+  forceLevel?: MotionLevel;
 }
 
 /**
@@ -36,10 +42,19 @@ export function PieceHost({
   onLocaleChange,
   forceReducedMotion = false,
   forceLite = false,
+  motionLevels,
+  forceLevel,
   ...props
 }: PieceHostProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
   const liteMode = useLiteMode();
+  // Junta lo que eligió el anfitrión, lo que pide el sistema del invitado, su
+  // dispositivo y el interruptor "Animaciones".
+  const motion = useMotionControl({
+    requested: props.data.appearance.motion,
+    supported: motionLevels,
+    forceReduced: forceReducedMotion,
+    forceLevel,
+  });
   const { locale } = props;
 
   // El idioma cambia sin recargar: `<html lang>` debe seguirlo.
@@ -54,8 +69,9 @@ export function PieceHost({
     <Piece
       {...props}
       onLocaleChange={props.data.locales.length > 1 ? onLocaleChange : undefined}
-      reducedMotion={prefersReducedMotion || forceReducedMotion}
+      reducedMotion={motion.level === 'minimo'}
       lite={liteMode || forceLite}
+      motion={motion}
     />
   );
 }

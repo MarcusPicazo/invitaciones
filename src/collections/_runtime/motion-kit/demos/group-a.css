@@ -1,0 +1,577 @@
+/*
+ * Estilos de las demostraciones del grupo A (tablero interno /dev/motion-kit).
+ * Prefijo `mkd-`: no son parte de la biblioteca.
+ */
+.mkd-stack {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.mkd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.mkd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mkd-btn[aria-pressed='true'],
+.mkd-btn--solid {
+  border-color: var(--mk-ink);
+  background: var(--mk-ink);
+  color: var(--mk-base);
+}
+
+.mkd-btn--light {
+  border-color: currentColor;
+}
+
+.mkd-btn:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 3px;
+}
+
+.mkd-out {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mk-ink) 8%, transparent);
+  font:
+    0.75rem ui-monospace,
+    monospace;
+}
+
+.mkd-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.mkd-display {
+  margin: 0;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.mkd-display--small {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.mkd-lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.mkd-small {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.78;
+}
+
+.mkd-mono {
+  margin: 0;
+  font:
+    0.85rem ui-monospace,
+    monospace;
+  letter-spacing: 0.18em;
+}
+
+/* Marco de teléfono para lo que en una pieza real ocupa toda la pantalla. */
+.mkd-phone {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 18;
+  overflow: hidden;
+  border: 8px solid var(--mk-ink);
+  border-radius: 40px;
+  background: var(--mk-base);
+  isolation: isolate;
+}
+
+.mkd-contents {
+  display: contents;
+}
+
+/* ── Intro ── */
+.mkd-intro-piece {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  background:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      color-mix(in srgb, var(--mk-accent) 28%, transparent),
+      transparent
+    ),
+    var(--mk-base);
+  text-align: center;
+}
+
+.mkd-phone .mkd-display {
+  font-size: 2.1rem;
+}
+
+.mkd-intro {
+  --mk-intro-bg: var(--mk-ink);
+  --mk-intro-ink: var(--mk-base);
+  /* El fondo se retira en cuanto las hojas empiezan a abrirse. */
+  --mk-intro-backdrop: calc(1 - var(--mkd-open, 0) * 200);
+}
+
+.mkd-intro__opening {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.mkd-intro__leaf {
+  position: absolute;
+  inset-block: 0;
+  width: 50.5%;
+  background: var(--mk-ink);
+}
+
+.mkd-intro__leaf--left {
+  inset-inline-start: 0;
+  transform: translate3d(calc(var(--mkd-open, 0) * -101%), 0, 0);
+}
+
+.mkd-intro__leaf--right {
+  inset-inline-end: 0;
+  transform: translate3d(calc(var(--mkd-open, 0) * 101%), 0, 0);
+}
+
+.mkd-intro__mono {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--mk-base);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 2.6rem;
+  letter-spacing: 0.08em;
+  /* Aparece al principio de la apertura y se va antes de que se abran las hojas. */
+  opacity: min(
+    calc((var(--mk-intro-progress) - 0.04) * 5),
+    calc((0.6 - var(--mk-intro-progress)) * 6)
+  );
+  transform: scale(calc(0.92 + var(--mk-intro-progress) * 0.2));
+}
+
+.mkd-intro__rule {
+  width: 120px;
+  height: 1px;
+  background: var(--mk-accent);
+  transform: scaleX(min(1, calc(var(--mk-intro-progress) * 2.6)));
+}
+
+/* ── Curtain ── */
+.mkd-stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  width: min(100%, 720px);
+  aspect-ratio: 16 / 10;
+  padding: clamp(20px, 5vw, 48px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--mk-accent) 22%, var(--mk-base));
+  isolation: isolate;
+}
+
+.mkd-stage[data-chapter='1'] {
+  background: color-mix(in srgb, var(--mk-ink) 14%, var(--mk-base));
+}
+
+.mkd-stage .mk-curtain {
+  --mk-curtain-color: var(--mk-ink);
+}
+
+.mkd-curtain-mono {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 600px) {
+  .mkd-stage {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ── SplitReveal ── */
+.mkd-split {
+  max-width: 720px;
+}
+
+.mkd-split__far {
+  display: grid;
+  gap: 12px;
+  margin-top: 70vh;
+  padding-bottom: 30vh;
+}
+
+/* ── Scene ── */
+.mkd-scene-wrap {
+  position: relative;
+  margin-inline: -20px;
+}
+
+.mkd-scene-out {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 20px;
+  z-index: 5;
+  background: #f6f1e7;
+  color: #14110f;
+}
+
+.mkd-scene {
+  --mk-scene-travel: 30vh;
+  --mk-scene-zoom: 0.18;
+
+  overflow: clip;
+  background: #1b2440;
+  color: #f6f1e7;
+}
+
+.mkd-scene__sky {
+  background: linear-gradient(180deg, #131a33 0%, #3b3f73 55%, #c96a4f 130%);
+}
+
+.mkd-scene__moon-layer {
+  display: grid;
+  place-items: start center;
+  padding-top: 9vh;
+}
+
+.mkd-scene__moon {
+  width: min(30vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6df, #f0d9a8 60%, #d9b877);
+}
+
+.mkd-scene__copy {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 22vh 24px 48px;
+  text-align: center;
+}
+
+.mkd-scene__steps {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+/* Fijada: cada renglón aparece en su tramo del avance. */
+.mkd-scene[data-pinned] .mkd-scene__steps li:nth-child(1) {
+  opacity: calc((var(--mk-progress) - 0.12) * 8);
+}
+
+.mkd-scene[data-pinned] .mkd-scene__steps li:nth-child(2) {
+  opacity: calc((var(--mk-progress) - 0.4) * 8);
+}
+
+.mkd-scene[data-pinned] .mkd-scene__steps li:nth-child(3) {
+  opacity: calc((var(--mk-progress) - 0.68) * 8);
+}
+
+.mkd-scene__hills-layer {
+  display: grid;
+  align-items: end;
+  color: #0e1326;
+  pointer-events: none;
+}
+
+.mkd-scene__hills {
+  display: block;
+  width: 100%;
+  height: 34vh;
+  margin-bottom: -12vh;
+}
+
+.mkd-scene:not([data-pinned]) .mkd-scene__hills {
+  height: 80px;
+  margin-bottom: 0;
+}
+
+.mkd-scene:not([data-pinned]) .mkd-scene__moon-layer {
+  padding-top: 28px;
+}
+
+.mkd-scene:not([data-pinned]) .mkd-scene__moon {
+  width: 96px;
+}
+
+.mkd-scene:not([data-pinned]) .mkd-scene__copy {
+  min-height: 70vh;
+  padding-top: 156px;
+  padding-bottom: 120px;
+}
+
+/* ── Rail ── */
+.mkd-rail {
+  margin-inline: -20px;
+}
+
+.mkd-rail__chapter {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-height: 80vh;
+  padding: 48px 64px 48px 20px;
+  scroll-margin-top: 0;
+}
+
+.mkd-rail__chapter[data-tone='1'] {
+  background: color-mix(in srgb, var(--mk-accent) 12%, var(--mk-base));
+}
+
+.mkd-rail__chapter:focus {
+  outline: none;
+}
+
+/* ── Track ── */
+.mkd-track {
+  position: relative;
+  margin-inline: -20px;
+}
+
+.mkd-track__out {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 20px;
+  z-index: 2;
+}
+
+.mkd-track .mk-track {
+  padding-top: 40px;
+}
+
+.mkd-card {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  width: min(72vw, 300px);
+  aspect-ratio: 3 / 4;
+  padding: 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--mk-accent) 30%, var(--mk-base));
+}
+
+.mkd-card[data-tone='1'] {
+  background: var(--mk-ink);
+  color: var(--mk-base);
+}
+
+.mkd-card[data-tone='2'] {
+  background: color-mix(in srgb, var(--mk-ink) 14%, var(--mk-base));
+}
+
+.mkd-card__number {
+  align-self: start;
+  font:
+    0.75rem ui-monospace,
+    monospace;
+  opacity: 0.7;
+}
+
+.mkd-card__name {
+  margin: 0;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+
+/* ── Magnetic + Cursor ── */
+.mkd-magnetic {
+  padding: 24px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--mk-ink) 6%, transparent);
+}
+
+.mkd-magnetic .mkd-row {
+  gap: 20px 40px;
+}
+
+.mkd-tile {
+  display: grid;
+  place-items: end start;
+  width: min(40vw, 160px);
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--mk-accent) 35%, var(--mk-base));
+}
+
+.mkd-tile[data-tone='1'] {
+  background: color-mix(in srgb, var(--mk-ink) 20%, var(--mk-base));
+}
+
+.mkd-tile[data-tone='2'] {
+  background: color-mix(in srgb, var(--mk-accent) 14%, var(--mk-base));
+}
+
+/* ── Tilt ── */
+.mkd-tilt {
+  width: min(100%, 360px);
+  perspective: 900px;
+}
+
+.mkd-tilt__card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #2a1f3d, #14110f);
+  color: #f6f1e7;
+  transform: rotateX(calc(var(--mk-tilt-y) * -7deg)) rotateY(calc(var(--mk-tilt-x) * 9deg));
+  will-change: transform;
+}
+
+.mkd-tilt .mk-tilt__layer {
+  --mk-tilt-range: 30px;
+}
+
+.mkd-tilt__halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--mk-accent) 70%, transparent),
+    transparent 68%
+  );
+}
+
+.mkd-tilt__crown {
+  position: absolute;
+  inset-block-start: 16%;
+  width: 46%;
+  color: #f0d9a8;
+}
+
+.mkd-tilt__crown svg {
+  display: block;
+  width: 100%;
+}
+
+.mkd-tilt__text {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  margin-top: 34%;
+  text-align: center;
+}
+
+/* ── Anchors ── */
+.mkd-anchors {
+  margin-inline: -20px;
+}
+
+.mkd-anchors__bar {
+  position: sticky;
+  top: 72px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 20px;
+  background: var(--mk-base);
+}
+
+.mkd-anchors__panel {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.mkd-anchors__panel[data-tone='1'] {
+  background: var(--mk-ink);
+  color: var(--mk-base);
+}
+
+.mkd-anchors__numeral {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: clamp(3rem, 12vw, 7rem);
+  line-height: 1;
+  color: var(--mk-accent);
+}
+
+/* ── Stories ── */
+.mkd-stories {
+  width: min(100%, 320px);
+}
+
+.mkd-story {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 56px 24px 32px;
+  background: linear-gradient(170deg, #c96a4f, #7b2f3a);
+  text-align: center;
+}
+
+.mkd-story[data-tone='1'] {
+  background: linear-gradient(170deg, #2a1f3d, #14110f);
+}
+
+.mkd-story[data-tone='2'] {
+  background: linear-gradient(170deg, #1f4d4a, #12231f);
+}
+
+.mkd-story[data-tone='3'] {
+  background: linear-gradient(170deg, #b8863b, #5d3b12);
+}
+
+.mkd-story .mkd-display {
+  font-size: 2.4rem;
+}

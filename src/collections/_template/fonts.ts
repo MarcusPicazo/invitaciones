@@ -1,4 +1,4 @@
-import { Figtree, Newsreader } from 'next/font/google';
+import { Cormorant_Garamond, Figtree, Instrument_Sans, Instrument_Serif } from 'next/font/google';
 
 /**
  * Fuentes de la colección, servidas desde nuestro propio dominio con `next/font`.
@@ -9,20 +9,42 @@ import { Figtree, Newsreader } from 'next/font/google';
  *   cada invitado descargaba también las fuentes de las demás.
  * - Cada una expone una variable CSS que se usa en `theme.css`.
  */
-const display = Newsreader({
+const romanticaDisplay = Cormorant_Garamond({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   display: 'swap',
   preload: false,
-  variable: '--tpl-font-display',
+  variable: '--tpl-font-romantica-display',
 });
 
-const text = Figtree({
+const romanticaText = Figtree({
   subsets: ['latin'],
   display: 'swap',
   preload: false,
-  variable: '--tpl-font-text',
+  variable: '--tpl-font-romantica-text',
 });
 
-/** Clases que definen las variables de fuente. Van en el elemento raíz de cada pieza. */
-export const fontClassName = `${display.variable} ${text.variable}`;
+const modernaDisplay = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  preload: false,
+  variable: '--tpl-font-moderna-display',
+});
+
+const modernaText = Instrument_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--tpl-font-moderna-text',
+});
+
+/**
+ * Clases que definen las variables de fuente. Van en el elemento raíz de cada
+ * pieza. Declarar una familia no la descarga: el navegador solo baja las del par
+ * tipográfico que el evento usa (`[data-font-pair]` en `theme.css`).
+ */
+export const fontClassName = [romanticaDisplay, romanticaText, modernaDisplay, modernaText]
+  .map((font) => font.variable)
+  .join(' ');

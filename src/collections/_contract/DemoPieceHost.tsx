@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 
 import type { Locale } from '@/i18n/locales';
 
+import { isMotionLevel, type MotionLevel } from '../_runtime/motion-kit/levels';
+
+import { isLibraryPalette } from './palettes';
 import { PieceHost } from './PieceHost';
 import type { CollectionSlug } from './registry';
 import { pickText } from './text';
@@ -26,6 +29,12 @@ interface DemoPieceHostProps {
   guests: SampleGuest[];
   /** Paletas que ofrece la colección (sus `id`), para poder probarlas con `?palette=`. */
   palettes: readonly string[];
+  /** Pares tipográficos que ofrece la colección, para probarlos con `?font=`. */
+  fontPairs: readonly string[];
+  /** Niveles de movimiento que distingue la colección. */
+  motionLevels: readonly MotionLevel[];
+  /** `true` si la colección admite "Mi color" (`?accent=RRGGBB`). */
+  customAccent: boolean;
   /** Enlace "Create yours" del final de la invitación, en cada idioma. */
   branding: Record<Locale, BrandingContext>;
   /** Dirección de esta pieza y de las demás, en cada idioma. */
@@ -82,7 +91,9 @@ function parseAnswer(raw: string | null): RsvpAnswer | undefined {
  * - El invitado se elige con `#id` en la dirección (por ejemplo `#familia-rodriguez`).
  * - La confirmación se guarda solo en este navegador: no se envía a ningún lado.
  * - `?motion=reduced` y `?lite=1` permiten probar esos modos.
- * - `?palette=<id>` muestra otra de las paletas de la colección.
+ * - `?palette=<id>` muestra otra de las paletas de la colección, `?font=<id>`
+ *   otro de sus pares tipográficos y `?accent=RRGGBB` un color propio ("Mi color").
+ * - `?level=cine|suave|minimo` fuerza el nivel de movimiento.
  * - `?stress=long` pinta nombres muy largos y `?stress=minimal` deja vacío todo
  *   lo opcional: sirven para revisar que el diseño aguanta.
  */
@@ -93,6 +104,9 @@ export function DemoPieceHost({
   initialLocale,
   guests,
   palettes,
+  fontPairs,
+  motionLevels,
+  customAccent,
   branding,
   hrefs,
 }: DemoPieceHostProps) {
@@ -152,13 +166,28 @@ export function DemoPieceHost({
     };
   }, [stress, data, guests]);
   const palette = query.get('palette');
+  const fontPair = query.get('font');
+  const accent = query.get('accent');
   const shownData = useMemo(() => {
     let shown = stressed?.data ?? data;
     if (palette && palettes.includes(palette)) {
       shown = { ...shown, appearance: { ...shown.appearance, palette } };
     }
+    if (fontPair && fontPairs.includes(fontPair)) {
+      shown = { ...shown, appearance: { ...shown.appearance, fontPair } };
+    }
+    if (customAccent && accent && /^[0-9a-fA-F]{6}$/.test(accent)) {
+      // "Mi color" parte de una paleta de la biblioteca (de ahí salen tinta y fondo).
+      const current = shown.appearance.palette;
+      const base = isLibraryPalette(current) ? current : palettes.find(isLibraryPalette);
+      shown = {
+        ...shown,
+        appearance: { ...shown.appearance, palette: base, customAccent: `#${accent}` },
+      };
+    }
     return shown;
-  }, [stressed, data, palette, palettes]);
+  }, [stressed, data, palette, palettes, fontPair, fontPairs, accent, customAccent]);
+  const levelParam = query.get('level');
 
   const guest = useMemo<GuestContext | undefined>(() => {
     if (piece !== 'invitation' || !sampleGuest) return undefined;
@@ -208,6 +237,8 @@ export function DemoPieceHost({
       branding={piece === 'invitation' ? branding[shownLocale] : undefined}
       forceReducedMotion={query.get('motion') === 'reduced'}
       forceLite={query.get('lite') === '1'}
+      motionLevels={motionLevels}
+      forceLevel={isMotionLevel(levelParam) ? levelParam : undefined}
     />
   );
 }

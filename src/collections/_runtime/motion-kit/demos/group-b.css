@@ -1,0 +1,113 @@
+/* Estilos de las demostraciones del grupo B (tablero interno /dev/motion-kit). */
+.mkb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.mkb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.mkb-btn[aria-pressed='true'] {
+  background: var(--mk-ink);
+  color: var(--mk-base);
+}
+
+.mkb-btn:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 3px;
+}
+
+.mkb-note {
+  max-width: 60ch;
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.mkb-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(70vh, 460px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--mkb-stage, #0c1222);
+  color: var(--mkb-stage-ink, #f2eee6);
+  text-align: center;
+}
+
+.mkb-stage__title {
+  position: relative;
+  margin: 0;
+  padding: 0 24px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 9vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  transition: opacity 0.4s;
+}
+
+.mkb-stage__title[data-dim='true'] {
+  opacity: 0.08;
+}
+
+.mkb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.mkb-card {
+  margin: 0;
+}
+
+.mkb-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mkb-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #efe6d6, #e8b4a6);
+  color: #2b1a17;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+}
+
+.mkb-spacer {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.mkb-readout {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.mkb-stage--paper {
+  --mkb-stage: #fbf3ee;
+  --mkb-stage-ink: #2b1a17;
+}

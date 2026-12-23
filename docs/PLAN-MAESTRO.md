@@ -437,7 +437,8 @@ No se construye.
 - **WhatsApp automático** (API de WhatsApp Business). Queda el botón manual de un toque
   (sección 8.4), el teléfono en E.164 y el canal `whatsapp` en el modelo.
 - **Dominio propio.**
-- **Más colecciones:** esta versión sale con Contraluz y Quince Vueltas.
+- ~~Más colecciones~~: **cancelado el 22 de diciembre de 2026.** La etapa 2.5 agrega 10
+  colecciones (ver sección 14, etapa 2.5). Todas entran en el precio único.
 - **Planes, niveles de colección y cuentas o suscripciones de organizador.** Se
   eliminaron: no quedan tablas ni huecos en el código.
 - **Película de recuerdo automática** del álbum.
@@ -538,6 +539,43 @@ quedan anonimizados; la prueba completa de punta a punta (crear, pagar, importar
 confirmar, subir al álbum, moderar, proyectar, exportar) pasa en móvil; se cumplen todas
 las metas de las secciones 10 y 11; Marcus recibe la lista de lo que falta para vender al
 primer cliente real.
+
+### Etapa 2.5 — Biblioteca de movimiento, colecciones nuevas y Estudio (va antes de la 3)
+
+Desde el 22 de diciembre de 2026 **las etapas 3 a 9 están en pausa** hasta terminar esta.
+El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMPT.md) y la inspiración
+(sitios ganadores de los Webby 2025–2026) en `docs/inspiracion/webby/`. Todo funciona sin
+servidor: los borradores viven en el navegador.
+
+Qué se construye:
+
+- **Biblioteca de movimiento** (`src/collections/_runtime/motion-kit/`): 16 módulos de
+  apertura, scroll, transición, texto, cursor, partículas, medios y sonido, con tres
+  niveles (`cine`, `suave`, `minimo`), interruptor visible "Animaciones" y sonido siempre
+  opt-in.
+- **Paletas, tipografías y espacios de medios** (`src/collections/_contract/`): 23 paletas
+  con contraste AA comprobado, "Mi color", 7 pares tipográficos y, por colección, dónde va
+  una foto o un video y si es obligatorio.
+- **Estudio** (`/en/studio`, `/es/estudio`): el menú donde el cliente elige colección,
+  paleta, tipografía, apertura, movimiento, secciones, fotos y textos, con vista previa.
+- **10 colecciones nuevas:** Velo, Jardín Nocturno, Carta, Marea, Constelación, Pétalos,
+  Piedra (bodas), Corona de Luz, Neón Dulce (XV y Sweet 16) y Promoción (graduación).
+- **Catálogo y portada** con las 12 colecciones y filtros por evento y estilo.
+
+Reglas fijas: Contraluz y Quince Vueltas no cambian en nada visible; LCP ≤ 2.5 s y
+≤ 200 KB de JavaScript inicial por pieza; solo se animan `transform`, `opacity` y
+`clip-path`; nada de contenido real de terceros.
+
+| Tanda | Qué entrega                                                              |
+| ----- | ------------------------------------------------------------------------ |
+| 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema       |
+| 2     | Estudio con las dos colecciones existentes                               |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                                      |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                             |
+| 5     | Neón Dulce, Promoción, catálogo y portada                                |
+| 6     | Cierre: documentación e informe para Marcus. Luego se retoma la etapa 3. |
+
+El avance de cada tanda está en [`ESTADO.md`](ESTADO.md).
 
 ## 15. Calidad del código
 

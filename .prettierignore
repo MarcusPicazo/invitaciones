@@ -15,3 +15,6 @@ next-env.d.ts
 
 # Bloque que Next.js reescribe solo
 AGENTS.md
+
+# Copias locales de fuentes
+/.cache/

@@ -40,9 +40,12 @@ export default defineConfig({
     ? undefined
     : {
         // Las pruebas corren contra la versión de producción, no contra `next dev`.
+        // `ENABLE_DEV_PAGES=1` deja abierta `/dev/motion-kit` para sus pruebas.
+        // `PLAYWRIGHT_BUILD_SCRIPT=build:offline` compila sin salida a Google Fonts.
         command: process.env.PLAYWRIGHT_SKIP_BUILD
           ? `npm run start -- --port ${PORT}`
-          : `npm run build && npm run start -- --port ${PORT}`,
+          : `npm run ${process.env.PLAYWRIGHT_BUILD_SCRIPT ?? 'build'} && npm run start -- --port ${PORT}`,
+        env: { ENABLE_DEV_PAGES: '1' },
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,

@@ -1,0 +1,183 @@
+/*
+ * Stories · tarjetas verticales con tap y barra de progreso segmentada.
+ *
+ * Variables: --mk-stories-ratio (9 / 16), --mk-stories-radius (18px),
+ * --mk-stories-bar (color de la barra, por defecto currentColor).
+ * El alto lo da el ancho (aspect-ratio) salvo que la colección fije otro.
+ */
+.mk-stories {
+  position: relative;
+  display: grid;
+  aspect-ratio: var(--mk-stories-ratio, 9 / 16);
+  overflow: hidden;
+  border-radius: var(--mk-stories-radius, 18px);
+  color: var(--mk-stories-ink, var(--mk-base, #f6f1e7));
+  background: var(--mk-stories-bg, var(--mk-ink, #14110f));
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  isolation: isolate;
+}
+
+.mk-stories:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: 3px;
+}
+
+.mk-stories__cards {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Los toques pasan a las zonas de abajo; lo interactivo de la tarjeta sí los recibe. */
+  pointer-events: none;
+}
+
+.mk-stories__card {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--mk-dur, 0.6s) linear,
+    transform calc(var(--mk-dur, 0.6s) * 1.4) var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    visibility 0s linear var(--mk-dur, 0.6s);
+}
+
+/*
+ * Las tarjetas se apilan en orden. La que ya pasó se queda opaca debajo hasta
+ * que la siguiente termina de aparecer encima; al retroceder, la anterior ya
+ * está ahí y la de arriba se desvanece. Así el cambio nunca deja ver el fondo.
+ */
+.mk-stories__card[data-state='past'] {
+  opacity: 1;
+}
+
+.mk-stories__card[data-state='current'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--mk-dur, 0.6s) linear,
+    transform calc(var(--mk-dur, 0.6s) * 1.4) var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.mk-stories__card :is(a, button, input, select, textarea, label, [data-interactive]) {
+  pointer-events: auto;
+}
+
+/* Fuera de `minimo`, la tarjeta que entra llega con un empuje corto. */
+.mk-stories:not([data-level='minimo']) .mk-stories__card[data-state='future'] {
+  transform: scale(1.04);
+}
+
+/* `minimo`: solo fundido. Las que ya pasaron siguen pintadas debajo de la actual. */
+.mk-stories[data-level='minimo'] .mk-stories__card {
+  transition: opacity 0.3s linear;
+}
+
+.mk-stories[data-level='minimo'] .mk-stories__card[data-state='past'] {
+  visibility: visible;
+}
+
+.mk-stories__taps {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.mk-stories__tap {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-stories__tap:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: -6px;
+}
+
+.mk-stories__bars {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 12px 12px 0;
+  pointer-events: none;
+}
+
+.mk-stories__bar {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--mk-stories-bar, currentColor) 32%, transparent);
+}
+
+.mk-stories__bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--mk-stories-bar, currentColor);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.mk-stories__bar[data-state='past'] > .mk-stories__bar-fill {
+  transform: scaleX(1);
+}
+
+/* Sin avance automático, el segmento actual se muestra completo: "vas aquí". */
+.mk-stories:not([data-auto]) .mk-stories__bar[data-state='current'] > .mk-stories__bar-fill {
+  transform: scaleX(1);
+}
+
+.mk-stories__pause {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-end: 8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-stories__pause:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: -4px;
+}
+
+.mk-stories__pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mk-stories__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

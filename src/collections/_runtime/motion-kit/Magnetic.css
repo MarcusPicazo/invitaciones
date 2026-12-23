@@ -1,0 +1,70 @@
+/*
+ * Magnetic + Cursor · solo con puntero fino y nivel `cine`.
+ *
+ * `.mk-magnetic` no tiene caja (display: contents): envolver un botón no cambia
+ * su maquetación. El hijo se mueve con la propiedad `translate`, así que su
+ * `transform` propio (hover, etc.) sigue libre.
+ *
+ * Cursor: --mk-cursor-size (36px), --mk-cursor-grow (2.2), --mk-cursor-z (120),
+ * --mk-cursor-color (por defecto --mk-accent).
+ */
+.mk-magnetic {
+  display: contents;
+}
+
+.mk-cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--mk-cursor-z, 120);
+  width: 0;
+  height: 0;
+  color: var(--mk-cursor-color, var(--mk-accent, currentColor));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s linear;
+  will-change: transform;
+}
+
+.mk-cursor[data-visible] {
+  opacity: 1;
+}
+
+.mk-cursor__ring {
+  position: absolute;
+  inset-block-start: calc(var(--mk-cursor-size, 36px) / -2);
+  inset-inline-start: calc(var(--mk-cursor-size, 36px) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--mk-cursor-size, 36px);
+  height: var(--mk-cursor-size, 36px);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mk-cursor[data-active] .mk-cursor__ring {
+  transform: scale(var(--mk-cursor-grow, 2.2));
+}
+
+.mk-cursor[data-pressed] .mk-cursor__ring {
+  transform: scale(0.8);
+}
+
+.mk-cursor__label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s linear;
+}
+
+.mk-cursor[data-active][data-labelled] .mk-cursor__label {
+  opacity: 1;
+}

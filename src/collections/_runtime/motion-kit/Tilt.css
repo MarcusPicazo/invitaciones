@@ -1,0 +1,27 @@
+/*
+ * Tilt · parallax por giroscopio o por mouse.
+ *
+ * El módulo escribe --mk-tilt-x y --mk-tilt-y (−1…1) en el elemento. La
+ * colección las usa como quiera, o con la clase de ayuda `.mk-tilt__layer`:
+ *   --mk-depth        cuánto se mueve esa capa (0–1, por defecto 0.5)
+ *   --mk-tilt-range   recorrido de la capa más cercana (24px)
+ */
+.mk-tilt {
+  --mk-tilt-x: 0;
+  --mk-tilt-y: 0;
+}
+
+/* Respaldo por arrastre: el gesto horizontal es del módulo; el vertical sigue siendo scroll. */
+.mk-tilt[data-tilt-drag],
+[data-tilt-drag] {
+  touch-action: pan-y;
+}
+
+.mk-tilt__layer {
+  transform: translate3d(
+    calc(var(--mk-tilt-x, 0) * var(--mk-depth, 0.5) * var(--mk-tilt-range, 24px)),
+    calc(var(--mk-tilt-y, 0) * var(--mk-depth, 0.5) * var(--mk-tilt-range, 24px)),
+    0
+  );
+  will-change: transform;
+}

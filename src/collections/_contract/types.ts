@@ -3,6 +3,12 @@ import { z } from 'zod';
 
 import { locales, type Locale } from '@/i18n/locales';
 
+import { MOTION_LEVELS } from '../_runtime/motion-kit/levels';
+import type { MotionControl } from '../_runtime/motion-kit/MotionLevel';
+
+import { getFontPair } from './fontPairs';
+import { isLibraryPalette } from './palettes';
+
 import {
   EVENT_TYPES,
   PIECE_IDS,
@@ -94,6 +100,12 @@ export interface PieceProps {
   reducedMotion: boolean;
   /** Modo ligero: ahorro de datos o poca memoria. Sin lienzos animados ni video. */
   lite: boolean;
+  /**
+   * Nivel de movimiento (`cine`, `suave`, `minimo`) y el interruptor visible
+   * "Animaciones". `reducedMotion` equivale a `motion.level === 'minimo'`.
+   * Las colecciones lo leen con `motionFromProps(props)`.
+   */
+  motion?: MotionControl;
   /** Solo en la invitación. */
   guest?: GuestContext;
   /** Solo en la invitación, y solo si el evento pide confirmación. */
@@ -120,6 +132,66 @@ const thumbnailSchema = z.object({
   blurDataURL: z.string().optional(),
 });
 
+/** Etiquetas de estilo para el filtro del catálogo. */
+export const STYLE_TAGS = [
+  'editorial',
+  'botanica',
+  'clasica',
+  'playa',
+  'nocturna',
+  'romantica',
+  'arquitectonica',
+  'fiesta',
+  'neon',
+  'graduacion',
+] as const;
+export type StyleTag = (typeof STYLE_TAGS)[number];
+
+const idPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const slotIdPattern = /^[a-z][a-zA-Z0-9]*$/;
+
+/**
+ * Espacio de medios: un lugar de la colección donde va una foto, un video o un
+ * audio del anfitrión.
+ *
+ * - `required`: la colección no se ve completa sin él. El Estudio no marca el
+ *   evento como listo hasta llenarlo, y la demo lo llena con una ilustración de
+ *   muestra etiquetada.
+ * - `optional`: si está vacío, la colección pinta su propio arte ahí. Nunca un hueco.
+ * - `none`: esa sección es solo arte de la colección (se declara para que el
+ *   Estudio pueda explicarlo).
+ */
+const mediaSlotSchema = z
+  .object({
+    id: z.string().regex(slotIdPattern),
+    piece: z.enum(PIECE_IDS),
+    /** Sección de la pieza donde aparece: `hero`, `story`, `opening`… */
+    section: z.string().regex(/^[a-z][a-zA-Z0-9]*$/),
+    kind: z.enum(['image', 'video', 'image|video', 'audio', 'none']),
+    requirement: z.enum(['required', 'optional', 'none']),
+    /** Nombre del espacio para el Estudio: "Foto de portada". */
+    label: localizedLabel,
+    /** Proporción recomendada, `ancho:alto`. */
+    aspect: z
+      .string()
+      .regex(/^\d+:\d+$/)
+      .optional(),
+    /** Cuántos archivos admite. Por defecto, uno. */
+    max: z.number().int().min(1).max(24).optional(),
+    maxVideoSeconds: z.number().int().min(1).max(15).optional(),
+  })
+  .superRefine((slot, ctx) => {
+    if ((slot.kind === 'none') !== (slot.requirement === 'none')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['requirement'],
+        message: 'Un espacio "none" lleva kind y requirement en "none", y solo ese',
+      });
+    }
+  });
+
+export type MediaSlot = z.output<typeof mediaSlotSchema>;
+
 /** Miniaturas de una colección en un idioma: una por pieza. */
 const pieceThumbnails = z.partialRecord(z.enum(PIECE_IDS), thumbnailSchema);
 
@@ -136,20 +208,47 @@ export const collectionManifestSchema = z
     eventTypes: z.array(z.enum(EVENT_TYPES)).min(1),
     /** Piezas que implementa. Cada una debe existir en `pieces.tsx`. */
     pieces: z.array(z.enum(PIECE_IDS)).min(1),
-    palettes: z
-      .array(
-        z.object({
-          id: z.string().regex(/^[a-z0-9-]+$/),
-          name: localizedLabel,
-          /** Colores de muestra para el selector, del más oscuro al acento. */
-          swatches: z
-            .array(z.string().regex(/^#[0-9a-fA-F]{6}$/))
-            .min(2)
-            .max(6),
-        }),
-      )
-      .min(1),
+    /** Paletas propias de la colección (pueden ser cero si usa solo las de la biblioteca). */
+    palettes: z.array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        name: localizedLabel,
+        /** Colores de muestra para el selector, del más oscuro al acento. */
+        swatches: z
+          .array(z.string().regex(/^#[0-9a-fA-F]{6}$/))
+          .min(2)
+          .max(6),
+      }),
+    ),
+    /** Paletas de la biblioteca (`palettes.ts`) que la colección ofrece, por id. */
+    libraryPalettes: z.array(z.string().regex(idPattern)),
     defaultPalette: z.string(),
+    /** Fondo principal de la colección: decide cómo se reparte una paleta. */
+    tone: z.enum(['dark', 'light']),
+    /** `true` si admite "Mi color" (un color de firma propio sobre una paleta de la biblioteca). */
+    customAccent: z.boolean(),
+    /** Pares tipográficos que ofrece (ids de `fontPairs.ts`). */
+    fontPairs: z.array(z.string().regex(idPattern)).min(1).max(3),
+    defaultFontPair: z.string(),
+    /** Variantes de apertura de la invitación. */
+    intros: z.array(z.object({ id: z.string().regex(idPattern), name: localizedLabel })).min(1),
+    defaultIntro: z.string(),
+    /**
+     * Secciones que la página del evento soporta, en su orden por defecto. Las
+     * `fixed` no se pueden ocultar ni mover.
+     */
+    sections: z.array(z.object({ id: z.string().regex(slotIdPattern), fixed: z.boolean() })).min(1),
+    /** `false` si el diseño no permite cambiar el orden de las secciones. */
+    sectionsReorderable: z.boolean(),
+    mediaSlots: z.array(mediaSlotSchema),
+    /** Solo las colecciones que lo declaran cargan WebGL, y solo en nivel `cine`. */
+    webgl: z.boolean(),
+    /** Niveles de movimiento que la colección distingue. `minimo` es obligatorio. */
+    motionLevels: z.array(z.enum(MOTION_LEVELS)).min(1),
+    /** `true` si las piezas muestran el interruptor visible "Animaciones". */
+    motionToggle: z.boolean(),
+    /** Etiquetas para el filtro de estilo del catálogo. */
+    style: z.array(z.enum(STYLE_TAGS)).min(1),
     fonts: z
       .array(
         z.object({
@@ -169,15 +268,124 @@ export const collectionManifestSchema = z
     ),
   })
   .superRefine((manifest, ctx) => {
-    if (!manifest.palettes.some((palette) => palette.id === manifest.defaultPalette)) {
+    const paletteIds = [
+      ...manifest.palettes.map((palette) => palette.id),
+      ...manifest.libraryPalettes,
+    ];
+    if (paletteIds.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['palettes'],
+        message: 'Se necesita al menos una paleta',
+      });
+    }
+    if (new Set(paletteIds).size !== paletteIds.length) {
+      ctx.addIssue({ code: 'custom', path: ['palettes'], message: 'Paletas repetidas' });
+    }
+    manifest.palettes.forEach((palette, index) => {
+      if (isLibraryPalette(palette.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['palettes', index, 'id'],
+          message: `"${palette.id}" ya es una paleta de la biblioteca: usa otro id`,
+        });
+      }
+    });
+    manifest.libraryPalettes.forEach((id, index) => {
+      if (!isLibraryPalette(id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['libraryPalettes', index],
+          message: `"${id}" no existe en la biblioteca de paletas`,
+        });
+      }
+    });
+    if (!paletteIds.includes(manifest.defaultPalette)) {
       ctx.addIssue({
         code: 'custom',
         path: ['defaultPalette'],
         message: 'La paleta por defecto no está en la lista de paletas',
       });
     }
+    if (manifest.customAccent && manifest.libraryPalettes.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['customAccent'],
+        message: '"Mi color" necesita al menos una paleta de la biblioteca como punto de partida',
+      });
+    }
+    const families = new Set(manifest.fonts.map((font) => font.family));
+    manifest.fontPairs.forEach((id, index) => {
+      const pair = getFontPair(id);
+      if (!pair) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['fontPairs', index],
+          message: `"${id}" no existe en los pares tipográficos`,
+        });
+        return;
+      }
+      for (const family of [pair.display, pair.text, ...(pair.script ? [pair.script] : [])]) {
+        if (!families.has(family)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['fonts'],
+            message: `El par "${id}" necesita la familia "${family}" en fonts`,
+          });
+        }
+      }
+    });
+    if (!manifest.fontPairs.includes(manifest.defaultFontPair)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['defaultFontPair'],
+        message: 'El par por defecto no está en fontPairs',
+      });
+    }
+    if (!manifest.intros.some((intro) => intro.id === manifest.defaultIntro)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['defaultIntro'],
+        message: 'La apertura por defecto no está en intros',
+      });
+    }
+    for (const [path, ids] of [
+      ['intros', manifest.intros.map((intro) => intro.id)],
+      ['sections', manifest.sections.map((section) => section.id)],
+      ['mediaSlots', manifest.mediaSlots.map((slot) => slot.id)],
+    ] as const) {
+      if (new Set(ids).size !== ids.length) {
+        ctx.addIssue({ code: 'custom', path: [path], message: 'Ids repetidos' });
+      }
+    }
+    manifest.mediaSlots.forEach((slot, index) => {
+      if (!manifest.pieces.includes(slot.piece)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mediaSlots', index, 'piece'],
+          message: `La colección no tiene la pieza "${slot.piece}"`,
+        });
+      }
+    });
+    if (!manifest.motionLevels.includes('minimo')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['motionLevels'],
+        message: 'Toda colección soporta el nivel "minimo"',
+      });
+    }
+    if (manifest.webgl && !manifest.motionLevels.includes('cine')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['webgl'],
+        message: 'WebGL solo corre en nivel "cine": decláralo en motionLevels',
+      });
+    }
     if (new Set(manifest.pieces).size !== manifest.pieces.length) {
       ctx.addIssue({ code: 'custom', path: ['pieces'], message: 'Piezas repetidas' });
+    }
+    if (new Set(manifest.style).size !== manifest.style.length) {
+      ctx.addIssue({ code: 'custom', path: ['style'], message: 'Etiquetas repetidas' });
     }
     if (manifest.fonts.filter((font) => font.preload).length > 2) {
       ctx.addIssue({
@@ -189,6 +397,8 @@ export const collectionManifestSchema = z
   });
 
 export type CollectionManifest = z.output<typeof collectionManifestSchema>;
+/** Como se escribe en `manifest.ts`: los valores por defecto son opcionales. */
+export type CollectionManifestInput = z.input<typeof collectionManifestSchema>;
 export type CollectionPalette = CollectionManifest['palettes'][number];
 
 // ── Datos de ejemplo ────────────────────────────────────────────────────────

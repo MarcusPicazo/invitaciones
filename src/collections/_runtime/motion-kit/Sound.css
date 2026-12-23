@@ -1,0 +1,41 @@
+/*
+ * SoundToggle: botón persistente de sonido (44 px). El aspecto lo afina la
+ * colección; por defecto es un círculo con el color del texto.
+ */
+.mk-sound-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mk-sound-toggle:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: 3px;
+}
+
+.mk-sound-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mk-sound-toggle__waves,
+.mk-sound-toggle__slash {
+  transition: opacity var(--mk-dur, 0.6s);
+}
+
+.mk-sound-toggle[aria-pressed='true'] .mk-sound-toggle__slash,
+.mk-sound-toggle[aria-pressed='false'] .mk-sound-toggle__waves {
+  opacity: 0;
+}
