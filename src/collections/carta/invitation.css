@@ -1,0 +1,708 @@
+/*
+ * Carta · invitación: el sobre de llegada, la carta que se despliega en tres
+ * pliegues y la hoja ya abierta, con la respuesta sellada con lacre.
+ */
+
+.cl-carta[data-piece='invitation'] {
+  padding: clamp(0.6rem, 3vw, 3rem) clamp(0.6rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+
+  /* ── Apertura (dentro de `Intro`) ─────────────────────────────────────── */
+
+  .ca-intro {
+    --mk-intro-bg: var(--ca-desk);
+    /* El escritorio se retira al final, cuando la carta ya está abierta. */
+    --mk-intro-backdrop: calc((1 - var(--mk-intro-progress)) * 7);
+  }
+
+  /* El sobre, con el nombre del invitado. */
+  .ca-envelope {
+    position: relative;
+    display: grid;
+    gap: clamp(1.2rem, 5vh, 2.4rem);
+    width: min(100%, 27rem);
+    padding: 1.1rem 1.2rem 1.3rem;
+    border: 7px solid transparent;
+    border-image: repeating-linear-gradient(
+        -45deg,
+        var(--ca-wax) 0 9px,
+        var(--ca-paper) 9px 18px,
+        var(--ca-accent2) 18px 27px,
+        var(--ca-paper) 27px 36px
+      )
+      7;
+    background: var(--ca-paper);
+    box-shadow:
+      0 1px 2px var(--ca-shadow),
+      0 22px 40px -24px var(--ca-shadow);
+    text-align: left;
+  }
+
+  .ca-envelope-post {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: 4.6rem;
+
+    .ca-postmark {
+      width: 8.4rem;
+      margin: 0.2rem -1.1rem 0 0;
+    }
+
+    .ca-stamp {
+      position: relative;
+      flex: none;
+    }
+  }
+
+  .ca-envelope-address {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .ca-gate-guest {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--ca-line);
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(2.1rem, 9.5vw, 3.1rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .ca-gate-from {
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--ca-line);
+    color: var(--ca-muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .ca-envelope .ca-pill {
+    justify-self: start;
+  }
+
+  /* La carta doblada en tres. Cada pliegue gira sobre su doblez. */
+  .ca-fold {
+    --ca-form: 0;
+    --ca-break: 0;
+    --ca-top: 0;
+    --ca-bot: 0;
+    --ca-land: 0;
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.5s linear;
+  }
+
+  .ca-intro:not([data-phase='gate']) .ca-fold {
+    opacity: 1;
+  }
+
+  .ca-fold-stack {
+    position: relative;
+    width: min(84vw, 25rem, 46vh);
+    aspect-ratio: 100 / 50;
+    transform: scale(calc(1 + var(--ca-land) * 0.1));
+  }
+
+  .ca-fold-panel {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .ca-fold-mid {
+    z-index: 1;
+    top: 0;
+    box-shadow: 0 26px 44px -26px var(--ca-shadow);
+  }
+
+  .ca-fold-bot {
+    --ca-open: var(--ca-bot);
+
+    z-index: 2;
+    top: 100%;
+    transform: perspective(1500px) rotateX(calc((1 - var(--ca-bot)) * 180deg));
+    transform-origin: 50% 0;
+  }
+
+  .ca-fold-top {
+    --ca-open: var(--ca-top);
+
+    z-index: 3;
+    bottom: 100%;
+    transform: perspective(1500px) rotateX(calc((1 - var(--ca-top)) * -180deg));
+    transform-origin: 50% 100%;
+  }
+
+  .ca-fold-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 0.6rem 1rem;
+    overflow: hidden;
+    border: 1px solid var(--ca-line);
+    background: var(--ca-paper);
+    text-align: center;
+    backface-visibility: hidden;
+  }
+
+  /* El reverso del papel: lo que se ve con la carta cerrada. */
+  .ca-fold-back {
+    background: linear-gradient(
+      var(--ca-paper-back),
+      color-mix(in srgb, var(--ca-paper-back) 88%, var(--ca-ink))
+    );
+    transform: rotateX(180deg);
+  }
+
+  .ca-fold-bot .ca-fold-back {
+    background: var(--ca-paper-back);
+  }
+
+  /* Sombras pintadas: cada pliegue se aclara al abrirse y oscurece lo que tapa. */
+  .ca-fold-front::after,
+  .ca-fold-cast {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ca-fold-front::after {
+    background: linear-gradient(to top, transparent, rgb(30 20 10 / 42%));
+    opacity: calc(1 - var(--ca-open));
+  }
+
+  .ca-fold-bot .ca-fold-front::after {
+    background: linear-gradient(to bottom, transparent, rgb(30 20 10 / 42%));
+  }
+
+  .ca-fold-cast {
+    background: linear-gradient(
+      rgb(30 20 10 / 30%),
+      transparent 45%,
+      transparent 55%,
+      rgb(30 20 10 / 30%)
+    );
+    opacity: calc(1 - var(--ca-bot) * var(--ca-top));
+  }
+
+  .ca-fold .ca-names {
+    --ca-names-size: clamp(1.9rem, 9vw, 3rem);
+
+    line-height: 1.02;
+  }
+
+  .ca-fold .ca-names[data-size='m'] {
+    --ca-names-size: clamp(1.3rem, 6vw, 2rem);
+  }
+
+  .ca-fold .ca-names[data-size='s'] {
+    --ca-names-size: clamp(0.95rem, 4.2vw, 1.4rem);
+  }
+
+  .ca-fold .ca-ink {
+    width: 7rem;
+  }
+
+  .ca-fold-date {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ca-fold-place {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ca-muted);
+    font-size: 0.78rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* El lacre que cierra la carta: toma forma, cruje y se suelta. */
+  .ca-fold-seal {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    width: 31%;
+    margin: -15.5% 0 0 -15.5%;
+    opacity: calc(1 - var(--ca-break) * 1.2);
+    transform: translate3d(0, calc(var(--ca-break) * -26%), 0)
+      scale(calc(1 + var(--ca-break) * 0.4)) rotate(calc(var(--ca-break) * 16deg));
+
+    .ca-seal-emboss {
+      opacity: var(--ca-form);
+    }
+  }
+
+  /* ── La carta abierta ─────────────────────────────────────────────────── */
+
+  .ca-paper {
+    position: relative;
+    max-width: 42rem;
+    margin: 0 auto;
+    background: var(--ca-paper);
+    box-shadow:
+      0 1px 2px var(--ca-shadow),
+      0 30px 60px -40px var(--ca-shadow);
+  }
+
+  .ca-hero {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(1rem, 3.4vh, 1.8rem);
+    min-height: calc(100svh - clamp(1.2rem, 6vw, 6rem));
+    padding: 5.5rem var(--ca-gutter) 2.5rem;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .ca-hero-postmark {
+    position: absolute;
+    top: 4.2rem;
+    left: -1.6rem;
+    opacity: 0.32;
+  }
+
+  /* Los dobleces de la carta: una línea de sombra y otra de luz entre secciones. */
+  .ca-section,
+  .ca-footer {
+    position: relative;
+    padding: clamp(3rem, 9vw, 4.6rem) var(--ca-gutter);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 14px;
+      background: linear-gradient(
+        color-mix(in srgb, var(--ca-ink) 13%, transparent),
+        color-mix(in srgb, var(--ca-ink) 3%, transparent) 2px,
+        transparent
+      );
+      pointer-events: none;
+    }
+  }
+
+  .ca-letter {
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  .ca-greeting {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.9rem, 7.4vw, 2.7rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .ca-message {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.3rem, 4.8vw, 1.55rem);
+    line-height: 1.5;
+  }
+
+  .ca-seats {
+    font-weight: 500;
+  }
+
+  .ca-note {
+    padding-left: 1rem;
+    border-left: 2px solid var(--ca-wax);
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .ca-parents {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.8rem;
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 0.7rem 1.5rem;
+    }
+
+    li {
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      display: block;
+      margin-top: 0.15rem;
+      color: var(--ca-muted);
+      font-family: var(--ca-font-text), system-ui, sans-serif;
+      font-size: 0.78rem;
+    }
+  }
+
+  .ca-day {
+    display: grid;
+    gap: 1.6rem;
+
+    .ca-head {
+      margin-bottom: 0;
+    }
+  }
+
+  .ca-day-date {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.4rem, 5.4vw, 1.9rem);
+    line-height: 1.25;
+  }
+
+  .ca-more-title {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-style: italic;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .ca-footer {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding-bottom: clamp(2rem, 6vw, 3rem);
+    text-align: center;
+  }
+
+  .ca-footer-seal {
+    width: 4.6rem;
+    transform: rotate(-8deg);
+  }
+
+  .ca-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ca-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ca-float {
+    position: fixed;
+    z-index: 40;
+    right: clamp(0.75rem, 3vw, 2rem);
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    background: var(--ca-paper);
+    color: var(--ca-ink);
+  }
+
+  /* ── Confirmación: la respuesta se sella ──────────────────────────────── */
+
+  .ca-rsvp-deadline {
+    margin: -1rem 0 1.6rem;
+  }
+
+  .ca-card {
+    display: grid;
+    gap: 1.6rem;
+    justify-items: stretch;
+  }
+
+  .ca-form {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .ca-choice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+
+    button {
+      min-height: 56px;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--ca-ink);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ca-ink);
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+
+    button[aria-pressed='true'] {
+      background: var(--ca-ink);
+      color: var(--ca-paper);
+    }
+  }
+
+  .ca-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+
+    > span {
+      flex: 1 1 9rem;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ca-ink);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ca-ink);
+      font: inherit;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    output {
+      min-width: 2ch;
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 1.9rem;
+      font-variant-numeric: lining-nums;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+
+  /* Los campos son renglones para escribir. */
+  .ca-field {
+    display: grid;
+    gap: 0.3rem;
+
+    > span {
+      color: var(--ca-muted);
+      font-size: 0.85rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.4rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--ca-ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ca-ink);
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+    }
+
+    textarea {
+      min-height: calc(4.5em + 1px);
+      padding: 0;
+      border-bottom: 0;
+      resize: vertical;
+      background: repeating-linear-gradient(
+        transparent 0 calc(1.5em - 1px),
+        var(--ca-ink) calc(1.5em - 1px) 1.5em
+      );
+      background-attachment: local;
+    }
+  }
+
+  .ca-thanks {
+    display: grid;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .ca-thanks-text {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-style: italic;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .ca-error {
+    color: #8c1d18;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .ca-card > .ca-link {
+    justify-self: center;
+  }
+
+  /* El ritual: el lacre derretido queda debajo del sello de la biblioteca. */
+  .ca-ritual {
+    --mk-confirm-size: 136px;
+    --mk-confirm-accent: var(--ca-ink);
+
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding-top: 0.6rem;
+
+    .mk-confirm {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mk-confirm__motif,
+    .ca-seal {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* La huella de donde irá el sello: el monograma apenas dibujado. */
+    .mk-confirm__target {
+      border: 0;
+      color: var(--ca-muted);
+
+      .ca-seal-wax {
+        fill: color-mix(in srgb, var(--ca-wax) 10%, transparent);
+        stroke: var(--ca-muted);
+        stroke-dasharray: 2.5 4;
+      }
+
+      .ca-seal-dark,
+      .ca-seal-light {
+        stroke: color-mix(in srgb, var(--ca-ink) 30%, transparent);
+      }
+
+      .ca-seal-mono {
+        fill: color-mix(in srgb, var(--ca-ink) 46%, transparent);
+        stroke: none;
+      }
+    }
+
+    /* El sello que cae es el de lacre de la colección, no el círculo liso. */
+    .mk-confirm__seal {
+      background: none;
+      box-shadow: none;
+
+      .ca-seal {
+        filter: drop-shadow(0 3px 4px rgb(30 15 5 / 32%));
+      }
+    }
+
+    .mk-confirm__splash {
+      border-color: var(--ca-wax);
+    }
+
+    .mk-confirm__caption {
+      max-width: 17rem;
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .mk-confirm__tap {
+      font-size: 0.9rem;
+      opacity: 1;
+    }
+
+    .mk-confirm__plain {
+      min-height: 52px;
+      padding: 0 2em;
+      border: 1px solid var(--ca-ink);
+      border-radius: 3px;
+      background: var(--ca-ink);
+      color: var(--ca-paper);
+    }
+  }
+
+  .ca-melt {
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    width: calc(var(--mk-confirm-size) * 1.2);
+    margin: calc(var(--mk-confirm-size) * -0.1) 0 0 calc(var(--mk-confirm-size) * -0.6);
+    overflow: visible;
+    opacity: 0;
+    transform: scale(0.3);
+    pointer-events: none;
+
+    path {
+      fill: color-mix(in srgb, var(--ca-wax) 86%, var(--ca-wax-dark));
+      stroke: var(--ca-wax-dark);
+      stroke-width: 1;
+    }
+  }
+
+  .ca-ritual[data-sealed] .ca-melt {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.18s linear,
+      transform 0.5s var(--ca-ease);
+  }
+
+  &[data-level='minimo'] .ca-melt {
+    display: none;
+  }
+
+  /* ── La entrada de la carta abierta ───────────────────────────────────── */
+
+  /* Los nombres se escriben cuando la carta termina de abrirse. */
+  &[data-letter='open']:not([data-level='minimo']) .ca-hero {
+    .ca-name {
+      animation: ca-write 1.5s var(--ca-ease-quint) both;
+    }
+
+    .ca-name + .ca-name {
+      animation-delay: 0.5s;
+    }
+
+    .ca-hero-ink {
+      animation: ca-write 1.4s var(--ca-ease-quint) 1s both;
+    }
+  }
+
+  &[data-letter='open'][data-level='suave'] .ca-hero :is(.ca-name, .ca-hero-ink) {
+    animation-duration: 0.7s;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes ca-write {
+  from {
+    clip-path: inset(-30% 100% -30% -5%);
+  }
+  to {
+    clip-path: inset(-30% -5% -30% -5%);
+  }
+}
+
+:is([data-motion='reduced'] .cl-carta, .cl-carta[data-motion='reduced']) {
+  .ca-name,
+  .ca-hero-ink {
+    animation: none;
+  }
+
+  .ca-melt {
+    display: none;
+  }
+}

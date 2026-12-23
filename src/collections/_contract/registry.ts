@@ -1,3 +1,4 @@
+import { manifest as carta } from '../carta/manifest';
 import { manifest as contraluz } from '../contraluz/manifest';
 import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as quinceVueltas } from '../quince-vueltas/manifest';
@@ -32,6 +33,10 @@ export const registry = {
   'jardin-nocturno': {
     manifest: jardinNocturno,
     loadSample: () => import('../jardin-nocturno/sample-data').then((module) => module.sample),
+  },
+  carta: {
+    manifest: carta,
+    loadSample: () => import('../carta/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

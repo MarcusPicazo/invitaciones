@@ -1,0 +1,642 @@
+/*
+ * Carta · estilos comunes de las tres piezas (prefijo `ca-`).
+ *
+ * 1. Todo vive bajo `.cl-carta`.
+ * 2. Carta no tiene paletas propias: los colores llegan como `--pal-*` (paletas de
+ *    la biblioteca y "Mi color") y aquí se reparten. Es una colección clara:
+ *    `base` es el escritorio, el papel es un tono más claro, `ink` la tinta y
+ *    `accent` el lacre.
+ * 3. Lo primero que se ve entra con CSS; lo que depende del scroll, con GSAP
+ *    (`useCartaMotion`). Solo se animan `transform`, `opacity` y `clip-path`.
+ * 4. El bloque de movimiento reducido del final es obligatorio.
+ */
+
+/* Fondo del documento: es lo que se ve al rebotar el scroll. */
+:root:has(.cl-carta) {
+  background: #f6f1e7;
+  color-scheme: light;
+}
+:root:has(.cl-carta[data-palette='rubor-terracota']) {
+  background: #fbf3ee;
+}
+:root:has(.cl-carta[data-palette='azul-polvo-plata']) {
+  background: #f2f5f8;
+}
+:root:has(.cl-carta[data-palette='vino-rosa-viejo']) {
+  background: #f7eef0;
+}
+:root:has(.cl-carta[data-palette='piedra-cobre']) {
+  background: #ede9e3;
+}
+
+.cl-carta {
+  --ca-desk: #f6f1e7;
+  --ca-ink: #1c1a17;
+  --ca-soft: #efe6d6;
+  --ca-on-soft: #1c1a17;
+  --ca-accent: #7d6332;
+  --ca-wax: #c9a96e;
+  --ca-accent2: #8c7a5b;
+
+  /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
+  &[data-palette-source] {
+    --ca-desk: var(--pal-base);
+    --ca-ink: var(--pal-ink);
+    --ca-soft: var(--pal-soft);
+    --ca-on-soft: var(--pal-on-soft);
+    --ca-accent: var(--pal-accent-on-base);
+    --ca-wax: var(--pal-accent);
+    --ca-accent2: var(--pal-accent2);
+  }
+
+  --ca-paper: color-mix(in srgb, var(--ca-desk) 36%, #fff);
+  --ca-paper-back: color-mix(in srgb, var(--ca-desk) 80%, var(--ca-accent2));
+  --ca-muted: color-mix(in srgb, var(--ca-ink) 76%, var(--ca-paper));
+  --ca-line: color-mix(in srgb, var(--ca-ink) 20%, transparent);
+  --ca-dot: color-mix(in srgb, var(--ca-ink) 11%, transparent);
+  --ca-wax-dark: color-mix(in srgb, var(--ca-wax) 66%, #1a0d08);
+  --ca-wax-light: color-mix(in srgb, var(--ca-wax) 58%, #fff);
+  --ca-cool: color-mix(in srgb, var(--ca-paper) 64%, #7f97b0);
+  --ca-warm: color-mix(in srgb, var(--ca-paper) 58%, var(--ca-wax));
+  --ca-shadow: color-mix(in srgb, var(--ca-ink) 26%, transparent);
+  --ca-gutter: clamp(1.4rem, 6vw, 3.5rem);
+  --ca-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ca-ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* Biblioteca de movimiento: sus controles toman los colores de Carta. */
+  --mk-ink: var(--ca-ink);
+  --mk-base: var(--ca-paper);
+  --mk-accent: var(--ca-ink);
+  --mk-curtain-color: var(--ca-paper-back);
+  --mk-curtain-ink: var(--ca-ink);
+
+  /* Pares tipográficos. La caligráfica es solo para los nombres. */
+  --ca-font-display: var(--ca-font-serif);
+  --ca-font-text: var(--ca-font-caligrafica-text);
+  --ca-font-names: var(--ca-font-script);
+  --ca-names-style: normal;
+  --ca-names-scale: 1;
+  --ca-names-leading: 1.16;
+
+  &[data-font-pair='romantica'] {
+    --ca-font-text: var(--ca-font-romantica-text);
+    --ca-font-names: var(--ca-font-serif);
+    --ca-names-style: italic;
+    --ca-names-scale: 0.8;
+    --ca-names-leading: 1.04;
+  }
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--ca-desk);
+  color: var(--ca-ink);
+  font-family: var(--ca-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  /* Sin peso propio (`:where`): no pisan los controles de la biblioteca de movimiento. */
+  :where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ca-ink);
+    outline-offset: 3px;
+  }
+
+  :where(section, header):focus {
+    outline: none;
+  }
+
+  /* ── Piezas pequeñas ──────────────────────────────────────────────────── */
+
+  .ca-label {
+    color: var(--ca-accent);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .ca-muted {
+    color: var(--ca-muted);
+  }
+
+  .ca-h2 {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .ca-h3 {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .ca-lede {
+    max-width: 34rem;
+    color: var(--ca-muted);
+  }
+
+  .ca-head {
+    display: grid;
+    gap: 0.7rem;
+    margin-bottom: clamp(1.8rem, 5vw, 2.8rem);
+  }
+
+  /* Rúbrica de tinta. */
+  .ca-ink {
+    display: block;
+    width: min(100%, 12rem);
+    height: auto;
+    overflow: visible;
+
+    path {
+      fill: none;
+      stroke: var(--ca-accent);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+  }
+
+  .ca-top {
+    position: absolute;
+    z-index: 40;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: clamp(0.75rem, 3vw, 2rem);
+    left: clamp(0.75rem, 3vw, 2rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .ca-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1em;
+    border: 1px solid var(--ca-line);
+    border-radius: 3px;
+    background: var(--ca-paper);
+    color: var(--ca-ink);
+    font: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .ca-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 2em;
+    border: 1px solid var(--ca-ink);
+    border-radius: 3px;
+    background: var(--ca-ink);
+    color: var(--ca-paper);
+    font: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.4s var(--ca-ease);
+  }
+
+  .ca-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ca-ink);
+    font: inherit;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-color: var(--ca-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ca-button:hover {
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .ca-link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ── El sello de lacre ────────────────────────────────────────────────── */
+
+  .ca-seal {
+    display: block;
+    width: 7rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ca-seal-wax {
+    fill: var(--ca-wax);
+    stroke: var(--ca-wax-dark);
+    stroke-width: 1.2;
+  }
+
+  .ca-seal-dark,
+  .ca-seal-light {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .ca-seal-dark {
+    stroke: var(--ca-wax-dark);
+  }
+
+  .ca-seal-light {
+    stroke: var(--ca-wax-light);
+  }
+
+  .ca-seal-mono {
+    fill: var(--ca-wax-dark);
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 31px;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    paint-order: stroke;
+    stroke: var(--ca-wax-light);
+    stroke-width: 0.6;
+  }
+
+  /* ── Timbre y matasellos ──────────────────────────────────────────────── */
+
+  .ca-stamp {
+    --hole: 4px;
+
+    display: block;
+    width: 3.6rem;
+    padding: var(--hole);
+    background: var(--ca-paper);
+    /* Borde dentado: una fila de mordidas redondas en cada lado. */
+    mask:
+      radial-gradient(circle at 50% 0, transparent 0 calc(var(--hole) - 1px), #000 var(--hole)) 50%
+        0 / calc(var(--hole) * 2.6) 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent 0 calc(var(--hole) - 1px), #000 var(--hole))
+        50% 100% / calc(var(--hole) * 2.6) 51% repeat-x;
+    mask-composite: add;
+    transform: rotate(3deg);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--ca-warm);
+    }
+
+    rect,
+    path {
+      fill: none;
+      stroke: var(--ca-ink);
+      stroke-width: 1;
+    }
+
+    text {
+      fill: var(--ca-ink);
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 600;
+    }
+  }
+
+  .ca-postmark {
+    display: block;
+    width: 9.5rem;
+    height: auto;
+    color: var(--ca-muted);
+    opacity: 0.75;
+    transform: rotate(-9deg);
+
+    circle,
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.3;
+    }
+
+    text {
+      fill: currentColor;
+      font-family: var(--ca-font-text), system-ui, sans-serif;
+    }
+  }
+
+  .ca-postmark-legend {
+    font-size: 7.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ca-postmark-date {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Los nombres ──────────────────────────────────────────────────────── */
+
+  .ca-names {
+    font-family: var(--ca-font-names), 'Snell Roundhand', 'Apple Chancery', cursive;
+    font-size: calc(var(--ca-names-size) * var(--ca-names-scale));
+    font-style: var(--ca-names-style);
+    font-weight: 400;
+    line-height: var(--ca-names-leading);
+    overflow-wrap: anywhere;
+
+    &[data-size='xl'] {
+      --ca-names-size: clamp(4.2rem, 21vw, 8rem);
+    }
+
+    &[data-size='l'] {
+      --ca-names-size: clamp(3.3rem, 16vw, 6.4rem);
+    }
+
+    &[data-size='m'] {
+      --ca-names-size: clamp(2.5rem, 11.5vw, 4.6rem);
+    }
+
+    &[data-size='s'] {
+      --ca-names-size: clamp(1.9rem, 8.4vw, 3.2rem);
+    }
+  }
+
+  .ca-names-visual {
+    display: grid;
+    justify-items: center;
+    /* Las astas de la caligrafía salen del renglón: se les deja aire. */
+    padding: 0.12em 0.1em 0.16em;
+  }
+
+  .ca-name {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* El "&" va en la serif: el de la caligráfica no se reconoce. */
+  .ca-amp {
+    color: var(--ca-accent);
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 0.62em;
+    font-style: italic;
+  }
+
+  .ca-hero-tag {
+    letter-spacing: 0.3em;
+  }
+
+  .ca-hero-ink {
+    width: min(70%, 15rem);
+    margin-inline: auto;
+  }
+
+  .ca-hero-date {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .ca-date-long {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .ca-date-time {
+    color: var(--ca-muted);
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .ca-scroll {
+    color: var(--ca-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 2.2rem;
+      margin: 0.7rem auto 0;
+      background: currentColor;
+      transform-origin: 50% 0;
+      animation: ca-plumb 2.4s var(--ca-ease-quint) infinite;
+    }
+  }
+
+  @keyframes ca-plumb {
+    0% {
+      transform: scaleY(0);
+    }
+    55%,
+    100% {
+      transform: scaleY(1);
+    }
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .ca-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-width: 26rem;
+    margin: 0;
+
+    > div {
+      display: grid;
+      gap: 0.2rem;
+      padding: 0.8rem 0.2rem 0.7rem;
+      border: 1px solid var(--ca-line);
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--ca-paper) 70%, transparent);
+      text-align: center;
+    }
+
+    dd {
+      font-family: var(--ca-font-display), Georgia, serif;
+      font-size: clamp(1.9rem, 8vw, 2.7rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--ca-muted);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  }
+
+  .ca-count-done {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 1.8rem;
+    font-style: italic;
+  }
+
+  /* ── Sedes: etiquetas de dirección ────────────────────────────────────── */
+
+  .ca-venues {
+    display: grid;
+    gap: 1.2rem;
+
+    > li {
+      display: grid;
+      gap: 0.35rem;
+      justify-items: start;
+      padding: 1.2rem 1.3rem 0.9rem;
+      border: 1px solid var(--ca-line);
+      border-left: 3px solid var(--ca-wax);
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--ca-paper) 72%, transparent);
+    }
+  }
+
+  .ca-venue-time {
+    color: var(--ca-ink);
+  }
+
+  .ca-venue-note {
+    font-family: var(--ca-font-display), Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .ca-more {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    text-align: center;
+  }
+
+  /* ── Entradas con el scroll (las arma `useCartaMotion`) ───────────────── */
+
+  &[data-ca-armed] [data-ca-rise] {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+    transition:
+      opacity 1s var(--ca-ease),
+      transform 1s var(--ca-ease);
+  }
+
+  &[data-ca-armed] [data-ca-rise][data-ca-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* La rúbrica se dibuja de izquierda a derecha, como la pluma. */
+  &[data-ca-armed] .ca-ink {
+    clip-path: inset(-20% 100% -20% 0);
+    transition: clip-path 1.5s var(--ca-ease-quint) 0.15s;
+  }
+
+  &[data-ca-armed] .ca-ink[data-ca-in] {
+    clip-path: inset(-20% -2% -20% 0);
+  }
+
+  &[data-ca-armed] [data-ca-in='now'] {
+    transition: none;
+  }
+
+  &[data-level='suave'][data-ca-armed] [data-ca-rise] {
+    transform: translate3d(0, 0.6rem, 0);
+    transition-duration: 0.55s;
+  }
+
+  &[data-level='suave'][data-ca-armed] [data-ca-rise][data-ca-in] {
+    transform: none;
+  }
+
+  &[data-level='suave'][data-ca-armed] .ca-ink {
+    transition-duration: 0.7s;
+  }
+
+  /* `minimo`: nada se traslada ni se dibuja; todo está en su sitio. */
+  &[data-level='minimo'] .ca-scroll::after {
+    animation: none;
+  }
+
+  /* Modo ligero: sin sombras grandes. */
+  &[data-lite='true'] {
+    --ca-shadow: transparent;
+  }
+}
+
+/* Movimiento reducido: sin giros, sin pliegues y sin trazos que se dibujan. */
+:is([data-motion='reduced'] .cl-carta, .cl-carta[data-motion='reduced']) {
+  .ca-scroll::after {
+    animation: none;
+  }
+
+  [data-ca-rise],
+  .ca-ink,
+  .ca-polaroid,
+  .ca-sheet {
+    opacity: 1;
+    clip-path: none;
+    transition: none;
+    animation: none;
+  }
+
+  [data-ca-rise],
+  .ca-sheet {
+    transform: none;
+  }
+}
