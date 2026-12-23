@@ -1,4 +1,5 @@
 import { manifest as carta } from '../carta/manifest';
+import { manifest as constelacion } from '../constelacion/manifest';
 import { manifest as contraluz } from '../contraluz/manifest';
 import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as marea } from '../marea/manifest';
@@ -42,6 +43,10 @@ export const registry = {
   marea: {
     manifest: marea,
     loadSample: () => import('../marea/sample-data').then((module) => module.sample),
+  },
+  constelacion: {
+    manifest: constelacion,
+    loadSample: () => import('../constelacion/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

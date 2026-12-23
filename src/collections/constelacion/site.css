@@ -1,0 +1,264 @@
+/*
+ * Constelación · lo propio de la página del evento: el riel de capítulos, la
+ * historia como constelación, la noche hora por hora y las demás láminas.
+ */
+.cl-constelacion {
+  /* ── Riel de capítulos ─────────────────────────────────────────────────── */
+
+  .co-rail {
+    --mk-rail-height: min(52vh, 400px);
+  }
+
+  /* En pantallas chicas el riel va sobre el margen: el texto le deja sitio. */
+  @media (max-width: 899px) {
+    &[data-piece='site'] .co-section {
+      padding-right: max(var(--co-gutter), 54px);
+    }
+
+    /* Y el nombre del capítulo solo sale al llegar con el teclado: no tapa el texto. */
+    .co-rail .mk-rail__link:not(:focus-visible) .mk-rail__label {
+      opacity: 0;
+    }
+  }
+
+  /* ── Historia: una estrella por momento ────────────────────────────────── */
+
+  .co-story,
+  .co-schedule {
+    display: grid;
+    padding-left: 30px;
+    border-left: 1px solid var(--co-line);
+  }
+
+  .co-story {
+    gap: clamp(34px, 7vh, 64px);
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: clamp(92px, 26vw, 220px) minmax(0, 1fr);
+      gap: clamp(16px, 4vw, 44px);
+      align-items: center;
+    }
+  }
+
+  .co-story__node,
+  .co-schedule__node {
+    position: absolute;
+    left: -39px;
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--co-night);
+
+    .co-spark {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  .co-story__node {
+    top: 50%;
+    margin-top: -8px;
+  }
+
+  .co-story__plate {
+    overflow: hidden;
+    border: 1px solid var(--co-line);
+    border-radius: 999px 999px 4px 4px;
+  }
+
+  .co-story__text {
+    display: grid;
+    gap: 8px;
+  }
+
+  .co-story__year {
+    color: var(--co-gold);
+    font-family: var(--co-display);
+    font-size: clamp(1.5rem, 6vw, 2.6rem);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  /* ── La noche, hora por hora ───────────────────────────────────────────── */
+
+  .co-schedule {
+    gap: clamp(22px, 4.4vh, 36px);
+
+    li {
+      position: relative;
+      display: grid;
+      gap: 2px;
+      justify-items: start;
+    }
+
+    time {
+      color: var(--co-gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+  }
+
+  .co-schedule__node {
+    top: 0.2em;
+
+    /* Sin destello, la marca es un punto pequeño. */
+    &:empty {
+      left: -34px;
+      width: 7px;
+      height: 7px;
+      margin-top: 5px;
+      background: var(--co-muted);
+    }
+  }
+
+  .co-schedule__title {
+    font-family: var(--co-display);
+    font-size: clamp(1.3rem, 4.6vw, 1.7rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .co-schedule [data-highlight] .co-schedule__title {
+    color: var(--co-glow);
+    font-style: italic;
+  }
+
+  .co-secret,
+  .co-notes details {
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+    }
+  }
+
+  .co-secret summary {
+    color: var(--co-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── Vestimenta ────────────────────────────────────────────────────────── */
+
+  .co-big {
+    font-family: var(--co-display);
+    font-size: clamp(2.2rem, 9vw, 4.6rem);
+    font-style: italic;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .co-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    li {
+      padding: 8px 16px;
+      border: 1px solid var(--co-hair);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .co-swatches {
+    display: grid;
+    gap: 12px;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    li span {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--co-hair);
+      border-radius: 50%;
+    }
+
+    &[data-kind='avoid'] li span {
+      background-image: linear-gradient(
+        135deg,
+        transparent 46%,
+        var(--co-night) 46% 54%,
+        transparent 54%
+      );
+    }
+  }
+
+  /* ── Filas: hospedaje y regalos ────────────────────────────────────────── */
+
+  .co-rows {
+    display: grid;
+    border-top: 1px solid var(--co-line);
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--co-hair);
+    }
+
+    li > div {
+      display: grid;
+      flex: 1 1 15rem;
+      gap: 4px;
+    }
+  }
+
+  .co-notes {
+    border-top: 1px solid var(--co-line);
+
+    details {
+      border-bottom: 1px solid var(--co-hair);
+    }
+
+    summary {
+      padding: 14px 0;
+      font-family: var(--co-display);
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+
+    p {
+      max-width: 34rem;
+      padding-bottom: 20px;
+      color: var(--co-muted);
+    }
+  }
+
+  /* ── Cierre ────────────────────────────────────────────────────────────── */
+
+  .co-closing {
+    padding-bottom: 0;
+
+    .co-binary {
+      color: var(--co-gold);
+      font-size: 2rem;
+    }
+  }
+
+  .co-signature {
+    font-family: var(--co-display);
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-style: italic;
+    overflow-wrap: anywhere;
+  }
+}

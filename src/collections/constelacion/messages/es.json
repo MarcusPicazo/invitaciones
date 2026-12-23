@@ -1,0 +1,144 @@
+{
+  "types": {
+    "wedding": "Nos casamos",
+    "quince": "Mis XV años",
+    "sweet16": "Mis Sweet 16",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "common": {
+    "and": "&",
+    "controls": "Controles de la página",
+    "art": "Arte de la colección: lámina del cielo {number}"
+  },
+  "gate": {
+    "for": "Una invitación para",
+    "hint": "Mira hacia arriba. El cielo está por abrirse."
+  },
+  "hero": {
+    "at": "{date} · {time}",
+    "scroll": "Desliza para bajar a tierra",
+    "tiltTouch": "Inclina tu teléfono y el cielo gira",
+    "tiltMouse": "Mueve el cursor y el cielo gira"
+  },
+  "invitation": {
+    "greeting": "Hola, {name}:",
+    "invite": {
+      "one": "Hay un lugar para ti bajo este cielo.",
+      "other": "Hay {count} lugares para ustedes bajo este cielo."
+    },
+    "siteLink": "Ver todos los detalles",
+    "albumLink": "Asomarse al álbum",
+    "linksTitle": "Hay más abajo"
+  },
+  "people": {
+    "parents": "Con el amor de nuestros padres",
+    "godparents": "Y de nuestros padrinos"
+  },
+  "countdown": {
+    "title": "Para que salgan las estrellas",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "Esta noche es la noche"
+  },
+  "venues": {
+    "title": "Donde aterriza la noche",
+    "religious": "Ceremonia",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir mapa",
+    "mapOf": "Abrir mapa: {name}"
+  },
+  "story": {
+    "title": "Nuestra historia, estrella por estrella"
+  },
+  "schedule": {
+    "title": "La noche, hora por hora",
+    "highlight": "Momento estelar de la noche",
+    "surprise": "Una sorpresa: toca para verla"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Por favor evita"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir",
+    "openOf": "Abrir: {name}"
+  },
+  "lodging": {
+    "title": "Dónde quedarse",
+    "code": "Código de reserva: {code}",
+    "book": "Reservar",
+    "bookOf": "Reservar: {name}"
+  },
+  "notes": {
+    "title": "Para tener en cuenta"
+  },
+  "closing": {
+    "title": "Nos vemos bajo las estrellas",
+    "horizon": "Ilustración: el lugar de la boda de noche, iluminado en el horizonte"
+  },
+  "rsvp": {
+    "title": "¿Serás una estrella de nuestro cielo?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Un mensaje para la pareja (opcional)",
+    "send": "Enviar mi respuesta",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneTitle": "Tu estrella está encendida",
+    "doneYes": {
+      "one": "¡Gracias! Tu estrella ya es parte de nuestro cielo, y te espera un lugar.",
+      "other": "¡Gracias! Su estrella ya es parte de nuestro cielo, y les esperan {count} lugares."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "edit": "Cambiar mi respuesta"
+  },
+  "sky": {
+    "lede": "Cada invitado que dice que sí enciende una estrella. Entre todas dibujan la constelación de nuestra boda.",
+    "yours": "tu estrella está encendida",
+    "waiting": "tu lugar en el cielo",
+    "sample": "Estrellas de muestra, con nombres inventados.",
+    "sampleNames": "Tía Maru|Familia Ibarra|Nico y Pau|Abuela Tere|Santi|Los Okafor|Camila R.|Tío Beto"
+  },
+  "site": {
+    "label": "La celebración",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Asomarse al álbum",
+    "linksTitle": "Más de esta noche"
+  },
+  "album": {
+    "label": "Álbum",
+    "title": "La noche, en imágenes",
+    "intro": "El álbum se abre la noche de la boda, y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+    "sample": "Imagen de muestra",
+    "photo": "Imagen de muestra {number}",
+    "sphere": "Esfera de fotos",
+    "sphereHint": "Arrastra la esfera o usa las flechas",
+    "previous": "Girar a la izquierda",
+    "next": "Girar a la derecha",
+    "wall": "Tira de fotos {number}",
+    "walls": {
+      "ceremony": "La ceremonia",
+      "dinner": "La cena bajo el cielo",
+      "dance": "Hasta el amanecer"
+    },
+    "count": {
+      "one": "{count} imagen de muestra",
+      "other": "{count} imágenes de muestra"
+    },
+    "siteLink": "Ver la celebración",
+    "invitationLink": "Volver a mi invitación"
+  }
+}

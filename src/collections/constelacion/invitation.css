@@ -1,0 +1,420 @@
+/*
+ * Constelación · lo propio de la invitación: la llegada y la apertura, la
+ * carta al invitado y la confirmación con el cielo de la pareja.
+ */
+.cl-constelacion {
+  /* ── Llegada y apertura ────────────────────────────────────────────────── */
+
+  .co-intro {
+    font-family: var(--co-body);
+
+    /* El fondo aguanta casi toda la apertura y se va al final: asoma la portada. */
+    &:not([data-phase='gate']) {
+      --mk-intro-backdrop: calc((1 - var(--mk-intro-progress)) * 9);
+    }
+
+    .mk-intro__gate {
+      gap: clamp(22px, 5vh, 44px);
+    }
+
+    .mk-intro__content {
+      gap: clamp(14px, 3vh, 26px);
+    }
+  }
+
+  .co-intro__stars {
+    opacity: calc(0.55 - var(--mk-intro-progress) * 0.55);
+  }
+
+  .co-opening {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .co-gate__guest {
+    display: grid;
+    gap: 0.4em;
+    justify-items: center;
+
+    strong {
+      max-width: 100%;
+      font-family: var(--co-display);
+      font-size: clamp(1.4rem, 5.6vw, 1.9rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .co-gate__names {
+    --co-names-scale: 0.62;
+
+    max-width: 100%;
+  }
+
+  &[data-font-pair='moderna'] .co-gate__names {
+    --co-names-scale: 0.7;
+  }
+
+  .co-gate__date {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .co-gate__hint {
+    color: var(--co-muted);
+  }
+
+  /* ── Carta al invitado ─────────────────────────────────────────────────── */
+
+  .co-letter {
+    gap: clamp(18px, 3.4vh, 30px);
+  }
+
+  .co-letter__to {
+    font-family: var(--co-display);
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .co-letter__note {
+    max-width: 30rem;
+    padding-left: 18px;
+    border-left: 1px solid var(--co-gold);
+    color: var(--co-muted);
+    font-style: italic;
+  }
+
+  .co-people {
+    display: grid;
+    gap: 8px;
+
+    li {
+      font-family: var(--co-display);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    li span {
+      display: block;
+      color: var(--co-muted);
+      font-family: var(--co-body);
+      font-size: 0.8rem;
+    }
+  }
+
+  /* ── Confirmación: el cielo de la pareja ───────────────────────────────── */
+
+  .co-rsvp {
+    justify-items: start;
+  }
+
+  .co-chart {
+    display: grid;
+    gap: 22px;
+    width: 100%;
+  }
+
+  .co-chart__disc {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+
+    > svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  }
+
+  .co-chart__ring {
+    fill: none;
+    stroke: var(--co-line);
+    stroke-width: 0.25;
+  }
+
+  .co-chart__ring--dash {
+    stroke-dasharray: 0.8 1.6;
+  }
+
+  .co-chart__link {
+    fill: none;
+    stroke: var(--co-gold);
+    stroke-width: 0.3;
+    opacity: 0.7;
+  }
+
+  .co-chart__star {
+    fill: var(--co-paper);
+  }
+
+  .co-chart__letter {
+    fill: var(--co-muted);
+    font-family: var(--co-display);
+    font-size: 4px;
+    font-style: italic;
+  }
+
+  .co-chart__couple {
+    position: absolute;
+    top: calc(var(--y) * 100%);
+    left: calc(var(--x) * 100%);
+    color: var(--co-gold);
+    font-size: clamp(0.85rem, 3.4vw, 1.1rem);
+    transform: translate(-50%, -50%);
+  }
+
+  /* El lugar del invitado: un círculo punteado que espera; al confirmar, su estrella. */
+  .co-chart__place {
+    fill: none;
+    stroke: var(--co-glow);
+    stroke-width: 0.4;
+    stroke-dasharray: 1 1.4;
+  }
+
+  .co-chart__halo {
+    fill: color-mix(in srgb, var(--co-glow) 22%, transparent);
+  }
+
+  .co-chart__spark {
+    fill: var(--co-glow);
+  }
+
+  .co-chart__halo,
+  .co-chart__spark,
+  .co-chart__link--mine {
+    opacity: 0;
+    transition: opacity 0.9s linear;
+  }
+
+  .co-chart__halo,
+  .co-chart__place {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .co-rsvp[data-lit] {
+    .co-chart__halo,
+    .co-chart__spark {
+      opacity: 1;
+    }
+
+    .co-chart__link--mine {
+      opacity: 0.9;
+      transition-delay: 0.5s;
+    }
+
+    .co-chart__place {
+      opacity: 0;
+    }
+  }
+
+  .co-chart__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    max-width: 40rem;
+    color: var(--co-muted);
+    font-size: 0.9rem;
+
+    span[aria-hidden] {
+      color: var(--co-gold);
+      font-family: var(--co-display);
+      font-style: italic;
+    }
+  }
+
+  .co-chart__me {
+    flex-basis: 100%;
+    color: var(--co-paper);
+    overflow-wrap: anywhere;
+
+    svg {
+      display: inline-block;
+      width: 0.85em;
+      height: 0.85em;
+      fill: none;
+      stroke: var(--co-glow);
+      stroke-width: 1.6;
+      vertical-align: -0.05em;
+    }
+
+    &[data-lit] svg {
+      fill: var(--co-glow);
+    }
+  }
+
+  .co-chart__state {
+    color: var(--co-gold);
+  }
+
+  .co-chart figcaption {
+    display: grid;
+    gap: 10px;
+  }
+
+  .co-card {
+    width: min(100%, 34rem);
+    padding: clamp(22px, 5vw, 36px);
+    border: 1px solid var(--co-line);
+    background: var(--co-veil);
+  }
+
+  .co-form {
+    display: grid;
+    gap: 22px;
+  }
+
+  .co-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    button {
+      min-height: 52px;
+      padding: 8px 10px;
+      border: 1px solid var(--co-hair);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--co-paper);
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button[aria-pressed='true'] {
+      border-color: var(--co-gold);
+      background: var(--co-gold);
+      color: var(--co-night);
+      font-weight: 600;
+    }
+  }
+
+  .co-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--co-hair);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--co-paper);
+      font: inherit;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    output {
+      min-width: 2ch;
+      font-family: var(--co-display);
+      font-size: 1.6rem;
+      text-align: center;
+    }
+  }
+
+  .co-field {
+    display: grid;
+    gap: 8px;
+    font-size: 0.85rem;
+
+    span {
+      color: var(--co-muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--co-hair);
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--co-night) 60%, transparent);
+      color: var(--co-paper);
+      font: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+  }
+
+  .co-ritual {
+    --mk-confirm-size: 132px;
+    --mk-confirm-accent: var(--co-glow);
+
+    .mk-confirm__caption {
+      font-family: var(--co-display);
+      font-size: 1.25rem;
+      font-style: italic;
+    }
+
+    .mk-confirm__tap {
+      color: var(--co-gold);
+    }
+  }
+
+  .co-error {
+    color: var(--co-paper);
+    font-size: 0.9rem;
+  }
+
+  .co-thanks {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* El lugar que espera late despacio; al encenderse, el halo se abre. */
+  &[data-level='cine'][data-lite='false'] .co-rsvp:not([data-lit]) .co-chart__place {
+    animation: co-wait 2.8s ease-in-out infinite alternate;
+  }
+
+  &:not([data-level='minimo']) .co-rsvp[data-lit] .co-chart__halo {
+    animation: co-halo 1.6s var(--co-ease) both;
+  }
+}
+
+@keyframes co-wait {
+  from {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes co-halo {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+:is([data-motion='reduced'] .cl-constelacion, .cl-constelacion[data-motion='reduced']) {
+  .co-chart__place,
+  .co-chart__halo {
+    animation: none;
+  }
+}

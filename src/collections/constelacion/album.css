@@ -1,0 +1,174 @@
+/*
+ * Constelación · lo propio del álbum: la esfera de fotos en CSS 3D y las
+ * tiras horizontales.
+ */
+.cl-constelacion {
+  .co-album-hero {
+    display: grid;
+    gap: 16px;
+    padding: 112px var(--co-gutter) 0;
+
+    .co-names {
+      --co-names-scale: 0.6;
+    }
+  }
+
+  .co-album-hero__title {
+    color: var(--co-gold);
+    font-family: var(--co-display);
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  /* ── Esfera de fotos ───────────────────────────────────────────────────── */
+
+  .co-sphere {
+    --co-r: clamp(128px, 36vw, 250px);
+
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: clamp(28px, 6vh, 60px) var(--co-gutter) 0;
+    text-align: center;
+  }
+
+  .co-sphere__stage {
+    --co-turn: 0deg;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, calc(var(--co-r) * 2.7));
+    height: calc(var(--co-r) * 2.5);
+    perspective: calc(var(--co-r) * 4.4);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .co-sphere__spin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: rotateX(-10deg) rotateY(var(--co-turn));
+    transform-style: preserve-3d;
+
+    ul {
+      transform-style: preserve-3d;
+    }
+
+    li {
+      position: absolute;
+      top: calc(var(--co-r) * -0.325);
+      left: calc(var(--co-r) * -0.26);
+      width: calc(var(--co-r) * 0.52);
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--co-line);
+      background: color-mix(in oklab, var(--co-night) 86%, var(--co-cool));
+      transform: rotateY(var(--yaw)) rotateX(var(--pitch)) translateZ(var(--co-r));
+    }
+
+    /* Por detrás, cada foto es un marco oscuro: la esfera se ve entera al girar. */
+    li > * {
+      backface-visibility: hidden;
+    }
+  }
+
+  /* Meridianos: el armazón de la esfera. */
+  .co-sphere__ring {
+    position: absolute;
+    top: calc(var(--co-r) * -0.96);
+    left: calc(var(--co-r) * -0.96);
+    width: calc(var(--co-r) * 1.92);
+    height: calc(var(--co-r) * 1.92);
+    border: 1px solid var(--co-line);
+    border-radius: 50%;
+    opacity: 0.55;
+
+    &:nth-child(2) {
+      transform: rotateY(60deg);
+    }
+
+    &:nth-child(3) {
+      transform: rotateY(120deg);
+    }
+  }
+
+  .co-sphere__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    .co-label {
+      max-width: 14rem;
+      color: var(--co-muted);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .co-album-top {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      align-items: center;
+      min-height: 100svh;
+    }
+
+    .co-album-hero,
+    .co-sphere {
+      padding-block: 96px 24px;
+    }
+  }
+
+  /* ── Tiras ─────────────────────────────────────────────────────────────── */
+
+  .co-wall {
+    max-width: none;
+    padding-inline: 0;
+
+    > .co-head,
+    > .co-label {
+      padding-inline: var(--co-gutter);
+    }
+  }
+
+  .co-wall__strip {
+    display: flex;
+    gap: clamp(12px, 2.4vw, 24px);
+    padding: 4px var(--co-gutter) 18px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--co-gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--co-line) transparent;
+
+    li {
+      flex: none;
+      height: clamp(200px, 36vh, 360px);
+      aspect-ratio: var(--r);
+      scroll-snap-align: start;
+    }
+
+    figure {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 8px;
+      height: 100%;
+    }
+
+    .co-plate {
+      border: 1px solid var(--co-hair);
+    }
+
+    figcaption {
+      color: var(--co-muted);
+      font-family: var(--co-display);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+  }
+}
