@@ -271,10 +271,13 @@ Reparto de medios en resumen: **con foto obligatoria** Velo, Marea, Corona de Lu
 
 ## 8. E. Catálogo, portada y demos
 
-- Catálogo con las 12 colecciones, filtro por evento (boda, XV, Sweet 16, graduación) y por estilo, miniatura animada al pasar el dedo o el cursor, y la etiqueta de medios ("con tus fotos", "con video", "pura ilustración").
-- La página de cada colección muestra la demo en vivo con **selector de paleta y de tipografía** encima del teléfono, y un botón "Personalizar esta colección" que abre el Estudio con esa colección y los datos de muestra cargados.
-- Portada: las 12 colecciones en una banda horizontal con `Track`, y un bloque "Así se personaliza" con tres capturas del Estudio.
-- Las demos originales de `/referencias` siguen intactas.
+El sitio público (portada, catálogo, página de colección, precios, navegación y transiciones) se **rediseña por completo** en la tanda 6 según [`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md), que manda sobre esta sección. Resumen de lo que ese documento exige:
+
+- La portada es la primera invitación: obertura corta y saltable, hero con tipografía gigante, un "reel" horizontal con todas las colecciones en vivo que re-tiñen la página con su paleta, "Cómo funciona" en tres capítulos pinneados con secuencias por scroll, un capítulo de papel con máscara de pincelada, precio con scramble y pie con easter egg.
+- Catálogo con todas las colecciones, filtros por evento y por estilo con reordenado animado, teléfono en vivo al pasar el cursor o al centrarse en móvil, puntos de paleta que re-tiñen la tarjeta y la etiqueta de medios ("con tus fotos", "con video", "pura ilustración").
+- La página de cada colección muestra la demo en vivo con **selector de paleta y de tipografía** encima del teléfono, capítulos que cambian la pieza al hacer scroll (formato historias en móvil) y un botón "Personalizar esta colección" que abre el Estudio con esa colección y los datos de muestra cargados.
+- Una sola píldora flotante de navegación que cambia de función, transiciones entre rutas con cortina, acento vivo tomado de la colección en foco, nada de WebGL en el sitio y el mismo presupuesto de rendimiento que una invitación.
+- Las demos originales de `/referencias` y las rutas `/demo/...` siguen intactas.
 
 ## 9. Plan por tandas (en este orden)
 
@@ -289,9 +292,12 @@ _Terminado cuando:_ cada una pasa `collections:check`, Lighthouse y sus capturas
 
 **Tanda 4 — Colecciones de boda (Constelación, Pétalos, Piedra) y Corona de Luz.** Igual que la tanda 3.
 
-**Tanda 5 — Neón Dulce y Promoción, catálogo y portada.** Igual, más la sección 8.
+**Tanda 5 — Neón Dulce y Promoción.** Igual que la tanda 3. El catálogo y la portada ya no van aquí: se rehacen enteros en la tanda 6.
 
-**Tanda 6 — Cierre.** Documentación al día, informe final para Marcus en español sencillo: qué colección hace qué, qué decidiste por tu cuenta, qué quedó pendiente y qué revisar en el celular. Entonces, y solo entonces, se retoma la etapa 3 (Supabase) con el plan maestro.
+**Tanda 6 — El sitio también es una invitación.** Rediseño completo del sitio público según [`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md) (portada, catálogo, página de colección, precios, navegación y transiciones), con la inspiración de las fichas de Best Home Page y las técnicas de su sección 2.
+_Terminado cuando:_ se cumple la sección 9 de ese documento (capturas antes/después, Playwright en móvil y escritorio, Lighthouse móvil ≥ 90 / ≥ 95, demos y Estudio idénticos a antes).
+
+**Tanda 7 — Cierre.** Documentación al día, informe final para Marcus en español sencillo: qué colección hace qué, qué decidiste por tu cuenta, qué quedó pendiente y qué revisar en el celular. Entonces, y solo entonces, se retoma la etapa 3 (Supabase) con el plan maestro.
 
 ## 10. Qué queda fuera de esta etapa
 
@@ -301,5 +307,5 @@ Supabase, cuentas, pagos, envío por correo o WhatsApp, impresos, dominio propio
 
 0. Trae lo último de `main`: `git fetch origin && git merge origin/main` (o parte de `main` si abres rama nueva). Ahí ya están `docs/inspiracion/webby/` (las fichas del barrido) y `docs/ETAPA-2-5-PROMPT.md` (una copia de este mensaje, por si la sesión se corta).
 1. Lee este mensaje completo, `docs/ESTADO.md`, `docs/PLAN-MAESTRO.md`, `docs/COMO-AGREGAR-UNA-COLECCION.md` y las fichas de `docs/inspiracion/webby/` (las tres: `01-features-design.md`, `02-generales-a-f.md`, `03-generales-g-z.md`, con sus secciones "Patrones que se repiten" y "Top para invitaciones").
-2. Muéstrale a Marcus, en español sencillo y en menos de 25 líneas, el plan de las 6 tandas con lo que vas a decidir tú solo.
+2. Muéstrale a Marcus, en español sencillo y en menos de 25 líneas, el plan de las 7 tandas con lo que vas a decidir tú solo.
 3. Arranca la tanda 1 sin esperar respuesta.
