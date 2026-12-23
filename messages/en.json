@@ -233,5 +233,660 @@
     "updated": "Last updated: {date}",
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Use"
+  },
+  "StudioPanel": {
+    "common": {
+      "required": "Required",
+      "optional": "Optional",
+      "remove": "Remove",
+      "inUse": "In use",
+      "namesJoin": "{first} & {second}"
+    },
+    "guide": {
+      "progress": "Question {current} of {total}",
+      "skip": "Skip the questions",
+      "back": "Back",
+      "updated": "Preview updated: {collection}, {palette} palette.",
+      "questions": {
+        "eventType": {
+          "title": "What are you celebrating?"
+        },
+        "mood": {
+          "title": "What mood are you after?",
+          "elegant": "Elegant",
+          "elegantHint": "Clean, timeless, black tie",
+          "romantic": "Romantic",
+          "romanticHint": "Soft, classic, floral",
+          "modern": "Modern",
+          "modernHint": "Bold type, a fresh look",
+          "festive": "Festive",
+          "festiveHint": "Color, energy, party",
+          "natural": "Natural",
+          "naturalHint": "Garden, beach, open air"
+        },
+        "light": {
+          "title": "Day or night?",
+          "day": "Daytime",
+          "dayHint": "Light, airy backgrounds",
+          "night": "Evening",
+          "nightHint": "Deep, dark backgrounds"
+        },
+        "media": {
+          "title": "Your photos or pure illustration?",
+          "photos": "With our photos",
+          "photosHint": "The design makes room for your photos or video",
+          "illustration": "Pure illustration",
+          "illustrationHint": "The design is the artwork. No photos needed"
+        },
+        "color": {
+          "title": "Pick a favorite color",
+          "gold": "Gold",
+          "blush": "Blush",
+          "fuchsia": "Fuchsia",
+          "red": "Red",
+          "coral": "Coral",
+          "green": "Green",
+          "blue": "Blue",
+          "purple": "Purple"
+        }
+      },
+      "results": {
+        "title": "Our picks for you",
+        "lede": "Tap one to start with it. You can change everything later.",
+        "noneForType": "We don’t have a design made for this kind of event yet. These come closest.",
+        "moreSoon": "More designs are on the way.",
+        "best": "Best match",
+        "palette": "{palette} palette",
+        "use": "Start with {collection}",
+        "lost": "Some photos you added have no place in this design.",
+        "restart": "Answer again"
+      },
+      "reasons": {
+        "eventType": "Made for your event",
+        "mood": "Your mood",
+        "lightDay": "Great by day",
+        "lightNight": "Great at night",
+        "mediaPhotos": "Room for your photos",
+        "mediaIllustration": "Pure illustration",
+        "color": "Close to your color"
+      }
+    },
+    "palette": {
+      "groupLabel": "Palettes for {collection}",
+      "custom": {
+        "title": "My color",
+        "lede": "Choose your signature color. We work out the tones that go with it.",
+        "picker": "Pick my color",
+        "hex": "Color code",
+        "hexHint": "A # and six letters or numbers, like #C9A96E.",
+        "invalid": "Write a color like #C9A96E.",
+        "ok": "It stands out well on this design.",
+        "basedOn": "It keeps the background and text of the {palette} palette.",
+        "lowContrast": "This color gets lost against the background of this design.",
+        "nearest": "Closest color that works: {color}",
+        "useNearest": "Use the closest one",
+        "remove": "Remove my color"
+      }
+    },
+    "type": {
+      "groupLabel": "Lettering for {collection}",
+      "single": "This design comes with one lettering style. It is part of the artwork, so there is nothing to choose here.",
+      "sampleLine": "We can’t wait to celebrate with you.",
+      "display": "Titles: {family}",
+      "text": "Text: {family}",
+      "script": "Names: {family}"
+    },
+    "motion": {
+      "intro": {
+        "title": "Opening",
+        "groupLabel": "Opening style",
+        "single": "This design has one opening: {name}.",
+        "replay": "Watch the opening again"
+      },
+      "level": {
+        "title": "Amount of motion",
+        "cine": "Cinema",
+        "cineHint": "Everything on: scenes, particles and depth.",
+        "suave": "Gentle",
+        "suaveHint": "Shorter transitions and lighter effects. Kinder to older phones.",
+        "minimo": "Minimal",
+        "minimoHint": "Soft fades only. Nothing slides or spins.",
+        "note": "Guests who ask their phone for less motion always get Minimal."
+      },
+      "music": {
+        "title": "Music",
+        "lede": "Optional. It never plays on its own: each guest turns it on with a tap.",
+        "rights": "Only use music you have permission to use. If you don’t own the rights or a license, leave this off.",
+        "toggle": "Add music",
+        "source": "Where is the song?",
+        "sourceLink": "A link",
+        "sourceFile": "A file",
+        "url": "Link to the song",
+        "urlHint": "A direct link to an audio file. It starts with https://",
+        "urlInvalid": "Write a full link that starts with https://",
+        "file": "Audio file",
+        "fileChoose": "Choose a file",
+        "fileReplace": "Choose another file",
+        "fileHint": "MP3, M4A, OGG or WAV.",
+        "fileSaving": "Saving…",
+        "fileSaved": "Song saved in this browser.",
+        "fileNotAudio": "That file is not audio.",
+        "fileError": "We couldn’t save this file. Try a smaller one or another format.",
+        "songTitle": "Song title (optional)",
+        "songTitleHint": "Shown next to the music button.",
+        "fileTooLarge": "That file is over {megabytes} MB. Use a lighter one."
+      }
+    },
+    "sections": {
+      "listLabel": "Sections of the event page",
+      "show": "Show {section}",
+      "fixed": "Always shown",
+      "fixedHint": "This part holds the design together, so it can’t be hidden.",
+      "hidden": "Hidden",
+      "empty": "Nothing to show yet",
+      "emptyAction": "Add it in Details",
+      "orderFixed": "This design has a set order: its sections flow into each other, so they can’t be moved.",
+      "reorderHint": "Drag the handle to reorder, or use the arrows.",
+      "drag": "Drag to move {section}",
+      "moveUp": "Move {section} up",
+      "moveDown": "Move {section} down",
+      "moved": "{section} is now {position} of {total}.",
+      "names": {
+        "hero": "Cover",
+        "countdown": "Countdown",
+        "story": "Story",
+        "schedule": "Schedule",
+        "venues": "Venues",
+        "dressCode": "Dress code",
+        "lodging": "Where to stay",
+        "gifts": "Gifts",
+        "notes": "Good to know",
+        "music": "Music",
+        "gallery": "Gallery",
+        "court": "Court of honor",
+        "closing": "Closing message",
+        "travel": "Getting there",
+        "voices": "Voices",
+        "parents": "Parents",
+        "godparents": "Godparents",
+        "rsvp": "RSVP",
+        "map": "Map",
+        "video": "Video"
+      }
+    },
+    "media": {
+      "artOnly": {
+        "title": "This design is pure artwork",
+        "text": "{collection} doesn’t need photos or video: its illustration does the work. If you want your photos in the design, pick a collection made for them.",
+        "action": "See other collections"
+      },
+      "art": {
+        "title": "Collection artwork",
+        "text": "The design draws these parts. There is nothing to upload."
+      },
+      "kind": {
+        "image": "Photo",
+        "video": "Video",
+        "imageOrVideo": "Photo or video",
+        "audio": "Audio"
+      },
+      "shape": "Best shape: {aspect} ({orientation})",
+      "orientation": {
+        "portrait": "tall",
+        "landscape": "wide",
+        "square": "square"
+      },
+      "count": "{used} of {max} added",
+      "formats": {
+        "image": "JPG, PNG or WebP",
+        "video": "MP4 or WebM, up to {seconds} s and {megabytes} MB",
+        "audio": "MP3 or M4A"
+      },
+      "emptyRequired": "The design needs this to look complete.",
+      "emptyOptional": "If you leave it empty, the design shows its own artwork here.",
+      "drop": "Drag a file here, or",
+      "dropActive": "Drop it here",
+      "choose": "{count, plural, one {Choose a file} other {Choose files}}",
+      "adding": "Adding…",
+      "added": "Added to {slot}.",
+      "removed": "Removed from {slot}.",
+      "full": "This spot is full. Remove one to add another.",
+      "loading": "Loading…",
+      "item": "{kind} {position}",
+      "removeItem": "Remove {kind} {position}",
+      "errors": {
+        "empty": "That file is empty.",
+        "unsupported-format": "That format doesn’t work here. Use {formats}.",
+        "too-large": "{kind, select, video {The video is over {megabytes} MB. Trim or compress it and try again.} other {That file is over {megabytes} MB. Use a lighter one.}}",
+        "too-long": "The video is longer than {seconds} seconds. Trim it and try again.",
+        "unknown-duration": "We couldn’t read how long the video is. Save it again as MP4 and try once more.",
+        "slot-full": "This spot is full. Remove one to add another.",
+        "storage": "We couldn’t save the file in this browser. Free up some space and try again.",
+        "withFile": "{file}: {message}"
+      },
+      "focal": {
+        "title": "Focus point",
+        "hint": "Tap or drag on the photo to mark what must stay in view. Arrow keys work too.",
+        "label": "Focus point of {kind} {position}",
+        "value": "{x}% from the left, {y}% from the top",
+        "preview": "How it gets cropped ({aspect})",
+        "center": "Center it"
+      },
+      "replace": "Replace it"
+    }
+  },
+  "Studio": {
+    "metaTitle": "Studio",
+    "metaTitleCollection": "Customize {collection}",
+    "metaDescription": "Customize your invitation and watch it change live. No account needed: your draft stays in this browser.",
+    "title": "Studio: customize your invitation",
+    "loading": "Opening your draft…",
+    "loadingStep": "Loading this step…",
+    "ui": {
+      "invalid": "Check this field."
+    },
+    "header": {
+      "home": "{brand}, back to the home page",
+      "untitled": "Untitled event",
+      "export": "Export",
+      "exportLong": "Export draft",
+      "import": "Import",
+      "importLong": "Import draft",
+      "language": "Studio language",
+      "exported": "Draft downloaded. Photos and videos are not included in the file.",
+      "imported": "Draft imported. Photos and videos don’t travel in the file.",
+      "save": {
+        "loading": "Opening your draft…",
+        "idle": "Your draft stays in this browser",
+        "saving": "Saving…",
+        "saved": "Saved in this browser",
+        "error": "Couldn’t save in this browser. Export your draft so you don’t lose it."
+      },
+      "importError": {
+        "not-json": "That file isn’t a draft. Choose the .json file you exported.",
+        "invalid": "We couldn’t read that draft. The file may be damaged.",
+        "version": "That draft was made with a different version of the Studio."
+      },
+      "replaced": {
+        "shared": "You opened a shared draft. The one you had is still saved.",
+        "imported": "You opened an imported draft. The one you had is still saved.",
+        "restore": "Go back to my draft",
+        "keep": "Keep this one"
+      }
+    },
+    "steps": {
+      "label": "Steps",
+      "nav": "Previous and next step",
+      "previous": "Previous",
+      "next": "Next",
+      "position": "Step {current} of {total}",
+      "optional": "Optional",
+      "pending": "{count, plural, one {# thing left to do} other {# things left to do}}",
+      "guide": {
+        "tab": "Guide me",
+        "title": "Guide me",
+        "intro": "Five quick questions and we suggest three collections. Skip it if you already know what you want."
+      },
+      "collection": {
+        "tab": "Collection",
+        "title": "Collection",
+        "intro": "Each collection is a complete design. Switch whenever you like: your details stay."
+      },
+      "details": {
+        "tab": "Details",
+        "title": "Your event",
+        "intro": "Names, date, venues and everything your guests need to know."
+      },
+      "palette": {
+        "tab": "Palette",
+        "title": "Palette",
+        "intro": "Pick the colors. The preview changes right away."
+      },
+      "type": {
+        "tab": "Type",
+        "title": "Typography",
+        "intro": "Choose the lettering for your names and your text."
+      },
+      "motion": {
+        "tab": "Motion",
+        "title": "Opening and motion",
+        "intro": "How the invitation opens and how much it moves."
+      },
+      "sections": {
+        "tab": "Sections",
+        "title": "Sections",
+        "intro": "Choose what the event page shows."
+      },
+      "media": {
+        "tab": "Photos",
+        "title": "Photos and video",
+        "intro": "This design has set places for your photos. Fill the ones you want."
+      },
+      "languages": {
+        "tab": "Languages",
+        "title": "Languages",
+        "intro": "Your main language, a second one, and the translations of what you wrote."
+      },
+      "review": {
+        "tab": "Review",
+        "title": "Review",
+        "intro": "What’s left before publishing, and a link to show a preview."
+      }
+    },
+    "sheet": {
+      "label": "Customization panel",
+      "handle": "Panel height",
+      "smaller": "Make the panel shorter",
+      "bigger": "Make the panel taller",
+      "sizes": {
+        "peek": "Tabs only",
+        "half": "Half the screen",
+        "full": "Full screen"
+      }
+    },
+    "preview": {
+      "label": "Live preview",
+      "piece": "Piece on display",
+      "device": "Screen size",
+      "devices": {
+        "mobile": "Phone",
+        "desktop": "Computer"
+      },
+      "locale": "Preview language",
+      "replay": "Replay opening",
+      "frameTitle": "{collection} {piece}, live preview",
+      "guest": {
+        "label": "Sample guest",
+        "unnamed": "Guest",
+        "hint": "See the invitation the way this guest would. It’s only a sample: nothing gets sent.",
+        "name": "Guest name",
+        "passes": "Seats",
+        "passesInvalid": "From 1 to 20."
+      }
+    },
+    "collection": {
+      "filterEvent": "Event type",
+      "filterStyle": "Style",
+      "all": "All",
+      "count": "{count, plural, one {# collection} other {# collections}}",
+      "empty": "No collection matches these filters.",
+      "clear": "Clear filters",
+      "use": "Use {collection}",
+      "selected": "In use",
+      "thumbnailAlt": "{collection}: {piece}",
+      "peek": "Tap the picture to see the event page",
+      "switched": "Now using {collection}. Your details are still here.",
+      "media": {
+        "photos": "With your photos",
+        "video": "Photos and video",
+        "illustration": "Pure illustration"
+      },
+      "styles": {
+        "editorial": "Editorial",
+        "botanica": "Botanical",
+        "clasica": "Classic",
+        "playa": "Beach",
+        "nocturna": "Night",
+        "romantica": "Romantic",
+        "arquitectonica": "Architectural",
+        "fiesta": "Party",
+        "neon": "Neon",
+        "graduacion": "Graduation"
+      },
+      "confirm": {
+        "title": "Switch to {collection}?",
+        "body": "Your details stay. But {collection} has no place for these, so their files will be removed:",
+        "confirm": "Switch and remove them",
+        "cancel": "Stay with {current}"
+      }
+    },
+    "details": {
+      "writingIn": "You’re writing in {language}. Add another language in the Languages step.",
+      "fill": "Fill with sample",
+      "fillHint": "Try the Studio fast with this collection’s sample event.",
+      "fillConfirm": {
+        "title": "Replace your details with the sample?",
+        "body": "Everything written in this step will be replaced with the sample event. Your colors, lettering and photos stay.",
+        "confirm": "Replace with sample",
+        "cancel": "Keep my details"
+      },
+      "filled": "Sample details added.",
+      "common": {
+        "show": "Show this section",
+        "heading": "Section title",
+        "headingHint": "Leave it empty to use the collection’s own title.",
+        "intro": "Introduction",
+        "title": "Title",
+        "text": "Text",
+        "detail": "Details",
+        "name": "Name",
+        "link": "Link",
+        "linkHint": "A full link, starting with https://",
+        "time": "Time",
+        "remove": "Remove",
+        "removeItem": "Remove {item}",
+        "moveUp": "Move {item} up",
+        "moveDown": "Move {item} down",
+        "max": "You can add up to {max}.",
+        "on": "On",
+        "off": "Off",
+        "count": "{count, plural, =0 {None} one {# item} other {# items}}"
+      },
+      "errors": {
+        "required": "This can’t be empty.",
+        "url": "Write a full link that starts with https://",
+        "date": "Choose a valid date.",
+        "time": "Choose a valid time."
+      },
+      "basics": {
+        "title": "The essentials",
+        "type": "Event type",
+        "typeFixed": "{collection} is made for: {type}.",
+        "eventTitle": "Event title",
+        "eventTitleHint": "The way it should read in big letters, like “Sofía & Mateo”.",
+        "date": "Date",
+        "time": "Time",
+        "timeZone": "Time zone",
+        "timeZoneHint": "The time zone where the event happens.",
+        "place": "City or region",
+        "placeHint": "The way guests should read it, like “Austin, Texas”.",
+        "countdown": "Show a countdown to the day"
+      },
+      "hosts": {
+        "title": "Who’s celebrating",
+        "person": "Person {number}",
+        "first": "First name",
+        "firstHint": "The way it should read in big letters.",
+        "last": "Last name (optional)",
+        "addSecond": "Add a second person",
+        "removeSecond": "Remove the second person"
+      },
+      "venues": {
+        "title": "Venues",
+        "empty": "No venues yet. Add where the ceremony or the party will be.",
+        "add": "Add a venue",
+        "item": "Venue {number}",
+        "kind": "What happens here",
+        "kinds": {
+          "religious": "Religious ceremony",
+          "civil": "Civil ceremony",
+          "reception": "Reception or party",
+          "other": "Something else"
+        },
+        "name": "Name of the place",
+        "address": "Address",
+        "time": "Starts at",
+        "mapUrl": "Map link",
+        "mapUrlHint": "Paste the link from Google Maps or Apple Maps.",
+        "note": "Note for guests",
+        "generalNote": "Note for all venues",
+        "generalNoteHint": "Parking, shuttles between venues and the like."
+      },
+      "invitation": {
+        "title": "Invitation wording",
+        "tagline": "Opening line",
+        "taglineHint": "Short, like “We’re getting married”.",
+        "message": "Message",
+        "messageHint": "The text that goes with the invitation, right before the guest’s name.",
+        "siteIntro": "Welcome line on the event page"
+      },
+      "story": {
+        "title": "Your story",
+        "add": "Add a moment",
+        "item": "Moment {number}",
+        "label": "Year or short label",
+        "labelHint": "Like “2019” or “Today”."
+      },
+      "schedule": {
+        "title": "Schedule",
+        "add": "Add a moment",
+        "item": "Moment {number}",
+        "what": "What happens",
+        "venue": "Where",
+        "venueNone": "No specific venue",
+        "highlight": "This is the main moment of the day"
+      },
+      "dressCode": {
+        "title": "Dress code",
+        "code": "Dress code",
+        "codeHint": "Like “Formal”, “Black tie” or “Garden party”.",
+        "tips": "Tips",
+        "tip": "Tip {number}",
+        "addTip": "Add a tip"
+      },
+      "lodging": {
+        "title": "Where to stay",
+        "add": "Add a place",
+        "item": "Place {number}",
+        "code": "Booking code (optional)",
+        "url": "Booking link"
+      },
+      "gifts": {
+        "title": "Gifts",
+        "add": "Add an option",
+        "item": "Option {number}",
+        "kind": "Type",
+        "kinds": {
+          "registry": "Gift registry",
+          "cash": "Cash or envelope",
+          "transfer": "Bank transfer",
+          "other": "Something else"
+        }
+      },
+      "notes": {
+        "title": "Notes and questions",
+        "add": "Add a note",
+        "item": "Note {number}",
+        "question": "Title or question",
+        "answer": "Text or answer"
+      },
+      "closing": {
+        "title": "Closing",
+        "message": "Closing message",
+        "signature": "Signature"
+      },
+      "rsvp": {
+        "title": "RSVP",
+        "enabled": "Ask guests to RSVP",
+        "deadline": "RSVP by",
+        "deadlineHint": "Leave it empty if there’s no deadline.",
+        "askDiet": "Ask about dietary needs",
+        "askMessage": "Let guests leave a message"
+      },
+      "family": {
+        "title": "Family and court",
+        "parents": "Parents",
+        "godparents": "Godparents and sponsors",
+        "damas": "Damas",
+        "chambelanes": "Chambelanes",
+        "add": "Add a person",
+        "person": "{group}, person {number}",
+        "role": "Role (optional)",
+        "roleHint": "Like “Mother of the bride”."
+      }
+    },
+    "languages": {
+      "primary": "Main language",
+      "primaryHint": "The one you write in. Guests see it first.",
+      "second": "Add {language} as a second language",
+      "secondHint": "Every piece gets a button so each guest reads it in their own language.",
+      "translations": "Translations into {language}",
+      "translationsLede": "Until you translate a text, guests who choose {language} see the original.",
+      "off": "Turn on the second language to translate your texts.",
+      "empty": "There’s nothing to translate yet. Write your details first.",
+      "progress": "{done} of {total}",
+      "allDone": "Everything is translated.",
+      "missingOnly": "Show only what’s missing",
+      "original": "Original in {language}",
+      "translation": "In {language}",
+      "item": "{group} {number}",
+      "groups": {
+        "basics": "The essentials",
+        "invitation": "Invitation wording",
+        "site": "Event page",
+        "venues": "Venues",
+        "story": "Your story",
+        "schedule": "Schedule",
+        "dressCode": "Dress code",
+        "lodging": "Where to stay",
+        "gifts": "Gifts",
+        "notes": "Notes and questions",
+        "music": "Music",
+        "closing": "Closing",
+        "people": "Family and court"
+      },
+      "fields": {
+        "title": "Title",
+        "place": "City or region",
+        "tagline": "Opening line",
+        "message": "Message",
+        "intro": "Introduction",
+        "heading": "Section title",
+        "note": "Note",
+        "text": "Text",
+        "detail": "Details",
+        "code": "Dress code",
+        "suggestions": "Tip",
+        "name": "Name",
+        "signature": "Signature",
+        "role": "Role"
+      }
+    },
+    "review": {
+      "ready": "Everything is ready to publish.",
+      "pending": "Before you publish",
+      "suggestions": "Suggestions",
+      "goTo": "Go to {step}",
+      "items": {
+        "media": "“{slot}” needs a file.",
+        "sample": "Replace the sample details with your own.",
+        "date": "The event date has already passed.",
+        "venues": "Add at least one venue.",
+        "rsvpDeadline": "The RSVP deadline is after the event.",
+        "contrast": "Your color gets lost against this design’s background. Try {color}.",
+        "translation": "{count, plural, one {# text is} other {# texts are}} not translated into {language}."
+      },
+      "share": {
+        "title": "Share a preview",
+        "text": "A link that rebuilds this draft in any browser. Photos and videos saved on this device don’t travel with it.",
+        "copy": "Copy preview link",
+        "copied": "Link copied.",
+        "manual": "We couldn’t copy it for you. Copy it from here:",
+        "linkLabel": "Preview link"
+      },
+      "publish": {
+        "title": "Publish",
+        "text": "When you publish, every guest gets a personal link. See what’s included and the price.",
+        "button": "Publish",
+        "note": "Available when the platform opens"
+      },
+      "reset": {
+        "button": "Start over",
+        "title": "Start over?",
+        "body": "Your details, colors and photos in this draft will be erased and replaced with the sample event. This can’t be undone.",
+        "confirm": "Erase and start over",
+        "cancel": "Keep my draft"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import type { Locale } from '@/i18n/locales';
 
@@ -8,6 +8,7 @@ import { useLiteMode } from '../_runtime/environment';
 import type { MotionLevel } from '../_runtime/motion-kit/levels';
 import { useMotionControl } from '../_runtime/motion-kit/MotionLevel';
 
+import { applySectionVisibility } from './appearance';
 import { pieces } from './pieces';
 import type { CollectionSlug } from './registry';
 import type { PieceId, PieceProps } from './types';
@@ -27,6 +28,11 @@ export interface PieceHostProps extends Omit<
   motionLevels?: readonly MotionLevel[];
   /** Fuerza un nivel concreto sin mirar el dispositivo (Estudio, `?level=`). */
   forceLevel?: MotionLevel;
+  /**
+   * Ids de las secciones fijas de la colección (`sections` del manifiesto con
+   * `fixed`): nunca se ocultan, aunque el evento las traiga apagadas de otra colección.
+   */
+  fixedSections?: readonly string[];
 }
 
 /**
@@ -44,6 +50,7 @@ export function PieceHost({
   forceLite = false,
   motionLevels,
   forceLevel,
+  fixedSections,
   ...props
 }: PieceHostProps) {
   const liteMode = useLiteMode();
@@ -56,6 +63,13 @@ export function PieceHost({
     forceLevel,
   });
   const { locale } = props;
+  // `appearance.sections` es de la página del evento: lo que el anfitrión ocultó
+  // en el Estudio le llega apagado. Si no ocultó nada, son los mismos datos (el
+  // mismo objeto), y la invitación y el álbum nunca cambian.
+  const data = useMemo(
+    () => (piece === 'site' ? applySectionVisibility(props.data, fixedSections) : props.data),
+    [piece, props.data, fixedSections],
+  );
 
   // El idioma cambia sin recargar: `<html lang>` debe seguirlo.
   useEffect(() => {
@@ -68,6 +82,7 @@ export function PieceHost({
   return (
     <Piece
       {...props}
+      data={data}
       onLocaleChange={props.data.locales.length > 1 ? onLocaleChange : undefined}
       reducedMotion={motion.level === 'minimo'}
       lite={liteMode || forceLite}

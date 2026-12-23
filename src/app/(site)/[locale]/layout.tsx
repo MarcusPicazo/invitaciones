@@ -3,8 +3,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Fraunces, Geist } from 'next/font/google';
 
-import { SiteFooter } from '@/components/site/SiteFooter';
-import { SiteHeader } from '@/components/site/SiteHeader';
 import { brand, siteUrl } from '@/config/brand';
 import { openGraphLocales, toLocale } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
@@ -60,26 +58,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * Layout raíz de la plataforma: idioma, tipografías y estilos. El encabezado y
+ * el pie viven un nivel más abajo, en `(web)/layout.tsx`, porque el Estudio
+ * (`estudio/`) es una aplicación a pantalla completa con su propio encabezado.
+ */
 export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
-  const t = await getTranslations('Common');
 
   return (
     <html lang={locale} className={`${fraunces.variable} ${geist.variable}`}>
       <body className="flex min-h-svh flex-col">
-        <a
-          href="#contenido"
-          className="bg-paper text-ink sr-only z-50 rounded-full px-5 py-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          {t('skipToContent')}
-        </a>
-        <NextIntlClientProvider messages={null}>
-          <SiteHeader />
-          <main id="contenido" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </NextIntlClientProvider>
+        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

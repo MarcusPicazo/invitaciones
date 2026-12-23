@@ -128,7 +128,8 @@ export interface ResolvedSection {
 /**
  * Secciones de la página del evento en el orden en que se pintan. Parte del
  * orden de la colección, aplica el del anfitrión (si el diseño lo permite) y su
- * visibilidad. Las fijas siempre se ven y, si no se pueden reordenar, no se mueven.
+ * visibilidad. Las fijas siempre se ven y nunca se mueven: conservan su lugar y
+ * las demás se ordenan entre sí a su alrededor.
  */
 export function resolveSections(
   manifest: Pick<CollectionManifest, 'sections' | 'sectionsReorderable'>,
@@ -144,12 +145,17 @@ export function resolveSections(
       fixed: section.fixed,
       visible: section.fixed ? true : (choice?.visible ?? true),
       // Las que el anfitrión no mencionó conservan su lugar relativo, al final de las suyas.
-      order:
-        manifest.sectionsReorderable && choice ? choice.index : appearance.sections.length + index,
+      order: choice ? choice.index : appearance.sections.length + index,
     };
   });
-  if (manifest.sectionsReorderable) resolved.sort((a, b) => a.order - b.order);
-  return resolved.map(({ order: _order, ...section }) => section);
+  let ordered = resolved;
+  if (manifest.sectionsReorderable) {
+    // Solo se reparten los lugares de las que se pueden mover (el orden es estable).
+    const movable = resolved.filter((section) => !section.fixed).sort((a, b) => a.order - b.order);
+    let next = 0;
+    ordered = resolved.map((section) => (section.fixed ? section : (movable[next++] ?? section)));
+  }
+  return ordered.map(({ order: _order, ...section }) => section);
 }
 
 /** `true` si la sección se pinta según lo que eligió el anfitrión en el Estudio. */
@@ -158,6 +164,61 @@ export function isSectionVisible(
   id: string,
 ): boolean {
   return appearance.sections.find((section) => section.id === id)?.visible ?? true;
+}
+
+/** Secciones del esquema que se apagan con su interruptor `enabled`. */
+const SWITCHED_SECTIONS = [
+  'countdown',
+  'story',
+  'schedule',
+  'dressCode',
+  'gifts',
+  'lodging',
+  'notes',
+  'gallery',
+  'music',
+  'closing',
+] as const satisfies readonly (keyof EventData['sections'])[];
+
+type SwitchedSection = (typeof SWITCHED_SECTIONS)[number];
+
+const isSwitchedSection = (id: string): id is SwitchedSection =>
+  (SWITCHED_SECTIONS as readonly string[]).includes(id);
+
+/**
+ * Datos del evento con las secciones que el anfitrión ocultó en el Estudio ya
+ * apagadas, para que ocultar funcione en todas las colecciones (también en las
+ * que no leen `appearance.sections`).
+ *
+ * - Las secciones con interruptor en el esquema quedan con `enabled: false`.
+ * - `court` (corte de honor) vacía `damas` y `chambelanes`.
+ * - Un id sin equivalente en el esquema (`hero`, `venues`, uno desconocido) se ignora.
+ * - Las secciones fijas de la colección (`fixed`, si se pasan) nunca se ocultan.
+ *
+ * Si no hay nada que apagar devuelve EL MISMO objeto: un evento que no usa
+ * `appearance.sections` se pinta exactamente igual que antes.
+ */
+export function applySectionVisibility(data: EventData, fixed: readonly string[] = []): EventData {
+  const hidden = data.appearance.sections
+    .filter((section) => !section.visible && !fixed.includes(section.id))
+    .map((section) => section.id);
+  if (hidden.length === 0) return data;
+
+  let sections = data.sections;
+  for (const id of hidden) {
+    if (isSwitchedSection(id) && sections[id].enabled) {
+      sections = { ...sections, [id]: { ...sections[id], enabled: false } };
+    }
+  }
+  const emptyCourt =
+    hidden.includes('court') && (data.damas.length > 0 || data.chambelanes.length > 0);
+
+  if (sections === data.sections && !emptyCourt) return data;
+  return {
+    ...data,
+    sections,
+    ...(emptyCourt ? { damas: [], chambelanes: [] } : null),
+  };
 }
 
 const accepts = (slot: MediaSlot, item: MediaItem): boolean =>

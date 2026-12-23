@@ -233,5 +233,660 @@
     "updated": "Última actualización: {date}",
     "privacyTitle": "Aviso de privacidad",
     "termsTitle": "Términos de uso"
+  },
+  "StudioPanel": {
+    "common": {
+      "required": "Obligatorio",
+      "optional": "Opcional",
+      "remove": "Quitar",
+      "inUse": "En uso",
+      "namesJoin": "{first} & {second}"
+    },
+    "guide": {
+      "progress": "Pregunta {current} de {total}",
+      "skip": "Saltar las preguntas",
+      "back": "Atrás",
+      "updated": "Vista previa actualizada: {collection}, paleta {palette}.",
+      "questions": {
+        "eventType": {
+          "title": "¿Qué vas a celebrar?"
+        },
+        "mood": {
+          "title": "¿Qué ambiente buscas?",
+          "elegant": "Elegante",
+          "elegantHint": "Limpio, atemporal, de gala",
+          "romantic": "Romántico",
+          "romanticHint": "Suave, clásico, floral",
+          "modern": "Moderno",
+          "modernHint": "Letras audaces, aire actual",
+          "festive": "Festivo",
+          "festiveHint": "Color, energía, fiesta",
+          "natural": "Natural",
+          "naturalHint": "Jardín, playa, aire libre"
+        },
+        "light": {
+          "title": "¿De día o de noche?",
+          "day": "De día",
+          "dayHint": "Fondos claros y con aire",
+          "night": "De noche",
+          "nightHint": "Fondos oscuros y profundos"
+        },
+        "media": {
+          "title": "¿Con tus fotos o pura ilustración?",
+          "photos": "Con nuestras fotos",
+          "photosHint": "El diseño deja lugar para tus fotos o video",
+          "illustration": "Pura ilustración",
+          "illustrationHint": "El diseño es el arte. No hacen falta fotos"
+        },
+        "color": {
+          "title": "Elige tu color favorito",
+          "gold": "Dorado",
+          "blush": "Rosa palo",
+          "fuchsia": "Fucsia",
+          "red": "Rojo",
+          "coral": "Coral",
+          "green": "Verde",
+          "blue": "Azul",
+          "purple": "Morado"
+        }
+      },
+      "results": {
+        "title": "Nuestras sugerencias",
+        "lede": "Toca una para empezar con ella. Después puedes cambiar todo.",
+        "noneForType": "Todavía no hay un diseño hecho para este tipo de evento. Estos son los más cercanos.",
+        "moreSoon": "Pronto habrá más diseños.",
+        "best": "La que mejor va",
+        "palette": "Paleta {palette}",
+        "use": "Empezar con {collection}",
+        "lost": "Algunas fotos que subiste no tienen lugar en este diseño.",
+        "restart": "Responder otra vez"
+      },
+      "reasons": {
+        "eventType": "Hecha para tu evento",
+        "mood": "Tu ambiente",
+        "lightDay": "Ideal de día",
+        "lightNight": "Ideal de noche",
+        "mediaPhotos": "Con lugar para tus fotos",
+        "mediaIllustration": "Pura ilustración",
+        "color": "Cerca de tu color"
+      }
+    },
+    "palette": {
+      "groupLabel": "Paletas de {collection}",
+      "custom": {
+        "title": "Mi color",
+        "lede": "Elige tu color de firma. Nosotros calculamos los tonos que lo acompañan.",
+        "picker": "Elegir mi color",
+        "hex": "Código del color",
+        "hexHint": "Un # y seis letras o números, como #C9A96E.",
+        "invalid": "Escribe un color como #C9A96E.",
+        "ok": "Se distingue bien en este diseño.",
+        "basedOn": "Conserva el fondo y el texto de la paleta {palette}.",
+        "lowContrast": "Este color se pierde contra el fondo de este diseño.",
+        "nearest": "El color más cercano que sí funciona: {color}",
+        "useNearest": "Usar el más cercano",
+        "remove": "Quitar mi color"
+      }
+    },
+    "type": {
+      "groupLabel": "Letras de {collection}",
+      "single": "Este diseño trae un solo estilo de letra. Es parte del arte, así que aquí no hay nada que elegir.",
+      "sampleLine": "Queremos celebrarlo contigo.",
+      "display": "Títulos: {family}",
+      "text": "Texto: {family}",
+      "script": "Nombres: {family}"
+    },
+    "motion": {
+      "intro": {
+        "title": "Apertura",
+        "groupLabel": "Estilo de apertura",
+        "single": "Este diseño tiene una sola apertura: {name}.",
+        "replay": "Ver apertura otra vez"
+      },
+      "level": {
+        "title": "Cantidad de movimiento",
+        "cine": "Cine",
+        "cineHint": "Todo encendido: escenas, partículas y profundidad.",
+        "suave": "Suave",
+        "suaveHint": "Transiciones más cortas y efectos ligeros. Va mejor en celulares viejos.",
+        "minimo": "Mínimo",
+        "minimoHint": "Solo fundidos suaves. Nada se desliza ni gira.",
+        "note": "Quien le pide menos movimiento a su celular siempre ve el nivel Mínimo."
+      },
+      "music": {
+        "title": "Música",
+        "lede": "Opcional. Nunca suena sola: cada invitado la enciende con un toque.",
+        "rights": "Usa solo música que tengas permiso de usar. Si no tienes los derechos o una licencia, déjala apagada.",
+        "toggle": "Agregar música",
+        "source": "¿Dónde está la canción?",
+        "sourceLink": "En un enlace",
+        "sourceFile": "En un archivo",
+        "url": "Enlace a la canción",
+        "urlHint": "Un enlace directo a un archivo de audio. Empieza con https://",
+        "urlInvalid": "Escribe un enlace completo que empiece con https://",
+        "file": "Archivo de audio",
+        "fileChoose": "Elegir archivo",
+        "fileReplace": "Elegir otro archivo",
+        "fileHint": "MP3, M4A, OGG o WAV.",
+        "fileSaving": "Guardando…",
+        "fileSaved": "Canción guardada en este navegador.",
+        "fileNotAudio": "Ese archivo no es de audio.",
+        "fileError": "No pudimos guardar este archivo. Prueba con uno más ligero o en otro formato.",
+        "songTitle": "Título de la canción (opcional)",
+        "songTitleHint": "Se muestra junto al botón de música.",
+        "fileTooLarge": "Ese archivo pesa más de {megabytes} MB. Usa uno más ligero."
+      }
+    },
+    "sections": {
+      "listLabel": "Secciones de la página del evento",
+      "show": "Mostrar {section}",
+      "fixed": "Siempre se muestra",
+      "fixedHint": "Esta parte sostiene el diseño; por eso no se puede ocultar.",
+      "hidden": "Oculta",
+      "empty": "Todavía no tiene nada que mostrar",
+      "emptyAction": "Agrégalo en Datos",
+      "orderFixed": "Este diseño tiene un orden fijo: sus secciones van encadenadas, así que no se pueden mover.",
+      "reorderHint": "Arrastra la manija para cambiar el orden, o usa las flechas.",
+      "drag": "Arrastrar para mover {section}",
+      "moveUp": "Subir {section}",
+      "moveDown": "Bajar {section}",
+      "moved": "{section} ahora es la {position} de {total}.",
+      "names": {
+        "hero": "Portada",
+        "countdown": "Cuenta regresiva",
+        "story": "Historia",
+        "schedule": "Itinerario",
+        "venues": "Lugares",
+        "dressCode": "Vestimenta",
+        "lodging": "Hospedaje",
+        "gifts": "Regalos",
+        "notes": "Notas y preguntas",
+        "music": "Música",
+        "gallery": "Galería",
+        "court": "Corte de honor",
+        "closing": "Mensaje final",
+        "travel": "Cómo llegar",
+        "voices": "Voces",
+        "parents": "Padres",
+        "godparents": "Padrinos",
+        "rsvp": "Confirmación",
+        "map": "Mapa",
+        "video": "Video"
+      }
+    },
+    "media": {
+      "artOnly": {
+        "title": "Este diseño es puro arte",
+        "text": "{collection} no necesita fotos ni video: su ilustración hace el trabajo. Si quieres tus fotos en el diseño, elige una colección hecha para ellas.",
+        "action": "Ver otras colecciones"
+      },
+      "art": {
+        "title": "Arte de la colección",
+        "text": "Estas partes las dibuja el diseño. No hay nada que subir."
+      },
+      "kind": {
+        "image": "Foto",
+        "video": "Video",
+        "imageOrVideo": "Foto o video",
+        "audio": "Audio"
+      },
+      "shape": "Forma ideal: {aspect} ({orientation})",
+      "orientation": {
+        "portrait": "vertical",
+        "landscape": "horizontal",
+        "square": "cuadrada"
+      },
+      "count": "Llevas {used} de {max}",
+      "formats": {
+        "image": "JPG, PNG o WebP",
+        "video": "MP4 o WebM, hasta {seconds} s y {megabytes} MB",
+        "audio": "MP3 o M4A"
+      },
+      "emptyRequired": "El diseño lo necesita para verse completo.",
+      "emptyOptional": "Si lo dejas vacío, el diseño muestra su propio arte aquí.",
+      "drop": "Arrastra un archivo aquí, o",
+      "dropActive": "Suéltalo aquí",
+      "choose": "{count, plural, one {Elegir archivo} other {Elegir archivos}}",
+      "adding": "Agregando…",
+      "added": "Agregado a {slot}.",
+      "removed": "Quitado de {slot}.",
+      "full": "Este espacio está lleno. Quita uno para agregar otro.",
+      "loading": "Cargando…",
+      "item": "{kind} {position}",
+      "removeItem": "Quitar {kind} {position}",
+      "errors": {
+        "empty": "Ese archivo está vacío.",
+        "unsupported-format": "Ese formato no sirve aquí. Usa {formats}.",
+        "too-large": "{kind, select, video {El video pesa más de {megabytes} MB. Recórtalo o comprímelo e inténtalo otra vez.} other {Ese archivo pesa más de {megabytes} MB. Usa uno más ligero.}}",
+        "too-long": "El video dura más de {seconds} segundos. Recórtalo e inténtalo otra vez.",
+        "unknown-duration": "No pudimos leer cuánto dura el video. Guárdalo otra vez como MP4 e inténtalo de nuevo.",
+        "slot-full": "Este espacio está lleno. Quita uno para agregar otro.",
+        "storage": "No pudimos guardar el archivo en este navegador. Libera espacio e inténtalo otra vez.",
+        "withFile": "{file}: {message}"
+      },
+      "focal": {
+        "title": "Punto de interés",
+        "hint": "Toca o arrastra sobre la foto para marcar lo que no se debe cortar. También sirven las flechas.",
+        "label": "Punto de interés de {kind} {position}",
+        "value": "{x}% desde la izquierda, {y}% desde arriba",
+        "preview": "Así se recorta ({aspect})",
+        "center": "Centrar"
+      },
+      "replace": "Reemplazar"
+    }
+  },
+  "Studio": {
+    "metaTitle": "Estudio",
+    "metaTitleCollection": "Personaliza {collection}",
+    "metaDescription": "Personaliza tu invitación y mira cómo cambia en vivo. Sin cuenta: tu borrador se queda en este navegador.",
+    "title": "Estudio: personaliza tu invitación",
+    "loading": "Abriendo tu borrador…",
+    "loadingStep": "Cargando este paso…",
+    "ui": {
+      "invalid": "Revisa este campo."
+    },
+    "header": {
+      "home": "{brand}, volver al inicio",
+      "untitled": "Evento sin título",
+      "export": "Exportar",
+      "exportLong": "Exportar borrador",
+      "import": "Importar",
+      "importLong": "Importar borrador",
+      "language": "Idioma del Estudio",
+      "exported": "Borrador descargado. Las fotos y los videos no van en el archivo.",
+      "imported": "Borrador importado. Las fotos y los videos no viajan en el archivo.",
+      "save": {
+        "loading": "Abriendo tu borrador…",
+        "idle": "Tu borrador se queda en este navegador",
+        "saving": "Guardando…",
+        "saved": "Guardado en este navegador",
+        "error": "No se pudo guardar en este navegador. Exporta tu borrador para no perderlo."
+      },
+      "importError": {
+        "not-json": "Ese archivo no es un borrador. Elige el archivo .json que exportaste.",
+        "invalid": "No pudimos leer ese borrador. Puede que el archivo esté dañado.",
+        "version": "Ese borrador se hizo con otra versión del Estudio."
+      },
+      "replaced": {
+        "shared": "Abriste un borrador compartido. El que tenías sigue guardado.",
+        "imported": "Abriste un borrador importado. El que tenías sigue guardado.",
+        "restore": "Volver a mi borrador",
+        "keep": "Quedarme con este"
+      }
+    },
+    "steps": {
+      "label": "Pasos",
+      "nav": "Paso anterior y siguiente",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "position": "Paso {current} de {total}",
+      "optional": "Opcional",
+      "pending": "{count, plural, one {Falta # cosa} other {Faltan # cosas}}",
+      "guide": {
+        "tab": "Guíame",
+        "title": "Guíame",
+        "intro": "Cinco preguntas rápidas y te sugerimos tres colecciones. Sáltalo si ya sabes lo que quieres."
+      },
+      "collection": {
+        "tab": "Colección",
+        "title": "Colección",
+        "intro": "Cada colección es un diseño completo. Cambia cuando quieras: tus datos se quedan."
+      },
+      "details": {
+        "tab": "Datos",
+        "title": "Tu evento",
+        "intro": "Nombres, fecha, lugares y todo lo que tus invitados necesitan saber."
+      },
+      "palette": {
+        "tab": "Paleta",
+        "title": "Paleta",
+        "intro": "Elige los colores. La vista previa cambia al momento."
+      },
+      "type": {
+        "tab": "Letra",
+        "title": "Tipografía",
+        "intro": "Elige la letra de sus nombres y de los textos."
+      },
+      "motion": {
+        "tab": "Movimiento",
+        "title": "Apertura y movimiento",
+        "intro": "Cómo abre la invitación y cuánto se mueve."
+      },
+      "sections": {
+        "tab": "Secciones",
+        "title": "Secciones",
+        "intro": "Elige qué muestra la página del evento."
+      },
+      "media": {
+        "tab": "Fotos",
+        "title": "Fotos y video",
+        "intro": "Este diseño tiene lugares fijos para tus fotos. Llena los que quieras."
+      },
+      "languages": {
+        "tab": "Idiomas",
+        "title": "Idiomas",
+        "intro": "Tu idioma principal, un segundo idioma y las traducciones de lo que escribiste."
+      },
+      "review": {
+        "tab": "Revisar",
+        "title": "Revisar",
+        "intro": "Lo que falta antes de publicar y un enlace para enseñar una vista previa."
+      }
+    },
+    "sheet": {
+      "label": "Panel de personalización",
+      "handle": "Altura del panel",
+      "smaller": "Hacer el panel más bajo",
+      "bigger": "Hacer el panel más alto",
+      "sizes": {
+        "peek": "Solo las pestañas",
+        "half": "Media pantalla",
+        "full": "Pantalla completa"
+      }
+    },
+    "preview": {
+      "label": "Vista previa en vivo",
+      "piece": "Pieza que se muestra",
+      "device": "Tamaño de pantalla",
+      "devices": {
+        "mobile": "Celular",
+        "desktop": "Computadora"
+      },
+      "locale": "Idioma de la vista previa",
+      "replay": "Ver apertura otra vez",
+      "frameTitle": "{piece} de {collection}, vista previa en vivo",
+      "guest": {
+        "label": "Invitado de muestra",
+        "unnamed": "Invitado",
+        "hint": "Mira la invitación como la vería este invitado. Es solo una muestra: no se envía nada.",
+        "name": "Nombre del invitado",
+        "passes": "Lugares",
+        "passesInvalid": "De 1 a 20."
+      }
+    },
+    "collection": {
+      "filterEvent": "Tipo de evento",
+      "filterStyle": "Estilo",
+      "all": "Todas",
+      "count": "{count, plural, one {# colección} other {# colecciones}}",
+      "empty": "Ninguna colección coincide con estos filtros.",
+      "clear": "Quitar filtros",
+      "use": "Usar {collection}",
+      "selected": "En uso",
+      "thumbnailAlt": "{collection}: {piece}",
+      "peek": "Toca la imagen para ver la página del evento",
+      "switched": "Ahora usas {collection}. Tus datos siguen aquí.",
+      "media": {
+        "photos": "Con tus fotos",
+        "video": "Fotos y video",
+        "illustration": "Pura ilustración"
+      },
+      "styles": {
+        "editorial": "Editorial",
+        "botanica": "Botánica",
+        "clasica": "Clásica",
+        "playa": "Playa",
+        "nocturna": "Nocturna",
+        "romantica": "Romántica",
+        "arquitectonica": "Arquitectónica",
+        "fiesta": "Fiesta",
+        "neon": "Neón",
+        "graduacion": "Graduación"
+      },
+      "confirm": {
+        "title": "¿Cambiar a {collection}?",
+        "body": "Tus datos se quedan. Pero {collection} no tiene lugar para esto, así que sus archivos se borrarán:",
+        "confirm": "Cambiar y borrarlos",
+        "cancel": "Quedarme con {current}"
+      }
+    },
+    "details": {
+      "writingIn": "Estás escribiendo en {language}. Agrega otro idioma en el paso Idiomas.",
+      "fill": "Rellenar con ejemplo",
+      "fillHint": "Prueba el Estudio rápido con el evento de ejemplo de esta colección.",
+      "fillConfirm": {
+        "title": "¿Cambiar tus datos por los de ejemplo?",
+        "body": "Todo lo escrito en este paso se cambiará por el evento de ejemplo. Tus colores, tu letra y tus fotos se quedan.",
+        "confirm": "Cambiar por el ejemplo",
+        "cancel": "Conservar mis datos"
+      },
+      "filled": "Datos de ejemplo agregados.",
+      "common": {
+        "show": "Mostrar esta sección",
+        "heading": "Título de la sección",
+        "headingHint": "Déjalo vacío para usar el título de la colección.",
+        "intro": "Introducción",
+        "title": "Título",
+        "text": "Texto",
+        "detail": "Detalles",
+        "name": "Nombre",
+        "link": "Enlace",
+        "linkHint": "Un enlace completo, que empiece con https://",
+        "time": "Hora",
+        "remove": "Quitar",
+        "removeItem": "Quitar {item}",
+        "moveUp": "Subir {item}",
+        "moveDown": "Bajar {item}",
+        "max": "Puedes agregar hasta {max}.",
+        "on": "Sí",
+        "off": "No",
+        "count": "{count, plural, =0 {Ninguno} one {# elemento} other {# elementos}}"
+      },
+      "errors": {
+        "required": "Esto no puede quedar vacío.",
+        "url": "Escribe un enlace completo que empiece con https://",
+        "date": "Elige una fecha válida.",
+        "time": "Elige una hora válida."
+      },
+      "basics": {
+        "title": "Lo esencial",
+        "type": "Tipo de evento",
+        "typeFixed": "{collection} está hecha para: {type}.",
+        "eventTitle": "Título del evento",
+        "eventTitleHint": "Como debe leerse en grande, por ejemplo “Sofía & Mateo”.",
+        "date": "Fecha",
+        "time": "Hora",
+        "timeZone": "Zona horaria",
+        "timeZoneHint": "La zona horaria del lugar donde será el evento.",
+        "place": "Ciudad o región",
+        "placeHint": "Como deben leerlo los invitados, por ejemplo “Valle de Bravo, México”.",
+        "countdown": "Mostrar una cuenta regresiva"
+      },
+      "hosts": {
+        "title": "Quién celebra",
+        "person": "Persona {number}",
+        "first": "Nombre",
+        "firstHint": "Como debe leerse en grande.",
+        "last": "Apellidos (opcional)",
+        "addSecond": "Agregar otra persona",
+        "removeSecond": "Quitar a la segunda persona"
+      },
+      "venues": {
+        "title": "Lugares",
+        "empty": "Todavía no hay lugares. Agrega dónde será la ceremonia o la fiesta.",
+        "add": "Agregar un lugar",
+        "item": "Lugar {number}",
+        "kind": "Qué pasa aquí",
+        "kinds": {
+          "religious": "Ceremonia religiosa",
+          "civil": "Ceremonia civil",
+          "reception": "Recepción o fiesta",
+          "other": "Otra cosa"
+        },
+        "name": "Nombre del lugar",
+        "address": "Dirección",
+        "time": "Empieza a las",
+        "mapUrl": "Enlace del mapa",
+        "mapUrlHint": "Pega el enlace de Google Maps o de Apple Maps.",
+        "note": "Nota para los invitados",
+        "generalNote": "Nota para todos los lugares",
+        "generalNoteHint": "Estacionamiento, transporte entre un lugar y otro y cosas así."
+      },
+      "invitation": {
+        "title": "Texto de la invitación",
+        "tagline": "Frase de entrada",
+        "taglineHint": "Corta, por ejemplo “Nos casamos”.",
+        "message": "Mensaje",
+        "messageHint": "El texto que acompaña la invitación, justo antes del nombre del invitado.",
+        "siteIntro": "Bienvenida de la página del evento"
+      },
+      "story": {
+        "title": "Su historia",
+        "add": "Agregar un momento",
+        "item": "Momento {number}",
+        "label": "Año o etiqueta corta",
+        "labelHint": "Por ejemplo “2019” u “Hoy”."
+      },
+      "schedule": {
+        "title": "Itinerario",
+        "add": "Agregar un momento",
+        "item": "Momento {number}",
+        "what": "Qué pasa",
+        "venue": "Dónde",
+        "venueNone": "Sin lugar específico",
+        "highlight": "Es el momento principal del día"
+      },
+      "dressCode": {
+        "title": "Vestimenta",
+        "code": "Código de vestimenta",
+        "codeHint": "Por ejemplo “Formal”, “Etiqueta” o “Formal de jardín”.",
+        "tips": "Sugerencias",
+        "tip": "Sugerencia {number}",
+        "addTip": "Agregar una sugerencia"
+      },
+      "lodging": {
+        "title": "Hospedaje",
+        "add": "Agregar un lugar",
+        "item": "Lugar {number}",
+        "code": "Código de reserva (opcional)",
+        "url": "Enlace para reservar"
+      },
+      "gifts": {
+        "title": "Regalos",
+        "add": "Agregar una opción",
+        "item": "Opción {number}",
+        "kind": "Tipo",
+        "kinds": {
+          "registry": "Mesa de regalos",
+          "cash": "Efectivo o sobre",
+          "transfer": "Transferencia",
+          "other": "Otra cosa"
+        }
+      },
+      "notes": {
+        "title": "Notas y preguntas",
+        "add": "Agregar una nota",
+        "item": "Nota {number}",
+        "question": "Título o pregunta",
+        "answer": "Texto o respuesta"
+      },
+      "closing": {
+        "title": "Cierre",
+        "message": "Mensaje de cierre",
+        "signature": "Firma"
+      },
+      "rsvp": {
+        "title": "Confirmación de asistencia",
+        "enabled": "Pedir a los invitados que confirmen",
+        "deadline": "Confirmar antes del",
+        "deadlineHint": "Déjalo vacío si no hay fecha límite.",
+        "askDiet": "Preguntar por restricciones de alimentación",
+        "askMessage": "Dejar que los invitados escriban un mensaje"
+      },
+      "family": {
+        "title": "Familia y corte",
+        "parents": "Papás",
+        "godparents": "Padrinos",
+        "damas": "Damas",
+        "chambelanes": "Chambelanes",
+        "add": "Agregar una persona",
+        "person": "{group}, persona {number}",
+        "role": "Papel (opcional)",
+        "roleHint": "Por ejemplo “Mamá de la novia” o “Padrinos de velación”."
+      }
+    },
+    "languages": {
+      "primary": "Idioma principal",
+      "primaryHint": "En el que escribes. Es el que los invitados ven primero.",
+      "second": "Agregar {language} como segundo idioma",
+      "secondHint": "Cada pieza tendrá un botón para que cada invitado la lea en su idioma.",
+      "translations": "Traducciones a {language}",
+      "translationsLede": "Mientras no traduzcas un texto, quien elija {language} verá el original.",
+      "off": "Activa el segundo idioma para traducir tus textos.",
+      "empty": "Todavía no hay nada que traducir. Escribe primero tus datos.",
+      "progress": "{done} de {total}",
+      "allDone": "Todo está traducido.",
+      "missingOnly": "Mostrar solo lo que falta",
+      "original": "Original en {language}",
+      "translation": "En {language}",
+      "item": "{group} {number}",
+      "groups": {
+        "basics": "Lo esencial",
+        "invitation": "Texto de la invitación",
+        "site": "Página del evento",
+        "venues": "Lugares",
+        "story": "Su historia",
+        "schedule": "Itinerario",
+        "dressCode": "Vestimenta",
+        "lodging": "Hospedaje",
+        "gifts": "Regalos",
+        "notes": "Notas y preguntas",
+        "music": "Música",
+        "closing": "Cierre",
+        "people": "Familia y corte"
+      },
+      "fields": {
+        "title": "Título",
+        "place": "Ciudad o región",
+        "tagline": "Frase de entrada",
+        "message": "Mensaje",
+        "intro": "Introducción",
+        "heading": "Título de la sección",
+        "note": "Nota",
+        "text": "Texto",
+        "detail": "Detalles",
+        "code": "Código de vestimenta",
+        "suggestions": "Sugerencia",
+        "name": "Nombre",
+        "signature": "Firma",
+        "role": "Papel"
+      }
+    },
+    "review": {
+      "ready": "Todo está listo para publicar.",
+      "pending": "Antes de publicar",
+      "suggestions": "Sugerencias",
+      "goTo": "Ir a {step}",
+      "items": {
+        "media": "A “{slot}” le falta un archivo.",
+        "sample": "Cambia los datos de ejemplo por los tuyos.",
+        "date": "La fecha del evento ya pasó.",
+        "venues": "Agrega al menos un lugar.",
+        "rsvpDeadline": "La fecha límite para confirmar es después del evento.",
+        "contrast": "Tu color se pierde sobre el fondo de este diseño. Prueba con {color}.",
+        "translation": "{count, plural, one {Falta # texto} other {Faltan # textos}} por traducir a {language}."
+      },
+      "share": {
+        "title": "Compartir una vista previa",
+        "text": "Un enlace que vuelve a armar este borrador en cualquier navegador. Las fotos y los videos guardados en este equipo no viajan con él.",
+        "copy": "Copiar enlace de vista previa",
+        "copied": "Enlace copiado.",
+        "manual": "No pudimos copiarlo por ti. Cópialo de aquí:",
+        "linkLabel": "Enlace de vista previa"
+      },
+      "publish": {
+        "title": "Publicar",
+        "text": "Al publicar, cada invitado recibe su enlace personal. Mira qué incluye y cuánto cuesta.",
+        "button": "Publicar",
+        "note": "Disponible al abrir la plataforma"
+      },
+      "reset": {
+        "button": "Empezar de cero",
+        "title": "¿Empezar de cero?",
+        "body": "Tus datos, colores y fotos de este borrador se borrarán y se cambiarán por el evento de ejemplo. No se puede deshacer.",
+        "confirm": "Borrar y empezar de cero",
+        "cancel": "Conservar mi borrador"
+      }
+    }
   }
 }
