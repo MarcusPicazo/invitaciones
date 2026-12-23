@@ -17,12 +17,13 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Sigue     |
-| 5     | Neón Dulce, Promoción, catálogo y portada                          | Pendiente |
-| 6     | Cierre: documentación e informe final                              | Pendiente |
+| 5     | Neón Dulce y Promoción                                             | Pendiente |
+| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | Pendiente |
+| 7     | Cierre: documentación e informe final                              | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
 relanza una sesión cada 6 horas para seguir desde la primera tanda sin terminar. Se apaga
-sola cuando las seis estén en `main`.
+sola cuando las siete estén en `main`.
 
 ### Tanda 1 — qué quedó
 
@@ -88,7 +89,7 @@ tres niveles de movimiento, interruptor "Animaciones" y "Entrar con / sin sonido
   en un equipo estable** para confirmar el 90.
 - Capturas en `docs/capturas/etapa-2-5/tanda-3/<colección>/`.
 
-Pendientes conocidos (no bloquean; van a la revisión final de la tanda 6):
+Pendientes conocidos (no bloquean; van a la revisión final de la tanda 7):
 
 - Todo se probó solo en Chromium con toque simulado: faltan Safari de iPhone y Firefox
   (giroscopio, `content-visibility`, unidades `cqi`, anillo 3D de Velo).
@@ -121,7 +122,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (3 de 6 tandas terminadas)               |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (3 de 7 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
