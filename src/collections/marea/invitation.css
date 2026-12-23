@@ -1,0 +1,402 @@
+/*
+ * Marea · invitación: la llegada con el mar al pie, la apertura (la marea sube,
+ * cubre y baja), la playa de los nombres, la carta, el día y la confirmación.
+ */
+
+.cl-marea {
+  /* ── Llegada y apertura ───────────────────────────────────────────────── */
+
+  .mr-intro {
+    --mk-intro-bg: var(--mr-sand);
+    --mk-intro-ink: var(--mr-ink);
+    --mk-intro-backdrop: var(--mr-back, 1);
+
+    font-family: var(--mr-font-text), system-ui, sans-serif;
+
+    .mk-intro__backdrop {
+      background-image: var(--mr-grain);
+    }
+
+    .mk-intro__gate {
+      /* La llegada se lee arriba del agua que espera al pie. */
+      padding-bottom: 22svh;
+    }
+
+    .mk-intro__button {
+      font-weight: 600;
+    }
+
+    /* `:where(button)` de la colección empata con la biblioteca: aquí se fija el color. */
+    .mk-intro__button--primary {
+      color: var(--mr-sand);
+    }
+
+    .mk-intro__skip {
+      border-color: var(--mr-foam);
+      background: color-mix(in srgb, var(--mr-ink) 55%, transparent);
+      color: var(--mr-foam);
+      opacity: 1;
+    }
+  }
+
+  .mr-gate-guest {
+    max-width: 100%;
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(2.3rem, 10vw, 4.2rem) * var(--mr-display-scale));
+    letter-spacing: var(--mr-display-track);
+    line-height: 1.02;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .mr-gate-from {
+    color: var(--mr-muted);
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .mr-tide {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+  }
+
+  .mr-tide-sun {
+    position: absolute;
+    top: var(--mr-sun-y);
+    left: var(--mr-sun-x);
+    width: min(92vw, 40rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--mr-gold) 55%, transparent) 0,
+      color-mix(in srgb, var(--mr-gold) 20%, transparent) 50%,
+      transparent 100%
+    );
+    opacity: var(--mr-back, 1);
+    translate: -50% -50%;
+  }
+
+  /*
+   * Tres láminas de agua. `--mr-wN` es su posición en % de la pantalla (0 la
+   * cubre, 100 la deja libre); cada lámina mide 1.3 pantallas, por eso se divide.
+   */
+  .mr-tide-layer {
+    position: absolute;
+    top: 0;
+    right: -3%;
+    left: -3%;
+    height: 130%;
+    background: linear-gradient(to bottom, var(--mr-sea), var(--mr-deep) 55%);
+    will-change: transform;
+
+    .mr-edge {
+      position: absolute;
+      bottom: calc(100% - 1px);
+      left: 0;
+      height: clamp(26px, 6svh, 64px);
+      fill: var(--mr-sea);
+    }
+
+    /* Crestas de espuma dentro del agua profunda: se ven pasar mientras sube. */
+    .mr-tide-crest {
+      top: 16%;
+      bottom: auto;
+      fill: none;
+      stroke: var(--mr-foam);
+      stroke-opacity: 0.28;
+      stroke-width: 2;
+
+      path {
+        vector-effect: non-scaling-stroke;
+      }
+
+      & + .mr-tide-crest {
+        top: 44%;
+        stroke-opacity: 0.16;
+      }
+    }
+
+    &[data-layer='1'] {
+      transform: translate3d(1.5%, calc(var(--mr-w1, 86%) / 1.3), 0);
+    }
+
+    &[data-layer='2'] {
+      background: color-mix(in srgb, var(--mr-sea) 80%, var(--mr-foam));
+      transform: translate3d(-1.5%, calc(var(--mr-w2, 83%) / 1.3), 0);
+
+      .mr-edge {
+        fill: color-mix(in srgb, var(--mr-sea) 80%, var(--mr-foam));
+      }
+    }
+
+    /* La lámina de enfrente: agua delgada, casi transparente, con su borde de espuma. */
+    &[data-layer='3'] {
+      background: color-mix(in srgb, var(--mr-sea) 45%, var(--mr-foam));
+      opacity: 0.5;
+      transform: translate3d(0, calc(var(--mr-w3, 80%) / 1.3), 0);
+
+      .mr-edge {
+        fill: color-mix(in srgb, var(--mr-sea) 45%, var(--mr-foam));
+        stroke: #fff;
+        stroke-width: 5;
+        paint-order: stroke;
+
+        path {
+          vector-effect: non-scaling-stroke;
+        }
+      }
+    }
+  }
+
+  .mr-float {
+    position: fixed;
+    z-index: 20;
+    right: var(--mr-gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--mr-sand) 86%, transparent);
+    color: var(--mr-ink);
+  }
+
+  /* ── La playa de los nombres ──────────────────────────────────────────── */
+
+  .mr-hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 5.5rem var(--mr-gutter) clamp(9rem, 27svh, 15rem);
+    overflow: clip;
+    /* El dedo deja huellas sin estorbar el scroll vertical. */
+    touch-action: pan-y;
+  }
+
+  /* ── Carta ────────────────────────────────────────────────────────────── */
+
+  .mr-letter {
+    display: grid;
+    gap: 1.6rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mr-greeting {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(2rem, 7vw, 3.4rem) * var(--mr-display-scale));
+    font-weight: 400;
+    letter-spacing: var(--mr-display-track);
+    line-height: 1.05;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .mr-message {
+    max-width: 34rem;
+    font-size: 1.2rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .mr-seats {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.25;
+  }
+
+  .mr-note {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 30rem;
+    padding: 1.3rem 1.6rem;
+    border: 1px dashed var(--mr-line);
+    border-radius: 1.2rem;
+  }
+
+  .mr-parents {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.6rem;
+    }
+
+    li {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      display: block;
+      margin-top: 0.15rem;
+      color: var(--mr-muted);
+      font-size: 0.78rem;
+    }
+  }
+
+  /* ── El día ───────────────────────────────────────────────────────────── */
+
+  .mr-day-date {
+    margin-bottom: clamp(1.8rem, 5vw, 3rem);
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.5rem, 5vw, 2.3rem) * var(--mr-display-scale));
+    line-height: 1.15;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .mr-venues {
+    margin-top: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  /* ── Confirmación ─────────────────────────────────────────────────────── */
+
+  .mr-rsvp {
+    text-align: center;
+
+    .mr-head {
+      justify-items: center;
+    }
+  }
+
+  .mr-rsvp-deadline {
+    margin: -1.2rem auto 1.8rem;
+  }
+
+  .mr-card {
+    position: relative;
+    max-width: 34rem;
+    padding: clamp(1.5rem, 5vw, 2.6rem);
+    overflow: hidden;
+    border: 1px solid var(--mr-line);
+    border-radius: 1.8rem;
+    background: color-mix(in srgb, var(--mr-sand) 50%, #fff);
+    text-align: left;
+  }
+
+  .mr-form {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .mr-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+
+    button {
+      min-height: 56px;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--mr-line);
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        background-color 0.3s,
+        color 0.3s;
+    }
+
+    button[aria-pressed='true'] {
+      border-color: var(--mr-ink);
+      background: var(--mr-ink);
+      color: var(--mr-sand);
+    }
+  }
+
+  .mr-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+
+    span {
+      flex: 1 1 9rem;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--mr-line);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    output {
+      min-width: 2ch;
+      font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 1.8rem;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+
+  .mr-field {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid color-mix(in srgb, var(--mr-ink) 55%, transparent);
+      border-radius: 0.8rem;
+      background: color-mix(in srgb, var(--mr-sand) 30%, #fff);
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .mr-form .mr-button {
+    justify-self: stretch;
+  }
+
+  .mr-error {
+    color: var(--mr-accent);
+    font-weight: 600;
+  }
+
+  .mr-thanks {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding-block: 1rem;
+    text-align: center;
+  }
+
+  .mr-thanks-text {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.6rem, 5.4vw, 2.2rem) * var(--mr-display-scale));
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 720px) {
+    .mr-parents ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
