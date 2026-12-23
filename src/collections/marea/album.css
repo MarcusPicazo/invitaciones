@@ -1,0 +1,144 @@
+/*
+ * Marea · álbum (vista estática de muestra): la portada con postales que
+ * flotan sobre la marea y las tiras horizontales con las fotos sin recortar.
+ */
+
+.cl-marea {
+  .mr-album-hero {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    padding: 6.5rem var(--mr-gutter) 2.5rem;
+    overflow: clip;
+    text-align: center;
+
+    > :not(.mr-sun) {
+      position: relative;
+    }
+  }
+
+  .mr-sample-note {
+    max-width: 28rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px dashed var(--mr-line);
+    border-radius: 999px;
+    color: var(--mr-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  /* ── Postales a la deriva ─────────────────────────────────────────────── */
+
+  .mr-drift {
+    position: relative;
+    height: clamp(24rem, 96vw, 34rem);
+    overflow: clip;
+
+    ul {
+      position: absolute;
+      inset: 0;
+      max-width: 60rem;
+      margin-inline: auto;
+    }
+
+    li {
+      position: absolute;
+      top: calc(8% + var(--n) * 9%);
+      left: calc(2% + var(--n) * 17%);
+      width: clamp(8.5rem, 34vw, 14rem);
+      rotate: calc((var(--n) - 2) * 6deg);
+      animation: mr-bob 6s ease-in-out infinite alternate;
+      animation-delay: calc(var(--n) * -1.3s);
+    }
+
+    li:nth-child(even) {
+      top: calc(30% - var(--n) * 4%);
+    }
+
+    li:has([aria-pressed='true']) {
+      z-index: 2;
+    }
+  }
+
+  .mr-postcard {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0.5rem 0.5rem 1.6rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, var(--mr-sand) 40%, #fff);
+    box-shadow: 0 1.2rem 2.2rem -1.2rem color-mix(in srgb, var(--mr-ink) 75%, transparent);
+    cursor: pointer;
+    transition: transform 0.7s var(--mr-ease);
+
+    &[aria-pressed='true'] {
+      transform: scale(1.14);
+    }
+  }
+
+  /* ── Tiras ────────────────────────────────────────────────────────────── */
+
+  .mr-wall {
+    .mr-head {
+      margin-bottom: 0.8rem;
+    }
+  }
+
+  .mr-wall-count {
+    margin-bottom: 1.6rem;
+  }
+
+  .mr-wall-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(0.9rem, 3vw, 1.8rem);
+    max-width: none;
+    margin-inline: calc(var(--mr-gutter) * -1);
+    padding: 0.4rem var(--mr-gutter) 1.2rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+
+    li {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+    }
+
+    figcaption {
+      padding-top: 0.6rem;
+      color: var(--mr-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  /* Cada foto conserva su proporción (`--r`): nunca se recorta. */
+  .mr-wall-photo {
+    height: clamp(13rem, 52vw, 21rem);
+    aspect-ratio: var(--r);
+    overflow: hidden;
+    border: 0.45rem solid color-mix(in srgb, var(--mr-sand) 40%, #fff);
+    border-radius: 0.3rem;
+    box-shadow: 0 1rem 2rem -1.4rem color-mix(in srgb, var(--mr-ink) 70%, transparent);
+  }
+
+  &:is([data-level='minimo'], [data-lite='true']) .mr-drift li {
+    animation: none;
+  }
+
+  &[data-level='minimo'] .mr-postcard {
+    transition: none;
+  }
+}
+
+@keyframes mr-bob {
+  from {
+    transform: translate3d(0, -0.5rem, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(0, 0.6rem, 0) rotate(1.5deg);
+  }
+}

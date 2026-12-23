@@ -1,0 +1,720 @@
+/*
+ * Marea · página del evento: la portada que late y se encoge a miniatura, la
+ * sección Viaje con su panorámica del día a la noche, el resto de las
+ * secciones, el cierre de noche y el muelle de controles (modo cine e índice).
+ */
+
+.cl-marea {
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  .mr-hero {
+    position: relative;
+    display: grid;
+  }
+
+  .mr-hero-shore {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 5.5rem var(--mr-gutter) clamp(8rem, 22svh, 12rem);
+    overflow: clip;
+  }
+
+  /* El aviso de scroll queda por encima del muelle de controles. */
+  .mr-hero-shore .mr-hero-foot {
+    bottom: 4.4rem;
+  }
+
+  .mr-hero-intro {
+    max-width: 30rem;
+    font-size: 1.05rem;
+    text-wrap: pretty;
+  }
+
+  .mr-cover {
+    position: relative;
+    z-index: 4;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 6vw, 3rem) var(--mr-gutter) clamp(3rem, 9vw, 5rem);
+
+    .mk-media__body {
+      overflow: hidden;
+      border-radius: 1.4rem;
+      box-shadow: 0 1.5rem 3rem -1.6rem color-mix(in srgb, var(--mr-ink) 60%, transparent);
+    }
+
+    /* La portada late: respira despacio, como el pulso del video. */
+    .mk-media__asset,
+    .mk-media__fallback {
+      animation: mr-beat 5.2s ease-in-out infinite;
+    }
+
+    .mk-media__sample {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  &:is([data-level='minimo'], [data-lite='true'])
+    .mr-cover
+    :is(.mk-media__asset, .mk-media__fallback) {
+    animation: none;
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .mr-countdown {
+    display: grid;
+    justify-items: center;
+    padding-block: clamp(2.5rem, 8vw, 5rem);
+    text-align: center;
+
+    .mr-count {
+      width: 100%;
+    }
+  }
+
+  /* ── Viaje ────────────────────────────────────────────────────────────── */
+
+  /*
+   * La panorámica. `useMareaMotion` escribe con el scroll: `--mr-pan` (recorrido
+   * de la costa), `--mr-sunset` y `--mr-night` (cielos) y `--mr-sunfall` (el sol
+   * que cae). Sin movimiento queda quieta en la hora dorada.
+   */
+  .mr-pano {
+    --mr-pan: 0.5;
+    --mr-sunset: 0.85;
+    --mr-night: 0;
+    --mr-sunfall: 0.62;
+    --mr-k: 2.4;
+
+    position: relative;
+    max-width: none;
+    aspect-ratio: 5 / 4;
+    margin-inline: calc(var(--mr-gutter) * -1);
+    margin-bottom: clamp(2.2rem, 6vw, 4rem);
+    overflow: clip;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--mr-sea-raw) 42%, #fff),
+      color-mix(in srgb, var(--mr-sand) 70%, #fff) 60%
+    );
+    color: #fff;
+
+    &[data-photo] {
+      --mr-k: 1.5;
+    }
+
+    figcaption {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.8rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+      text-transform: uppercase;
+    }
+  }
+
+  .mr-pano-rule {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: rgb(255 255 255 / 45%);
+
+    &::after {
+      position: absolute;
+      inset: -1px 0;
+      background: #fff;
+      content: '';
+      transform: scaleX(var(--mr-pan));
+      transform-origin: 0 50%;
+    }
+  }
+
+  .mr-pano-sky,
+  .mr-pano-sunset,
+  .mr-pano-night,
+  .mr-pano-shade,
+  .mr-pano-land,
+  .mr-pano-lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mr-pano-sunset {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--mr-accent-raw) 55%, var(--mr-deep)),
+      var(--mr-accent-raw) 38%,
+      var(--mr-gold) 62%
+    );
+    opacity: var(--mr-sunset);
+  }
+
+  .mr-pano-night {
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 31% 9%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 47% 26%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 63% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 30%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 22% 38%, #fff 50%, transparent 51%),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--mr-ink) 78%, var(--mr-deep)),
+        color-mix(in srgb, var(--mr-deep) 76%, var(--mr-ink)) 64%
+      );
+    opacity: var(--mr-night);
+  }
+
+  .mr-pano-sundisc {
+    position: absolute;
+    top: 10%;
+    left: 60%;
+    width: 15%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--mr-gold) 40%, #fff);
+    box-shadow: 0 0 3rem 1rem color-mix(in srgb, var(--mr-gold) 60%, transparent);
+    transform: translate3d(0, calc(var(--mr-sunfall) * 340%), 0);
+  }
+
+  .mr-pano-strip {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--mr-k) * 100%);
+    transform: translate3d(calc(var(--mr-pan) * (100% / var(--mr-k) - 100%)), 0, 0);
+    will-change: transform;
+
+    .mk-media {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto !important;
+    }
+  }
+
+  /* Con foto del lugar no hay cielo ilustrado: el atardecer y la noche la tiñen por encima. */
+  .mr-pano[data-photo] {
+    .mr-pano-sky {
+      z-index: 1;
+      background: none;
+      pointer-events: none;
+    }
+    .mr-pano-sundisc {
+      display: none;
+    }
+    .mr-pano-sunset {
+      opacity: calc(var(--mr-sunset) * 0.3);
+    }
+    .mr-pano-night {
+      opacity: calc(var(--mr-night) * 0.45);
+    }
+    figcaption {
+      z-index: 2;
+    }
+  }
+
+  .mr-pano-shade {
+    background: color-mix(in srgb, var(--mr-ink) 70%, var(--mr-deep));
+    opacity: calc(var(--mr-night) * 0.5);
+  }
+
+  .mr-pano-lights {
+    fill: #ffe2a6;
+    opacity: var(--mr-night);
+  }
+
+  .mr-a-string {
+    fill: none;
+    stroke: #ffe2a6;
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+  }
+
+  /* En `suave` el cielo cambia, pero la costa no se desplaza. */
+  &[data-level='suave'] .mr-pano {
+    --mr-pan: 0.5 !important;
+  }
+
+  .mr-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1rem, 3vw, 1.6rem);
+
+    > li {
+      display: grid;
+      align-content: start;
+      gap: 0.7rem;
+      padding: clamp(1.4rem, 4vw, 2rem);
+      border: 1px solid var(--mr-line);
+      border-radius: 1.4rem;
+      background: var(--mr-tint);
+    }
+  }
+
+  .mr-card-kind {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .mr-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: var(--mr-tag);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+
+  .mr-checks {
+    display: grid;
+    gap: 0.45rem;
+
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+    }
+
+    /* Una olita en lugar de viñeta. */
+    li::before {
+      position: absolute;
+      top: 0.72em;
+      left: 0;
+      width: 0.9rem;
+      height: 0.42rem;
+      border: 1.5px solid var(--mr-tag);
+      border-top: 0;
+      border-radius: 0 0 1rem 1rem;
+      content: '';
+    }
+  }
+
+  /* ── Filas: hospedaje y regalos ───────────────────────────────────────── */
+
+  .mr-rows {
+    border-top: 1px solid var(--mr-line);
+
+    > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 2rem;
+      padding-block: clamp(1.3rem, 4vw, 2rem);
+      border-bottom: 1px solid var(--mr-line);
+    }
+
+    > li > div {
+      display: grid;
+      flex: 1 1 16rem;
+      gap: 0.35rem;
+    }
+  }
+
+  .mr-code {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── El día, ola por ola ──────────────────────────────────────────────── */
+
+  .mr-schedule {
+    display: grid;
+
+    li {
+      display: grid;
+      grid-template-columns: minmax(5.6rem, 0.3fr) 1fr;
+      gap: 0.4rem 1.2rem;
+      padding-block: 1.3rem;
+      border-top: 1px solid var(--mr-line);
+    }
+
+    li > div {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    time {
+      font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    li[data-highlight] .mr-schedule-title {
+      font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: calc(clamp(1.9rem, 6vw, 2.8rem) * var(--mr-display-scale));
+      font-style: italic;
+      line-height: 1.05;
+    }
+  }
+
+  .mr-schedule-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .mr-secret summary,
+  .mr-notes summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .mr-secret summary {
+    color: var(--mr-fg);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+    text-transform: uppercase;
+  }
+
+  /* ── Historia ─────────────────────────────────────────────────────────── */
+
+  .mr-story {
+    display: grid;
+    gap: clamp(2.4rem, 7vw, 4.5rem);
+
+    > li {
+      display: grid;
+      gap: 0.4rem 2.5rem;
+    }
+
+    > li > div {
+      display: grid;
+      gap: 0.7rem;
+      max-width: 34rem;
+    }
+  }
+
+  .mr-story-year {
+    color: color-mix(in srgb, var(--mr-sea-raw) 55%, var(--mr-sand));
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(3.4rem, 15vw, 7rem) * var(--mr-display-scale));
+    font-style: italic;
+    line-height: 0.9;
+  }
+
+  .mr-story-photo {
+    margin-top: 0.6rem;
+    overflow: hidden;
+    border-radius: 1.2rem;
+  }
+
+  /* ── Vestimenta ───────────────────────────────────────────────────────── */
+
+  .mr-dress {
+    > .mr-big,
+    > .mr-lede {
+      margin-bottom: 1.4rem;
+    }
+  }
+
+  .mr-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block: 0.6rem 2rem;
+
+    li {
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--mr-line);
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+  }
+
+  .mr-swatches {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.6rem;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    &[data-kind='avoid'] .mr-swatch {
+      background-image: linear-gradient(
+        135deg,
+        transparent 46%,
+        var(--mr-ink) 46% 54%,
+        transparent 54%
+      );
+    }
+  }
+
+  .mr-swatch {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--mr-line);
+    border-radius: 50%;
+  }
+
+  /* ── Postales (galería) ───────────────────────────────────────────────── */
+
+  .mr-strip {
+    display: flex;
+    gap: clamp(0.9rem, 3vw, 1.6rem);
+    max-width: none;
+    margin-inline: calc(var(--mr-gutter) * -1);
+    padding: 0.4rem var(--mr-gutter) 1.2rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+
+    li {
+      flex: 0 0 min(68vw, 19rem);
+      scroll-snap-align: center;
+    }
+
+    /* Postales: un marco de papel, apenas ladeadas. */
+    figure {
+      padding: 0.6rem 0.6rem 0;
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--mr-sand) 40%, #fff);
+      box-shadow: 0 1rem 2rem -1.4rem color-mix(in srgb, var(--mr-ink) 70%, transparent);
+      color: var(--mr-ink);
+    }
+
+    li:nth-child(odd) figure {
+      rotate: -1.2deg;
+    }
+    li:nth-child(even) figure {
+      rotate: 1deg;
+    }
+
+    figcaption {
+      padding: 0.5rem 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  /* ── Notas ────────────────────────────────────────────────────────────── */
+
+  .mr-notes {
+    border-top: 1px solid var(--mr-line);
+
+    details {
+      border-bottom: 1px solid var(--mr-line);
+    }
+
+    summary {
+      padding-block: 0.7rem;
+      font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    p {
+      max-width: 38rem;
+      padding-bottom: 1.3rem;
+    }
+  }
+
+  /* ── Cierre: la playa de noche ────────────────────────────────────────── */
+
+  .mr-closing {
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+    padding-bottom: clamp(9rem, 26vw, 14rem);
+    overflow-x: clip;
+    text-align: center;
+
+    .mr-shoreline {
+      max-width: none;
+      opacity: 0.8;
+    }
+  }
+
+  .mr-moon {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: clamp(3rem, 12vw, 5.5rem);
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--mr-foam);
+    box-shadow: 0 0 4rem 0.6rem color-mix(in srgb, var(--mr-foam) 35%, transparent);
+  }
+
+  .mr-closing-text {
+    max-width: 22ch;
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(2rem, 7vw, 3.6rem) * var(--mr-display-scale));
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .mr-signature {
+    color: var(--mr-tag);
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 1.6rem;
+    font-style: italic;
+  }
+
+  /* ── Muelle: modo cine e índice ───────────────────────────────────────── */
+
+  .mr-dock {
+    position: fixed;
+    z-index: 30;
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    left: var(--mr-gutter);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+
+    .mr-pill {
+      background: var(--mr-sand);
+      box-shadow: 0 0.6rem 1.4rem -0.9rem color-mix(in srgb, var(--mr-ink) 80%, transparent);
+    }
+
+    .mk-cinema[aria-pressed='true'] {
+      border-color: var(--mr-ink);
+      background: var(--mr-ink);
+      color: var(--mr-sand);
+    }
+  }
+
+  /* La lista se abre desde la esquina del muelle (no del botón): así nunca se sale de la pantalla. */
+  .mr-index {
+    ol {
+      position: absolute;
+      bottom: calc(100% + 0.6rem);
+      left: 0;
+      display: grid;
+      width: max-content;
+      max-width: min(20rem, calc(100vw - 2 * var(--mr-gutter)));
+      max-height: 70svh;
+      padding: 0.5rem;
+      overflow-y: auto;
+      border: 1px solid var(--mr-line);
+      border-radius: 1.2rem;
+      background: var(--mr-sand);
+      box-shadow: 0 1.2rem 2.4rem -1.4rem color-mix(in srgb, var(--mr-ink) 80%, transparent);
+    }
+
+    ol[hidden] {
+      display: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-height: 44px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 0.8rem;
+      color: var(--mr-ink);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    a span {
+      color: var(--mr-accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+  }
+
+  @media (hover: hover) {
+    .mr-index a:hover {
+      background: var(--mr-soft);
+      color: var(--mr-on-soft);
+    }
+    .mr-index a:hover span {
+      color: inherit;
+    }
+  }
+
+  /* ── Escritorio ───────────────────────────────────────────────────────── */
+
+  @media (min-width: 900px) {
+    /* La playa ocupa todo el ancho y la portada se posa encima, a la derecha. */
+    .mr-hero {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      align-items: center;
+    }
+
+    .mr-hero-shore {
+      grid-area: 1 / 1 / 2 / 3;
+      padding-right: calc(37.5% + var(--mr-gutter));
+    }
+
+    .mr-cover {
+      grid-area: 1 / 2 / 2 / 3;
+      width: auto;
+      margin: 0;
+      padding: 6rem var(--mr-gutter) 6rem 0;
+    }
+
+    .mr-pano {
+      --mr-k: 1.45;
+
+      aspect-ratio: 21 / 9;
+      margin-inline: 0;
+      border-radius: 1.6rem;
+
+      &[data-photo] {
+        --mr-k: 1.25;
+      }
+    }
+
+    .mr-story > li {
+      grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .mr-strip li {
+      flex-basis: 17rem;
+    }
+  }
+}
+
+@keyframes mr-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.022);
+  }
+  24% {
+    transform: scale(1.006);
+  }
+  36% {
+    transform: scale(1.018);
+  }
+  60% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,61 @@
+/*
+ * Carta · álbum (vista estática de muestra): las últimas hojas del cuaderno,
+ * con las fotos pegadas en tiras que se recorren de lado.
+ */
+
+.cl-carta[data-piece='album'] {
+  .ca-sample-note {
+    max-width: 22rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px dashed var(--ca-line);
+    color: var(--ca-muted);
+    font-size: 0.82rem;
+  }
+
+  .ca-spread .ca-sheet-body {
+    min-height: 0;
+    padding-inline: 0;
+  }
+
+  .ca-spread :is(.ca-head, .ca-spread-count) {
+    padding-inline: var(--ca-gutter);
+  }
+
+  .ca-spread .ca-head {
+    margin-bottom: 0.8rem;
+  }
+
+  /* La tira: se desliza de lado y cada foto se detiene al centro. */
+  .ca-strip {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 5vw, 2.4rem);
+    padding: 2.6rem var(--ca-gutter) 2.4rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ca-line) transparent;
+
+    > li {
+      flex: none;
+      scroll-snap-align: center;
+    }
+  }
+
+  /* Las fotos van enteras: la proporción de cada una decide su ancho. */
+  .ca-strip .ca-polaroid {
+    --tilt: var(--strip-tilt, 0deg);
+
+    width: auto;
+  }
+
+  .ca-strip .ca-polaroid-photo {
+    width: calc(min(46vh, 60vw, 19rem) * min(var(--r), 1));
+    aspect-ratio: var(--r);
+  }
+
+  .ca-page-closing .ca-sheet-body {
+    min-height: 60svh;
+  }
+}

@@ -7,6 +7,7 @@ import {
   anchorPositions,
   cruiseEase,
   cruiseSeconds,
+  cutsCruise,
   isPassiveKey,
   landingAnchor,
   landingEase,
@@ -211,7 +212,7 @@ export function CinemaMode({
       }
       let holdTimer: number | undefined;
       let cruising = false;
-      let takenOver = false;
+      let takenOver: string | undefined;
 
       const stop = () => setPlaying(false);
       const advance = () => {
@@ -245,7 +246,7 @@ export function CinemaMode({
           // Tocar el botón lo apaga con su clic; apagarlo aquí lo volvería a encender.
           return;
         }
-        takenOver = true;
+        takenOver = event.type;
         stop();
       };
       const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
@@ -257,9 +258,13 @@ export function CinemaMode({
       teardown = () => {
         window.clearTimeout(holdTimer);
         events.forEach((name) => window.removeEventListener(name, takeOver, { capture: true }));
-        // Si lo paró el botón, el recorrido en curso se corta donde va. Si lo
-        // paró un gesto, Lenis ya está siguiendo ese gesto.
-        if (cruising && !takenOver) lenis.scrollTo(lenis.scroll, { immediate: true });
+        // Si lo paró el botón, un toque o una tecla, el recorrido en curso se corta
+        // donde va. Si lo paró la rueda, Lenis ya está siguiendo ese gesto.
+        // (`scrollTo(lenis.scroll)` no sirve: Lenis lo ignora porque ya "va" a ese punto.)
+        if (cruising && cutsCruise(takenOver) && !lenis.isStopped) {
+          lenis.stop();
+          lenis.start();
+        }
         release();
       };
     });

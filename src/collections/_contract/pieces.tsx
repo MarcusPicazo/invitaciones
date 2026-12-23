@@ -24,4 +24,24 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     invitation: dynamic(() => import('../quince-vueltas/Invitation')),
     site: dynamic(() => import('../quince-vueltas/EventSite')),
   },
+  velo: {
+    invitation: dynamic(() => import('../velo/Invitation')),
+    site: dynamic(() => import('../velo/EventSite')),
+    album: dynamic(() => import('../velo/Album')),
+  },
+  'jardin-nocturno': {
+    invitation: dynamic(() => import('../jardin-nocturno/Invitation')),
+    site: dynamic(() => import('../jardin-nocturno/EventSite')),
+    album: dynamic(() => import('../jardin-nocturno/Album')),
+  },
+  carta: {
+    invitation: dynamic(() => import('../carta/Invitation')),
+    site: dynamic(() => import('../carta/EventSite')),
+    album: dynamic(() => import('../carta/Album')),
+  },
+  marea: {
+    invitation: dynamic(() => import('../marea/Invitation')),
+    site: dynamic(() => import('../marea/EventSite')),
+    album: dynamic(() => import('../marea/Album')),
+  },
 };

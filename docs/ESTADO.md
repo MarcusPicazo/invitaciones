@@ -15,8 +15,8 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | ----- | ------------------------------------------------------------------ | --------- |
 | 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema | Terminada |
 | 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
-| 3     | Velo, Jardín Nocturno, Carta, Marea                                | Sigue     |
-| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Pendiente |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Sigue     |
 | 5     | Neón Dulce, Promoción, catálogo y portada                          | Pendiente |
 | 6     | Cierre: documentación e informe final                              | Pendiente |
 
@@ -64,14 +64,47 @@ sola cuando las seis estén en `main`.
   celular y escritorio. Capturas de los pasos en `docs/capturas/etapa-2-5/tanda-2/`
   (`node scripts/studio-captures.mjs` las repite).
 
-### Tanda 3 — qué sigue
+### Tanda 3 — qué quedó
 
-Velo, Jardín Nocturno, Carta y Marea (sección 7 del encargo), cada una con invitación,
-página del evento, confirmación y álbum de muestra, datos de ejemplo en dos idiomas,
-`collections:check`, Lighthouse ≥ 90 / ≥ 95 y capturas en celular y escritorio. La guía es
-`COMO-AGREGAR-UNA-COLECCION.md` y el modelo es `src/collections/_template/`.
-Al entrar Velo, la prueba `estudio-personalizar.spec.ts` deja de saltarse su plan (ya lo
-trae escrito: paleta `salvia`, par `romantica`, foto en `cover`, nivel `suave`).
+Cuatro colecciones de boda, cada una con invitación (con confirmación), página del evento
+y álbum de muestra, en inglés y español, con sus paletas, "Mi color", pares tipográficos,
+tres niveles de movimiento, interruptor "Animaciones" y "Entrar con / sin sonido":
+
+| Colección           | Apertura                                              | Lo que la distingue                                                                   |
+| ------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Velo**            | Un velo de seda se levanta y descubre los nombres     | Portada que se encoge a miniatura flotante; historia en cuadros; cortina de pincelada |
+| **Jardín Nocturno** | Dos ramas se apartan y una luciérnaga escribe         | Luciérnagas que huyen del dedo; hojas en 5 capas; luz que crece hacia la recepción    |
+| **Carta**           | Un sobre, una carta en tres pliegues y sello de lacre | Cuaderno cuyas hojas giran; al confirmar, el sello se derrite y se imprime            |
+| **Marea**           | La marea baja y descubre los nombres en la arena      | Huellas que la ola borra; sección Viaje con panorámica día → noche; Modo Cine         |
+
+- El esquema ganó `sections.travel` (opcional), para bodas de destino. Por ahora solo
+  Marea lo pinta y el Estudio todavía no tiene campos para capturarlo.
+- La prueba del Estudio que pide el encargo ya corre con Velo (paleta, tipografía, foto
+  obligatoria, hospedaje apagado, nivel suave, recarga, inglés y español).
+- Lighthouse en celular (una corrida, máquina de 2 núcleos; varía ±6 entre corridas):
+  Velo 93 / 94, Jardín Nocturno 90 / 95, Carta 90 / 87, Marea 93 / 86 (invitación /
+  página); accesibilidad 100 en todas; LCP entre 0.9 y 2.0 s. Los ayudantes midieron
+  Carta 93–95 y Marea 94–96 en sus páginas. **Falta volver a medir Carta y Marea (página)
+  en un equipo estable** para confirmar el 90.
+- Capturas en `docs/capturas/etapa-2-5/tanda-3/<colección>/`.
+
+Pendientes conocidos (no bloquean; van a la revisión final de la tanda 6):
+
+- Todo se probó solo en Chromium con toque simulado: faltan Safari de iPhone y Firefox
+  (giroscopio, `content-visibility`, unidades `cqi`, anillo 3D de Velo).
+- Velo: video de portada sin probar con un archivo real; la miniatura flotante tapa algo
+  de texto abajo a la derecha en celular.
+- Carta: la hoja del cuaderno gira rígida (sin curva); el paso de la carta 3D a la hoja
+  real es un fundido.
+- Marea: al bajar con el dedo casi no se forman huellas (sí al deslizar de lado).
+- Jardín Nocturno: sin gesto, el jardín tarda 10 s en animarse.
+
+### Tanda 4 — qué sigue
+
+Constelación, Pétalos, Piedra (bodas) y Corona de Luz (XV), igual que la tanda 3: un
+ayudante por colección en su propio árbol de trabajo, dos a la vez, con el encargo de
+`docs/ETAPA-2-5-PROMPT.md` (sección 7) y esta lista de reglas:
+`docs/COMO-AGREGAR-UNA-COLECCION.md`.
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -88,7 +121,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (2 de 6 tandas terminadas)               |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (3 de 6 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -168,7 +201,10 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
   `bosque-oro`, `vino-rosa-viejo`, `salvia`, `marfil-champana`) y
   `/demo/en/quince-vueltas/invitation?palette=oro-rosa-perla` (también `lila-plata`,
   `rojo-oro`, `esmeralda-oro`). "Mi color": `?accent=0057B8`.
-- Estudio: `/en/studio/contraluz` o `/es/estudio/quince-vueltas`.
+- Colecciones nuevas: `/demo/en/velo/invitation`, `/demo/en/jardin-nocturno/invitation`,
+  `/demo/en/carta/invitation`, `/demo/en/marea/invitation` (cambia `invitation` por `site`
+  o `album`).
+- Estudio: `/en/studio/velo` o `/es/estudio/quince-vueltas`.
 - Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
 - Páginas: `/en`, `/en/collections`, `/en/pricing` y sus versiones en `/es`.
 - Demos a pantalla completa: `/demo/en/contraluz/invitation`,

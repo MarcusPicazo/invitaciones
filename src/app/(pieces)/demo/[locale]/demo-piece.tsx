@@ -78,9 +78,12 @@ export async function DemoPieceView({ target }: { target: DemoTarget }) {
         site: collectionHasPiece(slug, 'site')
           ? demoHref(candidate, slug, 'site', eventType)
           : undefined,
+        album: collectionHasPiece(slug, 'album')
+          ? demoHref(candidate, slug, 'album', eventType)
+          : undefined,
       },
     ]),
-  ) as Record<Locale, { self: string; invitation?: string; site?: string }>;
+  ) as Record<Locale, { self: string; invitation?: string; site?: string; album?: string }>;
 
   // Enlace discreto del final de la invitación, en cada idioma.
   const branding = Object.fromEntries(

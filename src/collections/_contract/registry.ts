@@ -1,5 +1,9 @@
+import { manifest as carta } from '../carta/manifest';
 import { manifest as contraluz } from '../contraluz/manifest';
+import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
+import { manifest as marea } from '../marea/manifest';
 import { manifest as quinceVueltas } from '../quince-vueltas/manifest';
+import { manifest as velo } from '../velo/manifest';
 
 import type { EventType, PieceId } from './schema';
 import type { CollectionEntry, CollectionManifest } from './types';
@@ -22,6 +26,22 @@ export const registry = {
   'quince-vueltas': {
     manifest: quinceVueltas,
     loadSample: () => import('../quince-vueltas/sample-data').then((module) => module.sample),
+  },
+  velo: {
+    manifest: velo,
+    loadSample: () => import('../velo/sample-data').then((module) => module.sample),
+  },
+  'jardin-nocturno': {
+    manifest: jardinNocturno,
+    loadSample: () => import('../jardin-nocturno/sample-data').then((module) => module.sample),
+  },
+  carta: {
+    manifest: carta,
+    loadSample: () => import('../carta/sample-data').then((module) => module.sample),
+  },
+  marea: {
+    manifest: marea,
+    loadSample: () => import('../marea/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

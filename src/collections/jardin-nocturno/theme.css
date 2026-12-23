@@ -1,0 +1,1737 @@
+/*
+ * Jardín Nocturno · estilos de las tres piezas.
+ *
+ * 1. Todo vive bajo `.cl-jardin-nocturno`.
+ * 2. Las paletas son de la biblioteca: llegan como `--pal-*` y se reparten en
+ *    las variables `--jn-*` (bloque `[data-palette-source]`).
+ * 3. Solo se animan `transform`, `opacity` y `clip-path`.
+ * 4. Niveles: `cine` (todo), `suave` (sin vaivén ni profundidad) y `minimo`
+ *    (quieto). El bloque de movimiento reducido está al final.
+ */
+
+/* Fondo del documento: lo que se ve al rebotar el scroll. */
+:root:has(.cl-jardin-nocturno) {
+  background: #0b1711;
+  color-scheme: dark;
+}
+:root:has(.cl-jardin-nocturno[data-palette='vino-rosa-viejo']) {
+  background: #200a11;
+}
+:root:has(.cl-jardin-nocturno[data-palette='medianoche-oro']) {
+  background: #090e1a;
+}
+:root:has(.cl-jardin-nocturno[data-palette='durazno-oliva']) {
+  background: #1d1b14;
+}
+
+.cl-jardin-nocturno {
+  /* Paleta por defecto (bosque y oro), por si no llegaran las variables. */
+  --jn-ink: #0f1f18;
+  --jn-paper: #f1efe6;
+  --jn-gold: #c8a95a;
+  --jn-leaf: #4f7a5e;
+  --jn-glow: #f0d48a;
+
+  --jn-night: color-mix(in oklab, var(--jn-ink) 78%, black);
+  --jn-surface: color-mix(in oklab, var(--jn-ink) 90%, var(--jn-paper));
+  --jn-muted: color-mix(in oklab, var(--jn-paper) 78%, var(--jn-ink));
+  --jn-line: color-mix(in srgb, var(--jn-gold) 38%, transparent);
+  --jn-hair: color-mix(in srgb, var(--jn-paper) 16%, transparent);
+
+  --jn-display: var(--jn-font-romantica-display), 'Cormorant Garamond', Georgia, serif;
+  --jn-body: var(--jn-font-romantica-text), Figtree, system-ui, sans-serif;
+  --jn-names-scale: 1;
+  --jn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Colores de los módulos de la biblioteca. */
+  --mk-ink: var(--jn-paper);
+  --mk-base: var(--jn-night);
+  --mk-accent: var(--jn-gold);
+  --mk-intro-bg: var(--jn-night);
+  --mk-intro-ink: var(--jn-paper);
+  --mk-curtain-color: color-mix(in oklab, var(--jn-ink) 66%, var(--jn-leaf));
+  --mk-curtain-ink: var(--jn-glow);
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--jn-night);
+  color: var(--jn-paper);
+  font-family: var(--jn-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  &[data-palette-source] {
+    --jn-ink: var(--pal-ink);
+    --jn-paper: var(--pal-base);
+    --jn-gold: var(--pal-accent-on-ink);
+    --jn-leaf: var(--pal-accent2);
+    --jn-glow: var(--pal-glow);
+  }
+
+  &[data-font-pair='editorial'] {
+    --jn-display: var(--jn-font-editorial-display), 'Bodoni Moda', Didot, serif;
+    --jn-body: var(--jn-font-editorial-text), 'Hanken Grotesk', system-ui, sans-serif;
+    --jn-names-scale: 0.8;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--jn-glow);
+    outline-offset: 3px;
+  }
+
+  /* ── El jardín: fondo fijo ─────────────────────────────────────────────── */
+
+  .jn-garden {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 70% at 50% 0%,
+      color-mix(in oklab, var(--jn-ink) 84%, var(--jn-leaf)) 0%,
+      var(--jn-ink) 46%,
+      var(--jn-night) 100%
+    );
+    contain: strict;
+  }
+
+  /* La luna vive en la portada: se va con ella al bajar. */
+  .jn-moon {
+    position: absolute;
+    top: 68px;
+    right: max(22px, 11vw);
+    z-index: -1;
+    width: clamp(54px, 13vmin, 116px);
+    height: auto;
+  }
+
+  .jn-moon__halo {
+    fill: var(--jn-glow);
+    opacity: 0.07;
+  }
+
+  .jn-moon__disc {
+    fill: var(--jn-glow);
+    opacity: 0.9;
+  }
+
+  /* Luz cálida de la recepción: crece conforme se baja (la mueve `motion.ts`). */
+  .jn-garden__glow {
+    position: absolute;
+    left: 50%;
+    bottom: -34vh;
+    width: 150vmax;
+    height: 100vh;
+    margin-left: -75vmax;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--jn-glow) 30%, transparent) 0%,
+      color-mix(in srgb, var(--jn-glow) 12%, transparent) 42%,
+      transparent 74%
+    );
+    opacity: 0.45;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+  }
+
+  .jn-garden__bloom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52vmin;
+    height: 52vmin;
+    margin: -26vmin 0 0 -26vmin;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--jn-glow) 34%, transparent),
+      transparent
+    );
+    opacity: 0;
+  }
+
+  /* Cinco capas de follaje, una mata por esquina. */
+  .jn-cluster {
+    position: absolute;
+    width: clamp(230px, 64vmin, 640px);
+    aspect-ratio: 1;
+    will-change: transform;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    &[data-corner='tl'] {
+      top: -3vmin;
+      left: -5vmin;
+      transform-origin: 0 0;
+    }
+
+    &[data-corner='tr'] {
+      top: -3vmin;
+      right: -5vmin;
+      transform-origin: 100% 0;
+
+      svg {
+        scale: -1 1;
+      }
+    }
+
+    &[data-corner='bl'] {
+      bottom: -3vmin;
+      left: -5vmin;
+      transform-origin: 0 100%;
+
+      svg {
+        scale: 1 -1;
+      }
+    }
+
+    &[data-corner='br'] {
+      right: -5vmin;
+      bottom: -3vmin;
+      transform-origin: 100% 100%;
+
+      svg {
+        scale: -1 -1;
+      }
+    }
+
+    &[data-layer='1'] {
+      --jn-foliage: color-mix(in oklab, var(--jn-ink) 88%, var(--jn-leaf));
+
+      width: clamp(300px, 84vmin, 860px);
+    }
+
+    &[data-layer='2'] {
+      --jn-foliage: color-mix(in oklab, var(--jn-ink) 76%, var(--jn-leaf));
+    }
+
+    &[data-layer='3'] {
+      width: clamp(200px, 52vmin, 520px);
+
+      .jn-leaves,
+      .jn-stem {
+        fill: none;
+        stroke: color-mix(in srgb, var(--jn-gold) 50%, transparent);
+        stroke-width: 1.1;
+      }
+    }
+
+    &[data-layer='4'] {
+      --jn-foliage: color-mix(in oklab, var(--jn-ink) 64%, var(--jn-leaf));
+
+      width: clamp(210px, 54vmin, 560px);
+    }
+
+    &[data-layer='5'] {
+      --jn-foliage: color-mix(in oklab, var(--jn-ink) 52%, black);
+
+      width: clamp(260px, 70vmin, 720px);
+      margin: -12vmin;
+
+      .jn-leaves {
+        stroke: color-mix(in srgb, var(--jn-leaf) 26%, transparent);
+        stroke-width: 1;
+      }
+    }
+  }
+
+  .jn-leaves {
+    fill: var(--jn-foliage);
+  }
+
+  .jn-stem {
+    fill: none;
+    stroke: var(--jn-foliage);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  /* El jardín respira: cada mata se mece apenas (solo en `cine`). */
+  &[data-level='cine'][data-lite='false'] .jn-garden[data-awake] .jn-cluster svg {
+    animation: jn-sway 11s ease-in-out infinite alternate;
+  }
+
+  &[data-level='cine'] .jn-garden[data-awake] .jn-cluster:nth-child(odd) svg {
+    animation-duration: 14s;
+    animation-delay: -5s;
+  }
+
+  .jn-garden__flies {
+    z-index: 1;
+  }
+
+  /* ── Estructura ────────────────────────────────────────────────────────── */
+
+  .jn-main,
+  .jn-footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .jn-label {
+    color: var(--jn-gold);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .jn-text {
+    max-width: 34rem;
+    color: var(--jn-muted);
+  }
+
+  .jn-text--center {
+    margin-inline: auto;
+  }
+
+  .jn-text--lead {
+    color: var(--jn-paper);
+    font-family: var(--jn-display);
+    font-size: clamp(1.4rem, 5.2vw, 1.85rem);
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .jn-title {
+    overflow: clip;
+    padding-block: 0.12em;
+    font-family: var(--jn-display);
+    font-size: clamp(2.3rem, 9vw, 3.9rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+
+    > span {
+      display: block;
+    }
+  }
+
+  .jn-title--card {
+    font-size: clamp(2rem, 7.4vw, 2.9rem);
+  }
+
+  .jn-big {
+    font-family: var(--jn-display);
+    font-size: clamp(1.9rem, 7vw, 2.8rem);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  /* ── Controles fijos ───────────────────────────────────────────────────── */
+
+  /*
+   * Arriba de la página (no fijos: al bajar no estorban la lectura). Quedan por
+   * encima de la apertura para poder cambiar de idioma antes de entrar.
+   */
+  .jn-controls {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    z-index: 110;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+  }
+
+  .jn-controls__lang,
+  .jn-controls__motion,
+  .jn-controls__sound {
+    min-height: 44px;
+    border: 1px solid var(--jn-hair);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--jn-night) 72%, transparent);
+    color: var(--jn-paper);
+    font: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jn-controls__lang {
+    padding: 0 1.1em;
+  }
+
+  .jn-controls__sound {
+    width: 44px;
+    border-radius: 50%;
+  }
+
+  /* ── Apertura ──────────────────────────────────────────────────────────── */
+
+  .jn-intro {
+    font-family: var(--jn-body);
+
+    /* Al entrar, el fondo opaco se va: las dos ramas son las que tapan. */
+    &:not([data-phase='gate']) {
+      --mk-intro-backdrop: 0;
+    }
+
+    .mk-intro__gate {
+      gap: clamp(22px, 5vh, 44px);
+    }
+
+    /* Una sombra suave detrás del texto de la llegada: se lee sobre las hojas. */
+    .mk-intro__content {
+      position: relative;
+      gap: 0.9em;
+      padding: 12px 4px;
+
+      &::before {
+        position: absolute;
+        inset: -18% -30%;
+        z-index: -1;
+        background: radial-gradient(closest-side, var(--jn-night) 30%, transparent 100%);
+        content: '';
+      }
+    }
+
+    .mk-intro__button {
+      min-height: 52px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      background: color-mix(in srgb, var(--jn-night) 80%, transparent);
+    }
+
+    .mk-intro__button--primary {
+      border-color: var(--jn-gold);
+      background: var(--jn-gold);
+      color: var(--jn-ink);
+    }
+
+    .mk-intro__skip {
+      border-color: var(--jn-hair);
+      background: color-mix(in srgb, var(--jn-night) 70%, transparent);
+    }
+  }
+
+  .jn-gate__guest {
+    display: grid;
+    gap: 0.35em;
+    justify-items: center;
+
+    strong {
+      max-width: 100%;
+      font-family: var(--jn-display);
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .jn-gate__names {
+    --jn-names-scale: 0.74;
+  }
+
+  &[data-font-pair='editorial'] .jn-gate__names {
+    --jn-names-scale: 0.6;
+  }
+
+  .jn-gate__date {
+    color: var(--jn-paper);
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .jn-gate__hint {
+    color: var(--jn-muted);
+    letter-spacing: 0.2em;
+  }
+
+  .jn-veil {
+    --jn-open: 0;
+
+    position: absolute;
+    inset: 0;
+  }
+
+  .jn-veil__panel {
+    position: absolute;
+    inset-block: -4% -4%;
+    width: calc(50% + 21lvh);
+    will-change: transform;
+
+    &[data-side='left'] {
+      left: 0;
+      transform: translate3d(calc(var(--jn-open) * -106%), 0, 0)
+        rotate(calc(var(--jn-open) * -8deg));
+      transform-origin: 0 100%;
+    }
+
+    &[data-side='right'] {
+      right: 0;
+      transform: translate3d(calc(var(--jn-open) * 106%), 0, 0) rotate(calc(var(--jn-open) * 8deg));
+      transform-origin: 100% 100%;
+
+      .jn-veil__inner {
+        scale: -1 1;
+      }
+    }
+  }
+
+  .jn-veil__inner {
+    display: flex;
+    width: 100%;
+    height: 100%;
+
+    svg {
+      flex: none;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 240 / 800;
+      margin-left: -1px;
+      overflow: visible;
+    }
+  }
+
+  .jn-veil__fill {
+    flex: 1;
+  }
+
+  .jn-veil__panel[data-part='mass'] .jn-veil__fill {
+    background: var(--jn-night);
+  }
+
+  .jn-veil__mass {
+    fill: var(--jn-night);
+  }
+
+  .jn-veil__stem {
+    fill: none;
+    stroke: color-mix(in oklab, var(--jn-ink) 70%, var(--jn-leaf));
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  .jn-veil__leaves {
+    fill: color-mix(in oklab, var(--jn-ink) 80%, var(--jn-leaf));
+    stroke: color-mix(in srgb, var(--jn-gold) 30%, transparent);
+    stroke-width: 0.8;
+  }
+
+  .jn-curtain .jn-sprig {
+    width: min(60vw, 280px);
+  }
+
+  /* ── Portada ───────────────────────────────────────────────────────────── */
+
+  .jn-hero {
+    display: grid;
+    gap: clamp(14px, 2.6vh, 24px);
+    align-content: center;
+    justify-items: center;
+    position: relative;
+    min-height: 100svh;
+    padding: 142px 22px 88px;
+    text-align: center;
+  }
+
+  .jn-hero--album {
+    min-height: 72svh;
+    padding-bottom: 24px;
+  }
+
+  .jn-hero__date {
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  .jn-hero__place {
+    color: var(--jn-muted);
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .jn-hero__intro {
+    margin-top: clamp(10px, 3vh, 28px);
+  }
+
+  .jn-hero__scroll {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    margin-top: clamp(18px, 5vh, 52px);
+    color: var(--jn-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+
+    &::after {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(var(--jn-gold), transparent);
+      transform-origin: 50% 0;
+      animation: jn-drip 2.6s var(--jn-ease) infinite;
+      content: '';
+    }
+  }
+
+  .jn-names {
+    --jn-write: 1;
+
+    display: grid;
+    justify-items: center;
+    max-width: 100%;
+    font-family: var(--jn-display);
+    font-size: calc(clamp(3.5rem, 19vw, 9.4rem) * var(--jn-names-scale));
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.96;
+
+    &[data-size='medium'] {
+      font-size: calc(clamp(2.9rem, 13.5vw, 7rem) * var(--jn-names-scale));
+    }
+
+    &[data-size='long'] {
+      font-size: calc(clamp(1.9rem, 8.4vw, 4.4rem) * var(--jn-names-scale));
+      line-height: 1.12;
+    }
+  }
+
+  .jn-names__line {
+    /* Avance propio de cada renglón: se escriben uno tras otro. */
+    --l: clamp(0, calc(var(--jn-write) * var(--n) - var(--i)), 1);
+
+    position: relative;
+    display: block;
+    max-width: 100%;
+  }
+
+  .jn-names__line--amp {
+    color: var(--jn-gold);
+    font-size: 0.42em;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .jn-names__ink {
+    display: block;
+    padding-inline: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  .jn-names[data-writing] .jn-names__ink {
+    clip-path: inset(-0.5em calc((1 - var(--l)) * 100%) -0.5em -0.5em);
+  }
+
+  /* La luciérnaga que escribe: va en la punta del trazo. */
+  .jn-names__pen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    &::before {
+      position: absolute;
+      top: 52%;
+      left: -0.04em;
+      width: 0.08em;
+      height: 0.08em;
+      border-radius: 50%;
+      background: radial-gradient(#fff 20%, var(--jn-glow) 70%);
+      box-shadow:
+        0 0 0.14em 0.04em var(--jn-glow),
+        0 0 0.5em 0.14em color-mix(in srgb, var(--jn-glow) 60%, transparent),
+        0 0 1.4em 0.4em color-mix(in srgb, var(--jn-glow) 22%, transparent);
+      content: '';
+    }
+  }
+
+  .jn-names[data-writing] .jn-names__pen {
+    opacity: clamp(0, calc(min(var(--l), 1 - var(--l)) * 40), 1);
+    transform: translate3d(calc(var(--l) * 100%), calc(sin(var(--l) * 15) * 0.14em), 0);
+  }
+
+  /* ── Secciones ─────────────────────────────────────────────────────────── */
+
+  .jn-section {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(52px, 9vh, 104px) 22px;
+    text-align: center;
+    /* Lo que queda lejos de la pantalla no se calcula ni se pinta hasta acercarse. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+
+  .jn-section__head {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    max-width: 100%;
+  }
+
+  .jn-sprig {
+    width: 148px;
+    height: auto;
+  }
+
+  .jn-sprig__stem {
+    fill: none;
+    stroke: var(--jn-gold);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+
+  .jn-sprig__leaves {
+    fill: color-mix(in oklab, var(--jn-ink) 30%, var(--jn-leaf));
+    stroke: color-mix(in srgb, var(--jn-gold) 55%, transparent);
+    stroke-width: 0.6;
+  }
+
+  .jn-sprig__light {
+    fill: var(--jn-glow);
+  }
+
+  /* Carta al invitado. */
+  .jn-letter__to {
+    max-width: 100%;
+    font-family: var(--jn-display);
+    font-size: clamp(2rem, 8vw, 3.1rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .jn-letter__passes {
+    color: var(--jn-gold);
+    font-size: 0.86rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .jn-letter__note {
+    max-width: 30rem;
+    padding: 14px 20px;
+    border-block: 1px solid var(--jn-line);
+    color: var(--jn-paper);
+    font-size: 0.98rem;
+  }
+
+  /* Cuenta regresiva. */
+  .jn-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100%, 30rem);
+  }
+
+  .jn-count__unit {
+    display: grid;
+    gap: 4px;
+    padding: 6px 2px;
+    border-left: 1px solid var(--jn-line);
+
+    &:first-child {
+      border-left: 0;
+    }
+
+    dd {
+      font-family: var(--jn-display);
+      font-size: clamp(2.2rem, 10vw, 3.6rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--jn-muted);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .jn-count-done {
+    font-family: var(--jn-display);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-style: italic;
+  }
+
+  /* El sendero: un farol por lugar. */
+  .jn-path {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .jn-stop {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    width: 100%;
+
+    & + & {
+      margin-top: 14px;
+
+      &::before {
+        width: 0;
+        height: 52px;
+        margin-bottom: 14px;
+        border-left: 1px dashed var(--jn-line);
+        content: '';
+      }
+    }
+  }
+
+  .jn-lantern {
+    width: 44px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .jn-lantern__halo {
+    fill: var(--jn-glow);
+    opacity: 0.14;
+  }
+
+  .jn-lantern__frame {
+    fill: none;
+    stroke: var(--jn-gold);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .jn-lantern__flame {
+    fill: var(--jn-glow);
+    animation: jn-flicker 3.2s ease-in-out infinite alternate;
+  }
+
+  .jn-stop__body {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    max-width: 100%;
+  }
+
+  .jn-stop__name {
+    max-width: 100%;
+    font-family: var(--jn-display);
+    font-size: clamp(1.7rem, 6.6vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .jn-stop__time {
+    font-size: 1.05rem;
+  }
+
+  .jn-stop__address,
+  .jn-stop__note {
+    max-width: 28rem;
+    color: var(--jn-muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .jn-stop__note {
+    font-style: italic;
+  }
+
+  /* Botones y enlaces. */
+  .jn-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.6em 2em;
+    border: 1px solid var(--jn-gold);
+    border-radius: 999px;
+    background: var(--jn-gold);
+    color: var(--jn-ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      transform 0.5s var(--jn-ease),
+      opacity 0.3s linear;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .jn-button--ghost {
+    background: color-mix(in srgb, var(--jn-night) 60%, transparent);
+    color: var(--jn-gold);
+  }
+
+  .jn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--jn-gold);
+    font: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-decoration: underline;
+    text-decoration-color: var(--jn-line);
+    text-transform: uppercase;
+    text-underline-offset: 6px;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .jn-button:not(:disabled):hover {
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .jn-link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ── Confirmación: el claro con la guirnalda ───────────────────────────── */
+
+  .jn-rsvp,
+  .jn-closing {
+    position: relative;
+  }
+
+  .jn-lights {
+    width: min(100%, 30rem);
+    height: auto;
+    overflow: visible;
+  }
+
+  .jn-lights__wire {
+    fill: none;
+    stroke: var(--jn-line);
+    stroke-width: 1;
+  }
+
+  .jn-lights__bulb {
+    fill: var(--jn-glow);
+  }
+
+  .jn-lights__halo {
+    fill: var(--jn-glow);
+    opacity: 0.2;
+  }
+
+  .jn-lights__bulb,
+  .jn-lights__halo {
+    transition: opacity 0.7s linear calc(var(--jn-bulb) * 80ms);
+  }
+
+  /* Apagada hasta que se llega; sin JavaScript, encendida desde el principio. */
+  .jn-lights[data-armed]:not([data-lit]) {
+    .jn-lights__bulb {
+      opacity: 0.18;
+    }
+
+    .jn-lights__halo {
+      opacity: 0;
+    }
+  }
+
+  .jn-card {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+    width: 100%;
+    padding: clamp(26px, 6vw, 44px) clamp(18px, 5vw, 40px);
+    border: 1px solid var(--jn-line);
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--jn-surface) 90%, transparent);
+  }
+
+  .jn-form {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  .jn-choice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+
+    button {
+      min-height: 52px;
+      padding: 0.5em 1em;
+      border: 1px solid var(--jn-line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--jn-paper);
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity 0.3s linear;
+
+      &[aria-pressed='true'] {
+        border-color: var(--jn-gold);
+        background: var(--jn-gold);
+        color: var(--jn-ink);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .jn-stepper {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    font-size: 0.92rem;
+  }
+
+  .jn-stepper__row {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+
+    button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--jn-line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--jn-paper);
+      font: inherit;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+
+    output {
+      min-width: 1.6em;
+      font-family: var(--jn-display);
+      font-size: 2.2rem;
+      font-variant-numeric: lining-nums;
+      line-height: 1;
+    }
+  }
+
+  .jn-field {
+    display: grid;
+    gap: 6px;
+    text-align: left;
+
+    span {
+      color: var(--jn-muted);
+      font-size: 0.82rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--jn-hair);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--jn-night) 70%, transparent);
+      color: var(--jn-paper);
+      font: inherit;
+      /* 16 px: el iPhone no hace zoom al enfocar. */
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .jn-form__error {
+    color: var(--jn-glow);
+    font-size: 0.92rem;
+  }
+
+  .jn-done {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+
+  .jn-done__branch {
+    width: 150px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .jn-done__halo {
+    fill: var(--jn-glow);
+    opacity: 0.22;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: jn-pulse 2.8s ease-in-out infinite alternate;
+  }
+
+  .jn-done__title {
+    font-family: var(--jn-display);
+    font-size: clamp(1.7rem, 6.6vw, 2.3rem);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .jn-more__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .jn-footer {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    padding: 12px 22px max(44px, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .jn-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--jn-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  /* ── Página del evento ─────────────────────────────────────────────────── */
+
+  .jn-people {
+    display: grid;
+    gap: 22px;
+    margin-top: clamp(14px, 4vh, 36px);
+  }
+
+  .jn-people__group {
+    display: grid;
+    gap: 8px;
+
+    ul {
+      display: grid;
+      gap: 8px;
+    }
+
+    li {
+      display: grid;
+      font-family: var(--jn-display);
+      font-size: 1.3rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: var(--jn-muted);
+      font-family: var(--jn-body);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  /* Marco con arco: cada foto es una puerta del jardín. */
+  .jn-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--jn-line);
+    border-radius: 999px 999px 16px 16px;
+    background: var(--jn-surface);
+    will-change: clip-path;
+
+    > * {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .jn-frame__art {
+    display: grid;
+  }
+
+  .jn-frame__tag {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: auto;
+    height: auto;
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--jn-night) 82%, transparent);
+    color: var(--jn-paper);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .jn-plate {
+    width: 100%;
+    height: 100%;
+  }
+
+  .jn-plate__sky {
+    fill: color-mix(in oklab, var(--jn-ink) 82%, var(--jn-leaf));
+  }
+
+  .jn-plate__warm {
+    fill: var(--jn-glow);
+    opacity: calc(var(--jn-warmth) * 0.14);
+  }
+
+  .jn-plate__halo {
+    fill: var(--jn-glow);
+    opacity: 0.12;
+  }
+
+  .jn-plate__light {
+    fill: var(--jn-glow);
+  }
+
+  .jn-plate__star {
+    fill: none;
+    stroke: var(--jn-paper);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+
+  .jn-plate__wire,
+  .jn-plate__frame {
+    fill: none;
+    stroke: color-mix(in srgb, var(--jn-gold) 70%, transparent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .jn-plate__frame {
+    stroke-width: 2.4;
+  }
+
+  .jn-plate__stem {
+    fill: none;
+    stroke: color-mix(in oklab, var(--jn-ink) 46%, var(--jn-leaf));
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  .jn-plate__leaves {
+    fill: color-mix(in oklab, var(--jn-ink) 46%, var(--jn-leaf));
+    stroke: color-mix(in srgb, var(--jn-ink) 60%, transparent);
+    stroke-width: 0.8;
+  }
+
+  /* Historia: capítulos con su puerta. */
+  .jn-story,
+  .jn-gallery,
+  .jn-album {
+    max-width: 62rem;
+  }
+
+  .jn-chapters {
+    display: grid;
+    gap: clamp(48px, 9vh, 96px);
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .jn-chapter {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+
+    .jn-frame {
+      width: min(74%, 300px);
+    }
+  }
+
+  .jn-chapter__text {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    max-width: 30rem;
+  }
+
+  .jn-chapter__title {
+    font-family: var(--jn-display);
+    font-size: clamp(1.7rem, 6.4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Programa. */
+  .jn-schedule {
+    display: grid;
+    width: min(100%, 30rem);
+    text-align: left;
+
+    li {
+      display: grid;
+      grid-template-columns: 6.4em 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-top: 1px solid var(--jn-hair);
+
+      &:first-child {
+        border-top: 0;
+      }
+    }
+
+    time {
+      color: var(--jn-gold);
+      font-family: var(--jn-display);
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    p {
+      color: var(--jn-muted);
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    [data-highlight] h3 {
+      font-family: var(--jn-display);
+      font-size: 1.6rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.15;
+
+      &::after {
+        display: inline-block;
+        width: 0.3em;
+        height: 0.3em;
+        margin-left: 0.4em;
+        border-radius: 50%;
+        background: var(--jn-glow);
+        box-shadow: 0 0 0.6em 0.16em color-mix(in srgb, var(--jn-glow) 60%, transparent);
+        vertical-align: middle;
+        content: '';
+      }
+    }
+  }
+
+  .jn-schedule__venue {
+    font-style: italic;
+  }
+
+  /* Vestimenta. */
+  .jn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+
+    li {
+      padding: 0.5em 1.1em;
+      border: 1px solid var(--jn-line);
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .jn-swatches {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      justify-content: center;
+    }
+
+    li {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      width: 5.4rem;
+      color: var(--jn-muted);
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+  }
+
+  .jn-swatches__dot {
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--jn-paper) 46%, transparent);
+    border-radius: 50%;
+    background: var(--jn-swatch);
+  }
+
+  .jn-swatches[data-kind='avoid'] .jn-swatches__dot {
+    background:
+      linear-gradient(
+        135deg,
+        transparent 46%,
+        var(--jn-ink) 46%,
+        var(--jn-ink) 54%,
+        transparent 54%
+      ),
+      var(--jn-swatch);
+  }
+
+  /* Galería y álbum: un muro de puertas. */
+  .jn-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+
+    > li:nth-child(even) {
+      margin-top: 28px;
+    }
+  }
+
+  .jn-wall--album {
+    margin-top: 10px;
+  }
+
+  /* Regalos y hospedaje. */
+  .jn-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .jn-card--small {
+    gap: 8px;
+    align-content: start;
+    padding: 26px 20px;
+    border-radius: 20px;
+
+    h3 {
+      font-family: var(--jn-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      color: var(--jn-muted);
+      font-size: 0.94rem;
+    }
+  }
+
+  .jn-card__code {
+    color: var(--jn-paper) !important;
+    letter-spacing: 0.04em;
+  }
+
+  /* Notas. */
+  .jn-notes {
+    display: grid;
+    width: min(100%, 32rem);
+    text-align: left;
+  }
+
+  .jn-note {
+    border-bottom: 1px solid var(--jn-hair);
+
+    summary {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 8px 0;
+      font-family: var(--jn-display);
+      font-size: 1.4rem;
+      line-height: 1.2;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        flex: none;
+        color: var(--jn-gold);
+        font-family: var(--jn-body);
+        font-size: 1.2rem;
+        content: '+';
+      }
+    }
+
+    &[open] summary::after {
+      content: '−';
+    }
+
+    p {
+      padding: 0 0 18px;
+      color: var(--jn-muted);
+    }
+  }
+
+  .jn-closing__signature {
+    color: var(--jn-gold);
+    font-family: var(--jn-display);
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  /* ── Pantallas anchas ──────────────────────────────────────────────────── */
+
+  @media (min-width: 760px) {
+    .jn-controls {
+      top: 18px;
+      right: 18px;
+    }
+
+    .jn-chapter {
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+
+      .jn-frame {
+        width: 100%;
+      }
+
+      &:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+        text-align: right;
+
+        .jn-frame {
+          order: 2;
+        }
+
+        .jn-chapter__text {
+          justify-items: end;
+          justify-self: end;
+        }
+      }
+    }
+
+    .jn-chapter__text {
+      justify-items: start;
+    }
+
+    .jn-wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+
+      > li:nth-child(even) {
+        margin-top: 0;
+      }
+
+      > li:nth-child(3n + 2) {
+        margin-top: 56px;
+      }
+    }
+
+    .jn-path {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .jn-stop + .jn-stop {
+      margin-top: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  /* ── Niveles de movimiento ─────────────────────────────────────────────── */
+
+  &[data-level='suave'] {
+    .jn-hero__scroll::after,
+    .jn-lantern__flame {
+      animation: none;
+    }
+  }
+
+  &[data-level='minimo'],
+  &[data-lite='true'] {
+    .jn-cluster svg,
+    .jn-hero__scroll::after,
+    .jn-lantern__flame,
+    .jn-done__halo {
+      animation: none;
+    }
+
+    .jn-cluster,
+    .jn-garden__glow {
+      will-change: auto;
+    }
+
+    .jn-button {
+      transition: opacity 0.3s linear;
+    }
+  }
+
+  /* Modo ligero: menos capas en pantalla. */
+  &[data-lite='true'] .jn-cluster:is([data-layer='3'], [data-layer='5']) {
+    display: none;
+  }
+}
+
+@keyframes jn-sway {
+  from {
+    rotate: -1.3deg;
+  }
+
+  to {
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes jn-drip {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes jn-flicker {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jn-pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.14;
+  }
+
+  to {
+    transform: scale(1.25);
+    opacity: 0.3;
+  }
+}
+
+/*
+ * Movimiento reducido (lo pide el sistema del invitado o el interruptor):
+ * el jardín se queda quieto. Nada se mece, nada se desplaza; solo fundidos.
+ */
+:is([data-motion='reduced'] .cl-jardin-nocturno, .cl-jardin-nocturno[data-motion='reduced']) {
+  .jn-cluster,
+  .jn-cluster svg,
+  .jn-hero__scroll::after,
+  .jn-lantern__flame,
+  .jn-done__halo {
+    animation: none;
+  }
+
+  .jn-cluster {
+    transform: none !important;
+  }
+
+  .jn-names__ink {
+    clip-path: none !important;
+  }
+
+  .jn-names__pen,
+  .jn-garden__bloom {
+    display: none;
+  }
+
+  .jn-button {
+    transition: opacity 0.3s linear;
+  }
+
+  .jn-button:hover {
+    transform: none;
+  }
+}

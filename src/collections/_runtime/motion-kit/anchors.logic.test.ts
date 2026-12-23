@@ -4,6 +4,7 @@ import {
   anchorPositions,
   cruiseEase,
   cruiseSeconds,
+  cutsCruise,
   isPassiveKey,
   landingAnchor,
   landingEase,
@@ -100,5 +101,17 @@ describe('anchors · modo cine', () => {
     expect(isPassiveKey('Meta')).toBe(true);
     expect(isPassiveKey('ArrowDown')).toBe(false);
     expect(isPassiveKey(' ')).toBe(false);
+  });
+});
+
+describe('anchors · detener el modo cine', () => {
+  it('un toque, un clic, una tecla o el botón cortan el tramo en curso', () => {
+    for (const type of ['touchstart', 'pointerdown', 'keydown', undefined]) {
+      expect(cutsCruise(type)).toBe(true);
+    }
+  });
+
+  it('la rueda no: Lenis ya sigue ese gesto', () => {
+    expect(cutsCruise('wheel')).toBe(false);
   });
 });

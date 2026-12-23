@@ -39,7 +39,14 @@ async function waitSaved(page: Page) {
 
 async function renameHost(page: Page, name: string) {
   await openStep(page, 'details');
-  await page.getByTestId('studio-details-host-0-name').fill(name);
+  const field = page.getByTestId('studio-details-host-0-name');
+  // El paso se descarga aparte: si el campo ya se ve pero React aún no lo conecta, lo
+  // escrito se pierde. Se reintenta hasta que la pieza muestre el nombre.
+  await expect(async () => {
+    await field.fill('');
+    await field.fill(name);
+    await expect(piece(page)).toContainText(name, { timeout: 2_000 });
+  }).toPass();
 }
 
 /** Descarga el borrador con el botón Exportar y lo devuelve ya leído. */

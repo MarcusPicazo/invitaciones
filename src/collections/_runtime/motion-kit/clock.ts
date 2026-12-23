@@ -36,8 +36,28 @@ function debug(): KitDebug {
 
 let easesRegistered = false;
 
-/** GSAP con las curvas de la casa registradas (`mk.expo`, `mk.quint`, `mk.riot`). */
+/**
+ * `true` si el invitado pidió menos movimiento. Lo deja escrito en `<html>` el
+ * guion que corre antes del primer pintado (`prepaint.ts`), así que se sabe
+ * incluso al hidratar, cuando React todavía pinta con el nivel del servidor.
+ */
+function reducedBeforePaint(): boolean {
+  return (
+    typeof document !== 'undefined' &&
+    document.documentElement.getAttribute('data-motion') === 'reduced'
+  );
+}
+
+/** Una promesa que nunca llega: quien pidió menos movimiento no descarga GSAP. */
+const never = new Promise<never>(() => {});
+
+/**
+ * GSAP con las curvas de la casa registradas (`mk.expo`, `mk.quint`, `mk.riot`).
+ * Con movimiento reducido no llega nunca (ni se descarga): los módulos que lo piden
+ * al montarse, antes de saber el nivel real, simplemente no arrancan.
+ */
 export async function loadKitGsap() {
+  if (reducedBeforePaint()) return never;
   const tools = await loadGsap();
   if (!easesRegistered) {
     easesRegistered = true;
@@ -56,6 +76,20 @@ export function onTick(handler: TickHandler): () => void {
   let stopped = false;
   let remove: (() => void) | undefined;
   debug().tickers += 1;
+  if (reducedBeforePaint()) {
+    // Sin GSAP: lo poco que sigue necesitando un reloj con movimiento reducido (el
+    // fundido de la música, mantener presionado) avanza con el del navegador.
+    let frame = 0;
+    let last = 0;
+    const step = (now: number) => {
+      if (stopped) return;
+      handler(now / 1000, last ? now - last : 16);
+      last = now;
+      frame = window.requestAnimationFrame(step);
+    };
+    frame = window.requestAnimationFrame(step);
+    remove = () => window.cancelAnimationFrame(frame);
+  }
   void loadKitGsap().then(({ gsap }) => {
     if (stopped) return;
     const listener = (time: number, deltaMs: number) => handler(time, deltaMs);

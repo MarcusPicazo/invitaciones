@@ -1,0 +1,129 @@
+{
+  "types": {
+    "wedding": "Nuestra boda",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces dieciséis",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Sigue leyendo",
+    "page": "Página {number}",
+    "index": "Páginas",
+    "indexLabel": "Páginas de este cuaderno",
+    "closeIndex": "Cerrar",
+    "top": "Portada"
+  },
+  "gate": {
+    "for": "Una carta para",
+    "from": "De",
+    "stamp": "Entrega en mano"
+  },
+  "invitation": {
+    "greeting": "Para {name}:",
+    "invite": {
+      "one": "Te guardamos un lugar.",
+      "other": "Les guardamos {count} lugares."
+    },
+    "note": "P. D.",
+    "parents": "Junto con sus familias",
+    "when": "El día",
+    "siteTitle": "Lo demás está escrito en nuestro cuaderno",
+    "siteLink": "Abrir el cuaderno",
+    "replay": "Doblar y abrir la carta otra vez"
+  },
+  "countdown": {
+    "title": "Para el sí",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "Hoy es el día."
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Ceremonia",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir el mapa"
+  },
+  "story": {
+    "title": "Nuestra historia",
+    "polaroid": "Polaroid {number}",
+    "art": "Arte de la colección"
+  },
+  "schedule": {
+    "title": "El día, hora por hora",
+    "surprise": "Una sorpresa",
+    "highlight": "Momento principal"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Por favor evita"
+  },
+  "lodging": {
+    "title": "Dónde hospedarse",
+    "code": "Código de reserva",
+    "book": "Reservar"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir"
+  },
+  "notes": {
+    "title": "Bueno saber"
+  },
+  "closing": {
+    "title": "Nos vemos ahí"
+  },
+  "rsvp": {
+    "title": "¿Nos acompañas?",
+    "lede": "Escribe tu respuesta y séllala.",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Sí, con gusto",
+    "no": "No podré asistir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Unas palabras para nosotros (opcional)",
+    "seal": "Presiona el sello para enviar tu respuesta",
+    "sealTap": "Enviar mi respuesta",
+    "sealed": "Sellada y enviada",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneYes": {
+      "one": "Gracias. Tu lugar te espera.",
+      "other": "Gracias. Sus {count} lugares los esperan."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "doneLabel": "Respuesta recibida",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "kicker": "El cuaderno",
+    "invitationLink": "Volver a mi carta",
+    "albumLink": "Abrir el álbum"
+  },
+  "album": {
+    "kicker": "El álbum",
+    "intro": "Después de la celebración, cada foto de nuestros invitados quedará pegada en estas páginas.",
+    "sampleNotice": "Estas son imágenes de muestra. El álbum real se abre con el evento.",
+    "spread": "Página {number}",
+    "photo": "Imagen de muestra {number}",
+    "spreadTitles": {
+      "ceremony": "La ceremonia",
+      "party": "La fiesta",
+      "portraits": "Retratos"
+    },
+    "count": {
+      "one": "{count} foto",
+      "other": "{count} fotos"
+    },
+    "siteLink": "Volver al cuaderno"
+  }
+}
