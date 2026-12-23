@@ -1,0 +1,721 @@
+/*
+ * Velo · estilos comunes de las tres piezas (prefijo `vl-`).
+ *
+ * 1. Todo vive bajo `.cl-velo`.
+ * 2. Velo no tiene paletas propias: los colores llegan como `--pal-*` (paletas de
+ *    la biblioteca y "Mi color") y aquí se reparten. Es una colección clara:
+ *    `base` es el fondo y `ink` el texto.
+ * 3. Lo primero que se ve entra con CSS; lo que depende del scroll, con GSAP
+ *    (`useVeloMotion`). Solo se animan `transform`, `opacity` y `clip-path`.
+ * 4. El bloque de movimiento reducido del final es obligatorio.
+ */
+
+/* Avance de una pincelada (0 → 1) y apertura de la ventana de la portada (1 → 0). */
+@property --vl-brush {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --vl-win {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Fondo del documento: es lo que se ve al rebotar el scroll. */
+:root:has(.cl-velo) {
+  background: #f6f1e7;
+  color-scheme: light;
+}
+:root:has(.cl-velo[data-palette='salvia']) {
+  background: #f3f4ee;
+}
+:root:has(.cl-velo[data-palette='rubor-terracota']) {
+  background: #fbf3ee;
+}
+:root:has(.cl-velo[data-palette='lavanda-perla']) {
+  background: #f6f4f9;
+}
+:root:has(.cl-velo[data-palette='esmoquin']) {
+  background: #fff;
+}
+
+.cl-velo {
+  --vl-bg: #f6f1e7;
+  --vl-ink: #1c1a17;
+  --vl-soft: #efe6d6;
+  --vl-on-soft: #1c1a17;
+  --vl-accent: #7d6332;
+  --vl-accent-on-ink: #c9a96e;
+  --vl-accent-raw: #c9a96e;
+  --vl-accent2: #8c7a5b;
+
+  /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
+  &[data-palette-source] {
+    --vl-bg: var(--pal-base);
+    --vl-ink: var(--pal-ink);
+    --vl-soft: var(--pal-soft);
+    --vl-on-soft: var(--pal-on-soft);
+    --vl-accent: var(--pal-accent-on-base);
+    --vl-accent-on-ink: var(--pal-accent-on-ink);
+    --vl-accent-raw: var(--pal-accent);
+    --vl-accent2: var(--pal-accent2);
+  }
+
+  --vl-muted: color-mix(in srgb, var(--vl-ink) 74%, var(--vl-bg));
+  --vl-line: color-mix(in srgb, var(--vl-ink) 22%, transparent);
+  --vl-paper: color-mix(in srgb, var(--vl-bg) 45%, #fff);
+  --vl-paint: color-mix(in srgb, var(--vl-accent-raw) 62%, var(--vl-bg));
+  --vl-label: var(--vl-accent);
+  --vl-gutter: clamp(1.25rem, 5vw, 4rem);
+  --vl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vl-ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --vl-names-delay: 0.2s;
+  --vl-stagger: 70ms;
+
+  /* Biblioteca de movimiento: sus controles toman los colores de Velo. */
+  --mk-ink: var(--vl-ink);
+  --mk-base: var(--vl-bg);
+  --mk-accent: var(--vl-ink);
+  --mk-curtain-color: var(--vl-paint);
+  --mk-curtain-ink: var(--vl-ink);
+
+  /* Pares tipográficos. */
+  --vl-font-display: var(--vl-font-editorial-display);
+  --vl-font-text: var(--vl-font-editorial-text);
+  --vl-display-style: normal;
+  --vl-display-scale: 1;
+  --vl-display-track: -0.02em;
+
+  &[data-font-pair='romantica'] {
+    --vl-font-display: var(--vl-font-romantica-display);
+    --vl-font-text: var(--vl-font-romantica-text);
+    --vl-display-style: italic;
+    --vl-display-scale: 1.1;
+    --vl-display-track: -0.01em;
+  }
+
+  &[data-font-pair='moderna'] {
+    --vl-font-display: var(--vl-font-moderna-display);
+    --vl-font-text: var(--vl-font-moderna-text);
+    --vl-display-scale: 1.06;
+    --vl-display-track: -0.015em;
+  }
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--vl-bg);
+  color: var(--vl-ink);
+  font-family: var(--vl-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  /* Sin peso propio (`:where`): no pisan los controles de la biblioteca de movimiento. */
+  :where(button, input, textarea) {
+    color: inherit;
+    font: inherit;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vl-ink);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  /* ── Arte ─────────────────────────────────────────────────────────────── */
+
+  .vl-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .vl-a-soft {
+    fill: var(--vl-soft);
+  }
+  .vl-a-paper {
+    fill: var(--vl-paper);
+  }
+  .vl-a-accent {
+    fill: var(--vl-accent-raw);
+  }
+  .vl-a-accent2 {
+    fill: var(--vl-accent2);
+  }
+  .vl-a-ink {
+    fill: var(--vl-ink);
+  }
+  .vl-a-line {
+    fill: none;
+    stroke: var(--vl-ink);
+    stroke-opacity: 0.35;
+  }
+  .vl-a-ring {
+    fill: none;
+    stroke: var(--vl-ink);
+    stroke-width: 2.5;
+  }
+  .vl-a-veil {
+    fill: #fff;
+    fill-opacity: 0.5;
+  }
+  .vl-a-thread {
+    fill: none;
+    stroke: #fff;
+    stroke-opacity: 0.85;
+    stroke-width: 1.2;
+  }
+
+  .vl-mono {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 5.25rem;
+    aspect-ratio: 1;
+    color: var(--vl-ink);
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vl-a-thread {
+      stroke: var(--vl-accent-raw);
+      stroke-opacity: 1;
+    }
+  }
+
+  .vl-mono-text {
+    position: relative;
+    display: flex;
+    gap: 0.32em;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: 1.7rem;
+    font-style: var(--vl-display-style);
+    line-height: 1;
+  }
+
+  /* ── Texto ────────────────────────────────────────────────────────────── */
+
+  .vl-label {
+    color: var(--vl-label);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .vl-muted {
+    color: var(--vl-muted);
+  }
+
+  .vl-h2,
+  .vl-h3,
+  .vl-big {
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-style: var(--vl-display-style);
+    font-weight: 400;
+    letter-spacing: var(--vl-display-track);
+  }
+
+  .vl-h2 {
+    font-size: calc(clamp(2.5rem, 8.4vw, 5.4rem) * var(--vl-display-scale));
+    line-height: 1.02;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .vl-h3 {
+    font-size: calc(clamp(1.5rem, 4.4vw, 2.1rem) * var(--vl-display-scale));
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .vl-big {
+    font-size: calc(clamp(2rem, 7vw, 3.8rem) * var(--vl-display-scale));
+    font-style: italic;
+    line-height: 1.05;
+  }
+
+  .vl-lede {
+    max-width: 34rem;
+    font-size: 1.125rem;
+  }
+
+  /* ── Controles ────────────────────────────────────────────────────────── */
+
+  .vl-top {
+    position: absolute;
+    z-index: 5;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: var(--vl-gutter);
+    left: var(--vl-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .vl-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1.1em;
+    border: 1px solid var(--vl-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--vl-ink);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .vl-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .vl-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 2.2em;
+    border: 1px solid var(--vl-ink);
+    border-radius: 999px;
+    background: var(--vl-ink);
+    color: var(--vl-bg);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (hover: hover) {
+    .vl-button:not(:disabled):hover {
+      background: transparent;
+      color: var(--vl-ink);
+    }
+  }
+
+  /* ── Los nombres ──────────────────────────────────────────────────────── */
+
+  .vl-names-box {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .vl-names {
+    --vl-names-size: clamp(2rem, 8.6cqi, 5rem);
+
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(var(--vl-names-size) * var(--vl-display-scale));
+    font-style: var(--vl-display-style);
+    font-weight: 400;
+    letter-spacing: var(--vl-display-track);
+    line-height: 0.94;
+    overflow-wrap: anywhere;
+
+    &[data-size='xl'] {
+      --vl-names-size: clamp(4rem, 25cqi, 13rem);
+    }
+    &[data-size='l'] {
+      --vl-names-size: clamp(3rem, 16.5cqi, 10rem);
+    }
+    &[data-size='m'] {
+      --vl-names-size: clamp(2.4rem, 11cqi, 7rem);
+      --vl-stagger: 34ms;
+    }
+    &[data-size='s'] {
+      --vl-stagger: 16ms;
+      line-height: 1;
+    }
+  }
+
+  .vl-names-visual,
+  .vl-name {
+    display: block;
+  }
+
+  .vl-amp {
+    display: block;
+    margin-block: 0.1em 0.16em;
+    color: var(--vl-accent);
+    font-size: max(0.42em, 1.5rem);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .vl-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .vl-ch {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* La letra en línea fina: solo contorno. Fuera de la entrada no se ve. */
+  .vl-ch-o {
+    color: transparent;
+    opacity: 0;
+    -webkit-text-stroke: max(1px, 0.011em) var(--vl-ink);
+  }
+
+  .vl-ch-f {
+    position: absolute;
+    inset: 0;
+  }
+
+  .vl-names[data-run] .vl-ch-o {
+    animation: vl-hair 1.5s linear both;
+    animation-delay: calc(var(--i) * var(--vl-stagger) + var(--vl-names-delay));
+  }
+
+  .vl-names[data-run] .vl-ch-f {
+    animation: vl-ink 1.3s var(--vl-ease) both;
+    animation-delay: calc(var(--i) * var(--vl-stagger) + var(--vl-names-delay) + 0.3s);
+  }
+
+  /* ── Portada de cada pieza ────────────────────────────────────────────── */
+
+  .vl-hero-date {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .vl-date-num {
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(1.6rem, 6vw, 2.6rem) * var(--vl-display-scale));
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .vl-date-long::first-letter {
+    text-transform: uppercase;
+  }
+
+  /* ── Secciones y capítulos ────────────────────────────────────────────── */
+
+  .vl-section {
+    position: relative;
+    padding: clamp(4.5rem, 13vw, 9.5rem) max(var(--vl-gutter), calc((100% - 70rem) / 2));
+
+    &[data-tone='soft'] {
+      --vl-label: color-mix(in srgb, var(--vl-on-soft) 80%, var(--vl-soft));
+      --vl-muted: color-mix(in srgb, var(--vl-on-soft) 78%, var(--vl-soft));
+
+      background: var(--vl-soft);
+      color: var(--vl-on-soft);
+    }
+
+    &[data-tone='ink'] {
+      --vl-label: var(--vl-accent-on-ink);
+      --vl-line: color-mix(in srgb, var(--vl-bg) 28%, transparent);
+
+      background: var(--vl-ink);
+      color: var(--vl-bg);
+
+      .vl-mono {
+        color: var(--vl-bg);
+      }
+      .vl-a-line {
+        stroke: var(--vl-bg);
+      }
+      :focus-visible {
+        outline-color: var(--vl-bg);
+      }
+    }
+  }
+
+  /* Canto despeinado de las secciones pintadas. */
+  .vl-edge {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    display: block;
+    width: 100%;
+    height: clamp(16px, 3.6vw, 44px);
+    fill: var(--vl-soft);
+    pointer-events: none;
+  }
+
+  .vl-edge--flip {
+    top: calc(100% - 1px);
+    bottom: auto;
+    transform: scaleY(-1);
+  }
+
+  [data-tone='ink'] > .vl-edge {
+    fill: var(--vl-ink);
+  }
+
+  .vl-head {
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: clamp(2.25rem, 6vw, 4rem);
+  }
+
+  /* Número del capítulo sobre su pincelada. */
+  .vl-mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(11.5rem, 62%);
+    height: 3.1rem;
+    padding-left: 1.5rem;
+  }
+
+  .vl-stroke {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--vl-paint);
+    fill: var(--vl-paint);
+    clip-path: inset(-20% calc((1 - var(--vl-brush)) * 100%) -20% 0);
+  }
+
+  .vl-mark-n {
+    position: relative;
+    color: var(--vl-ink);
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: 1.45rem;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  [data-tone='soft'] .vl-mark-n {
+    color: var(--vl-on-soft);
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .vl-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 44rem;
+    border-block: 1px solid var(--vl-line);
+
+    > div {
+      display: grid;
+      gap: 0.4rem;
+      padding: clamp(1rem, 4vw, 1.75rem) 0.25rem;
+      text-align: center;
+
+      & + div {
+        border-left: 1px solid var(--vl-line);
+      }
+    }
+
+    dd {
+      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+      font-size: calc(clamp(2.1rem, 9.5vw, 4.6rem) * var(--vl-display-scale));
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--vl-muted);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  }
+
+  .vl-count-done {
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-style: italic;
+  }
+
+  /* ── Sedes ────────────────────────────────────────────────────────────── */
+
+  .vl-venues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+
+    li {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid currentColor;
+    }
+  }
+
+  .vl-venue-time {
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(2.2rem, 8vw, 3.4rem) * var(--vl-display-scale));
+    line-height: 1;
+  }
+
+  .vl-venue-note {
+    max-width: 30rem;
+    font-size: 1rem;
+  }
+
+  /* ── Cierre común ─────────────────────────────────────────────────────── */
+
+  .vl-more {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding-block: clamp(3.5rem, 10vw, 6rem);
+    text-align: center;
+  }
+
+  .vl-footer {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem var(--vl-gutter) max(2.5rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--vl-line);
+    text-align: center;
+  }
+
+  .vl-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--vl-muted);
+    font-size: 0.8125rem;
+  }
+
+  /* ── Niveles ──────────────────────────────────────────────────────────── */
+
+  &[data-level='suave'] {
+    --vl-stagger: 36ms;
+  }
+
+  /* `minimo`: los nombres llegan llenos, con un fundido. Nada se traslada. */
+  &[data-level='minimo'] {
+    .vl-ch-o {
+      display: none;
+    }
+    .vl-ch-f {
+      position: static;
+      animation: none;
+    }
+    .vl-stroke {
+      clip-path: none;
+    }
+  }
+}
+
+@keyframes vl-hair {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vl-ink {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.05em, 0);
+  }
+}
+
+@keyframes vl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio). El atributo puede venir de la raíz de la
+ * pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del primer
+ * pintado cuando el sistema del invitado lo pide). Solo quedan fundidos.
+ */
+:is([data-motion='reduced'] .cl-velo, .cl-velo[data-motion='reduced']) {
+  .vl-ch-o {
+    display: none;
+  }
+
+  .vl-ch-f {
+    position: static;
+    animation: none;
+  }
+
+  .vl-stroke {
+    clip-path: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

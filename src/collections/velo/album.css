@@ -1,0 +1,171 @@
+/*
+ * Velo · álbum (vista estática de muestra): anillo de fotos alrededor del
+ * monograma y paredes de galería horizontales.
+ */
+.cl-velo[data-piece='album'] {
+  .vl-album-hero {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 6.5rem var(--vl-gutter) 1rem;
+    text-align: center;
+  }
+
+  .vl-album-hero .vl-names-box {
+    max-width: 36rem;
+  }
+
+  .vl-sample-note {
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--vl-line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+
+  /* ── El anillo ────────────────────────────────────────────────────────── */
+
+  .vl-ring-wrap {
+    --vl-card: clamp(5.25rem, 16vw, 9.5rem);
+    --vl-radius: clamp(8.25rem, 27vw, 15.5rem);
+
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(1.5rem, 5vw, 3rem);
+    overflow: clip;
+  }
+
+  .vl-ring {
+    --vl-turn: 0deg;
+
+    position: relative;
+    height: calc(var(--vl-card) * 1.25 + 7rem);
+    perspective: 1100px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .vl-ring-stage,
+  .vl-ring-auto,
+  .vl-ring-spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .vl-ring-stage {
+    display: grid;
+    place-items: center;
+    transform: rotateX(-9deg);
+  }
+
+  .vl-ring-spin {
+    transform: rotateY(var(--vl-turn));
+    transition: transform 0.7s var(--vl-ease);
+  }
+
+  .vl-ring-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--vl-card);
+    aspect-ratio: 4 / 5;
+    margin: calc(var(--vl-card) * -0.625) 0 0 calc(var(--vl-card) * -0.5);
+    padding: 0.3rem;
+    border: 1px solid var(--vl-line);
+    background: var(--vl-paper);
+    transform: rotateY(calc(var(--n) * 45deg)) translateZ(var(--vl-radius));
+  }
+
+  .vl-ring-mono {
+    width: clamp(4.5rem, 14vw, 7rem);
+    background: var(--vl-bg);
+    border-radius: 50%;
+  }
+
+  &[data-level='cine'] .vl-ring-auto {
+    animation: vl-spin 70s linear infinite;
+  }
+
+  &[data-level='cine'] .vl-ring[data-onscreen='false'] .vl-ring-auto {
+    animation-play-state: paused;
+  }
+
+  .vl-ring-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ── Paredes de galería ───────────────────────────────────────────────── */
+
+  .vl-wall {
+    padding-block: clamp(3rem, 9vw, 6rem);
+
+    .vl-head {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .vl-wall-count {
+    margin-bottom: 1.5rem;
+  }
+
+  /* La tira se desliza de lado; el riel de arriba es el de una galería. */
+  .vl-wall-strip {
+    --vl-hang: clamp(13rem, 44vw, 23rem);
+
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    margin-inline: calc(-1 * max(var(--vl-gutter), (100vw - 70rem) / 2));
+    padding: 0 var(--vl-gutter) 1.5rem;
+    overflow-x: auto;
+    border-top: 1px solid var(--vl-ink);
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+
+    li {
+      position: relative;
+      flex: none;
+      width: calc(var(--vl-hang) * var(--r));
+      padding-top: 2.25rem;
+      scroll-snap-align: center;
+    }
+
+    /* El hilo del que cuelga cada cuadro. */
+    li::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 2.25rem;
+      background: var(--vl-line);
+      content: '';
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: var(--vl-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  /* El cuadro toma la proporción de la foto: nada se recorta. */
+  .vl-wall-photo {
+    aspect-ratio: var(--r);
+    padding: clamp(0.4rem, 1.4vw, 0.7rem);
+    border: 1px solid var(--vl-line);
+    background: var(--vl-paper);
+    box-shadow: 0 22px 40px -28px color-mix(in srgb, var(--vl-ink) 60%, transparent);
+  }
+}
+
+@keyframes vl-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}

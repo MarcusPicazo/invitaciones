@@ -1,0 +1,498 @@
+/*
+ * Velo · página del evento: portada con ventana y miniatura flotante, cuadros
+ * de la historia con profundidad, capítulos y el índice flotante.
+ */
+.cl-velo[data-piece='site'] {
+  --mk-media-pip-z: 30;
+
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  .vl-hero {
+    display: grid;
+    gap: clamp(2rem, 6vw, 3.5rem);
+    padding: 6rem var(--vl-gutter) clamp(3rem, 8vw, 5rem);
+  }
+
+  .vl-hero-text {
+    display: grid;
+    align-content: center;
+    gap: clamp(1.25rem, 3.5vw, 2rem);
+    min-width: 0;
+  }
+
+  .vl-hero-intro {
+    max-width: 30rem;
+    color: var(--vl-muted);
+  }
+
+  .vl-cover {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+  }
+
+  @media (min-width: 60rem) {
+    .vl-hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(3rem, 6vw, 6rem);
+      min-height: 100svh;
+      padding-block: 6.5rem 3.5rem;
+      padding-inline: max(var(--vl-gutter), calc((100% - 82rem) / 2));
+    }
+
+    .vl-cover {
+      width: min(100%, calc((100svh - 10rem) * 0.8));
+      max-width: none;
+      justify-self: end;
+    }
+  }
+
+  /* La ventana: un paspartú del color del fondo que se abre al bajar (`--vl-win` 1 → 0). */
+  .vl-cover-window {
+    --vl-win: 0;
+    --wx: calc(var(--vl-win) * 9%);
+    --wy: calc(var(--vl-win) * 7%);
+
+    position: absolute;
+    inset: -1px;
+    z-index: 31;
+    background: var(--vl-bg);
+    pointer-events: none;
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 0,
+      var(--wx) var(--wy),
+      var(--wx) calc(100% - var(--wy)),
+      calc(100% - var(--wx)) calc(100% - var(--wy)),
+      calc(100% - var(--wx)) var(--wy),
+      var(--wx) var(--wy)
+    );
+  }
+
+  &[data-level='cine'] .vl-cover:has(.mk-media[data-pip='true']) .vl-cover-window {
+    --vl-win: 1;
+  }
+
+  /* El velo de la portada: la foto ya está pintada debajo y la seda se levanta. */
+  .vl-cover-veil {
+    position: absolute;
+    inset: -1px;
+    z-index: 32;
+    background:
+      repeating-linear-gradient(
+        98deg,
+        transparent 0 3rem,
+        rgb(255 255 255 / 0.6) 5rem,
+        transparent 7rem,
+        rgb(0 0 0 / 0.03) 9rem,
+        transparent 11rem
+      ),
+      linear-gradient(165deg, var(--vl-paper), var(--vl-bg) 45%, var(--vl-soft));
+    pointer-events: none;
+    animation: vl-unveil 1.7s var(--vl-ease-quint) 0.25s both;
+  }
+
+  &[data-level='suave'] .vl-cover-veil {
+    animation-duration: 1s;
+  }
+
+  &[data-level='minimo'] .vl-cover-veil {
+    animation: vl-fade-out 0.6s linear both;
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .vl-countdown {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+
+  /* ── Historia: cuadros con tres capas ─────────────────────────────────── */
+
+  .vl-frames {
+    display: grid;
+    gap: clamp(4rem, 13vw, 9rem);
+  }
+
+  .vl-frame-row {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .vl-frame-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 7vw, 6.5rem);
+    }
+
+    .vl-frame-row:nth-child(even) .vl-frame {
+      order: 2;
+    }
+  }
+
+  /* El marco: paspartú claro, filo fino y una sombra de pared. */
+  .vl-frame {
+    width: min(100%, 27rem);
+    padding: clamp(0.7rem, 2.4vw, 1.1rem);
+    border: 1px solid var(--vl-line);
+    background: var(--vl-paper);
+    box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--vl-ink) 55%, transparent);
+    justify-self: center;
+  }
+
+  .vl-frame-mat {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  /* Cada capa sobra un poco por arriba y por abajo: es su recorrido de parallax. */
+  .vl-frame-layer {
+    position: absolute;
+    inset: -8% -2%;
+  }
+
+  /* El sujeto: la foto del anfitrión en una ventana más pequeña, con su propio filo. */
+  .vl-frame-subject:has(.mk-media:not([data-kind='fallback'])) {
+    inset: 9% 11%;
+    box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--vl-ink) 70%, transparent);
+  }
+
+  .vl-frame-subject .mk-media {
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
+
+  .vl-frame-fg {
+    pointer-events: none;
+  }
+
+  .vl-frame-text {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 30rem;
+  }
+
+  /* El año, enorme y en línea fina, como los nombres antes de llenarse. */
+  .vl-frame-year {
+    color: transparent;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(4.2rem, 17vw, 8.5rem) * var(--vl-display-scale));
+    font-variant-numeric: lining-nums;
+    line-height: 0.9;
+    -webkit-text-stroke: 1px var(--vl-on-soft);
+  }
+
+  /* ── Itinerario ───────────────────────────────────────────────────────── */
+
+  .vl-schedule {
+    max-width: 48rem;
+
+    li {
+      display: grid;
+      grid-template-columns: minmax(6.75rem, 0.3fr) minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      align-items: baseline;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--vl-line);
+    }
+
+    li:last-child {
+      border-bottom: 1px solid var(--vl-line);
+    }
+
+    time {
+      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+      font-size: calc(1.45rem * var(--vl-display-scale));
+      font-variant-numeric: lining-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    li > div {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    [data-highlight] .vl-schedule-title {
+      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+      font-size: calc(clamp(1.7rem, 6vw, 2.4rem) * var(--vl-display-scale));
+      font-style: italic;
+      line-height: 1.1;
+    }
+  }
+
+  .vl-schedule-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .vl-secret summary,
+  .vl-notes summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      flex: none;
+      font-family: var(--vl-font-text), system-ui, sans-serif;
+      font-size: 1.4rem;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 1;
+      content: '+';
+    }
+  }
+
+  details[open] > summary::after {
+    content: '–';
+  }
+
+  .vl-secret summary {
+    justify-content: flex-start;
+    color: var(--vl-muted);
+    font-style: italic;
+  }
+
+  /* ── Vestimenta ───────────────────────────────────────────────────────── */
+
+  .vl-dress {
+    display: grid;
+    gap: 1.5rem;
+
+    .vl-head {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .vl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    li {
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--vl-line);
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .vl-swatches {
+    display: grid;
+    gap: 0.75rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  .vl-swatch {
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--vl-line);
+    border-radius: 50%;
+  }
+
+  /* Los colores a evitar van tachados con una línea fina. */
+  [data-kind='avoid'] .vl-swatch {
+    background-image: linear-gradient(
+      135deg,
+      transparent calc(50% - 0.5px),
+      var(--vl-ink) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  }
+
+  /* ── Hospedaje y regalos ──────────────────────────────────────────────── */
+
+  .vl-rows {
+    max-width: 52rem;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--vl-line);
+    }
+
+    li:last-child {
+      border-bottom: 1px solid var(--vl-line);
+    }
+
+    li > div {
+      display: grid;
+      flex: 1 1 16rem;
+      gap: 0.35rem;
+    }
+  }
+
+  .vl-code {
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Notas ────────────────────────────────────────────────────────────── */
+
+  .vl-notes {
+    max-width: 48rem;
+
+    details {
+      border-top: 1px solid var(--vl-line);
+    }
+
+    details:last-child {
+      border-bottom: 1px solid var(--vl-line);
+    }
+
+    summary {
+      padding-block: 0.75rem;
+      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+      font-size: calc(1.35rem * var(--vl-display-scale));
+      line-height: 1.2;
+    }
+
+    p {
+      max-width: 36rem;
+      padding-bottom: 1.25rem;
+      color: var(--vl-muted);
+    }
+  }
+
+  /* ── Cierre ───────────────────────────────────────────────────────────── */
+
+  .vl-closing {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    margin-top: clamp(3rem, 8vw, 5rem);
+    text-align: center;
+  }
+
+  .vl-closing-text {
+    max-width: 22ch;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(1.9rem, 6.4vw, 3.6rem) * var(--vl-display-scale));
+    font-style: var(--vl-display-style);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .vl-signature {
+    color: var(--vl-accent-on-ink);
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  /* ── Índice: el único control flotante ────────────────────────────────── */
+
+  .vl-index {
+    position: fixed;
+    z-index: 40;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+
+    ol {
+      order: -1;
+      min-width: 15rem;
+      max-width: calc(100vw - 2rem);
+      max-height: calc(100dvh - 7rem);
+      padding: 0.5rem 1.1rem;
+      overflow-y: auto;
+      border: 1px solid var(--vl-line);
+      background: var(--vl-bg);
+      box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--vl-ink) 60%, transparent);
+    }
+
+    ol[hidden] {
+      display: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-height: 44px;
+      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    li + li a {
+      border-top: 1px solid var(--vl-line);
+    }
+
+    a span {
+      color: var(--vl-accent);
+      font-family: var(--vl-font-text), system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+    }
+  }
+
+  .vl-index-button {
+    background: var(--vl-bg);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--vl-ink) 60%, transparent);
+  }
+
+  /* En pantallas anchas el índice se lee de lado, pegado al margen: no pisa el texto. */
+  @media (min-width: 60rem) {
+    .vl-index {
+      left: 0.6rem;
+    }
+
+    .vl-index-button {
+      min-height: 0;
+      padding: 1.1em 0;
+      writing-mode: vertical-rl;
+    }
+  }
+}
+
+@keyframes vl-unveil {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 101%, 66% 102%, 33% 102%, 0 101%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% -4%, 66% -8%, 33% -18%, 0 -40%);
+  }
+}
+
+@keyframes vl-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

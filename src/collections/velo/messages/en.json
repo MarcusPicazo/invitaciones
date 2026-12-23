@@ -1,0 +1,129 @@
+{
+  "types": {
+    "wedding": "Our wedding",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Scroll",
+    "chapter": "Chapter {number}",
+    "index": "Index",
+    "indexLabel": "Chapters of this page",
+    "closeIndex": "Close the index",
+    "top": "Cover"
+  },
+  "gate": {
+    "for": "An invitation for",
+    "from": "From"
+  },
+  "invitation": {
+    "greeting": "Dear {name},",
+    "invite": {
+      "one": "We saved one seat for you.",
+      "other": "We saved {count} seats for you."
+    },
+    "note": "A note for you",
+    "parents": "Together with their families",
+    "when": "The day",
+    "siteTitle": "Everything else lives on our page",
+    "siteLink": "See all the details",
+    "replay": "Lift the veil again"
+  },
+  "countdown": {
+    "title": "Until we say yes",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Today is the day."
+  },
+  "venues": {
+    "title": "Where and when",
+    "religious": "Ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open the map"
+  },
+  "story": {
+    "title": "Our story",
+    "frame": "Frame {number}",
+    "art": "Collection artwork"
+  },
+  "schedule": {
+    "title": "The day, hour by hour",
+    "surprise": "A surprise",
+    "highlight": "Main moment"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors we love",
+    "avoid": "Please avoid"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code",
+    "book": "Book a room"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "closing": {
+    "title": "See you there"
+  },
+  "rsvp": {
+    "title": "Will you join us?",
+    "deadline": "Please reply by {date}",
+    "yes": "Joyfully accept",
+    "no": "Regretfully decline",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "A few words for us (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn't send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneYes": {
+      "one": "Thank you. Your seat is waiting for you.",
+      "other": "Thank you. Your {count} seats are waiting for you."
+    },
+    "doneNo": "Thank you for letting us know. We'll miss you.",
+    "doneLabel": "Reply received",
+    "edit": "Change my reply"
+  },
+  "site": {
+    "kicker": "The celebration",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "Open the album",
+    "coverAlt": "Cover of {title}"
+  },
+  "album": {
+    "kicker": "The album",
+    "intro": "After the celebration, every photo from our guests will hang here, never cropped.",
+    "sampleNotice": "These are sample images. The real album opens with the event.",
+    "ring": "Turn the ring of photos",
+    "ringHint": "Drag to turn",
+    "wall": "Wall {number}",
+    "walls": "Gallery walls",
+    "photo": "Sample image {number}",
+    "wallTitles": {
+      "ceremony": "The ceremony",
+      "party": "The party",
+      "portraits": "Portraits"
+    },
+    "count": {
+      "one": "{count} photo",
+      "other": "{count} photos"
+    },
+    "siteLink": "Back to the celebration"
+  }
+}

@@ -24,4 +24,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     invitation: dynamic(() => import('../quince-vueltas/Invitation')),
     site: dynamic(() => import('../quince-vueltas/EventSite')),
   },
+  velo: {
+    invitation: dynamic(() => import('../velo/Invitation')),
+    site: dynamic(() => import('../velo/EventSite')),
+    album: dynamic(() => import('../velo/Album')),
+  },
 };
