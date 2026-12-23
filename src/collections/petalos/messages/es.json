@@ -1,0 +1,126 @@
+{
+  "types": {
+    "wedding": "Nuestra boda",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces dieciséis",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Desliza y mírala florecer",
+    "touch": "Los pétalos se apartan de tu dedo",
+    "index": "Menú",
+    "indexLabel": "Secciones de esta página",
+    "closeIndex": "Cerrar",
+    "top": "Inicio"
+  },
+  "gate": {
+    "for": "Una invitación para"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "Guardamos un lugar para ti.",
+      "other": "Guardamos {count} lugares para ustedes."
+    },
+    "note": "Una nota para ti",
+    "parents": "Junto con sus familias",
+    "when": "El día",
+    "siteTitle": "Todo lo demás está en nuestra página",
+    "siteLink": "Ver todos los detalles",
+    "replay": "Ver los pétalos juntarse otra vez"
+  },
+  "countdown": {
+    "title": "Florece en",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "Hoy es el día."
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Ceremonia",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir el mapa"
+  },
+  "story": {
+    "title": "Nuestra historia",
+    "trailHint": "Pasa el dedo por nuestra historia",
+    "art": "Arte de la colección"
+  },
+  "schedule": {
+    "title": "El día, hora por hora",
+    "surprise": "Una sorpresa",
+    "highlight": "Momento principal"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Por favor evita"
+  },
+  "lodging": {
+    "title": "Dónde hospedarse",
+    "code": "Código de reserva",
+    "book": "Reservar"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir"
+  },
+  "notes": {
+    "title": "Bueno saberlo"
+  },
+  "closing": {
+    "title": "Nos vemos ahí"
+  },
+  "rsvp": {
+    "title": "¿Nos acompañas?",
+    "lede": "Di que sí y llenamos el aire de pétalos.",
+    "deadline": "Responde antes del {date}",
+    "yes": "Sí, con mucho gusto",
+    "no": "No podré asistir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Unas palabras para nosotros (opcional)",
+    "send": "Enviar mi respuesta",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo de nuevo.",
+    "closed": "La fecha para responder ya pasó.",
+    "doneYes": {
+      "one": "Gracias. Tu lugar te espera.",
+      "other": "Gracias. Sus {count} lugares los esperan."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "doneLabel": "Respuesta recibida",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "kicker": "La celebración",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Abrir el álbum",
+    "coverAlt": "Foto de {title}"
+  },
+  "album": {
+    "kicker": "El álbum",
+    "intro": "Después de la fiesta, aquí quedarán todas las fotos de nuestros invitados, guardadas como flores entre las páginas de un libro.",
+    "sampleNotice": "Estas son imágenes de muestra. El álbum real se abre con el evento.",
+    "bouquet": "Un ramo de favoritas",
+    "photo": "Imagen de muestra {number}",
+    "pages": {
+      "ceremony": "La ceremonia",
+      "party": "La fiesta",
+      "portraits": "Retratos"
+    },
+    "count": {
+      "one": "{count} foto",
+      "other": "{count} fotos"
+    },
+    "siteLink": "Volver a la celebración"
+  }
+}

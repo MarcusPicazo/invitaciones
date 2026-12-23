@@ -1,0 +1,390 @@
+/*
+ * Pétalos · invitación: la llegada, la apertura de pétalos, la carta, el día,
+ * la confirmación y la lluvia de pétalos.
+ */
+.cl-petalos {
+  /* ── Llegada y apertura (módulo `Intro`) ──────────────────────────────── */
+
+  .pt-intro {
+    --mk-intro-bg: linear-gradient(180deg, var(--pt-mist), var(--pt-blush) 55%, var(--pt-bg));
+    --mk-intro-ink: var(--pt-ink);
+
+    font-family: var(--pt-font-text);
+  }
+
+  /*
+   * Durante la apertura el fondo sigue tapando la pieza mientras los pétalos
+   * forman el monograma, y se desvanece cuando se dispersan.
+   */
+  .pt-intro:not([data-phase='gate']) {
+    --mk-intro-backdrop: calc((0.94 - var(--mk-intro-progress)) * 3.4);
+  }
+
+  .pt-intro .mk-intro__backdrop {
+    background: var(--mk-intro-bg);
+  }
+
+  .pt-intro .mk-intro__content {
+    gap: 0.85rem;
+  }
+
+  .pt-gate-guest {
+    max-width: 100%;
+    font-family: var(--pt-font-names);
+    font-size: calc(clamp(2.6rem, 12vw, 4.6rem) * var(--pt-names-scale));
+    font-style: var(--pt-names-style);
+    font-weight: 500;
+    line-height: 1.02;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-gate-from {
+    color: var(--pt-muted);
+    font-size: 0.95rem;
+  }
+
+  .pt-intro .pt-pill {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: var(--pt-gutter);
+  }
+
+  .pt-intro .mk-intro__button,
+  .pt-intro .mk-intro__skip {
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .pt-intro .mk-intro__button--primary {
+    color: var(--pt-bg);
+  }
+
+  .pt-intro .mk-intro__skip {
+    background: var(--pt-paper);
+  }
+
+  .pt-opening {
+    position: absolute;
+    inset: 0;
+  }
+
+  /*
+   * El monograma de verdad, tenue, debajo de los pétalos: aparece cuando ya se
+   * juntaron y se va con ellos. Así se lee aunque el lienzo no llegue.
+   */
+  .pt-opening-mono {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: max-content;
+    max-width: 92vw;
+    color: var(--pt-petal-3);
+    font-family: var(--pt-font-names);
+    font-size: clamp(4.5rem, 30vw, 13rem);
+    font-style: var(--pt-names-style);
+    font-weight: 500;
+    line-height: 1;
+    opacity: min(
+      calc((var(--mk-intro-progress) - 0.22) * 2.2),
+      calc((0.7 - var(--mk-intro-progress)) * 7),
+      0.42
+    );
+    transform: translate(-50%, -50%) scale(calc(0.94 + var(--mk-intro-progress) * 0.12));
+    white-space: nowrap;
+  }
+
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  /* Detrás de la llegada la flor espera en botón; al entrar, se abre. */
+  &:not([data-level='minimo']) .pt-hero-bloom {
+    --pt-bloom: 0.08;
+
+    transition: --pt-bloom 3.2s cubic-bezier(0.3, 0.1, 0.2, 1);
+  }
+
+  &:not([data-level='minimo'])[data-bloomed] .pt-hero-bloom {
+    --pt-bloom: 1;
+  }
+
+  &[data-level='suave'] .pt-hero-bloom {
+    transition-duration: 1.6s;
+  }
+
+  &[data-level='minimo'] .pt-scroll {
+    display: none;
+  }
+
+  /* ── La carta ─────────────────────────────────────────────────────────── */
+
+  .pt-letter {
+    gap: 1.5rem;
+
+    > * {
+      max-width: 36rem;
+    }
+  }
+
+  .pt-greeting {
+    font-family: var(--pt-font-display);
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-message {
+    font-family: var(--pt-font-display);
+    font-size: clamp(1.35rem, 4.6vw, 1.7rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .pt-seats {
+    font-weight: 600;
+  }
+
+  .pt-note {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.75rem;
+    background: var(--pt-paper);
+    box-shadow: var(--pt-shadow);
+  }
+
+  .pt-parents {
+    display: grid;
+    gap: 0.75rem;
+
+    ul {
+      display: grid;
+      gap: 0.75rem 2rem;
+
+      @media (min-width: 34rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    li {
+      font-family: var(--pt-font-display);
+      font-size: 1.35rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      display: block;
+      color: var(--pt-muted);
+      font-family: var(--pt-font-text);
+      font-size: 0.8rem;
+    }
+  }
+
+  .pt-day-date {
+    font-family: var(--pt-font-display);
+    font-size: clamp(1.5rem, 5.4vw, 2.2rem);
+    font-style: italic;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* ── Confirmación ─────────────────────────────────────────────────────── */
+
+  .pt-rsvp {
+    gap: 1.25rem;
+  }
+
+  .pt-card {
+    max-width: 32rem;
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+    border: 1px solid var(--pt-line);
+    border-radius: 2.25rem;
+    background: var(--pt-paper);
+    box-shadow: var(--pt-shadow);
+  }
+
+  .pt-form {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: stretch;
+  }
+
+  .pt-choice {
+    display: grid;
+    gap: 0.6rem;
+
+    @media (min-width: 30rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    button {
+      min-height: 3.25rem;
+      padding: 0.5rem 1rem;
+      border: 1.5px solid var(--pt-line);
+      border-radius: 999px;
+      background: transparent;
+      font-weight: 500;
+      cursor: pointer;
+
+      &[aria-pressed='true'] {
+        border-color: var(--pt-ink);
+        background: var(--pt-petal-0);
+        box-shadow: inset 0 0 0 1px var(--pt-ink);
+      }
+    }
+  }
+
+  .pt-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    > span {
+      flex-basis: 100%;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--pt-line);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    output {
+      min-width: 2.5ch;
+      font-family: var(--pt-font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+  }
+
+  .pt-field {
+    display: grid;
+    gap: 0.4rem;
+    text-align: left;
+
+    span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid color-mix(in srgb, var(--pt-ink) 45%, transparent);
+      border-radius: 1rem;
+      background: #fff;
+      color: #1c1a17;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .pt-error {
+    color: #8c1c13;
+    font-weight: 500;
+  }
+
+  .pt-thanks {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+  }
+
+  .pt-thanks-bloom {
+    width: 6.5rem;
+  }
+
+  &:not([data-level='minimo']) .pt-thanks-bloom {
+    animation: pt-open 2s var(--pt-ease) both;
+  }
+
+  .pt-thanks-text {
+    font-family: var(--pt-font-display);
+    font-size: clamp(1.5rem, 5.4vw, 2rem);
+    font-style: italic;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .pt-more-title {
+    font-family: var(--pt-font-display);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  /* ── Lluvia de pétalos al confirmar ───────────────────────────────────── */
+
+  .pt-shower {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: clip;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      top: -3rem;
+      aspect-ratio: 0.62;
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      background: var(--pt-petal-1);
+      animation: pt-fall var(--time) cubic-bezier(0.4, 0.1, 0.7, 0.9) var(--delay) both;
+      will-change: transform;
+
+      &[data-tone='1'] {
+        background: var(--pt-petal-2);
+      }
+      &[data-tone='2'] {
+        background: var(--pt-petal-0);
+      }
+    }
+  }
+
+  /* Botón de sonido: flota abajo a la izquierda. */
+  .pt-float {
+    position: fixed;
+    z-index: 40;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+    border-color: var(--pt-line);
+    background: var(--pt-paper);
+    color: var(--pt-ink);
+  }
+}
+
+@keyframes pt-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), calc(100vh + 6rem), 0) rotate(var(--spin));
+  }
+}
