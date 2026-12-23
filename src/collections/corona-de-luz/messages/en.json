@@ -31,7 +31,8 @@
   },
   "crown": {
     "spin": "Spin the crown",
-    "hint": "Tilt your phone or tap the crown"
+    "hint": "Tilt your phone or tap the crown",
+    "hintPointer": "Move your cursor or click the crown"
   },
   "hero": {
     "scroll": "Scroll",

@@ -170,6 +170,25 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
     .filter(Boolean)
     .slice(0, 8);
 
+  /**
+   * Una foto del anfitrión en su marco o, si el espacio está vacío, el arte de la
+   * colección tal cual: sin `MediaFrame` no hay nada que hidratar ni que vigilar.
+   */
+  const framed = (media: FrameMedia | undefined, art: ReactNode): ReactNode =>
+    media ? (
+      <MediaFrame
+        media={media}
+        fallback={art}
+        aspect="4:5"
+        lite={lite}
+        labels={mediaLabels}
+        sample={sample}
+        sampleLabel={kit('media.sample')}
+      />
+    ) : (
+      art
+    );
+
   const tagline = view.text(data.invitation.tagline) || o('tagline');
   const place = view.text(data.place);
   const intro = view.text(data.site.intro);
@@ -239,23 +258,13 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
               >
                 <div className="cdl-collect__card">
                   <div className="cdl-collect__art">
-                    <MediaFrame
-                      media={slotToMedia(
-                        courtMedia[index],
-                        t('court.photo', { name: person.name }),
-                      )}
-                      fallback={
-                        <div className="cdl-initial" aria-hidden="true">
-                          <Plate index={index + 3} />
-                          <span>{initialOf(person.name)}</span>
-                        </div>
-                      }
-                      aspect="4:5"
-                      lite={lite}
-                      labels={mediaLabels}
-                      sample={sample && Boolean(courtMedia[index])}
-                      sampleLabel={kit('media.sample')}
-                    />
+                    {framed(
+                      slotToMedia(courtMedia[index], t('court.photo', { name: person.name })),
+                      <div className="cdl-initial" aria-hidden="true">
+                        <Plate index={index + 3} />
+                        <span>{initialOf(person.name)}</span>
+                      </div>,
+                    )}
                     <span className="cdl-collect__sheen" aria-hidden="true" />
                   </div>
                   <p className="cdl-collect__no">
@@ -391,15 +400,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
               : Array.from<FrameMedia | undefined>({ length: 6 })
             ).map((media, index) => (
               <li key={index} className="cdl-frame" data-rise="">
-                <MediaFrame
-                  media={media}
-                  fallback={<Plate index={index} />}
-                  aspect="4:5"
-                  lite={lite}
-                  labels={mediaLabels}
-                  sample={sample && Boolean(media)}
-                  sampleLabel={kit('media.sample')}
-                />
+                {framed(media, <Plate index={index} />)}
               </li>
             ))}
           </ul>

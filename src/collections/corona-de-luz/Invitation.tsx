@@ -4,7 +4,7 @@ import { useCallback, useRef, useState, type RefObject } from 'react';
 
 import { createEventView } from '../_contract/event-view';
 import type { PieceProps } from '../_contract/types';
-import { PieceRoot } from '../_runtime';
+import { PieceRoot, useFinePointer } from '../_runtime';
 import { progressIn } from '../_runtime/motion-kit/easings';
 import { Intro, type IntroHandle } from '../_runtime/motion-kit/Intro';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
@@ -81,6 +81,7 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
   const level = useMotionLevel();
   const view = createEventView(data, locale);
   const sound = useSound();
+  const finePointer = useFinePointer();
   const o = occasionText(t, occasionOf(data));
   const { ref: shineRef, play: playShine, follow: followLink } = useShine();
   const dome = (data.appearance.intro ?? manifest.defaultIntro) === 'cupula';
@@ -238,7 +239,9 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
             <p className="cdl-hero__date">{dateLine}</p>
             {place ? <p className="cdl-hero__place">{place}</p> : null}
             {entered && level === 'cine' && !lite ? (
-              <p className="cdl-hero__hint">{t('crown.hint')}</p>
+              <p className="cdl-hero__hint">
+                {t(finePointer ? 'crown.hintPointer' : 'crown.hint')}
+              </p>
             ) : null}
           </div>
           <p className="cdl-hero__scroll" aria-hidden="true">

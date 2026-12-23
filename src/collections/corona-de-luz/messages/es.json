@@ -31,7 +31,8 @@
   },
   "crown": {
     "spin": "Girar la corona",
-    "hint": "Inclina tu teléfono o toca la corona"
+    "hint": "Inclina tu teléfono o toca la corona",
+    "hintPointer": "Mueve el cursor o haz clic en la corona"
   },
   "hero": {
     "scroll": "Desliza",
