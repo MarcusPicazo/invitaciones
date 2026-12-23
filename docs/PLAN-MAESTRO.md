@@ -560,20 +560,22 @@ Qué se construye:
   paleta, tipografía, apertura, movimiento, secciones, fotos y textos, con vista previa.
 - **10 colecciones nuevas:** Velo, Jardín Nocturno, Carta, Marea, Constelación, Pétalos,
   Piedra (bodas), Corona de Luz, Neón Dulce (XV y Sweet 16) y Promoción (graduación).
-- **Catálogo y portada** con las 12 colecciones y filtros por evento y estilo.
+- **Sitio público rediseñado** (portada, catálogo, página de colección y precios): la
+  portada es la primera invitación que recibe el cliente.
 
 Reglas fijas: Contraluz y Quince Vueltas no cambian en nada visible; LCP ≤ 2.5 s y
 ≤ 200 KB de JavaScript inicial por pieza; solo se animan `transform`, `opacity` y
 `clip-path`; nada de contenido real de terceros.
 
-| Tanda | Qué entrega                                                              |
-| ----- | ------------------------------------------------------------------------ |
-| 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema       |
-| 2     | Estudio con las dos colecciones existentes                               |
-| 3     | Velo, Jardín Nocturno, Carta, Marea                                      |
-| 4     | Constelación, Pétalos, Piedra, Corona de Luz                             |
-| 5     | Neón Dulce, Promoción, catálogo y portada                                |
-| 6     | Cierre: documentación e informe para Marcus. Luego se retoma la etapa 3. |
+| Tanda | Qué entrega                                                                      |
+| ----- | -------------------------------------------------------------------------------- |
+| 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema               |
+| 2     | Estudio con las dos colecciones existentes                                       |
+| 3     | Velo, Jardín Nocturno, Carta, Marea                                              |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                                     |
+| 5     | Neón Dulce y Promoción                                                           |
+| 6     | Rediseño completo del sitio público ([`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md)) |
+| 7     | Cierre: documentación e informe para Marcus. Luego se retoma la etapa 3.         |
 
 El avance de cada tanda está en [`ESTADO.md`](ESTADO.md).
 

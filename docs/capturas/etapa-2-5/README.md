@@ -27,3 +27,12 @@ app corriendo en el puerto 3100.
 
 `tanda-3/<colección>/`: invitación (llegada, apertura y ya abierta), página del evento y
 álbum, en celular (390 px) y escritorio (1280 px), más alguna con otra paleta.
+
+## Tanda 4 — Constelación, Pétalos, Piedra y Corona de Luz
+
+`tanda-4/<colección>/`: lo mismo que en la tanda 3. Las de Piedra y Corona de Luz se
+tomaron con `?level=cine`; Corona de Luz incluye su demo de Sweet 16 y la apertura de
+cúpula.
+
+Para repetir las estándar: `node scripts/collection-captures.mjs <slug> <carpeta> [paleta]`
+con la app corriendo en el puerto 3100.
