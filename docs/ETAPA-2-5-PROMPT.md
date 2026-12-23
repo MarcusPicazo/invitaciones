@@ -22,13 +22,13 @@
 
 ## 2. Qué se construye en esta etapa
 
-| Parte | Qué es | Dónde vive |
-|---|---|---|
-| **A. Biblioteca de movimiento** (`motion-kit`) | Piezas reutilizables de apertura, scroll, transición, texto, cursor, partículas, medios y sonido, con niveles de intensidad y respeto a movimiento reducido | `src/collections/_runtime/motion-kit/` |
-| **B. Paletas, tipografías y espacios de medios** | Biblioteca de paletas por tipo de evento; pares tipográficos; declaración por colección de dónde van fotos o videos y si son obligatorios, opcionales o no aplican | `src/collections/_contract/` + manifiestos |
-| **C. Menú de personalización "Estudio"** | Donde el cliente elige colección, paleta, color propio, tipografía, apertura, intensidad de movimiento, secciones, fotos y videos, textos e idiomas, con vista previa en vivo | `src/app/(site)/[locale]/studio/` |
-| **D. 10 colecciones nuevas** | Velo, Jardín Nocturno, Carta, Marea, Constelación, Pétalos, Piedra, Corona de Luz, Neón Dulce, Promoción | `src/collections/<slug>/` |
-| **E. Catálogo y demos** | Portada y catálogo con las 12 colecciones, filtros por evento y estilo, demo en vivo de cada una con selector de paleta | páginas existentes |
+| Parte                                            | Qué es                                                                                                                                                                        | Dónde vive                                 |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **A. Biblioteca de movimiento** (`motion-kit`)   | Piezas reutilizables de apertura, scroll, transición, texto, cursor, partículas, medios y sonido, con niveles de intensidad y respeto a movimiento reducido                   | `src/collections/_runtime/motion-kit/`     |
+| **B. Paletas, tipografías y espacios de medios** | Biblioteca de paletas por tipo de evento; pares tipográficos; declaración por colección de dónde van fotos o videos y si son obligatorios, opcionales o no aplican            | `src/collections/_contract/` + manifiestos |
+| **C. Menú de personalización "Estudio"**         | Donde el cliente elige colección, paleta, color propio, tipografía, apertura, intensidad de movimiento, secciones, fotos y videos, textos e idiomas, con vista previa en vivo | `src/app/(site)/[locale]/studio/`          |
+| **D. 10 colecciones nuevas**                     | Velo, Jardín Nocturno, Carta, Marea, Constelación, Pétalos, Piedra, Corona de Luz, Neón Dulce, Promoción                                                                      | `src/collections/<slug>/`                  |
+| **E. Catálogo y demos**                          | Portada y catálogo con las 12 colecciones, filtros por evento y estilo, demo en vivo de cada una con selector de paleta                                                       | páginas existentes                         |
 
 ## 3. Reglas de rendimiento y calidad (aplican a todo)
 
@@ -45,26 +45,26 @@
 
 Construye estos módulos como funciones y componentes React con la misma API para todas las colecciones. Cada uno acepta `level: 'cine' | 'suave' | 'minimo'` y se degrada solo.
 
-| Módulo | Qué hace | De dónde viene el patrón (ver fichas) |
-|---|---|---|
-| `Intro` | Ritual de entrada: pantalla de llegada con el nombre del invitado, botón "Entrar con sonido / sin sonido", apertura animada de 3–6 s que se puede saltar con un toque, y respaldo CSS si el JS tarda. Variantes por colección. | Mouthful of Dust (enter + audífonos + skip), Nite Riot ("la obertura"), Warhol (letras que estallan) |
-| `Curtain` | Transición entre piezas y secciones: bandas, iris circular, barrido diagonal, máscara con forma de la colección (ola, pétalo, arco). Usa View Transitions API donde exista y clip-path como respaldo. | Nite Riot (Barba + GSAP), Savor (transición "burbuja" en un solo canvas), portafolios con clip-path wipes |
-| `SplitReveal` | Texto que se arma por caracteres, palabras o líneas; máscaras de línea; scramble opcional; se deshace al salir del viewport. GSAP SplitText. | Warhol (SplitText + ciclo de color), Urban Jürgensen (text loading), Emotion Agency (decode) |
-| `Scene` | Sección fijada con scrub: capas en parallax de profundidad, cámara que avanza, ilustración plana puesta en 3D (CSS 3D o canvas). | KOKUYO (pop-up en capas), Through Sliding Doors, Tracing Art |
-| `Rail` | Barra de progreso vertical con capítulos para líneas de tiempo largas ("nuestra historia", itinerario). | Tracing Art (1669→1944), Telefónica 100, Dropbox×McLaren (velocímetro) |
-| `Track` | Pista horizontal fijada (corte de honor, galería, itinerario) con arrastre e inercia en móvil. | Nite Riot, ComPsych, Quince Vueltas ya lo tiene |
-| `Magnetic` + `Cursor` | Botones magnéticos y cursor propio solo en escritorio con puntero fino. En móvil no existen. | Patrón común en Features & Design |
-| `Tilt` | Parallax por giroscopio en móvil (Device Orientation API, con permiso en iOS) y por mouse en escritorio. | Nite Riot (404), MetaMask (mascota que sigue) |
-| `ImageTrail` | Estela de fotos que sigue al dedo o al cursor sobre una sección (historia, álbum). | Warhol Art, Gelato La Boca |
-| `Particles` | Canvas 2D con presupuesto (≤ 300 partículas en móvil): pétalos, luciérnagas, estrellas, confeti, burbujas; reaccionan al toque; se pausan fuera de pantalla. | Savor (burbujas), Tracing Art (esfera de partículas), Quince Vueltas (confeti) |
-| `MediaFrame` | Foto o video del cliente con poster, carga diferida, recorte por punto focal, versión ligera en datos móviles, y respaldo al arte de la colección si el espacio está vacío. Video: ≤ 15 s, sin audio, loop, ≤ 6 MB. | Lady Gaga (video como latido), KOKUYO (loops en hero), Peace Post |
-| `Sound` | Audio opt-in: música de fondo por URL o archivo, cues cortos (sello al confirmar), control persistente de mute. | Docusign (audio cues), ToyFight, The Lot Radio (player persistente) |
-| `MotionLevel` | Contexto global con el nivel, el interruptor visible y la lectura de `prefers-reduced-motion`. | KOKUYO, e.l.f., Olson Kundig |
-| `Easings` | Presets: `expo` `cubic-bezier(0.16,1,0.3,1)`, `quint` `cubic-bezier(0.83,0,0.17,1)`, `riot` `cubic-bezier(0.75,0,0,1)`, duración base 0.6 s. | Nite Riot, Emotion Agency (0.618 s) |
-| `FrameSequence` | Secuencia de cuadros WebP controlada por el scroll (start/end frame, precarga por rangos). Para ilustraciones o personajes de la colección que "colocan" los textos. En iPhone es más suave que WebGL. | Apple (iMac, Mac mini), Ribbit (descartó WebGL por Safari), Renaissance Edition (Theatre.js) |
-| `Stories` | Formato de tarjetas verticales con tap (siguiente/anterior), barra de progreso arriba, para la invitación en móvil y para un "resumen del evento" en el álbum. | 10 Years of Wrapped, Song Psychic, Ottografie ("tap para siguiente") |
-| `Confirm` | Rituales de confirmación de asistencia intercambiables por colección: **mantener presionado** (remolino de color + música, al soltar aparece la tarjeta), **sello** que se imprime, **boleto que se rasga**, **estrella que se enciende**. Siempre con alternativa accesible de un toque. | Song Psychic (press-and-hold), Docusign (audio cue), Aurel's Grand Theater (boleto), Carta y Constelación de este plan |
-| `Anchors` | Scroll con anclas suaves: al soltar, la página "aterriza" sola en el punto de interés más cercano, con interpolación larga. Opcional por colección. | Aether 1 (7 anclas, 200 keyframes), The Spark (cada escena posee su tramo) |
+| Módulo                | Qué hace                                                                                                                                                                                                                                                                                  | De dónde viene el patrón (ver fichas)                                                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Intro`               | Ritual de entrada: pantalla de llegada con el nombre del invitado, botón "Entrar con sonido / sin sonido", apertura animada de 3–6 s que se puede saltar con un toque, y respaldo CSS si el JS tarda. Variantes por colección.                                                            | Mouthful of Dust (enter + audífonos + skip), Nite Riot ("la obertura"), Warhol (letras que estallan)                   |
+| `Curtain`             | Transición entre piezas y secciones: bandas, iris circular, barrido diagonal, máscara con forma de la colección (ola, pétalo, arco). Usa View Transitions API donde exista y clip-path como respaldo.                                                                                     | Nite Riot (Barba + GSAP), Savor (transición "burbuja" en un solo canvas), portafolios con clip-path wipes              |
+| `SplitReveal`         | Texto que se arma por caracteres, palabras o líneas; máscaras de línea; scramble opcional; se deshace al salir del viewport. GSAP SplitText.                                                                                                                                              | Warhol (SplitText + ciclo de color), Urban Jürgensen (text loading), Emotion Agency (decode)                           |
+| `Scene`               | Sección fijada con scrub: capas en parallax de profundidad, cámara que avanza, ilustración plana puesta en 3D (CSS 3D o canvas).                                                                                                                                                          | KOKUYO (pop-up en capas), Through Sliding Doors, Tracing Art                                                           |
+| `Rail`                | Barra de progreso vertical con capítulos para líneas de tiempo largas ("nuestra historia", itinerario).                                                                                                                                                                                   | Tracing Art (1669→1944), Telefónica 100, Dropbox×McLaren (velocímetro)                                                 |
+| `Track`               | Pista horizontal fijada (corte de honor, galería, itinerario) con arrastre e inercia en móvil.                                                                                                                                                                                            | Nite Riot, ComPsych, Quince Vueltas ya lo tiene                                                                        |
+| `Magnetic` + `Cursor` | Botones magnéticos y cursor propio solo en escritorio con puntero fino. En móvil no existen.                                                                                                                                                                                              | Patrón común en Features & Design                                                                                      |
+| `Tilt`                | Parallax por giroscopio en móvil (Device Orientation API, con permiso en iOS) y por mouse en escritorio.                                                                                                                                                                                  | Nite Riot (404), MetaMask (mascota que sigue)                                                                          |
+| `ImageTrail`          | Estela de fotos que sigue al dedo o al cursor sobre una sección (historia, álbum).                                                                                                                                                                                                        | Warhol Art, Gelato La Boca                                                                                             |
+| `Particles`           | Canvas 2D con presupuesto (≤ 300 partículas en móvil): pétalos, luciérnagas, estrellas, confeti, burbujas; reaccionan al toque; se pausan fuera de pantalla.                                                                                                                              | Savor (burbujas), Tracing Art (esfera de partículas), Quince Vueltas (confeti)                                         |
+| `MediaFrame`          | Foto o video del cliente con poster, carga diferida, recorte por punto focal, versión ligera en datos móviles, y respaldo al arte de la colección si el espacio está vacío. Video: ≤ 15 s, sin audio, loop, ≤ 6 MB.                                                                       | Lady Gaga (video como latido), KOKUYO (loops en hero), Peace Post                                                      |
+| `Sound`               | Audio opt-in: música de fondo por URL o archivo, cues cortos (sello al confirmar), control persistente de mute.                                                                                                                                                                           | Docusign (audio cues), ToyFight, The Lot Radio (player persistente)                                                    |
+| `MotionLevel`         | Contexto global con el nivel, el interruptor visible y la lectura de `prefers-reduced-motion`.                                                                                                                                                                                            | KOKUYO, e.l.f., Olson Kundig                                                                                           |
+| `Easings`             | Presets: `expo` `cubic-bezier(0.16,1,0.3,1)`, `quint` `cubic-bezier(0.83,0,0.17,1)`, `riot` `cubic-bezier(0.75,0,0,1)`, duración base 0.6 s.                                                                                                                                              | Nite Riot, Emotion Agency (0.618 s)                                                                                    |
+| `FrameSequence`       | Secuencia de cuadros WebP controlada por el scroll (start/end frame, precarga por rangos). Para ilustraciones o personajes de la colección que "colocan" los textos. En iPhone es más suave que WebGL.                                                                                    | Apple (iMac, Mac mini), Ribbit (descartó WebGL por Safari), Renaissance Edition (Theatre.js)                           |
+| `Stories`             | Formato de tarjetas verticales con tap (siguiente/anterior), barra de progreso arriba, para la invitación en móvil y para un "resumen del evento" en el álbum.                                                                                                                            | 10 Years of Wrapped, Song Psychic, Ottografie ("tap para siguiente")                                                   |
+| `Confirm`             | Rituales de confirmación de asistencia intercambiables por colección: **mantener presionado** (remolino de color + música, al soltar aparece la tarjeta), **sello** que se imprime, **boleto que se rasga**, **estrella que se enciende**. Siempre con alternativa accesible de un toque. | Song Psychic (press-and-hold), Docusign (audio cue), Aurel's Grand Theater (boleto), Carta y Constelación de este plan |
+| `Anchors`             | Scroll con anclas suaves: al soltar, la página "aterriza" sola en el punto de interés más cercano, con interpolación larga. Opcional por colección.                                                                                                                                       | Aether 1 (7 anclas, 200 keyframes), The Spark (cada escena posee su tramo)                                             |
 
 Entrega de A: cada módulo con una página de demostración interna en `/dev/motion-kit` (solo en desarrollo), pruebas unitarias de las funciones puras y una prueba de Playwright que verifica que con `prefers-reduced-motion` ninguna animación corre.
 
@@ -72,30 +72,30 @@ Entrega de A: cada módulo con una página de demostración interna en `/dev/mot
 
 Las fichas completas están en `docs/inspiracion/webby/`. Estas son las que más rinden para invitaciones y cómo lograrlas barato (sin WebGL salvo donde se dice):
 
-| Técnica | Vista en | Pieza donde va | Cómo se hace ligero |
-|---|---|---|---|
-| El preloader es el permiso de audio: timeline de 5 s que termina en "Entrar", y ese gesto desbloquea la música | DICH™ (BL/S), Pendragon Cycle, Mouthful of Dust | Apertura de todas las colecciones (`Intro`) | GSAP timeline + botón; respaldo CSS a los 6 s |
-| Partículas que se reorganizan para formar el monograma o los nombres, con brillo según velocidad | Igloo Inc, Phantom.Land (rostros con 78k partículas desde foto), Aether 1 | Apertura de Constelación y Piedra; opcional "retrato de partículas" | Canvas 2D con atractores por píxel de un SVG rasterizado; ≤ 3,000 puntos en móvil |
-| Transición con máscara textural: pincelada, escarcha, arena, bloques de píxeles | Renaissance Edition (pincelada), Igloo (escarcha + aberración), Blue Desert (arena), Synthetic Theatre (píxeles) | `Curtain` con máscara por colección | `clip-path` con path animado o `mask-image` con una textura PNG que se desplaza; sin filtros |
-| Fotos tratadas como cuadros con parallax de 3 capas (fondo, sujeto, primer plano) | Renaissance Edition | Historia de la pareja en Velo, Piedra, Carta | Tres capas con `transform` por scroll; la capa del sujeto la recorta el cliente con el punto focal |
-| Ilustración plana puesta en profundidad 3D y giro de página con superficie de Bézier ligera | KOKUYO Curiosity is Life (mount inc.) | Jardín Nocturno (capas), Carta (páginas) | CSS 3D `preserve-3d` + `rotateY`, sombras pintadas, sin WebGL |
-| Press-and-hold para confirmar: mantener el dedo mientras gira un remolino de color y suena la música | Song Psychic (Spotify) | `Confirm` en Neón Dulce, Promoción y como opción en las demás | `pointerdown` + temporizador + `conic-gradient` animado por `@property` |
-| Un objeto que sigue al cursor en escritorio y al giroscopio en móvil | MetaMask, Nite Riot (404), Noomo Labs | Corona de Luz (la corona), Constelación (el cielo), Jardín (luciérnagas) | `Tilt` con `deviceorientation` y permiso iOS; fallback a arrastre |
-| Esfera o cúpula de vidrio que se rompe al tocar y cuyos fragmentos acompañan el scroll | Noomo Labs | Variante de apertura de Corona de Luz | SVG de fragmentos + física simple en canvas; vidrio con gradientes, no shader |
-| Álbum como paredes de galería horizontales, fotos nunca recortadas, portada aleatoria por visita, "tap para bloquear a pantalla completa y navegar con gestos" | Foam Talent, Ottografie, Lando Norris ("tap to lock") | Vista estática del álbum en todas las colecciones | `Track` + scroll-snap; `object-fit: contain`; pantalla completa con `requestFullscreen` y respaldo fijo |
-| Anillo 3D de fotos girando alrededor del monograma | FOLLOW.ART (Vide Infra) | Portada del álbum en Velo y Constelación | CSS 3D: N tarjetas con `rotateY(i·360/N) translateZ(r)` y giro por arrastre |
-| Formato "historias" con tap y un "Wrapped de la boda" al final (173 fotos, canción más bailada, invitado más fotografiado) | 10 Years of Wrapped | `Stories` en Neón Dulce y Promoción; resumen del álbum (etapa 8) | DOM + GSAP; Lottie solo para adornos genéricos |
-| Scroll con anclas suaves y "modo Cine" que recorre la página solo | Aether 1, Mouthful of Dust (Cinema/Manual) | Marea y Piedra | `Anchors` con Lenis `scrollTo`; botón que pausa al tocar |
-| Arco narrativo: la paleta pasa de fría a cálida y la tipografía de neutra a humana conforme avanza la historia | The Spark | Historia de la pareja en Velo y Carta (opcional por sección) | Variables CSS interpoladas por ScrollTrigger |
-| Monograma en line-art que hace morph hacia los nombres | Synthetic Theatre, SOLK (logo → objeto) | Apertura de Carta y Piedra | MorphSVG (GSAP) entre dos paths del mismo número de puntos |
-| Bajorrelieve 3D del monograma con luz que sigue el cursor o el giroscopio; numerales romanos como anclas de sección | Immersive Garden | Piedra | SVG con dos capas (luz y sombra) desplazadas según el puntero; nada de WebGL |
-| Video que se encoge a picture-in-picture y acompaña mientras lees fecha, lugar y RSVP | Konpo | `MediaFrame` en Velo, Marea y Neón Dulce | Video fijo que cambia de tamaño con `transform` según el scroll |
-| Grid infinito de fotos con física, arrastre y zoom, y un easter egg escondido | Cash App Brand Guidelines, Aurel's Grand Theater | Neón Dulce (grid), Corona de Luz (corte de honor) | Canvas 2D o DOM con `Draggable` + inercia; límite de 60 tarjetas |
-| Customizador que persiste y "enciende" la escena conforme eliges; selector de color que re-tiñe toda la escena en vivo | Noomo Labs y Noomo Beat, Apple iMac, Dropbox Brand Guidelines | Estudio (sección 6) | Variables CSS en el raíz de la pieza + estado en `localStorage` |
-| Estela de fotos que sigue al dedo o al cursor | Warhol Art, Gelato La Boca | `ImageTrail` en Pétalos y en la historia de Velo | Pool de 12 `<img>` reciclados; `transform` + `opacity` |
-| Panorámica del lugar recorrida por el scroll mientras el cielo pasa de día a noche | Boteti River (NatGeo), Air.inc (escena según la hora del invitado) | Marea (opcional con la foto del lugar) | Una sola imagen ancha + gradiente de cielo interpolado |
-| Invitación en formato chat: los anfitriones "te escriben" y las respuestas llevan al RSVP | Coercive Control (Locomotive) | Colección de reserva "Mensaje" (sección 7, al final) | DOM puro con burbujas y "escribiendo…" |
-| Ritmo: "picos y pausas, no todo tiene que moverse"; presets automáticos de calidad para móvil; degradar sin que se note | Dropbox Brand Guidelines, Bruno's Portfolio, Noomo, Madar, Renaissance (70 % del tráfico móvil a 60 fps) | Regla general de todas las colecciones | `MotionLevel` + detección de hardware (`deviceMemory`, `hardwareConcurrency`, `saveData`) |
+| Técnica                                                                                                                                                        | Vista en                                                                                                         | Pieza donde va                                                           | Cómo se hace ligero                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| El preloader es el permiso de audio: timeline de 5 s que termina en "Entrar", y ese gesto desbloquea la música                                                 | DICH™ (BL/S), Pendragon Cycle, Mouthful of Dust                                                                  | Apertura de todas las colecciones (`Intro`)                              | GSAP timeline + botón; respaldo CSS a los 6 s                                                           |
+| Partículas que se reorganizan para formar el monograma o los nombres, con brillo según velocidad                                                               | Igloo Inc, Phantom.Land (rostros con 78k partículas desde foto), Aether 1                                        | Apertura de Constelación y Piedra; opcional "retrato de partículas"      | Canvas 2D con atractores por píxel de un SVG rasterizado; ≤ 3,000 puntos en móvil                       |
+| Transición con máscara textural: pincelada, escarcha, arena, bloques de píxeles                                                                                | Renaissance Edition (pincelada), Igloo (escarcha + aberración), Blue Desert (arena), Synthetic Theatre (píxeles) | `Curtain` con máscara por colección                                      | `clip-path` con path animado o `mask-image` con una textura PNG que se desplaza; sin filtros            |
+| Fotos tratadas como cuadros con parallax de 3 capas (fondo, sujeto, primer plano)                                                                              | Renaissance Edition                                                                                              | Historia de la pareja en Velo, Piedra, Carta                             | Tres capas con `transform` por scroll; la capa del sujeto la recorta el cliente con el punto focal      |
+| Ilustración plana puesta en profundidad 3D y giro de página con superficie de Bézier ligera                                                                    | KOKUYO Curiosity is Life (mount inc.)                                                                            | Jardín Nocturno (capas), Carta (páginas)                                 | CSS 3D `preserve-3d` + `rotateY`, sombras pintadas, sin WebGL                                           |
+| Press-and-hold para confirmar: mantener el dedo mientras gira un remolino de color y suena la música                                                           | Song Psychic (Spotify)                                                                                           | `Confirm` en Neón Dulce, Promoción y como opción en las demás            | `pointerdown` + temporizador + `conic-gradient` animado por `@property`                                 |
+| Un objeto que sigue al cursor en escritorio y al giroscopio en móvil                                                                                           | MetaMask, Nite Riot (404), Noomo Labs                                                                            | Corona de Luz (la corona), Constelación (el cielo), Jardín (luciérnagas) | `Tilt` con `deviceorientation` y permiso iOS; fallback a arrastre                                       |
+| Esfera o cúpula de vidrio que se rompe al tocar y cuyos fragmentos acompañan el scroll                                                                         | Noomo Labs                                                                                                       | Variante de apertura de Corona de Luz                                    | SVG de fragmentos + física simple en canvas; vidrio con gradientes, no shader                           |
+| Álbum como paredes de galería horizontales, fotos nunca recortadas, portada aleatoria por visita, "tap para bloquear a pantalla completa y navegar con gestos" | Foam Talent, Ottografie, Lando Norris ("tap to lock")                                                            | Vista estática del álbum en todas las colecciones                        | `Track` + scroll-snap; `object-fit: contain`; pantalla completa con `requestFullscreen` y respaldo fijo |
+| Anillo 3D de fotos girando alrededor del monograma                                                                                                             | FOLLOW.ART (Vide Infra)                                                                                          | Portada del álbum en Velo y Constelación                                 | CSS 3D: N tarjetas con `rotateY(i·360/N) translateZ(r)` y giro por arrastre                             |
+| Formato "historias" con tap y un "Wrapped de la boda" al final (173 fotos, canción más bailada, invitado más fotografiado)                                     | 10 Years of Wrapped                                                                                              | `Stories` en Neón Dulce y Promoción; resumen del álbum (etapa 8)         | DOM + GSAP; Lottie solo para adornos genéricos                                                          |
+| Scroll con anclas suaves y "modo Cine" que recorre la página solo                                                                                              | Aether 1, Mouthful of Dust (Cinema/Manual)                                                                       | Marea y Piedra                                                           | `Anchors` con Lenis `scrollTo`; botón que pausa al tocar                                                |
+| Arco narrativo: la paleta pasa de fría a cálida y la tipografía de neutra a humana conforme avanza la historia                                                 | The Spark                                                                                                        | Historia de la pareja en Velo y Carta (opcional por sección)             | Variables CSS interpoladas por ScrollTrigger                                                            |
+| Monograma en line-art que hace morph hacia los nombres                                                                                                         | Synthetic Theatre, SOLK (logo → objeto)                                                                          | Apertura de Carta y Piedra                                               | MorphSVG (GSAP) entre dos paths del mismo número de puntos                                              |
+| Bajorrelieve 3D del monograma con luz que sigue el cursor o el giroscopio; numerales romanos como anclas de sección                                            | Immersive Garden                                                                                                 | Piedra                                                                   | SVG con dos capas (luz y sombra) desplazadas según el puntero; nada de WebGL                            |
+| Video que se encoge a picture-in-picture y acompaña mientras lees fecha, lugar y RSVP                                                                          | Konpo                                                                                                            | `MediaFrame` en Velo, Marea y Neón Dulce                                 | Video fijo que cambia de tamaño con `transform` según el scroll                                         |
+| Grid infinito de fotos con física, arrastre y zoom, y un easter egg escondido                                                                                  | Cash App Brand Guidelines, Aurel's Grand Theater                                                                 | Neón Dulce (grid), Corona de Luz (corte de honor)                        | Canvas 2D o DOM con `Draggable` + inercia; límite de 60 tarjetas                                        |
+| Customizador que persiste y "enciende" la escena conforme eliges; selector de color que re-tiñe toda la escena en vivo                                         | Noomo Labs y Noomo Beat, Apple iMac, Dropbox Brand Guidelines                                                    | Estudio (sección 6)                                                      | Variables CSS en el raíz de la pieza + estado en `localStorage`                                         |
+| Estela de fotos que sigue al dedo o al cursor                                                                                                                  | Warhol Art, Gelato La Boca                                                                                       | `ImageTrail` en Pétalos y en la historia de Velo                         | Pool de 12 `<img>` reciclados; `transform` + `opacity`                                                  |
+| Panorámica del lugar recorrida por el scroll mientras el cielo pasa de día a noche                                                                             | Boteti River (NatGeo), Air.inc (escena según la hora del invitado)                                               | Marea (opcional con la foto del lugar)                                   | Una sola imagen ancha + gradiente de cielo interpolado                                                  |
+| Invitación en formato chat: los anfitriones "te escriben" y las respuestas llevan al RSVP                                                                      | Coercive Control (Locomotive)                                                                                    | Colección de reserva "Mensaje" (sección 7, al final)                     | DOM puro con burbujas y "escribiendo…"                                                                  |
+| Ritmo: "picos y pausas, no todo tiene que moverse"; presets automáticos de calidad para móvil; degradar sin que se note                                        | Dropbox Brand Guidelines, Bruno's Portfolio, Noomo, Madar, Renaissance (70 % del tráfico móvil a 60 fps)         | Regla general de todas las colecciones                                   | `MotionLevel` + detección de hardware (`deviceMemory`, `hardwareConcurrency`, `saveData`)               |
 
 Lo que **no** se copia: experiencias que se "gatean" en móvil (The Spark), WebGL como protagonista en la invitación personal, autoplay con audio, y efectos sobre `filter`.
 
@@ -107,40 +107,40 @@ Cada paleta tiene `id`, nombre ES/EN, tipo de evento sugerido y 5 valores: `ink`
 
 **Bodas (la pareja elige; estas son las que faltaban):**
 
-| id | Nombre | ink | base | accent | accent2 | soft |
-|---|---|---|---|---|---|---|
-| `marfil-champana` | Marfil y champaña / Ivory & Champagne | #1C1A17 | #F6F1E7 | #C9A96E | #8C7A5B | #EFE6D6 |
-| `salvia` | Salvia / Sage | #1E2A24 | #F3F4EE | #7C8F7A | #B9A77A | #E3E8DC |
-| `rubor-terracota` | Rubor y terracota / Blush & Terracotta | #2B1A17 | #FBF3EE | #C96A4F | #E8B4A6 | #F4E1DA |
-| `medianoche-oro` | Medianoche y oro / Midnight & Gold | #0C1222 | #F2EEE6 | #D4B46A | #6C7A99 | #1A2340 |
-| `vino-rosa-viejo` | Vino y rosa viejo / Wine & Dusty Rose | #2A0E16 | #F7EEF0 | #7A1F3D | #D9A5B3 | #4A1A2C |
+| id                 | Nombre                                   | ink     | base    | accent  | accent2 | soft    |
+| ------------------ | ---------------------------------------- | ------- | ------- | ------- | ------- | ------- |
+| `marfil-champana`  | Marfil y champaña / Ivory & Champagne    | #1C1A17 | #F6F1E7 | #C9A96E | #8C7A5B | #EFE6D6 |
+| `salvia`           | Salvia / Sage                            | #1E2A24 | #F3F4EE | #7C8F7A | #B9A77A | #E3E8DC |
+| `rubor-terracota`  | Rubor y terracota / Blush & Terracotta   | #2B1A17 | #FBF3EE | #C96A4F | #E8B4A6 | #F4E1DA |
+| `medianoche-oro`   | Medianoche y oro / Midnight & Gold       | #0C1222 | #F2EEE6 | #D4B46A | #6C7A99 | #1A2340 |
+| `vino-rosa-viejo`  | Vino y rosa viejo / Wine & Dusty Rose    | #2A0E16 | #F7EEF0 | #7A1F3D | #D9A5B3 | #4A1A2C |
 | `azul-polvo-plata` | Azul polvo y plata / Dusty Blue & Silver | #1B2430 | #F2F5F8 | #8FA8C8 | #C5CCD6 | #E1E8F0 |
-| `bosque-oro` | Bosque y oro / Forest & Gold | #0F1F18 | #F1EFE6 | #C8A95A | #4F7A5E | #1C3328 |
-| `arena-coral` | Arena y coral / Sand & Coral | #2A2320 | #F8F2E8 | #E8846A | #2E6F8E | #F0E4D2 |
-| `lavanda-perla` | Lavanda y gris perla / Lavender & Pearl | #231F2E | #F6F4F9 | #9B8BC4 | #CFC9DA | #ECE8F3 |
-| `esmoquin` | Esmoquin / Tuxedo | #0B0B0B | #FFFFFF | #C9A96E | #6B6B6B | #EFEFEF |
-| `durazno-oliva` | Durazno y oliva / Peach & Olive | #26231B | #FBF4EC | #F0A98A | #8A8F5C | #F5E6D8 |
-| `piedra-cobre` | Piedra y cobre / Stone & Copper | #1F1D1B | #EDE9E3 | #B5704A | #8E8A82 | #DDD7CE |
+| `bosque-oro`       | Bosque y oro / Forest & Gold             | #0F1F18 | #F1EFE6 | #C8A95A | #4F7A5E | #1C3328 |
+| `arena-coral`      | Arena y coral / Sand & Coral             | #2A2320 | #F8F2E8 | #E8846A | #2E6F8E | #F0E4D2 |
+| `lavanda-perla`    | Lavanda y gris perla / Lavender & Pearl  | #231F2E | #F6F4F9 | #9B8BC4 | #CFC9DA | #ECE8F3 |
+| `esmoquin`         | Esmoquin / Tuxedo                        | #0B0B0B | #FFFFFF | #C9A96E | #6B6B6B | #EFEFEF |
+| `durazno-oliva`    | Durazno y oliva / Peach & Olive          | #26231B | #FBF4EC | #F0A98A | #8A8F5C | #F5E6D8 |
+| `piedra-cobre`     | Piedra y cobre / Stone & Copper          | #1F1D1B | #EDE9E3 | #B5704A | #8E8A82 | #DDD7CE |
 
 **XV años y Sweet 16:**
 
-| id | Nombre | ink | base | accent | accent2 | soft |
-|---|---|---|---|---|---|---|
-| `oro-rosa-perla` | Oro rosa y perla / Rose Gold & Pearl | #2B1B1E | #FBF5F3 | #D9A08F | #EBD0C8 | #F6E9E5 |
-| `lila-plata` | Lila y plata / Lilac & Silver | #231B33 | #F7F4FB | #B59BDA | #D2D2DC | #EDE7F6 |
-| `rojo-oro` | Rojo y oro / Red & Gold | #1E0A0C | #FBF3EE | #B5121B | #D4A64A | #3A1013 |
+| id               | Nombre                                 | ink     | base    | accent  | accent2 | soft    |
+| ---------------- | -------------------------------------- | ------- | ------- | ------- | ------- | ------- |
+| `oro-rosa-perla` | Oro rosa y perla / Rose Gold & Pearl   | #2B1B1E | #FBF5F3 | #D9A08F | #EBD0C8 | #F6E9E5 |
+| `lila-plata`     | Lila y plata / Lilac & Silver          | #231B33 | #F7F4FB | #B59BDA | #D2D2DC | #EDE7F6 |
+| `rojo-oro`       | Rojo y oro / Red & Gold                | #1E0A0C | #FBF3EE | #B5121B | #D4A64A | #3A1013 |
 | `azul-rey-plata` | Azul rey y plata / Royal Blue & Silver | #0B1540 | #F3F5FA | #2546C8 | #C9CED8 | #16246A |
-| `esmeralda-oro` | Esmeralda y oro / Emerald & Gold | #07231B | #F2F5F1 | #0E8A5F | #D4B46A | #0D3B2E |
-| `neon-rosa` | Rosa neón y negro / Neon Pink & Black | #0A0A0A | #FFF4FA | #FF3FA4 | #7CF5E6 | #1A1A1A |
-| `menta-lila` | Menta y lila / Mint & Lilac | #1B2A28 | #F2FBF8 | #5FE0C0 | #C7A7F5 | #E0F7F0 |
-| `sol-violeta` | Sol y violeta / Sun & Violet | #1D1333 | #FFF9E8 | #FFC83D | #6A3FD9 | #FFF1C9 |
+| `esmeralda-oro`  | Esmeralda y oro / Emerald & Gold       | #07231B | #F2F5F1 | #0E8A5F | #D4B46A | #0D3B2E |
+| `neon-rosa`      | Rosa neón y negro / Neon Pink & Black  | #0A0A0A | #FFF4FA | #FF3FA4 | #7CF5E6 | #1A1A1A |
+| `menta-lila`     | Menta y lila / Mint & Lilac            | #1B2A28 | #F2FBF8 | #5FE0C0 | #C7A7F5 | #E0F7F0 |
+| `sol-violeta`    | Sol y violeta / Sun & Violet           | #1D1333 | #FFF9E8 | #FFC83D | #6A3FD9 | #FFF1C9 |
 
 **Graduación:**
 
-| id | Nombre | ink | base | accent | accent2 | soft |
-|---|---|---|---|---|---|---|
-| `marino-oro` | Marino y oro / Navy & Gold | #0E1A33 | #F4F2EC | #D4B46A | #5B6B8F | #18264A |
-| `vino-crema` | Vino y crema / Wine & Cream | #2C0F17 | #F8F2EA | #8A1E3C | #D6B98A | #45182A |
+| id               | Nombre                              | ink     | base    | accent  | accent2 | soft    |
+| ---------------- | ----------------------------------- | ------- | ------- | ------- | ------- | ------- |
+| `marino-oro`     | Marino y oro / Navy & Gold          | #0E1A33 | #F4F2EC | #D4B46A | #5B6B8F | #18264A |
+| `vino-crema`     | Vino y crema / Wine & Cream         | #2C0F17 | #F8F2EA | #8A1E3C | #D6B98A | #45182A |
 | `grafito-blanco` | Grafito y blanco / Graphite & White | #141414 | #FFFFFF | #E8E8E8 | #FF4F00 | #2A2A2A |
 
 Además de estas, el cliente puede definir **"Mi color"**: elige un `accent` y la plataforma deriva `accent2` y `soft` automáticamente (HSL: misma tonalidad, menos saturación y más luz) y comprueba el contraste; si no pasa, propone el ajuste más cercano. Contraluz conserva `atardecer` como paleta por defecto y suma `medianoche-oro`, `bosque-oro`, `vino-rosa-viejo`, `salvia` y `marfil-champana` (en Contraluz el sol toma `accent` y la bruma `base`). Quince Vueltas conserva las suyas y suma `oro-rosa-perla`, `lila-plata`, `rojo-oro` y `esmeralda-oro`.
@@ -149,15 +149,15 @@ Además de estas, el cliente puede definir **"Mi color"**: elige un `accent` y l
 
 Cada colección ofrece 2 o 3 pares (display + texto), siempre de Google Fonts con subconjunto latino y `font-display: swap`; máximo dos familias precargadas por colección. Pares base, para repartir según la colección:
 
-| id | Display | Texto | Carácter |
-|---|---|---|---|
-| `editorial` | Bodoni Moda | Hanken Grotesk | Alto contraste, revista |
-| `romantica` | Cormorant Garamond (itálica) | Figtree | Clásica, suave |
-| `moderna` | Instrument Serif | Instrument Sans | Fresca, 2026 |
-| `romana` | Cinzel | Jost | Arquitectónica, mayúsculas |
-| `caligrafica` | Pinyon Script (solo nombres) + Cormorant | Work Sans | Carta manuscrita |
-| `grotesca` | Unbounded | Manrope | Audaz, Sweet 16 y graduación |
-| `fiesta` | Gloock | Figtree | La de Quince Vueltas |
+| id            | Display                                  | Texto           | Carácter                     |
+| ------------- | ---------------------------------------- | --------------- | ---------------------------- |
+| `editorial`   | Bodoni Moda                              | Hanken Grotesk  | Alto contraste, revista      |
+| `romantica`   | Cormorant Garamond (itálica)             | Figtree         | Clásica, suave               |
+| `moderna`     | Instrument Serif                         | Instrument Sans | Fresca, 2026                 |
+| `romana`      | Cinzel                                   | Jost            | Arquitectónica, mayúsculas   |
+| `caligrafica` | Pinyon Script (solo nombres) + Cormorant | Work Sans       | Carta manuscrita             |
+| `grotesca`    | Unbounded                                | Manrope         | Audaz, Sweet 16 y graduación |
+| `fiesta`      | Gloock                                   | Figtree         | La de Quince Vueltas         |
 
 ### 5.3 Espacios de medios (`mediaSlots` en el manifiesto)
 
@@ -165,10 +165,26 @@ Cada colección declara dónde puede ir una foto o un video del cliente:
 
 ```ts
 mediaSlots: [
-  { id: 'cover',   piece: 'site',       section: 'hero',    kind: 'image|video', requirement: 'required', aspect: '4:5', maxVideoSeconds: 15 },
-  { id: 'story',   piece: 'site',       section: 'story',   kind: 'image',       requirement: 'optional', aspect: '3:2', max: 6 },
-  { id: 'inviteBg',piece: 'invitation', section: 'opening', kind: 'none' },
-]
+  {
+    id: 'cover',
+    piece: 'site',
+    section: 'hero',
+    kind: 'image|video',
+    requirement: 'required',
+    aspect: '4:5',
+    maxVideoSeconds: 15,
+  },
+  {
+    id: 'story',
+    piece: 'site',
+    section: 'story',
+    kind: 'image',
+    requirement: 'optional',
+    aspect: '3:2',
+    max: 6,
+  },
+  { id: 'inviteBg', piece: 'invitation', section: 'opening', kind: 'none' },
+];
 ```
 
 - `required`: la colección no se ve completa sin él; el Estudio no marca el evento como "listo" hasta que esté lleno, y la demo lo llena con una ilustración de muestra etiquetada.

@@ -1,4 +1,5 @@
 # Webby Awards 2025–2026 — Websites & Mobile Sites (General G–Z + Responsible Technology)
+
 ## Fichas de técnicas de motion, scroll e interacción para la plataforma de invitaciones
 
 Fuente del roster: páginas de categoría en winners.webbyawards.com (consultadas 22 dic 2026). Cada ficha sigue la plantilla PLANTILLA-FICHA.md.
@@ -8,31 +9,31 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 
 ## Roster (ganadores por categoría y año)
 
-| Categoría | 2026 Webby | 2026 People's Voice | 2025 Webby | 2025 People's Voice |
-|---|---|---|---|---|
-| Personal Blog/Website | Cine City (Vinesh Gayadin) | Catherine's Adventures in Wonderland | Black Women Directors (ambos) | — |
-| Professional Services & Self-Promotion | Righteous Creative (ambos) | — | Fiddle.Digital | adeo |
-| Music | Lady Gaga (Morningview + Commerce-UI + Yung) (ambos) | — | RTRFM (The Start) | Lady Gaga |
-| NetArt | 715-999-7483 (Brian Moore) | Kira Muratova's Vers Libre | Half of the Journal (Half of Eight) | Enter the Machine (Eric Corriel) |
-| Weird | I'm Not a Bot (Sang Young Bae) | Heard Island Pebbles (Kindred) | Traffic Cam Photobooth (wttdotm) | GIPHY |
-| TV, Film & Streaming | The Alabama Solution (Zealous) | The Pendragon Cycle (Format-3 & Merlin) | NASA+ (ambos) | — |
-| Travel & Lifestyle | Primland Explore (Outpost) (ambos) | — | The Real Hotels (1AX) | Kentucky Bourbon Trail (Lewis) |
-| Shopping & Retail | Find your love (Decimal) | lululemon (BASIC/DEPT) | Onyx Coffee Lab (Southern Weather) | DVF (Roswell NYC) |
-| Real Estate | Fame (The First The Last) (ambos) | — | Horizonte Village (TFTL) (ambos) | — |
-| Science | Vast (Antinomy) | It's an Ocean World (WHOI) | HHMI Beautiful Biology | Quanta Magazine |
-| Government & Associations | OpenSecrets (ambos) | — | NASA.gov (ambos) | — |
-| Health & Wellness | Make NZ the Best Place… Herpes (ED) | Vibrant Wellness (Noomo) | See the Eye (Edelman) | 855-HOW-TO-QUIT (Serviceplan) |
-| Law | Garden Patent Intelligence | Complex Law (Phunk) | End Violence Against Women (Esquire Digital) (ambos) | — |
-| Magazine or Publication | Vogue Business × Archrival (Noomo) (ambos) | — | i-D (Antinomy) | The New Yorker |
-| News & Politics | The Trace | FactCheck.org | Frame | The Dispatch |
-| School/University | Limerick School of Art & Design (Unthink) | Cornell Human Ecology (Primacy) | VCUarts (Fastspot) | Harvard Chan (Wide Eye) |
-| Sports | Lando Norris (OFF+BRAND) (ambos) | — | Ford M-Sport Raptor T1+ (Ryze) | Caitlin Clark ROTY (Pacers) |
-| Sustainability & Environment | Saapro (adelt) | Ocean Central (Ode) | Climate TRACE (Earth Genome) | Mother Nature (Set Snail) |
-| Web Services & Applications | Metropolis (ToyFight) | Google Chrome Enterprise (Huge) | Adobe Frame.io V4 | Percipio Health (Noomo) |
-| Accessible Technology | Signs (DEPT) (ambos) | — | Language Inclusion (Hook) (ambos) | — |
-| Responsible AI | Language Explorer (Hook) | Ask AARP chatbots | Project Euphonia (Hook) | AI or Real? (Next DC) |
-| Responsible Information | Surveillance Watch (Humaan) | Vote.org | No Escape Room (Grow) | Radio Free Europe/RL |
-| Responsible Innovation | Signs (DEPT) | GoFundMe Giving Funds | SIGNS (Hello Monday/DEPT + Nvidia) | Animal Alerts (Serviceplan) |
+| Categoría                              | 2026 Webby                                           | 2026 People's Voice                     | 2025 Webby                                           | 2025 People's Voice              |
+| -------------------------------------- | ---------------------------------------------------- | --------------------------------------- | ---------------------------------------------------- | -------------------------------- |
+| Personal Blog/Website                  | Cine City (Vinesh Gayadin)                           | Catherine's Adventures in Wonderland    | Black Women Directors (ambos)                        | —                                |
+| Professional Services & Self-Promotion | Righteous Creative (ambos)                           | —                                       | Fiddle.Digital                                       | adeo                             |
+| Music                                  | Lady Gaga (Morningview + Commerce-UI + Yung) (ambos) | —                                       | RTRFM (The Start)                                    | Lady Gaga                        |
+| NetArt                                 | 715-999-7483 (Brian Moore)                           | Kira Muratova's Vers Libre              | Half of the Journal (Half of Eight)                  | Enter the Machine (Eric Corriel) |
+| Weird                                  | I'm Not a Bot (Sang Young Bae)                       | Heard Island Pebbles (Kindred)          | Traffic Cam Photobooth (wttdotm)                     | GIPHY                            |
+| TV, Film & Streaming                   | The Alabama Solution (Zealous)                       | The Pendragon Cycle (Format-3 & Merlin) | NASA+ (ambos)                                        | —                                |
+| Travel & Lifestyle                     | Primland Explore (Outpost) (ambos)                   | —                                       | The Real Hotels (1AX)                                | Kentucky Bourbon Trail (Lewis)   |
+| Shopping & Retail                      | Find your love (Decimal)                             | lululemon (BASIC/DEPT)                  | Onyx Coffee Lab (Southern Weather)                   | DVF (Roswell NYC)                |
+| Real Estate                            | Fame (The First The Last) (ambos)                    | —                                       | Horizonte Village (TFTL) (ambos)                     | —                                |
+| Science                                | Vast (Antinomy)                                      | It's an Ocean World (WHOI)              | HHMI Beautiful Biology                               | Quanta Magazine                  |
+| Government & Associations              | OpenSecrets (ambos)                                  | —                                       | NASA.gov (ambos)                                     | —                                |
+| Health & Wellness                      | Make NZ the Best Place… Herpes (ED)                  | Vibrant Wellness (Noomo)                | See the Eye (Edelman)                                | 855-HOW-TO-QUIT (Serviceplan)    |
+| Law                                    | Garden Patent Intelligence                           | Complex Law (Phunk)                     | End Violence Against Women (Esquire Digital) (ambos) | —                                |
+| Magazine or Publication                | Vogue Business × Archrival (Noomo) (ambos)           | —                                       | i-D (Antinomy)                                       | The New Yorker                   |
+| News & Politics                        | The Trace                                            | FactCheck.org                           | Frame                                                | The Dispatch                     |
+| School/University                      | Limerick School of Art & Design (Unthink)            | Cornell Human Ecology (Primacy)         | VCUarts (Fastspot)                                   | Harvard Chan (Wide Eye)          |
+| Sports                                 | Lando Norris (OFF+BRAND) (ambos)                     | —                                       | Ford M-Sport Raptor T1+ (Ryze)                       | Caitlin Clark ROTY (Pacers)      |
+| Sustainability & Environment           | Saapro (adelt)                                       | Ocean Central (Ode)                     | Climate TRACE (Earth Genome)                         | Mother Nature (Set Snail)        |
+| Web Services & Applications            | Metropolis (ToyFight)                                | Google Chrome Enterprise (Huge)         | Adobe Frame.io V4                                    | Percipio Health (Noomo)          |
+| Accessible Technology                  | Signs (DEPT) (ambos)                                 | —                                       | Language Inclusion (Hook) (ambos)                    | —                                |
+| Responsible AI                         | Language Explorer (Hook)                             | Ask AARP chatbots                       | Project Euphonia (Hook)                              | AI or Real? (Next DC)            |
+| Responsible Information                | Surveillance Watch (Humaan)                          | Vote.org                                | No Escape Room (Grow)                                | Radio Free Europe/RL             |
+| Responsible Innovation                 | Signs (DEPT)                                         | GoFundMe Giving Funds                   | SIGNS (Hello Monday/DEPT + Nvidia)                   | Animal Alerts (Serviceplan)      |
 
 ---
 
@@ -43,6 +44,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## Cine City: A study of NYC's cinematic evolution — Vinesh Gayadin
+
 - Premio: Webby Winner · Personal Blog/Website · 2026
 - URL del sitio: http://www.cinecity.nyc
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/personal-blogwebsite/379379/cine-city-a-study-of-nycs-cinematic-evolution-from-the-1970s-to-tomorrow). Búsquedas web no devolvieron el dominio ni página en Awwwards.
@@ -61,6 +63,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — la idea de "línea de tiempo por décadas" sí sirve para la sección "Nuestra historia" de una invitación de boda (scroll por años con fotos), pero no tengo evidencia de cómo lo resolvió este sitio.
 
 ## Catherine's Adventures In Wonderland — Slough Productions LLC
+
 - Premio: People's Voice · Personal Blog/Website · 2026
 - URL del sitio: http://www.catherinesadventuresinwonderland.com/
 - Fuentes consultadas: ficha Webby (créditos: Linda Slough, directora creativa; Angelita Garcia, dirección técnica; Patrick McPheron, "AI Director"; lema "What You See Is Fiction").
@@ -72,6 +75,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026 — nominados/honorees con interés técnico
 
 ## daedalOS — Dustin Brett
+
 - Premio: Honoree · Personal Blog/Website · 2026 (entorno de escritorio completo dentro del navegador, usado como portafolio)
 - URL del sitio: https://dustinbrett.com (repo: github.com/DustinBrett/daedalOS)
 - Fuentes consultadas: artículo del autor en dev.to (https://dev.to/dustinbrett/after-1-year-of-hard-work-my-new-ultimate-web-desktop-environment-is-ready-for-launch-2dnd), README en GitHub.
@@ -92,6 +96,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## Black Women Directors — Good + Ready Design Co. (Danielle A. Scruggs)
+
 - Premio: Webby Winner + People's Voice · Personal Blog/Website · 2025
 - URL del sitio: https://blackwomendirectors.co
 - Fuentes consultadas: sitio en vivo (texto), ficha Webby.
@@ -110,6 +115,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — el patrón "grid de retratos + ficha" sirve literal para la sección **"Cortejo / padrinos / damas"** y el indicador "Scroll" bajo el hero es un detalle que conviene copiar en la apertura.
 
 ## Ashfall Studio — Thomas Aufresne & Paul Soulhiard
+
 - Premio: Nominee · Personal Blog/Website · 2025 (también Honoree en Best Visual Design – Aesthetic 2025; Awwwards SOTD 18 jul 2024)
 - URL del sitio: https://ashfall.studio/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/ashfall-studio), ficha Webby (créditos: Paul Soulhiard, WebGL Developer).
@@ -128,6 +134,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Apertura de la invitación**: un hero WebGL (objeto 3D — anillo, sobre, flor — con material iridiscente) sobre fondo carbón con un solo acento; paleta "oscuro + 1 acento pálido" es muy elegante para boda nocturna.
 
 ### 2025 — otros nominados
+
 - Anywhere We Roam (blog de viajes), Curb Free with Cory Lee (blog de viaje accesible), Rooster King (The Lifestyle Computer Company): no pude verificar ninguno (no indexados). Sin técnicas documentables.
 
 ---
@@ -137,6 +144,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## Righteous Creative — Righteous Creative
+
 - Premio: Webby Winner + People's Voice · Professional Services & Self-Promotion · 2026
 - URL del sitio: https://righteouscreative.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/professional-services-self-promotion/360335/righteous-creative). Créditos en tono de broma (Ferris Bueller, "Save Ferris"; lema "Be Excellent To Each Other") → el sitio juega con cultura pop ochentera.
@@ -146,6 +154,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 1 — único aprendizaje: el **tono de voz juguetón** (créditos ficticios, lemas de película) es un recurso de personalidad que se puede trasladar a microcopys de una invitación (RSVP con humor).
 
 ## Grilled Pixels — Portfolio of Adam Roberts
+
 - Premio: Nominee · Professional Services & Self-Promotion · 2026 (Awwwards Honorable Mention 21 ene 2026)
 - URL del sitio: https://www.grilledpixels.com
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/grilled-pixels-2), UI/UX Showcase (https://uiuxshowcase.com/portfolio/grilled-pixels-adam-roberts/).
@@ -164,6 +173,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Álbum compartido / galería**: carrusel R3F arrastrable de fotos "flotantes"; **apertura**: slider con objeto 3D; la idea de **audio-nota del anfitrión** (clip de voz) sobre una marquesina de fotos es perfecta para "un mensaje de los novios".
 
 ## We are Büro (18 years of Büro) — Bürocratik
+
 - Premio: Nominee · Professional Services & Self-Promotion · 2026 (Awwwards SOTD 17 sep 2025; European Design Awards Gold 2025/2026)
 - URL del sitio: https://18.burocratik.com/ (sitio principal burocratik.com)
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/18-years-of-buro), Muzli pick, European Design Awards.
@@ -182,6 +192,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **Página del evento, sección "Nuestra historia"**: línea de tiempo a pantalla completa con intro animada; **easter eggs** con el cursor (personajes/mascotas que reaccionan) para que los invitados jueguen; el truco de cambiar la dirección/sensación del scroll por "capítulo" es un recurso narrativo muy copiable.
 
 ## Konpo — Konpo Studio (nominado 2025) / Kudanil Explorer (nominado Travel 2026)
+
 - Premio: Nominee · Professional Services & Self-Promotion · 2025 (Awwwards HM abr 2024)
 - URL del sitio: https://konpo.studio/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/konpo), DesignRush (https://www.designrush.com/best-designs/websites/konpo-website-design).
@@ -200,11 +211,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **Apertura**: video de los novios/quinceañera que tras el loader se encoge a una esquina (PiP) y sigue mientras el invitado baja a ver fecha, lugar y RSVP; **cursor contextual** (play / "Confirmar"); **tarjetas apiladas** para la sección de mensajes de invitados (álbum).
 
 ### 2026 — otros nominados
+
 - Kettle ("Building the future of digital"), Won J. You Studios: no pude verificar (no indexados).
 
 ### 2025
 
 ## Fiddle.Digital Design Agency — Fiddle.Digital
+
 - Premio: Webby Winner · Professional Services & Self-Promotion · 2025 (Awwwards SOTD 3 mar 2025)
 - URL del sitio: https://fiddle.digital
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/fiddle-digital-design-agency), Codrops (https://tympanus.net/codrops/2025/12/08/building-with-perfect-pitch-how-fiddle-digital-composes-high-performance-digital-experiences/), ficha Webby.
@@ -223,6 +236,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — la idea de un **motor de presets de animación** (StringTune) es exactamente lo que necesita una plataforma de plantillas: definir 10–15 presets (reveal, kinetic title, parallax, stack) y componer invitaciones con ellos; paleta "casi negro + lila" para una plantilla elegante.
 
 ## adeo website — adeo (Baltimore) con Deeo Studio
+
 - Premio: People's Voice · Professional Services & Self-Promotion · 2025
 - URL del sitio: http://helloadeo.com
 - Fuentes consultadas: ficha Webby (créditos: Jamie Fontaine, Tracey Halvorsen; Yianni Mathioudakis y Monica Sanchez de Deeo Studio).
@@ -231,6 +245,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 1 — sin datos.
 
 ### 2025 — otros nominados
+
 - Better Off® Studio, IHEARTCOMIX (RADCAT): no pude verificar.
 
 ---
@@ -240,6 +255,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026 y 2025
 
 ## Lady Gaga — A Digital Home for a Pop Icon — Morningview + Commerce-UI + Yung Studio
+
 - Premio: Webby Winner + People's Voice · Music · 2026; People's Voice · Music · 2025 (además Best Mobile Visual Design – Aesthetic 2026)
 - URL del sitio: https://www.ladygaga.com/
 - Fuentes consultadas: case study Commerce-UI (https://commerce-ui.com/work/official-lady-gaga-shopify-hydrogen-website), Mux case study (https://www.mux.com/case-studies/commerce-ui), GDUSA (https://gdusa.com/rebuilding-ladygaga-com-for-deeper-fan-engagment/), Communication Arts Webpick (https://www.commarts.com/webpicks/lady-gaga), Awwwards inspiration (lady-gaga-latest), sitio en vivo (solo /news, texto).
@@ -258,6 +274,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **Apertura**: video full-screen como UI (autoplay muted, con loader diseñado). **Página del evento**: sistema de "eras"/temas intercambiables = el **menú de personalización** de plantillas (misma estructura, distinta piel). **Álbum**: galería tipo vinilos 3D con scroll + música de fondo. **Detalle**: "Load more" que revela frases/versos de los novios al azar.
 
 ## Rauw Alejandro — Official Website — DHNN™ (+ CivilMafia)
+
 - Premio: Nominee · Music · 2026 (Awwwards HM 31 oct 2025)
 - URL del sitio: https://rauwalejandro.com
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/rauw-official-website).
@@ -276,11 +293,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Apertura de la invitación**: loader + apertura por scroll (cámara 3D Spline que avanza mientras el invitado baja) con la canción de la pareja; paleta negro + dorado para XV/boda de gala. Spline permite 3D sin modelar a mano (relevante para Marcus, que no modela).
 
 ### 2026 — otros nominados
+
 - The Rock & Roll Hall of Fame (Grow), UMG x Teyana Taylor's Escape Room, Wrapped Product Experience (Spotify): no documentados en este tramo por tiempo; Wrapped es la referencia canónica de **historias verticales a pantalla completa con tipografía gigante y transiciones por swipe**, patrón directamente aplicable a una invitación móvil tipo "stories".
 
 ### 2025
 
 ## RTRFM — The Sound Alternative — The Start (Perth)
+
 - Premio: Webby Winner · Music · 2025 (empató con Lady Gaga)
 - URL del sitio: https://rtrfm.com.au/
 - Fuentes consultadas: Campaign Brief WA (https://wa.campaignbrief.com/?p=138179), CBAA (https://www.cbaa.org.au/News/cbaa-comms/2025/04/27/rtrfm-celebrates-global-recognition-with-2025-webb), The Music.
@@ -299,14 +318,17 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — un **reproductor de música persistente** (mini-barra que sigue sonando al navegar entre secciones de la invitación) y accesibilidad como criterio de jurado.
 
 ### 2025 — otros nominados
+
 - Apple Music 100 Best Albums (microsite con tarjetas por álbum), SoundCloud x Billie, Splice blog: no documentados en detalle.
 
 ---
+
 ## Categoría: NetArt
 
 ### 2026
 
 ## 715-999-7483 — Brian Moore
+
 - Premio: Webby Winner · NetArt · 2026 (también Nominee en Weird 2026)
 - URL del sitio: https://715-999-7483.com/webbys
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/weird/361845/7159997483). Lema: "Leave Message After The Beep".
@@ -317,6 +339,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — la **idea** (no la implementación, que no pude ver) de un "buzón de voz" es oro para el **álbum compartido**: los invitados dejan mensajes de audio para los novios ("deja tu mensaje después del tono"), con una UI de teléfono retro.
 
 ## Kira Muratova's Vers Libre — Elena Saharova
+
 - Premio: People's Voice · NetArt · 2026
 - URL del sitio: https://readymag.website/es/kira/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/netart/381097/kira-muratovas-vers-libre). Lema: "You Have Power, Even Solo".
@@ -331,7 +354,9 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — demuestra que un **ensayo visual premiado puede hacerse en no-code** con animaciones por scroll; útil como referencia de "qué se puede lograr" en el **menú de personalización** (bloques editoriales con texto grande + imagen que entra por scroll). Readymag es también competencia indirecta: sirve para estudiar su editor de animaciones.
 
 ### 2026 — nominados
+
 ## Monkeys.zip — Infinite Monkeys LLC
+
 - Premio: Nominee · NetArt y Weird · 2026
 - URL del sitio: https://monkeys.zip
 - Fuentes consultadas: sitio en vivo (https://monkeys.zip), Boing Boing (https://boingboing.net/2025/05/02/...), Hacker News.
@@ -354,6 +379,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## Half of the Journal: Next Gen Zine — Half of Eight
+
 - Premio: Webby Winner · NetArt · 2025
 - URL del sitio: https://halfof8.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/netart/321909/half-of-the-journal-next-gen-zine).
@@ -362,6 +388,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 2 — concepto de **"zine" / revista digital** como formato de invitación (páginas que se hojean), sin evidencia técnica.
 
 ## Enter The Machine (v3) — Eric Corriel Studios
+
 - Premio: People's Voice · NetArt · 2025 (también Honoree Technical Achievement 2025)
 - URL del sitio: https://v3.enterthemachine.io/
 - Fuentes consultadas: ficha Webby, Print Magazine / The Daily Heller (https://www.printmag.com/daily-heller/the-daily-heller-what-is-portraiture-digital/).
@@ -388,6 +415,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## I'm Not a Bot — Sang Young Bae
+
 - Premio: Webby Winner · Weird · 2026
 - URL del sitio: https://imnotabot.sangyoungbae.com/
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/weird/361303/im-not-a-bot). Las búsquedas devuelven únicamente el juego homónimo de Neal Agarwal ("I'm Not a Robot", neal.fun/not-a-robot, 48 niveles de CAPTCHA absurdos) — **no es el mismo proyecto**; no encontré cobertura del de Sang Young Bae.
@@ -396,6 +424,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — el **patrón "CAPTCHA jugable"** (sea de Bae o de Agarwal) es un gran gancho para el **RSVP**: "demuestra que eres humano: selecciona todas las fotos donde salen los novios" / "arrastra el anillo al dedo". Microjuego de 5 segundos antes de confirmar asistencia.
 
 ## Heard Island Pebbles — Kindred Studio
+
 - Premio: People's Voice · Weird · 2026
 - URL del sitio: https://www.heardislandpebbles.com
 - Fuentes consultadas: ficha Webby, Best Ads on TV (https://www.bestadsontv.com/ad/175816/...), RNZ, Good Good Good, NZ Marketing Mag.
@@ -411,11 +440,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — lección de **velocidad + concepto**: una microweb hecha en 24 h con una sola idea fuerte y copy con humor; útil como filosofía para plantillas "express".
 
 ### 2026 — nominados
+
 - 715-999-7483 y Monkeys.zip: ver NetArt. VHS Slipcover Maker (TaperCraft): generador de carátulas VHS (herramienta de personalización con vista previa en vivo; no verificado en detalle).
 
 ### 2025
 
 ## Traffic Cam Photobooth — wttdotm (Morry Kolman)
+
 - Premio: Webby Winner · Weird · 2025
 - URL del sitio: https://trafficcamphotobooth.com
 - Fuentes consultadas: Fast Company (https://www.fastcompany.com/91176990/surveillance-cameras-self-photo-nyc), PetaPixel (https://petapixel.com/2024/08/12/website-turns-traffic-cameras-into-photobooths-on-the-street), repo GitHub wttdotm/traffic_cam_photobooth.
@@ -434,6 +465,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Álbum compartido**: un "photobooth" web en el evento (los invitados abren la invitación, tocan "Take My Photo" y la foto entra al álbum en vivo con marco/overlay del evento y hora). La UI de un solo botón gigante es el modelo.
 
 ## GIPHY — GIPHY
+
 - Premio: People's Voice · Weird · 2025
 - URL del sitio: https://giphy.com
 - Fuentes consultadas: conocimiento general del producto; no se investigó en profundidad por ser una plataforma masiva, no un sitio de motion.
@@ -450,6 +482,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## The Alabama Solution (investigation site) — The Alabama Solution & Zealous (diseño/dev: Tubik Studio)
+
 - Premio: Webby Winner · Television, Film & Streaming · 2026
 - URL del sitio: https://investigation.thealabamasolution.com (también thealabamasolution.com/investigation-overview/)
 - Fuentes consultadas: Webflow showcase (https://webflow.com/made-in-webflow/website/the-alabama-solution), case study Tubik (https://tubikstudio.com/works/the-alabama-solution), ficha Webby.
@@ -468,6 +501,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — **scrollytelling por capítulos con GSAP** (la misma mecánica sirve para "Capítulo 1: cómo nos conocimos / Capítulo 2: la propuesta / Capítulo 3: el gran día") y la demostración de que **Webflow + GSAP** alcanza nivel Webby.
 
 ## The Pendragon Cycle — Format-3 & Merlin Studio
+
 - Premio: People's Voice · Television, Film & Streaming · 2026
 - URL del sitio: https://pendragoncycle.com/
 - Fuentes consultadas: landing.love (https://www.landing.love/sites/pendragoncycle/), Codrops sobre Merlin (https://tympanus.net/codrops/2026/05/18/merlin-the-code-boutique-turning-motion-into-digital-magic), ChannelLife, ficha Webby (créditos: Hardy Sidhu, Format-3; Mees Rutten, Merlin Studio).
@@ -486,7 +520,9 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **Apertura de la invitación**: pantalla "toca para abrir" que activa música (resuelve el autoplay bloqueado en móvil convirtiéndolo en ritual); hero con **partículas tipo brasas/pétalos en crossfade**; **"The Lineages"** = sección "nuestras familias" con árbol que aparece en fade; **mapa 3D con cámara que se acerca** = "cómo llegar" cinematográfico.
 
 ### 2026 — nominados
+
 ## The World of Fallout — Magnopus & Amazon MGM Studios
+
 - Premio: Nominee · Television, Film & Streaming · 2026
 - URL del sitio: https://fallout-s2.amazonstudios.com/
 - Fuentes consultadas: Magnopus (https://www.magnopus.com/projects/the-world-of-fallout), blog técnico (https://magnopus.com/blog/from-high-end-vfx-to-your-web-browser).
@@ -509,6 +545,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## NASA+ Streaming Service — NASA
+
 - Premio: Webby Winner + People's Voice · Television, Film & Streaming · 2025
 - URL del sitio: https://plus.nasa.gov
 - Fuentes consultadas: ficha Webby; NASA/Blink UX (nota de premios). No se investigó en profundidad (plataforma de streaming tipo Netflix/Apple TV: carruseles de video, hero con tráiler autoplay, modo oscuro).
@@ -524,6 +561,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## Primland Explore — Outpost
+
 - Premio: Webby Winner + People's Voice · Travel & Lifestyle · 2026
 - URL del sitio: https://explore.ownprimland.com/ (sitio hermano: https://ownprimland.com/, Awwwards HM 28 dic 2025)
 - Fuentes consultadas: ficha Webby, Awwwards "Primland Residences" (https://www.awwwards.com/sites/primland-residences), Awwwards Outpost (https://www.awwwards.com/sites/outpost-2, https://awwwards.com/sites/discovery-land-company).
@@ -542,7 +580,9 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Página del evento, sección "El lugar"**: mapa interactivo ilustrado del venue/hacienda con pines (ceremonia, cóctel, hospedaje, estacionamiento) y transiciones suaves al abrir cada punto; paleta verde bosque + crema para bodas de campo.
 
 ### 2026 — nominados/honorees
+
 ## Kudanil Explorer — Konpo Studio
+
 - Premio: Nominee · Travel & Lifestyle · 2026
 - URL del sitio: https://kudanil.webflow.io (dominio comercial kudanilexplorer.com)
 - Fuentes consultadas: Webflow showcase (https://webflow.com/made-in-webflow/website/kudanil), maxibestof (https://maxibestof.one/websites/80151-kudanil), Awwwards inspiration (footer-kudanil).
@@ -553,6 +593,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **Página del evento tipo "viaje"**: cada sección es una "escala" (historia → ceremonia → fiesta → hospedaje) con imagen full-bleed y texto que entra suave; paleta marino + bronce + arena para boda en playa.
 
 ## Jesko Jets — The First The Last
+
 - Premio: Honoree · Travel & Lifestyle · 2026 (Awwwards SOTD 20 ene 2026)
 - URL del sitio: https://jeskojets.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/jesko-jets), UI/UX Showcase.
@@ -569,6 +610,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## The Real Hotels — 1AX Consulting (diseño: Jordan Gilroy)
+
 - Premio: Webby Winner · Travel & Lifestyle · 2025 (Awwwards HM 12 nov 2024)
 - URL del sitio: https://www.therealhotels.com
 - Fuentes consultadas: Awwwards (https://awwwards.com/sites/the-real-hotels), maxibestof (https://maxibestof.one/websites/70593-the-real-hotels), Hotels Above Par (Substack), ficha Webby (lema: "Watching Bravo Really Paid Off").
@@ -587,6 +629,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — **lista con hover que cambia la imagen de fondo** (pasar el cursor por "Ceremonia / Cóctel / Fiesta" y ver la foto correspondiente); pareja tipográfica **serif display + grotesca** y B/N para una plantilla editorial elegante; mapa interactivo para hospedajes recomendados.
 
 ## Kentucky Bourbon Trail® — Lewis
+
 - Premio: People's Voice · Travel & Lifestyle · 2025
 - URL del sitio: https://kybourbontrail.com
 - Fuentes consultadas: Webby Crafted with Code (https://www.webbyawards.com/crafted-with-code/kentucky-bourbon-trail/), case study Lewis, GDUSA, WP Engine case study.
@@ -600,6 +643,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — organizar el "itinerario" del fin de semana de boda por **regiones/días** con un planificador; poco motion documentado.
 
 ## The Tailor — Jimmyweb
+
 - Premio: Nominee · Travel & Lifestyle · 2025 (Awwwards Nominee 8 ene 2025)
 - URL del sitio: https://thetailor.com/
 - Fuentes consultadas: Awwwards (https://awwwards.com/sites/the-tailor).
@@ -610,11 +654,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Further Magazine, Metro Rewind (WHITE64): no documentados.
 
 ---
+
 ## Categoría: Shopping & Retail
 
 ### 2026
 
 ## Find Your Love (Cartier Love configurator) — Decimal (+ Bonjour Paris)
+
 - Premio: Webby Winner · Shopping & Retail · 2026 (Awwwards SOTD + Developer Award, 2 ene 2026)
 - URL del sitio: https://www.cartier.com/en-us/loveconfigurator.html
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/find-your-love), perfil Awwwards de Decimal (https://www.awwwards.com/Decimal/).
@@ -633,6 +679,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **Menú de personalización**: un configurador guiado por pasos (modelo → color → tipografía → música) con **vista previa 3D/animada en vivo**; **apertura de invitación de boda**: anillo/brazalete 3D en Three.js que gira y se detiene en los nombres; loader diseñado como parte del ritual.
 
 ## lululemon — BASIC/DEPT®
+
 - Premio: People's Voice · Shopping & Retail · 2026
 - URL del sitio: https://shop.lululemon.com
 - Fuentes consultadas: DEPT (notas de premios), conocimiento del producto. No se pudo abrir una fuente que documente las interacciones.
@@ -641,11 +688,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 2 — patrones de e-commerce (galería de producto, filtros) poco relevantes para invitaciones; útil solo como referencia de mega-menú limpio.
 
 ### 2026 — nominados
+
 - BlueCotton (Article), Get Joy (The Working Assembly), LesserEvil (Anchour); honorees Brooks Glycerin Flex (Third and Grove), Patrón (Razorfish), POUT (300cbt): no documentados (tiempo). LesserEvil y Get Joy son Shopify con ilustración y color; Brooks Glycerin Flex suele ser landing con scroll-sequence de producto.
 
 ### 2025
 
 ## Onyx Coffee Lab — Southern Weather
+
 - Premio: Webby Winner · Shopping & Retail · 2025
 - URL del sitio: https://onyxcoffeelab.com
 - Fuentes consultadas: sitio en vivo (https://onyxcoffeelab.com), Daily Coffee News (rebrand), SCA Coffee Design Awards.
@@ -664,6 +713,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — **Página del evento**: bloques alternando fondos cálidos (blanco/beige/marfil) con **micro-videos en bucle** por sección (ceremonia, lugar, fiesta) y títulos con tracking amplio; recurso económico, sin WebGL.
 
 ## Seamless Chic: DVF Shopping Journey — Roswell NYC
+
 - Premio: People's Voice · Shopping & Retail · 2025
 - URL del sitio: https://www.dvf.com/
 - Fuentes consultadas: ficha Webby.
@@ -671,6 +721,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 1 — sin técnicas de motion documentadas.
 
 ## Telepathic Instruments (Orchid) — Love + Money (+ digitec IT)
+
 - Premio: Nominee · Shopping & Retail · 2025 (Awwwards SOTD 28 mar 2025)
 - URL del sitio: https://telepathicinstruments.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/telepathic-instruments; inspiration "scroll-effect-telepathic-instruments" tags parallax/scroll/3D), It's Nice That (identidad), maxibestof.
@@ -697,6 +748,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## Fame (Fame Estate) — The First The Last
+
 - Premio: Webby Winner + People's Voice · Real Estate · 2026 (Awwwards HM 11 jul 2025)
 - URL del sitio: https://fame-estate.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/fame-estate), perfil Awwwards TFTL (https://www.awwwards.com/thefirstthelast/).
@@ -715,7 +767,9 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 4 — plantilla **"gala"**: burdeos + negro, video en hero y en footer (cerrar la invitación con video también), slider de "momentos" con transición animada, sección "ubicaciones" para ceremonia/recepción.
 
 ### 2026 — nominados
+
 ## Huts — Milkshake Studio
+
 - Premio: Nominee · Real Estate · 2026 (Awwwards HM 15 oct 2025)
 - URL del sitio: https://huts.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/huts).
@@ -728,6 +782,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## Horizonte Village — The First The Last
+
 - Premio: Webby Winner + People's Voice · Real Estate · 2025 (Awwwards SOTD + Developer Award, 16 mar 2025)
 - URL del sitio: https://horizonte-village.com
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/horizonte-village), inspiration "map-horizonte-village" y "slider-horizonte-village", ficha Webby (créditos: Maks Stepenko, dir. creativo digital; Denys Potecha y Oleksandr Malovichko, devs).
@@ -754,6 +809,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2026
 
 ## Vast — Antinomy Studio
+
 - Premio: Webby Winner · Science · 2026
 - URL del sitio: https://vastspace.com
 - Fuentes consultadas: ficha Webby (https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/science/365924/vast), Codrops sobre Antinomy (https://tympanus.net/codrops/2026/08/10/from-brand-systems-to-cultural-worlds-inside-antinomy-and-27b/), subpágina en vivo /haven-1-vr, Awwwards Antinomy Studio (stack habitual Vue/Nuxt + GSAP).
@@ -772,6 +828,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — poco verificable; la lección de Antinomy ("componentes + motion + comportamiento a nivel granular para que el sistema escale sin perder carácter") es la filosofía correcta para un sistema de plantillas.
 
 ## It's an Ocean World — Woods Hole Oceanographic Institution (WHOI)
+
 - Premio: People's Voice · Science · 2026 (4.6M votos)
 - URL del sitio: https://go.whoi.edu/ocean-world (campaña: https://www.whoi.edu/campaign/why-the-ocean/)
 - Fuentes consultadas: comunicados WHOI (https://www.whoi.edu/press-room/news-release/whoi-wins-webby-peoples-voice-award-for-its-an-ocean-world-interactive-experience/, https://www.whoi.edu/?p=985457), Ocean Learning Hub.
@@ -788,7 +845,9 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 2 — "cambiar la proyección del mapa" como gesto narrativo: un mapa estilizado que **conecta las dos ciudades de origen de los novios** con una línea animada.
 
 ### 2026 — nominados
+
 ## MicrobeXplorer — Granyon
+
 - Premio: Nominee · Science · 2026 (Awwwards HM 1 sep 2025)
 - URL del sitio: https://microbexplorer.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/microbexplorer).
@@ -797,6 +856,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — intro con **zoom "hacia adentro"** (de la foto de la pareja al detalle), microbios interactivos = **partículas/criaturas que reaccionan al dedo**, quiz ("¿cuánto conoces a los novios?") y **easter egg sorpresa** (una araña… o el perro de la pareja cruzando la pantalla).
 
 ## Rezon Bio — Widelab
+
 - Premio: Honoree · Science · 2026 (Awwwards HM 21 ago 2026)
 - URL del sitio: https://portfolio.widehue.co/rezonbio/
 - Fuentes: Awwwards (https://www.awwwards.com/sites/rezonbio). Stack: **WordPress + Blender (3D)**; tags Colorful, **Parallax, Video**, Storytelling, 3D; elementos: Loader, Hero (scroll + video), Slider on scroll, imágenes 3D. Paleta #6554DE (violeta) + #FADD80 (amarillo).
@@ -807,6 +867,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ### 2025
 
 ## HHMI's Beautiful Biology — HHMI (diseño: C&G Partners; dev: Dent Digital)
+
 - Premio: Webby Winner · Science · 2025 (también WebAward Best Science Website 2025)
 - URL del sitio: https://www.beautifulbiology.org/ (redirige desde hhmi.org/beautifulbiology)
 - Fuentes consultadas: ficha Webby, subpágina "Creating the Visuals" (https://hhmi.org/beautifulbiology/creating-visuals), WebAward (créditos C&G Partners: Maya Kopytman, dir. creativa).
@@ -822,6 +883,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 2 — galería "a pantalla completa con pie explicativo": modelo para el **álbum** con fotos grandes y texto corto.
 
 ## Quanta Magazine — Simons Foundation
+
 - Premio: People's Voice · Science · 2025
 - URL del sitio: https://www.quantamagazine.org
 - Fuentes consultadas: Quanta news (https://www.quantamagazine.org/quantanews/quanta-wins-2025-national-magazine-award-...), Simons Foundation.
@@ -832,11 +894,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - #lastseen (&why), Rankless (Center for Collective Learning), NYAS: no documentados.
 
 ---
+
 # SECCIÓN B — GENERAL DESKTOP & MOBILE SITES (fichas breves)
 
 ## Categoría: Government & Associations
 
 ## OpenSecrets — OpenSecrets
+
 - Premio: Webby Winner + People's Voice · Government & Associations · 2026
 - URL del sitio: https://www.opensecrets.org
 - Fuentes consultadas: ficha Webby; búsqueda web (sin case study ni Awwwards).
@@ -845,6 +909,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 1.
 
 ## NASA.gov — NASA (Blink UX)
+
 - Premio: Webby Winner + People's Voice · Government & Associations · 2025
 - URL del sitio: https://www.nasa.gov
 - Fuentes consultadas: ficha Webby, nota de NASA/Blink UX sobre premios.
@@ -859,6 +924,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Health & Wellness
 
 ## Make New Zealand The Best Place In The World To Have Herpes — ED (web) / Motion Sickness (campaña)
+
 - Premio: Webby Winner · Health & Wellness · 2026
 - URL del sitio: https://www.thebestplaceintheworldtohaveherpes.com
 - Fuentes consultadas: Ads of the World (https://www.adsoftheworld.com/campaigns/make-new-zealand-the-best-place-in-the-world-to-have-herpes), D&AD, LBB.
@@ -868,6 +934,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 2 — copy con humor y un "curso"/quiz como mecánica de participación.
 
 ## Vibrant Wellness — Noomo Agency
+
 - Premio: People's Voice · Health & Wellness · 2026 (Awwwards SOTD + Developer Award, 20 feb 2026)
 - URL del sitio: https://vibrant.noomoagency.com
 - Fuentes consultadas: perfil Awwwards Noomo (https://www.awwwards.com/noomoagency/), inspiration "desktop-vibrant-wellness" (elementos relacionados: **3D body navigation**, category navigation, **body-switcher transition**, "Cardio Zoomer", "Gut zoomer").
@@ -880,6 +947,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — la mecánica "objeto 3D central + categorías que hacen zoom a una parte" sirve para un **mapa 3D del venue** o para un **pastel/vestido 3D** con hotspots (XV años).
 
 ## Until Labs — basement.studio
+
 - Premio: Nominee · Health & Wellness · 2026 (Awwwards HM 22 nov 2025)
 - URL del sitio: https://www.untillabs.com/
 - Fuentes consultadas: basement.studio showcase (https://basement.studio/showcase/until-labs-a-healthcare-first-rebrand.md), perfil Awwwards basement (12 SOTD; stack habitual **Next.js + R3F + GSAP + shaders**, p. ej. Next.js Conf, Daylight, KidSuper).
@@ -890,12 +958,14 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Phive Clubs (Burocratik), Everlab (Q Agency), Eight Sleep (Red Antler: videos de producto hospedados en Sanity; sitio de e-commerce premium con mucho video), Mindscape, Vital Perspective (Citizen Codex, dataviz): no documentados en detalle.
 
 ## See the Eye — Edelman
+
 - Premio: Webby Winner · Health & Wellness · 2025
 - URL del sitio: no verificada
 - Fuentes: ficha Webby. No pude verificar.
 - Aplicable (1–5): 1.
 
 ## 855-HOW-TO-QUIT-(OPIOIDS) — Serviceplan
+
 - Premio: People's Voice · Health & Wellness · 2025
 - Fuentes: ficha Webby. Campaña con número telefónico como marca (sitio de apoyo). No pude verificar técnicas.
 - Aplicable (1–5): 1.
@@ -907,6 +977,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Law
 
 ## Garden | Patent Intelligence, Reimagined — View Source
+
 - Premio: Webby Winner · Law · 2026
 - URL del sitio: http://garden.view-source.com/ (producto: garden)
 - Fuentes consultadas: ficha Webby (lema "You Have To Trust Something"), Sanity showcase (https://www.sanity.io/projects/garden-patent-intelligence).
@@ -917,6 +988,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — **ilustración estilo "dibujo de patente"** (line-art con cotas) como lenguaje visual para una invitación "de arquitecto/ingeniero"; PP Editorial New como serif editorial de moda (también en Telepathic Instruments).
 
 ## Complex Law Website — Phunk Creative Ltd
+
 - Premio: People's Voice · Law · 2026
 - URL del sitio: https://www.complexlaw.co.uk (inferido)
 - Fuentes consultadas: Webflow showcase (https://webflow.com/made-in-webflow/website/complex-law-e7b16a).
@@ -926,6 +998,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Nominados 2026: The History of Jailhouse Lawyers (Tubik & Zealous; scrollytelling editorial similar a Alabama Solution), Innocence Canada, When Cancer is Missed (Esquire Digital).
 
 ## End Violence Against Women — Esquire Digital
+
 - Premio: Webby Winner + People's Voice · Law · 2025
 - Fuentes: ficha Webby. No pude verificar técnicas (sitio informativo de firma legal).
 - Aplicable (1–5): 1.
@@ -936,6 +1009,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Magazine or Publication
 
 ## Vogue Business | Archrival: Gen Z Broke The Funnel (Part II) — Noomo Agency
+
 - Premio: Webby Winner + People's Voice · Magazine or Publication · 2026 (Awwwards SOTD + Developer Award, 4 ene 2026)
 - URL del sitio: https://www.vogue.com/article/gen-z-broke-the-marketing-funnel-part-ii-what-now
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/vogue-business-archrival), perfil Noomo.
@@ -954,6 +1028,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **"Outfit change on scroll"** = la quinceañera/novia cambia de look (o la pareja "crece") al bajar: secuencia de fotos scrubbed; **hover con shader** (distorsión líquida) en fotos del álbum; collage animado para una invitación editorial tipo revista.
 
 ## i-D — Antinomy Studio (+ 27b, Bedford Media)
+
 - Premio: Webby Winner · Magazine or Publication · 2025 (también Cultural Blog 2025)
 - URL del sitio: https://i-d.co
 - Fuentes consultadas: Codrops Antinomy (https://tympanus.net/codrops/2026/08/10/from-brand-systems-to-cultural-worlds-inside-antinomy-and-27b/), journalism.co.uk.
@@ -962,6 +1037,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — el modelo "Spotlight": una base editorial sólida + piezas especiales con lenguaje propio = plataforma de plantillas + "ediciones de autor".
 
 ## The New Yorker — Condé Nast
+
 - Premio: People's Voice · Magazine or Publication · 2025
 - Fuentes: ficha Webby. Sitio editorial clásico (tipografía Irvin/Adobe Caslon; sin motion). No se investigó.
 - Aplicable (1–5): 2 — referencia tipográfica editorial.
@@ -973,12 +1049,14 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: News & Politics
 
 ## The Trace — The Trace
+
 - Premio: Webby Winner · News & Politics · 2026
 - URL: https://www.thetrace.org
 - Fuentes: ficha Webby. No pude verificar técnicas (medio de datos sobre violencia armada; WordPress editorial con gráficas).
 - Aplicable (1–5): 1.
 
 ## FactCheck.org — People's Voice 2026; Frame (frame.media) — Webby Winner 2025; The Dispatch — People's Voice 2025
+
 - Fuentes: fichas Webby. Sitios editoriales/noticias; no pude verificar motion. Frame (frame.media) es un medio visual/de video; sin case study localizado.
 - Aplicable (1–5): 1–2.
 - Nominados: CFR, Syria After Assad (Reuters; scrollytelling con mapas), SLAPP Back; ABC News, Harvard Gazette (Human Made, Crafted with Code), Star Tribune (Code and Theory): no verificados.
@@ -988,6 +1066,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: School/University
 
 ## Limerick School of Art & Design (LSAD Graduates) — Unthink
+
 - Premio: Webby Winner · School/University · 2026
 - URL del sitio: https://lsadgraduates.ie
 - Fuentes consultadas: 100 Archive (https://www.100archive.com/projects/limerick-school-of-art-design-website).
@@ -996,6 +1075,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — "archivo vivo" con **subida por los invitados** (= álbum compartido con moderación) y composiciones en capas/tipografía grande.
 
 ## Cornell Human Ecology — Primacy (People's Voice 2026); VCUarts — Fastspot (Webby 2025); Harvard T.H. Chan — Wide Eye + Fueled/10up (People's Voice 2025)
+
 - Fuentes: fichas Webby; Crafted with Code Harvard Chan (https://www.webbyawards.com/crafted-with-code/harvard-t-h-chan-school-of-public-health/): **WordPress con bloques Gutenberg custom**, taxonomía de temas, consolidó 285 subsitios, 400 editores; program finder y "eligibility wizard"; theme-color #191919. VCUarts: premios UCDA; "concepto, diseño y ejecución integrados"; sin detalle de motion.
 - Aplicable (1–5): 2 — "wizard" de elegibilidad = **asistente paso a paso** para RSVP (acompañantes, menú, alergias).
 - Nominados: SVA MFA IxD (Design Systems International), MICA (Fastspot), Stanford GSB Centennial (Modern Tribe), Hereford, Love Colorado, Stanford Momentum: no verificados.
@@ -1005,6 +1085,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Sports
 
 ## Lando Norris — OFF+BRAND
+
 - Premio: Webby Winner + People's Voice · Sports · 2026 (Awwwards SOTD 17 nov 2025)
 - URL del sitio: https://landonorris.com
 - Fuentes consultadas: sitio en vivo (https://landonorris.com), Awwwards (https://www.awwwards.com/sites/lando-norris), DesignRush.
@@ -1023,6 +1104,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 5 — **preloader con juego de palabras** personalizable ("Cargando a Sofía…"); **"tap to lock"**: la galería del álbum se bloquea a pantalla completa y se navega con el dedo, luego "volver al scroll"; **grid con swap de imagen al hover/tap** para damas/chambelanes (foto formal ↔ foto divertida); paleta neón + negro para XV moderna.
 
 ## Ford M-Sport Raptor T1+ Web Experience — Ryze Agency UK
+
 - Premio: Webby Winner · Sports · 2025 (Awwwards SOTD 22 feb 2025)
 - URL del sitio: https://www.msport-raptor.com/
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/ford-m-sport-raptor-t1), case study Ryze (https://ryze.netlify.app/projects/msport-raptor), Prolific North.
@@ -1042,18 +1124,21 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Sustainability & Environment
 
 ## Saapro — adelt (Barcelona)
+
 - Premio: Webby Winner · Sustainability & Environment · 2026
 - URL del sitio: https://www.saapro.ae
 - Fuentes: ficha Webby (lema "Adelt From Barcelona. Now, World."). No pude verificar técnicas.
 - Aplicable (1–5): — sin datos.
 
 ## Ocean Central — Ode (Ode Partners)
+
 - Premio: People's Voice · Sustainability & Environment · 2026
 - URL del sitio: https://oceancentral.org (inferido) — plataforma de salud oceánica (lanzada por WAVE/FII)
 - Fuentes: ficha Webby, The Wave. Ode también hizo Climate TRACE (Awwwards HM 2024; tags Data Visualization; paleta #407076 teal + #FF6F42 naranja). No pude verificar técnicas de Ocean Central.
 - Aplicable (1–5): 2 — dataviz; paleta teal + naranja.
 
 ## Climate TRACE — Earth Genome (diseño: Ode Partners)
+
 - Premio: Webby Winner · Sustainability & Environment · 2025 (Awwwards HM 11 mar 2024)
 - URL del sitio: https://climatetrace.org
 - Fuentes: Awwwards (https://awwwards.com/sites/climate-trace), Information is Beautiful Awards.
@@ -1062,6 +1147,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable (1–5): 2 — mapa con capas y filtros (poco relevante).
 
 ## Mother Nature — Set Snail
+
 - Premio: People's Voice · Sustainability & Environment · 2025
 - Fuentes: ficha Webby. Set Snail es un estudio danés conocido por **juegos web e ilustración interactiva con física** (Awwwards SOTDs). No pude verificar este sitio.
 - Aplicable (1–5): 3 (por el estudio) — ilustración con física/arrastre para una invitación lúdica infantil o XV.
@@ -1073,6 +1159,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Categoría: Web Services & Applications
 
 ## Metropolis (Test Drive) — ToyFight
+
 - Premio: Webby Winner · Web Services & Applications · 2026 (Awwwards SOTD 12 ago 2025 para "Metropolis Test Drive")
 - URL del sitio: https://testdrive.metropolis.io/ (corporativo: https://www.metropolis.io)
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/metropolis-test-drive), Codrops case study ToyFight 2024 (https://tympanus.net/codrops/?p=78223) para el stack habitual.
@@ -1086,11 +1173,13 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — "test drive" = **demo interactiva de la plantilla** antes de comprar (el visitante "conduce" la invitación de ejemplo); y el stack ToyFight es un blueprint sólido para la plataforma (Next + GSAP + Lenis + R3F + Spline).
 
 ## Google Chrome Enterprise — Huge
+
 - Premio: People's Voice · Web Services & Applications · 2026
 - Fuentes: ficha Webby. Sitio corporativo Google; no pude verificar motion.
 - Aplicable (1–5): 1.
 
 ## Air.inc — Made by ON
+
 - Premio: Nominee · Web Services & Applications · 2026 (también Best UX 2026; Awwwards HM 25 sep 2025)
 - URL del sitio: https://air.inc/
 - Fuentes: Awwwards (https://www.awwwards.com/sites/air-inc).
@@ -1099,6 +1188,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 4 — **cambiar la escena según la hora del día del invitado** (cielo del hero de día/atardecer/noche) y una **splash sequence** como transición entre apertura e interior de la invitación.
 
 ## Adobe Frame.io V4 — Adobe (Webby 2025); Percipio Health — Noomo (People's Voice 2025)
+
 - Fuentes: fichas Webby; Noomo = Three.js/GSAP/Next. No verificados en detalle.
 - Aplicable (1–5): 2.
 - Nominados: Nursegrid (Anchour), Wispr Flow, Oracle Redwood, Petco Love Lost, SimplePractice: no verificados.
@@ -1110,6 +1200,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Accessible Technology / Responsible Innovation
 
 ## Signs — DEPT® (Hello Monday/DEPT) con NVIDIA y American Society for Deaf Children
+
 - Premio: Webby Winner + People's Voice · Accessible Technology · 2026; Webby Winner · Responsible Innovation · 2026 y 2025 (SIGNS, Hello Monday/DEPT & Nvidia); Honoree Technical Achievement 2025
 - URL del sitio: https://signs-ai.com
 - Fuentes consultadas: NVIDIA blog (https://blogs.nvidia.com/blog/ai-sign-language), LBB, DEPT.
@@ -1126,6 +1217,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5) y cómo: 3 — **webcam como interfaz** para el álbum (photobooth con detección de gesto: "haz un corazón con las manos para tomar la foto") y avatar 3D como anfitrión animado.
 
 ## Language Inclusion — Hook (Google)
+
 - Premio: Webby Winner + People's Voice · Accessible Technology · 2025 (Awwwards SOTD + Developer Award, 18 oct 2024)
 - URL del sitio: https://sites.research.google/languages/
 - Fuentes consultadas: Communication Arts (https://www.commarts.com/project/37557/language-inclusion), perfil Awwwards Hook.
@@ -1137,6 +1229,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Responsible AI
 
 ## Language Explorer — Hook (Google Research)
+
 - Premio: Webby Winner · Responsible AI · 2026 (también Best Visual Design – Aesthetic 2026; Awwwards SOTD + Developer Award, 16 ene 2026)
 - URL del sitio: https://sites.research.google/languages/language-explorer
 - Fuentes consultadas: Awwwards (https://www.awwwards.com/sites/language-explorer), Google Research blog.
@@ -1147,6 +1240,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — **mapa/globo WebGL con puntos y audio** = "de dónde vienen nuestros invitados" con saludos en audio; B/N riguroso.
 
 ## Project Euphonia — Hook (Google) — Webby Winner · Responsible AI · 2025 (Awwwards HM 8 ene 2025)
+
 - URL: https://sites.research.google/euphonia/about/
 - Fuentes: Awwwards (https://www.awwwards.com/sites/project-euphonia). Elementos: **"Preload Animation"**, **"Sound Bars" (animación de barras de audio)**, Recording Tips, CTA. Color #1A73E8 (azul Google).
 - Aplicable (1–5): 3 — visualizador de audio (barras) para mensajes de voz de los invitados; preloader animado.
@@ -1156,6 +1250,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 ## Responsible Information
 
 ## Surveillance Watch — Humaan
+
 - Premio: Webby Winner · Responsible Information · 2026 (Nominee 2025; Anthem Awards 2024; Australian Web Awards 2025)
 - URL del sitio: https://www.surveillancewatch.io
 - Fuentes consultadas: Humaan (https://www.humaan.com/work/surveillance-watch), Good Design Australia.
@@ -1164,6 +1259,7 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable a invitaciones (1–5): 3 — **grafo de relaciones**: "cómo se conocen los invitados" (red de amigos/familia) como pieza interactiva del evento.
 
 ## No Escape Room — Grow (con NCMEC)
+
 - Premio: Webby Winner · Responsible Information · 2025
 - URL del sitio: no localizada
 - Fuentes consultadas: Communication Arts (https://commarts.com/webpicks/no-escape-room-1).
@@ -1173,14 +1269,17 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Vote.org (People's Voice 2026), Radio Free Europe/RL (People's Voice 2025), Bedsider, Ladywell (Tool), Language Please, PoliceData, RAND: no verificados.
 
 ## Responsible Innovation (resto)
+
 - GoFundMe Giving Funds (People's Voice 2026): producto fintech; no verificado.
 - **Animal Alerts — Serviceplan** (People's Voice 2025): collares PetPace en perros de Lima + IA para alertar sismos con horas de anticipación; distribución por radio, TV, billboards, web; 18 eventos detectados, 9M alertados (Epica). El componente web es de alerta; sin motion documentado. Aplicable (1–5): 1.
 - Nominados: Ethical Interface Design (Seton Hall), Nasdaq Frontiers, National Roundtable (AllSides), PodMatch, Tone Proud (McCann), Working Not Working – NTRNL: no verificados.
 
 ---
+
 # ADENDA — nominados con documentación en Awwwards (complementan categorías anteriores)
 
 ## The Rock & Roll Hall of Fame Website — Grow (Music · Nominee 2026; Awwwards HM 15 abr 2026)
+
 - URL: https://rockhall.com/ · Fuentes: Awwwards (https://www.awwwards.com/sites/rock-roll-hall-of-fame-2), Crafted with Code (https://www.webbyawards.com/crafted-with-code/rock-hall).
 - Tecnología: WordPress/Drupal + Node.js + React; integración Tessitura (boletos). Tags: Scrolling, **Sound-Audio**, Navigation Menu.
 - Elementos: **"Explore the Hall of Fame" (scroll)**, **"Sonic Connections" (interacción: navegar de artista en artista por afinidad)**, "Cover Story", "Nominee List" (scroll), RRTV (video).
@@ -1188,23 +1287,27 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 - Aplicable (1–5): 3 — "Sonic Connections" = navegar invitados/padrinos por conexiones; verde lima + negro (misma familia que Lando Norris: tendencia 2025–26).
 
 ## Coercive Control / It's Not Violent — Locomotive (Government & Associations · Nominee 2026; Awwwards SOTD + Dev)
+
 - URL: https://itsnotviolent.com · Fuentes: case study Locomotive (https://locomotive.ca/en/work/it-s-not-violent).
 - Concepto: **conversación por mensajes de texto con decisiones** frente a una "pareja falsa" manipuladora; 4 escenarios; ninguna salida posible (el usuario vive la manipulación). Ilustración y dirección de arte de Marie-Christine Dion.
 - Tecnología: no documentada (Locomotive usa su propio locomotive-scroll + GSAP habitualmente).
 - Aplicable (1–5): 4 — **invitación en formato chat**: la invitación llega como conversación de mensajes animada (burbujas que aparecen con "escribiendo…"), con decisiones que llevan al RSVP. Muy natural en móvil.
 
 ## Phive Clubs — Bürocratik (Health & Wellness · Nominee 2026; Awwwards SOTD 5 ago 2025)
+
 - URL: https://phive.pt/en · Fuentes: Awwwards (https://www.awwwards.com/sites/phive-clubs).
 - Tags: Animation, Scrolling, **Typography, Microinteractions**. Elementos: **"Responsive Type Animation"**, "Multi-slide Header", "Homepage Scroll Animation", "Gym Classes Modal Opening", **"Floating Menu with second level"**, "Footer Animation", Slideshow gallery. Animations 7.8.
 - Color: amarillo #FFE000 (monocromo + negro).
 - Aplicable (1–5): 4 — **tipografía responsiva animada** (el titular se reacomoda/escala vivo), **menú flotante con segundo nivel** (navegación de la invitación: Historia / Evento / RSVP / Álbum) y **apertura de modal** para horarios = itinerario del evento.
 
 ## Everlab — Q Agency (Health & Wellness · Nominee 2026)
+
 - URL: https://www.everlab.com.au · Fuentes: Webflow showcase (https://webflow.com/made-in-webflow/website/everlab-qa).
 - Tecnología: **Webflow + Interactions with GSAP + Lenis** (tags "lenisscroll", "gsap", "customanimation").
 - Aplicable (1–5): 3 — confirma el combo **Webflow + GSAP + Lenis** como estándar de nominados 2026.
 
 ## SOLK – Made to Fade — ASTRAL Kreativ (Sustainability · Nominee 2026; Awwwards SOTD 13 jun 2025)
+
 - URL: https://solk.com/ · Fuentes: Awwwards (https://www.awwwards.com/sites/solk).
 - Tags: **Infinite Scroll, Scrolling, Sound-Audio, Storytelling, 3D**. Elementos: **"Infinite Scroll"**, **"Mold tunnel zoom"** (zoom por un túnel de moho ligado al scroll), **"Generic Logo to sneaker"** (el logo del hero se transforma en el tenis). Animations 8.4. Blanco y negro.
 - Aplicable (1–5): 5 — **morph "logo → objeto"** en el hero (el monograma de los novios se transforma en el anillo/el vestido), **zoom-túnel por scroll** como transición entre capítulos, y sonido ambiental. B/N puro como plantilla "editorial".
@@ -1217,49 +1320,50 @@ Convención de "Pudo leerse el sitio en vivo": **sí** = WebFetch devolvió HTML
 
 Conteo sobre ~45 sitios con alguna evidencia técnica (Awwwards, case study o sitio en vivo). Los números son aproximados: muchos sitios no pudieron verificarse en vivo.
 
-| # | Patrón / técnica | Conteo aprox. | Ejemplos |
-|---|---|---|---|
-| 1 | **GSAP** como motor de animación (solo o vía "Interactions with GSAP" de Webflow) | 15+ | Lando Norris, Vogue Business, Primland, Grilled Pixels, Alabama Solution, Complex Law, Everlab, No Escape Room, Metropolis, ToyFight, Antinomy, Fiddle (motor propio equivalente) |
-| 2 | **Webflow** como plataforma de sitios premiados (muchos con GSAP + Lenis encima) | 12+ | Lando Norris, Jesko Jets, Horizonte Village (TFTL), Kudanil, The Real Hotels, Alabama Solution, Complex Law, Everlab, MicrobeXplorer, Vast (sub), Noomo (algunos), Milkshake |
-| 3 | **WebGL / Three.js / R3F** (hero 3D, configuradores, mapas 3D, shaders en hover) | 14+ | Find Your Love (Cartier), Lady Gaga, Ashfall, Grilled Pixels, Büro 18, Vogue Business, Language Explorer, Air.inc, Metropolis Test Drive, Vibrant Wellness, Pendragon (mapa 3D), World of Fallout (PlayCanvas), Discovery Land (Outpost), Language Inclusion |
-| 4 | **Loader/preloader diseñado como parte de la narrativa** | 12+ | "Load Norris", Find Your Love ("Loading"), Jesko Jets, Konpo (loader → video PiP), Rauw Alejandro, Ford Raptor ("intro sequence"), Vogue Business, Project Euphonia, Büro ("Timeline Intro"), Rezon Bio, Lady Gaga ("loading states diseñados") |
-| 5 | **Scroll-driven storytelling / scrub** (objeto o personaje que cambia con el scroll) | 12+ | Vogue Business ("outfit change on scroll"), Ford Raptor (coche), SOLK ("mold tunnel zoom"), Lady Gaga (scroll vinilo), Rauw ("opening (scroll)"), Pendragon ("map camera push"), Telepathic (parallax 3D), Rezon (hero scroll), Kudanil (scroll infinito "viaje"), Alabama (scrollytelling), Büro ("Dark Ages inverted scroll"), Phive |
-| 6 | **Video full-screen como UI** (hero y hasta footer; muted loop; PiP) | 10+ | Lady Gaga, Fame (home + footer), Onyx (todas las secciones), Konpo (PiP), Jesko, Rezon, Eight Sleep, Rock Hall (RRTV), No Escape Room (film interactivo) |
-| 7 | **Hover con transformación de imagen** (swap, pixelado, shader, distorsión) | 8+ | Lando (cascos swap), Telepathic ("Pixel Hover"), Vogue Business ("shader on hover", "image hover"), Real Hotels (lista con hover), Konpo (bloques que se transforman), Büro (Mini Büros) |
-| 8 | **Sonido integrado** (gate "clic para activar audio", reproductor persistente, audio reactivo) | 9+ | Pendragon (gate inicial), Lady Gaga, Rauw, Ford Raptor, SOLK, Language Explorer, Rock Hall, RTRFM, Grilled Pixels (audio-notas), Euphonia (sound bars), No Escape Room |
-| 9 | **Lenis / smooth scroll** | 5+ (explícito) | Everlab, ToyFight/Metropolis, Locomotive (propio), Antinomy/Noomo (habitual) |
-| 10 | **Transiciones entre páginas / slider con transición** | 8+ | Horizonte ("Slider transition"), Fame ("Transition Animation"), Konpo, Ashfall, Outpost ("Projects transitions"), Air.inc ("Splash sequence"), Vibrant ("body-switcher") |
-| 11 | **Mapa interactivo** (ilustrado, con tarjetas, 3D) | 8+ | Primland Explore, Horizonte, Real Hotels, Pendragon (3D), Traffic Cam, Language Explorer, Huts, Climate TRACE, Surveillance Watch (grafo) |
-| 12 | **Tipografía gigante / cinética** | 8+ | Jesko ("Huge Type"), Lando (nombre SVG gigante), Phive ("Responsive Type Animation"), Fiddle ("Kinetic"), Onyx (tracking extremo), Fame, Horizonte ("Quote Animation"), Vogue |
-| 13 | **Spline / C4D / Blender para 3D sin programar modelado** | 5 | Rauw (Spline), Grilled Pixels (Spline), ToyFight (Spline), Metropolis (C4D), Rezon (Blender → video) |
-| 14 | **Lottie** (After Effects → web) | 2 explícitos | Language Inclusion, (Webflow Interactions habilita Lottie) |
-| 15 | **Next.js / React** como base | 8+ | Lady Gaga (Hydrogen/Remix), Rauw, Grilled Pixels, Vogue Business, Air.inc, ToyFight, Surveillance Watch, daedalOS |
-| 16 | **Paleta "oscuro + 1 acento"** (negro + lima / dorado / burdeos / ácido) | 10+ | Lando (#D2FF00), Rock Hall (#9EFD62), Rauw (#B78521 oro), Fame (#7A0C07), Ashfall (#F2FFBC), MicrobeXplorer (#7FEC6E), Fiddle (#C8C2CF), Cartier (#ededed) |
-| 17 | **Easter eggs / minijuegos** | 5 | Büro (Errörcratik), MicrobeXplorer (araña), I'm Not a Bot/Not a Robot (CAPTCHA jugable), Monkeys.zip, Traffic Cam |
-| 18 | **Modo "stories"/ vertical forzado / gestos en móvil** | 3 | Lando ("rotate device", "tap to lock"), Spotify Wrapped, Language Explorer (gestures) |
+| #   | Patrón / técnica                                                                               | Conteo aprox.  | Ejemplos                                                                                                                                                                                                                                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **GSAP** como motor de animación (solo o vía "Interactions with GSAP" de Webflow)              | 15+            | Lando Norris, Vogue Business, Primland, Grilled Pixels, Alabama Solution, Complex Law, Everlab, No Escape Room, Metropolis, ToyFight, Antinomy, Fiddle (motor propio equivalente)                                                                                                                                                      |
+| 2   | **Webflow** como plataforma de sitios premiados (muchos con GSAP + Lenis encima)               | 12+            | Lando Norris, Jesko Jets, Horizonte Village (TFTL), Kudanil, The Real Hotels, Alabama Solution, Complex Law, Everlab, MicrobeXplorer, Vast (sub), Noomo (algunos), Milkshake                                                                                                                                                           |
+| 3   | **WebGL / Three.js / R3F** (hero 3D, configuradores, mapas 3D, shaders en hover)               | 14+            | Find Your Love (Cartier), Lady Gaga, Ashfall, Grilled Pixels, Büro 18, Vogue Business, Language Explorer, Air.inc, Metropolis Test Drive, Vibrant Wellness, Pendragon (mapa 3D), World of Fallout (PlayCanvas), Discovery Land (Outpost), Language Inclusion                                                                           |
+| 4   | **Loader/preloader diseñado como parte de la narrativa**                                       | 12+            | "Load Norris", Find Your Love ("Loading"), Jesko Jets, Konpo (loader → video PiP), Rauw Alejandro, Ford Raptor ("intro sequence"), Vogue Business, Project Euphonia, Büro ("Timeline Intro"), Rezon Bio, Lady Gaga ("loading states diseñados")                                                                                        |
+| 5   | **Scroll-driven storytelling / scrub** (objeto o personaje que cambia con el scroll)           | 12+            | Vogue Business ("outfit change on scroll"), Ford Raptor (coche), SOLK ("mold tunnel zoom"), Lady Gaga (scroll vinilo), Rauw ("opening (scroll)"), Pendragon ("map camera push"), Telepathic (parallax 3D), Rezon (hero scroll), Kudanil (scroll infinito "viaje"), Alabama (scrollytelling), Büro ("Dark Ages inverted scroll"), Phive |
+| 6   | **Video full-screen como UI** (hero y hasta footer; muted loop; PiP)                           | 10+            | Lady Gaga, Fame (home + footer), Onyx (todas las secciones), Konpo (PiP), Jesko, Rezon, Eight Sleep, Rock Hall (RRTV), No Escape Room (film interactivo)                                                                                                                                                                               |
+| 7   | **Hover con transformación de imagen** (swap, pixelado, shader, distorsión)                    | 8+             | Lando (cascos swap), Telepathic ("Pixel Hover"), Vogue Business ("shader on hover", "image hover"), Real Hotels (lista con hover), Konpo (bloques que se transforman), Büro (Mini Büros)                                                                                                                                               |
+| 8   | **Sonido integrado** (gate "clic para activar audio", reproductor persistente, audio reactivo) | 9+             | Pendragon (gate inicial), Lady Gaga, Rauw, Ford Raptor, SOLK, Language Explorer, Rock Hall, RTRFM, Grilled Pixels (audio-notas), Euphonia (sound bars), No Escape Room                                                                                                                                                                 |
+| 9   | **Lenis / smooth scroll**                                                                      | 5+ (explícito) | Everlab, ToyFight/Metropolis, Locomotive (propio), Antinomy/Noomo (habitual)                                                                                                                                                                                                                                                           |
+| 10  | **Transiciones entre páginas / slider con transición**                                         | 8+             | Horizonte ("Slider transition"), Fame ("Transition Animation"), Konpo, Ashfall, Outpost ("Projects transitions"), Air.inc ("Splash sequence"), Vibrant ("body-switcher")                                                                                                                                                               |
+| 11  | **Mapa interactivo** (ilustrado, con tarjetas, 3D)                                             | 8+             | Primland Explore, Horizonte, Real Hotels, Pendragon (3D), Traffic Cam, Language Explorer, Huts, Climate TRACE, Surveillance Watch (grafo)                                                                                                                                                                                              |
+| 12  | **Tipografía gigante / cinética**                                                              | 8+             | Jesko ("Huge Type"), Lando (nombre SVG gigante), Phive ("Responsive Type Animation"), Fiddle ("Kinetic"), Onyx (tracking extremo), Fame, Horizonte ("Quote Animation"), Vogue                                                                                                                                                          |
+| 13  | **Spline / C4D / Blender para 3D sin programar modelado**                                      | 5              | Rauw (Spline), Grilled Pixels (Spline), ToyFight (Spline), Metropolis (C4D), Rezon (Blender → video)                                                                                                                                                                                                                                   |
+| 14  | **Lottie** (After Effects → web)                                                               | 2 explícitos   | Language Inclusion, (Webflow Interactions habilita Lottie)                                                                                                                                                                                                                                                                             |
+| 15  | **Next.js / React** como base                                                                  | 8+             | Lady Gaga (Hydrogen/Remix), Rauw, Grilled Pixels, Vogue Business, Air.inc, ToyFight, Surveillance Watch, daedalOS                                                                                                                                                                                                                      |
+| 16  | **Paleta "oscuro + 1 acento"** (negro + lima / dorado / burdeos / ácido)                       | 10+            | Lando (#D2FF00), Rock Hall (#9EFD62), Rauw (#B78521 oro), Fame (#7A0C07), Ashfall (#F2FFBC), MicrobeXplorer (#7FEC6E), Fiddle (#C8C2CF), Cartier (#ededed)                                                                                                                                                                             |
+| 17  | **Easter eggs / minijuegos**                                                                   | 5              | Büro (Errörcratik), MicrobeXplorer (araña), I'm Not a Bot/Not a Robot (CAPTCHA jugable), Monkeys.zip, Traffic Cam                                                                                                                                                                                                                      |
+| 18  | **Modo "stories"/ vertical forzado / gestos en móvil**                                         | 3              | Lando ("rotate device", "tap to lock"), Spotify Wrapped, Language Explorer (gestures)                                                                                                                                                                                                                                                  |
 
 Lectura rápida: el estándar 2025–2026 del jurado es **Webflow o Next.js + GSAP (+ ScrollTrigger/SplitText) + Lenis**, con **un** gesto WebGL memorable (hero 3D, shader en hover o mapa 3D), **loader narrativo**, **video como UI** y **sonido con permiso explícito**. Nadie gana por "mucho efecto": ganan por un concepto + 2–3 interacciones ejecutadas con precisión y rendimiento (WPO 7.5–8.2 en todos los SOTD).
 
 ## Top 10 para invitaciones
 
-| # | Sitio (premio) | Técnica exacta | Pieza de la plataforma donde iría |
-|---|---|---|---|
-| 1 | **The Pendragon Cycle** (PV TV/Film 2026) | Pantalla inicial "clic para activar audio" → hero con **brasas en crossfade** → "map camera push" → "portrait settle" → "chart fade down" (linajes) | **Apertura de la invitación** (gate de sonido + partículas/pétalos), sección **"Nuestras familias"** (árbol que aparece), **"Cómo llegar"** (cámara que se acerca al mapa) |
-| 2 | **Lando Norris** (WW+PV Sports 2026) | Preloader con juego de palabras ("Load Norris"), "rotate your device / vertical drive", **"tap to lock / back to scroll"**, grid con **swap de imagen al hover** | **Apertura** (preloader personalizado con el nombre), **Álbum** (galería que se bloquea a pantalla completa y se navega con gestos), **Cortejo** (foto formal ↔ foto divertida) |
-| 3 | **Find Your Love – Cartier** (WW Shopping 2026) | Configurador guiado paso a paso con **objeto 3D Three.js** que se actualiza en vivo; loader diseñado; detalle por scroll | **Menú de personalización** (plantilla → color → tipografía → música con vista previa 3D), **apertura de boda** (anillo 3D que gira hasta los nombres) |
-| 4 | **Lady Gaga** (WW+PV Music 2026) | Video full-screen como UI con loader diseñado; **sistema de "eras"** (temas intercambiables); **scroll tipo vinilo** con reproductor; "Load more" con frases aleatorias | **Apertura** (video de la pareja), **arquitectura de plantillas** (misma estructura, pieles distintas), **Álbum** (fotos como discos que giran con el scroll y suenan) |
-| 5 | **Vogue Business × Archrival** (WW+PV Magazine 2026) | **"Outfit change on scroll"** (secuencia scrubbed), **shader en hover**, collage animado, loader | **Página del evento** (la quinceañera cambia de vestido / la pareja "crece" al bajar), **Álbum** (hover líquido en fotos) |
-| 6 | **Konpo** (Nominee Prof. Services 2025) | Loader → **video que se encoge a picture-in-picture** y te acompaña; **cursor contextual** (play / CTA); **tarjetas apiladas** al scroll; cambio de color de fondo por sección | **Apertura** (video que no interrumpe la lectura de fecha/lugar/RSVP), **RSVP** (cursor que se vuelve "Confirmar"), **Mensajes de invitados** (stack) |
-| 7 | **Horizonte Village** (WW+PV Real Estate 2025) | **Slider con transición cinematográfica**, **mapa con tarjetas**, **vista 360**, **cita animada** línea a línea | **Página del evento** ("Los lugares": ceremonia/recepción/hotel), **logística** (mapa), **salón 360**, **dedicatoria de apertura** |
-| 8 | **SOLK – Made to Fade** (Nominee Sustainability 2026) | **Morph "logo → objeto"** en el hero, **zoom-túnel por scroll** entre capítulos, scroll infinito, sonido ambiental | **Apertura** (monograma que se transforma en el anillo/vestido), **transiciones entre capítulos** de la invitación |
-| 9 | **Coercive Control / It's Not Violent** (Nominee Gov 2026, Locomotive) | Narrativa en **formato chat con decisiones** (burbujas, "escribiendo…", ramas) | **Invitación-conversación** para móvil: los novios "te escriben" y las respuestas llevan al RSVP (acompañantes, menú) |
-| 10 | **Traffic Cam Photobooth** (WW Weird 2025) + **Grilled Pixels** (Nominee 2026) | UI de **un solo botón gigante "Take My Photo!"** con overlay y timestamp; **carrusel R3F arrastrable** y **audio-notas** sobre marquesina de fotos | **Álbum compartido** (photobooth en vivo durante el evento con marco del evento; galería 3D arrastrable; "mensaje de voz de los novios") |
+| #   | Sitio (premio)                                                                 | Técnica exacta                                                                                                                                                                 | Pieza de la plataforma donde iría                                                                                                                                               |
+| --- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **The Pendragon Cycle** (PV TV/Film 2026)                                      | Pantalla inicial "clic para activar audio" → hero con **brasas en crossfade** → "map camera push" → "portrait settle" → "chart fade down" (linajes)                            | **Apertura de la invitación** (gate de sonido + partículas/pétalos), sección **"Nuestras familias"** (árbol que aparece), **"Cómo llegar"** (cámara que se acerca al mapa)      |
+| 2   | **Lando Norris** (WW+PV Sports 2026)                                           | Preloader con juego de palabras ("Load Norris"), "rotate your device / vertical drive", **"tap to lock / back to scroll"**, grid con **swap de imagen al hover**               | **Apertura** (preloader personalizado con el nombre), **Álbum** (galería que se bloquea a pantalla completa y se navega con gestos), **Cortejo** (foto formal ↔ foto divertida) |
+| 3   | **Find Your Love – Cartier** (WW Shopping 2026)                                | Configurador guiado paso a paso con **objeto 3D Three.js** que se actualiza en vivo; loader diseñado; detalle por scroll                                                       | **Menú de personalización** (plantilla → color → tipografía → música con vista previa 3D), **apertura de boda** (anillo 3D que gira hasta los nombres)                          |
+| 4   | **Lady Gaga** (WW+PV Music 2026)                                               | Video full-screen como UI con loader diseñado; **sistema de "eras"** (temas intercambiables); **scroll tipo vinilo** con reproductor; "Load more" con frases aleatorias        | **Apertura** (video de la pareja), **arquitectura de plantillas** (misma estructura, pieles distintas), **Álbum** (fotos como discos que giran con el scroll y suenan)          |
+| 5   | **Vogue Business × Archrival** (WW+PV Magazine 2026)                           | **"Outfit change on scroll"** (secuencia scrubbed), **shader en hover**, collage animado, loader                                                                               | **Página del evento** (la quinceañera cambia de vestido / la pareja "crece" al bajar), **Álbum** (hover líquido en fotos)                                                       |
+| 6   | **Konpo** (Nominee Prof. Services 2025)                                        | Loader → **video que se encoge a picture-in-picture** y te acompaña; **cursor contextual** (play / CTA); **tarjetas apiladas** al scroll; cambio de color de fondo por sección | **Apertura** (video que no interrumpe la lectura de fecha/lugar/RSVP), **RSVP** (cursor que se vuelve "Confirmar"), **Mensajes de invitados** (stack)                           |
+| 7   | **Horizonte Village** (WW+PV Real Estate 2025)                                 | **Slider con transición cinematográfica**, **mapa con tarjetas**, **vista 360**, **cita animada** línea a línea                                                                | **Página del evento** ("Los lugares": ceremonia/recepción/hotel), **logística** (mapa), **salón 360**, **dedicatoria de apertura**                                              |
+| 8   | **SOLK – Made to Fade** (Nominee Sustainability 2026)                          | **Morph "logo → objeto"** en el hero, **zoom-túnel por scroll** entre capítulos, scroll infinito, sonido ambiental                                                             | **Apertura** (monograma que se transforma en el anillo/vestido), **transiciones entre capítulos** de la invitación                                                              |
+| 9   | **Coercive Control / It's Not Violent** (Nominee Gov 2026, Locomotive)         | Narrativa en **formato chat con decisiones** (burbujas, "escribiendo…", ramas)                                                                                                 | **Invitación-conversación** para móvil: los novios "te escriben" y las respuestas llevan al RSVP (acompañantes, menú)                                                           |
+| 10  | **Traffic Cam Photobooth** (WW Weird 2025) + **Grilled Pixels** (Nominee 2026) | UI de **un solo botón gigante "Take My Photo!"** con overlay y timestamp; **carrusel R3F arrastrable** y **audio-notas** sobre marquesina de fotos                             | **Álbum compartido** (photobooth en vivo durante el evento con marco del evento; galería 3D arrastrable; "mensaje de voz de los novios")                                        |
 
 Menciones extra que valen una plantilla: **Bürocratik 18 años** (línea de tiempo fullscreen + easter eggs + scroll invertido por capítulo → "Nuestra historia"); **Air.inc** (escena que cambia según la **hora del día** del invitado → cielo del hero); **Phive** (tipografía responsiva animada + menú flotante de dos niveles); **Ashfall** (hero WebGL con objeto iridiscente sobre carbón); **Rauw Alejandro** (apertura por scroll con escena **Spline** — 3D sin modelar).
 
 ## Paletas y tipografía vistas
 
 **Paletas documentadas (Awwwards/maxibestof):**
+
 - Oscuro + neón: Lando Norris **#D2FF00 / #111112**; Rock Hall **#9EFD62 / #000**; MicrobeXplorer **#7FEC6E / #070908**; Vogue Business **#A95FFE / #76FF02** (violeta + verde ácido Gen Z).
 - Oscuro + lujo: Rauw Alejandro **#000 / #B78521** (oro); Fame **#7A0C07 / #000** (burdeos); Fiddle **#101214 / #C8C2CF** (lila gris); Cartier Love **#171717 / #ededed**; Ashfall **#212121 / #F2FFBC**; Real Hotels **#0B0A0E / #F3F1F1**.
 - Cálido natural / boda de campo o playa: Jesko Jets **#312726 / #FFF8ED** (chocolate + marfil); Horizonte **#21343E / #DFD8CF** (petróleo + arena); Kudanil **#846845 / #003357 / #F2EBE3** (bronce, marino, arena); Primland **#456A4B / #FFFBE7** (bosque + crema); Huts **#57772E / #D5E798** (oliva + lima pálido); Telepathic **#C25233 / #D5CDBA** (terracota + arena); Onyx **#fff / #eee9df / #fbfaf3** (blancos cálidos).
@@ -1267,6 +1371,7 @@ Menciones extra que valen una plantilla: **Bürocratik 18 años** (línea de tie
 - B/N puro: SOLK, Language Explorer, Büro 18, Grilled Pixels, Antinomy.
 
 **Tipografías identificadas:**
+
 - **PP Editorial New / Editorial Neue** (Pangram Pangram): Garden (Law 2026) y logotipo de Telepathic Instruments → serif editorial de alto contraste, la más "de moda" en el tramo.
 - **Tartuffo (Lift Type) + TWK Lausanne (Weltkern)**: The Real Hotels → pareja serif display con carácter + grotesca suiza neutra.
 - **Forma DJR + Forma DJR Deck**: Kudanil Explorer → grotesca geométrica cálida para lujo-viaje.
@@ -1277,6 +1382,7 @@ Menciones extra que valen una plantilla: **Bürocratik 18 años** (línea de tie
 ---
 
 ## Nota metodológica
+
 - Sitios documentados con ficha: ~75 (incluye ganadores, People's Voice y nominados/honorees relevantes de 23 categorías × 2 años).
 - Leídos en vivo (total o parcial): 8 (Lando Norris, Onyx Coffee Lab, Black Women Directors, Monkeys.zip, Lady Gaga /news, Vast /haven-1-vr, Archrival funnel, Beautiful Biology subpágina). El resto se documentó por Awwwards, Codrops, case studies de agencia, Webflow showcase, Crafted with Code y prensa.
 - Limitación técnica de la sesión: el proxy solo permite abrir URLs que aparecieron en resultados de búsqueda; los dominios pequeños (sitios personales, art pieces) no están indexados y por eso figuran como "no pude verificar". No se inventó ninguna técnica: todo lo listado tiene fuente citada.
