@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { locales } from '@/i18n/locales';
 
+import { MOTION_LEVELS } from './motion-level';
+
 /**
  * Esquema común de los datos de un evento (`EventData`).
  *
@@ -16,12 +18,19 @@ import { locales } from '@/i18n/locales';
  *   opcionales o con valor por defecto.
  */
 
+/**
+ * La etapa 2.5 amplió `appearance` (paleta de biblioteca, "Mi color", par
+ * tipográfico, apertura, nivel de movimiento, secciones y medios) sin subir la
+ * versión: todo lo nuevo es opcional o tiene valor por defecto, así que los
+ * eventos guardados con la versión 1 siguen siendo válidos tal cual.
+ */
 export const EVENT_DATA_VERSION = 1;
 
 export const EVENT_TYPES = ['wedding', 'quince', 'sweet16', 'graduation', 'other'] as const;
 export const VENUE_KINDS = ['religious', 'civil', 'reception', 'other'] as const;
 export const GIFT_KINDS = ['registry', 'cash', 'transfer', 'other'] as const;
 export const PIECE_IDS = ['invitation', 'site', 'album'] as const;
+export const MEDIA_KINDS = ['image', 'video', 'audio'] as const;
 
 const localeSchema = z.enum(locales);
 
@@ -58,6 +67,29 @@ export const photoSchema = z.object({
   alt: localizedTextSchema.optional(),
   /** Marcador borroso en base64 para mostrar mientras carga. */
   blurDataURL: z.string().max(4000).optional(),
+});
+
+/** Id de un espacio de medios o de una sección: letras, números y guiones. */
+const slugId = z.string().regex(/^[a-zA-Z][a-zA-Z0-9-]{0,39}$/, 'Id con letras, números y guiones');
+
+/**
+ * Foto, video o audio que el cliente puso en un espacio de medios de la
+ * colección (`appearance.media.<espacio>`). Guarda lo mismo antes y después de
+ * que exista la subida real: una dirección (`src`), su póster y el punto focal.
+ */
+export const mediaItemSchema = z.object({
+  kind: z.enum(MEDIA_KINDS),
+  /** Dirección del archivo ya procesado. Mientras no hay servidor, una dirección local del navegador. */
+  src: z.string().min(1).max(2000),
+  /** Imagen fija de un video: es lo que se ve antes de reproducir y con ahorro de datos. */
+  poster: z.string().min(1).max(2000).optional(),
+  /** Punto de interés para recortar, de 0 a 1 desde la esquina superior izquierda. */
+  focal: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  alt: localizedTextSchema.optional(),
+  /** Duración de un video o un audio, en segundos. */
+  durationSeconds: z.number().positive().max(600).optional(),
 });
 
 export const personSchema = z.object({
@@ -303,12 +335,41 @@ export const eventDataSchema = z
     // ── Apariencia ──────────────────────────────────────────────────────────
     appearance: z
       .object({
-        /** Id de una de las paletas que ofrece la colección. */
+        /** Id de una paleta de la biblioteca o de una paleta propia de la colección. */
         palette: z.string().max(40).optional(),
+        /**
+         * "Mi color": el acento que eligió el cliente. Solo se aplica sobre una
+         * paleta de la biblioteca, que pone la tinta y el fondo.
+         */
+        customAccent: hexColor.optional(),
+        /** Id de uno de los pares tipográficos que ofrece la colección. */
+        fontPair: z.string().max(40).optional(),
+        /** Id de una de las aperturas que ofrece la colección. */
+        intro: z.string().max(40).optional(),
+        /** Nivel de movimiento que pide el anfitrión. El invitado siempre puede bajarlo. */
+        motion: z.enum(MOTION_LEVELS).optional(),
+        /**
+         * Orden y visibilidad de las secciones de la página del evento. Vacío:
+         * el orden y la visibilidad propios de la colección.
+         */
+        sections: z
+          .array(z.object({ id: slugId, visible: z.boolean().default(true) }))
+          .max(40)
+          .default([]),
+        /** Fotos, videos y audios por espacio de medios de la colección. */
+        media: z.record(slugId, z.array(mediaItemSchema).max(40)).default({}),
+        /** Música de fondo. Nunca suena sola: el invitado la enciende. */
+        music: z
+          .object({
+            src: z.string().min(1).max(2000).optional(),
+            title: z.string().trim().max(160).optional(),
+          })
+          .optional(),
+        // Se conservan por compatibilidad con los eventos ya guardados.
         cover: photoSchema.optional(),
         photos: z.array(photoSchema).max(40).default([]),
       })
-      .default({ photos: [] }),
+      .default({ sections: [], media: {}, photos: [] }),
   })
   .superRefine((data, ctx) => {
     if (!data.locales.includes(data.primaryLocale)) {
@@ -329,6 +390,17 @@ export const eventDataSchema = z
         message: 'Falta el título en el idioma principal',
       });
     }
+    const sectionIds = new Set<string>();
+    data.appearance.sections.forEach((section, index) => {
+      if (sectionIds.has(section.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['appearance', 'sections', index, 'id'],
+          message: 'Sección repetida',
+        });
+      }
+      sectionIds.add(section.id);
+    });
     const venueIds = new Set<string>();
     data.venues.forEach((venue, index) => {
       if (venueIds.has(venue.id)) {
@@ -362,6 +434,15 @@ export type Person = z.output<typeof personSchema>;
 export type Protagonist = z.output<typeof protagonistSchema>;
 export type Venue = z.output<typeof venueSchema>;
 export type EventSections = EventData['sections'];
+/** Claves de `EventData.sections`: las secciones que el esquema conoce. */
+export type EventSectionId = keyof EventSections;
+export type EventAppearance = EventData['appearance'];
+export type MediaKind = (typeof MEDIA_KINDS)[number];
+export type MediaItem = z.output<typeof mediaItemSchema>;
+/** Orden y visibilidad de una sección de la página del evento. */
+export type SectionChoice = EventAppearance['sections'][number];
+export type EventMusic = NonNullable<EventAppearance['music']>;
+export type { MotionLevel } from './motion-level';
 
 /** Valida y completa los datos de un evento. Lanza un error si no cumplen el esquema. */
 export function parseEventData(input: unknown): EventData {
