@@ -99,9 +99,9 @@ function createEngine(
   let height = 0;
   let colors = { glow: '#fff', gold: '#fff' };
   const resize = () => {
-    const box = canvas.getBoundingClientRect();
-    width = box.width;
-    height = box.height;
+    // Medidas de maqueta, no las de pantalla: durante la apertura la corona está escalada.
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     const style = window.getComputedStyle(canvas);

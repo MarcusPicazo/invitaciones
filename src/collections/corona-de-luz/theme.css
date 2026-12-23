@@ -456,6 +456,7 @@
     font-size: 0.62rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
+    opacity: var(--cdl-reveal, 1);
     transform: translate3d(-50%, 0, 0);
 
     &::after {
@@ -611,7 +612,7 @@
   }
 
   .cdl-plate__bg {
-    fill: var(--cdl-surface);
+    fill: color-mix(in oklab, var(--cdl-night) 84%, var(--cdl-gold));
   }
 
   .cdl-plate__bokeh {
