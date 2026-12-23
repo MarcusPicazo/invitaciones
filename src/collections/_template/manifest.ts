@@ -32,10 +32,55 @@ export const manifest: CollectionManifest = {
       swatches: ['#f6f2ea', '#1c1f24', '#b4541f'],
     },
   ],
+  // Paletas de la biblioteca (`_contract/palettes.ts`): llegan como variables
+  // `--pal-*` y `theme.css` las reparte en las variables de la colección.
+  libraryPalettes: ['medianoche-oro', 'bosque-oro', 'marfil-champana'],
   defaultPalette: 'noche',
+  // Fondo principal: decide contra qué se revisa el contraste de "Mi color".
+  tone: 'dark',
+  customAccent: true,
+  // Dos o tres pares de `_contract/fontPairs.ts`; sus familias van en `fonts`.
+  fontPairs: ['romantica', 'moderna'],
+  defaultFontPair: 'romantica',
+  intros: [{ id: 'letras', name: { es: 'Letra por letra', en: 'Letter by letter' } }],
+  defaultIntro: 'letras',
+  // Secciones de la página del evento, en su orden por defecto.
+  sections: [
+    { id: 'hero', fixed: true },
+    { id: 'countdown', fixed: false },
+    { id: 'venues', fixed: true },
+    { id: 'closing', fixed: false },
+  ],
+  sectionsReorderable: true,
+  // Dónde puede ir una foto o un video del anfitrión.
+  mediaSlots: [
+    {
+      id: 'opening',
+      piece: 'invitation',
+      section: 'opening',
+      kind: 'none',
+      requirement: 'none',
+      label: { es: 'Apertura (arte de la colección)', en: 'Opening (collection artwork)' },
+    },
+    {
+      id: 'cover',
+      piece: 'site',
+      section: 'hero',
+      kind: 'image',
+      requirement: 'optional',
+      aspect: '4:5',
+      label: { es: 'Foto de portada', en: 'Cover photo' },
+    },
+  ],
+  webgl: false,
+  motionLevels: ['cine', 'suave', 'minimo'],
+  motionToggle: true,
+  style: ['clasica'],
   fonts: [
-    { family: 'Newsreader', role: 'display', preload: true },
-    { family: 'Figtree', role: 'text', preload: true },
+    { family: 'Cormorant Garamond', role: 'display', preload: false },
+    { family: 'Figtree', role: 'text', preload: false },
+    { family: 'Instrument Serif', role: 'display', preload: false },
+    { family: 'Instrument Sans', role: 'text', preload: false },
   ],
   thumbnails,
 };

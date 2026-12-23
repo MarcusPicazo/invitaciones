@@ -1,6 +1,7 @@
 import { compareMessages, isParityClean } from '@/lib/i18n/message-keys';
 import { locales, type Locale } from '@/i18n/locales';
 
+import { collectionPaletteIds, missingRequiredMedia } from './appearance';
 import { eventDataSchema, type EventData, type PieceId } from './schema';
 import {
   collectionManifestSchema,
@@ -70,9 +71,61 @@ export function checkSample(sample: CollectionSample, manifest: CollectionManife
       );
     }
   }
-  const palette = data.appearance.palette;
-  if (palette && !manifest.palettes.some((candidate) => candidate.id === palette)) {
-    problems.push(`ejemplo.appearance.palette: "${palette}" no existe en el manifiesto`);
+  const { appearance } = data;
+  if (appearance.palette && !collectionPaletteIds(manifest).includes(appearance.palette)) {
+    problems.push(`ejemplo.appearance.palette: "${appearance.palette}" no existe en el manifiesto`);
+  }
+  if (appearance.fontPair && !manifest.fontPairs.includes(appearance.fontPair)) {
+    problems.push(`ejemplo.appearance.fontPair: "${appearance.fontPair}" no está en fontPairs`);
+  }
+  if (appearance.intro && !manifest.intros.some((intro) => intro.id === appearance.intro)) {
+    problems.push(`ejemplo.appearance.intro: "${appearance.intro}" no está en intros`);
+  }
+  if (!manifest.motionLevels.includes(appearance.motion)) {
+    problems.push(
+      `ejemplo.appearance.motion: la colección no soporta el nivel "${appearance.motion}"`,
+    );
+  }
+  const sectionIds = new Set(manifest.sections.map((section) => section.id));
+  for (const section of appearance.sections) {
+    if (!sectionIds.has(section.id)) {
+      problems.push(
+        `ejemplo.appearance.sections: "${section.id}" no es una sección del manifiesto`,
+      );
+    }
+  }
+  const slots = new Map(manifest.mediaSlots.map((slot) => [slot.id, slot]));
+  for (const [slotId, items] of Object.entries(appearance.media)) {
+    const slot = slots.get(slotId);
+    if (!slot) {
+      problems.push(
+        `ejemplo.appearance.media: "${slotId}" no es un espacio de medios del manifiesto`,
+      );
+      continue;
+    }
+    if (slot.kind === 'none' && items.length > 0) {
+      problems.push(`ejemplo.appearance.media.${slotId}: ese espacio es solo arte de la colección`);
+    }
+    if (items.length > (slot.max ?? 1)) {
+      problems.push(
+        `ejemplo.appearance.media.${slotId}: admite ${slot.max ?? 1} y trae ${items.length}`,
+      );
+    }
+    for (const item of items) {
+      const allowed = slot.kind === 'image|video' ? ['image', 'video'] : [slot.kind];
+      if (!allowed.includes(item.kind)) {
+        problems.push(`ejemplo.appearance.media.${slotId}: no admite "${item.kind}"`);
+      }
+      if (item.kind === 'video' && !item.poster) {
+        problems.push(`ejemplo.appearance.media.${slotId}: todo video lleva póster`);
+      }
+    }
+  }
+  // La demo llena los espacios obligatorios con una ilustración de muestra.
+  for (const slot of missingRequiredMedia(manifest, appearance)) {
+    problems.push(
+      `ejemplo.appearance.media.${slot.id}: es obligatorio; la muestra debe llenarlo con una ilustración`,
+    );
   }
   if (sample.guests.length === 0) {
     problems.push('ejemplo.guests: se necesita al menos un invitado de ejemplo');

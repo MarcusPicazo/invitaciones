@@ -18,6 +18,20 @@
   background: #150a2b;
 }
 
+/* Paletas de la biblioteca: el fondo del documento es la tinta de cada una. */
+:root:has(.cl-quince-vueltas[data-palette='oro-rosa-perla']) {
+  background: #2b1b1e;
+}
+:root:has(.cl-quince-vueltas[data-palette='lila-plata']) {
+  background: #231b33;
+}
+:root:has(.cl-quince-vueltas[data-palette='rojo-oro']) {
+  background: #1e0a0c;
+}
+:root:has(.cl-quince-vueltas[data-palette='esmeralda-oro']) {
+  background: #07231b;
+}
+
 .cl-quince-vueltas {
   /* Paleta "fucsia" (la original). */
   --qv-ink: #1a0610;
@@ -44,6 +58,23 @@
     --qv-berm: #ffc02e;
     --qv-dur: #ffe2a0;
     --qv-crema: #f5eff9;
+  }
+
+  /*
+   * Paletas de la biblioteca y "Mi color". La pieza recibe `--pal-*` en su
+   * elemento raíz (ver `PieceRoot`) y aquí se reparten en los papeles de la
+   * original: el color principal es el de firma, oscurecido lo justo para que el
+   * texto claro se lea encima; el segundo es el de apoyo.
+   */
+  &[data-palette-source] {
+    --qv-ink: var(--pal-ink);
+    --qv-vino: color-mix(in srgb, var(--pal-ink) 74%, var(--pal-accent-on-base));
+    --qv-rosa: var(--pal-accent-on-base);
+    --qv-rosa-d: var(--pal-accent-on-base);
+    --qv-rosa2: var(--pal-accent-on-ink);
+    --qv-berm: var(--pal-accent2);
+    --qv-dur: color-mix(in srgb, var(--pal-accent2) 55%, var(--pal-base));
+    --qv-crema: var(--pal-base);
   }
 
   --qv-ease: cubic-bezier(0.16, 1, 0.3, 1);

@@ -49,7 +49,9 @@ export function resolveLevel({
   lowPower = false,
 }: LevelInput): MotionLevel {
   if (prefersReduced || userOff) return 'minimo';
-  let level = lowPower ? calmer(requested, 'suave') : requested;
+  // Un dispositivo modesto baja a `suave` solo si la colección tiene ese nivel:
+  // nunca se le quita todo el movimiento a alguien que no lo pidió.
+  let level = lowPower && supported.includes('suave') ? calmer(requested, 'suave') : requested;
   // Si la colección no soporta el nivel, baja al siguiente más tranquilo que sí.
   while (level !== 'minimo' && !supported.includes(level)) {
     level = level === 'cine' ? 'suave' : 'minimo';

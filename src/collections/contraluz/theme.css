@@ -16,6 +16,23 @@
   color-scheme: dark;
 }
 
+/* Paletas de la biblioteca: el fondo del documento es la tinta de cada una. */
+:root:has(.cl-contraluz[data-palette='medianoche-oro']) {
+  background: #0c1222;
+}
+:root:has(.cl-contraluz[data-palette='bosque-oro']) {
+  background: #0f1f18;
+}
+:root:has(.cl-contraluz[data-palette='vino-rosa-viejo']) {
+  background: #2a0e16;
+}
+:root:has(.cl-contraluz[data-palette='salvia']) {
+  background: #1e2a24;
+}
+:root:has(.cl-contraluz[data-palette='marfil-champana']) {
+  background: #1c1a17;
+}
+
 .cl-contraluz {
   /* Paleta "atardecer" (la original). */
   --ctz-ink: #0a1210;
@@ -30,6 +47,26 @@
   --ctz-paper: #d5e0d8;
   --ctz-hint: #7f9289;
   --ctz-snow: #fff;
+
+  /*
+   * Paletas de la biblioteca y "Mi color". La pieza recibe `--pal-*` en su
+   * elemento raíz (ver `PieceRoot`) y aquí se reparten en los papeles de la
+   * original: el sol toma el color de firma (aclarado lo justo para que la tinta
+   * se lea encima) y la bruma el tono claro. La paleta "atardecer" no pasa por aquí.
+   */
+  &[data-palette-source] {
+    --ctz-ink: var(--pal-ink);
+    --ctz-pine: color-mix(in srgb, var(--pal-ink) 91%, var(--pal-base));
+    --ctz-pine2: color-mix(in srgb, var(--pal-ink) 82%, var(--pal-base));
+    --ctz-mist: var(--pal-base);
+    --ctz-mist2: color-mix(in srgb, var(--pal-base) 72%, var(--pal-ink));
+    --ctz-sol: var(--pal-accent-on-ink);
+    --ctz-sol2: color-mix(in srgb, var(--pal-accent-on-ink) 90%, #fff);
+    --ctz-sol3: color-mix(in srgb, var(--pal-accent-on-ink) 80%, #fff);
+    --ctz-rosa: color-mix(in srgb, var(--pal-accent-on-ink) 45%, var(--pal-base));
+    --ctz-paper: color-mix(in srgb, var(--pal-base) 90%, var(--pal-ink));
+    --ctz-hint: color-mix(in srgb, var(--pal-base) 55%, var(--pal-ink));
+  }
 
   --ctz-serif: var(--ctz-font-display), 'Bodoni 72', Didot, 'Playfair Display', Georgia, serif;
   --ctz-sans: var(--ctz-font-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

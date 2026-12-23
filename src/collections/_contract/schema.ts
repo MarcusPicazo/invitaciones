@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { locales } from '@/i18n/locales';
 
+import { MOTION_LEVELS } from '../_runtime/motion-kit/levels';
+
 /**
  * Esquema común de los datos de un evento (`EventData`).
  *
@@ -49,6 +51,24 @@ const timeZoneSchema = z.string().refine((value) => {
     return false;
   }
 }, 'Zona horaria IANA no válida');
+
+/** Punto de interés de una foto (0–1 en cada eje): el recorte nunca lo deja fuera. */
+const focalSchema = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) });
+
+/**
+ * Foto o video que el anfitrión puso en un espacio de medios de la colección.
+ * Mientras no hay servidor, `src` es una dirección local del navegador; con la
+ * subida real (etapa 3) será una URL: las colecciones no notan la diferencia.
+ */
+export const mediaItemSchema = z.object({
+  kind: z.enum(['image', 'video', 'audio']),
+  src: z.string().min(1).max(4000),
+  /** Imagen fija del video. Sin ella, un video no se muestra. */
+  poster: z.string().min(1).max(4000).optional(),
+  focal: focalSchema.optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+});
 
 export const photoSchema = z.object({
   /** URL o ruta de la imagen ya redimensionada (nunca el original). */
@@ -303,12 +323,38 @@ export const eventDataSchema = z
     // ── Apariencia ──────────────────────────────────────────────────────────
     appearance: z
       .object({
-        /** Id de una de las paletas que ofrece la colección. */
+        /** Id de una paleta de la colección o de la biblioteca (`palettes.ts`). */
         palette: z.string().max(40).optional(),
+        /** "Mi color": color de firma propio; la plataforma deriva los demás. */
+        customAccent: hexColor.optional(),
+        /** Id de uno de los pares tipográficos que ofrece la colección. */
+        fontPair: z.string().max(40).optional(),
+        /** Variante de apertura que ofrece la colección. */
+        intro: z.string().max(40).optional(),
+        /** Nivel de movimiento que eligió el anfitrión. El invitado siempre puede bajarlo. */
+        motion: z.enum(MOTION_LEVELS).default('cine'),
+        /**
+         * Orden y visibilidad de las secciones de la página del evento. Vacío: el
+         * orden de la colección. Una sección oculta aquí no se pinta aunque tenga datos.
+         */
+        sections: z
+          .array(z.object({ id: z.string().min(1).max(40), visible: z.boolean() }))
+          .max(24)
+          .default([]),
+        /** Fotos y videos por espacio de medios (`mediaSlots` del manifiesto). */
+        media: z.record(z.string().max(40), z.array(mediaItemSchema).max(24)).default({}),
+        /** Música de fondo. Nunca suena sola: el invitado la enciende al entrar. */
+        music: z
+          .object({
+            src: z.string().max(4000).optional(),
+            title: z.string().trim().max(120).optional(),
+          })
+          .optional(),
+        // Se mantienen por compatibilidad con las dos primeras colecciones.
         cover: photoSchema.optional(),
         photos: z.array(photoSchema).max(40).default([]),
       })
-      .default({ photos: [] }),
+      .default({ motion: 'cine', sections: [], media: {}, photos: [] }),
   })
   .superRefine((data, ctx) => {
     if (!data.locales.includes(data.primaryLocale)) {
@@ -358,6 +404,8 @@ export type GiftKind = (typeof GIFT_KINDS)[number];
 export type PieceId = (typeof PIECE_IDS)[number];
 export type LocalizedText = z.output<typeof localizedTextSchema>;
 export type Photo = z.output<typeof photoSchema>;
+export type MediaItem = z.output<typeof mediaItemSchema>;
+export type EventAppearance = EventData['appearance'];
 export type Person = z.output<typeof personSchema>;
 export type Protagonist = z.output<typeof protagonistSchema>;
 export type Venue = z.output<typeof venueSchema>;

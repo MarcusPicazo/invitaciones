@@ -16,6 +16,7 @@ import {
   variantGuest,
   type DataVariant,
 } from '@/collections/_contract/check';
+import { collectionPaletteIds } from '@/collections/_contract/appearance';
 import { sampleFor } from '@/collections/_contract/demo';
 import { collectionSlugs, registry } from '@/collections/_contract/registry';
 import { parseEventData } from '@/collections/_contract/schema';
@@ -26,6 +27,8 @@ import type {
   PieceId,
   PieceProps,
 } from '@/collections/_contract/types';
+import { MOTION_LEVELS, type MotionLevel } from '@/collections/_runtime/motion-kit/levels';
+import { kitMessages } from '@/collections/_runtime/motion-kit/messages';
 import { locales, type Locale } from '@/i18n/locales';
 
 /**
@@ -98,6 +101,31 @@ function buildProps(
 
 afterEach(() => {
   cleanup();
+});
+
+/** Props de una pieza en un nivel de movimiento concreto, como las manda el anfitrión. */
+function withLevel(props: PieceProps, level: MotionLevel): PieceProps {
+  return {
+    ...props,
+    reducedMotion: level === 'minimo',
+    lite: level === 'minimo',
+    motion: {
+      level,
+      requested: level,
+      enabled: level !== 'minimo',
+      canToggle: true,
+      setEnabled: () => {},
+    },
+  };
+}
+
+const visibleText = (html: string) =>
+  html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+
+describe('biblioteca de movimiento', () => {
+  it('tiene los mismos textos en todos los idiomas', () => {
+    expect(checkMessages(kitMessages)).toEqual([]);
+  });
 });
 
 describe.each(folders)('colección %s', (folder) => {
@@ -197,6 +225,102 @@ describe.each(folders)('colección %s', (folder) => {
               );
             }
           }
+        }
+      }
+    }
+  });
+
+  it('pinta cada pieza con cada paleta, par tipográfico y nivel de movimiento', async () => {
+    const { manifest } = await load(manifestModules, `/src/collections/${folder}/manifest.ts`);
+    const { sample } = await load(sampleModules, `/src/collections/${folder}/sample-data.ts`);
+    const css = ['theme.css', 'invitation.css', 'site.css']
+      .map((file) => join(COLLECTIONS_DIR, folder, file))
+      .map((file) => {
+        try {
+          return readFileSync(file, 'utf8');
+        } catch {
+          return '';
+        }
+      })
+      .join('\n');
+
+    // Las paletas de la biblioteca llegan como variables `--pal-*`: el CSS debe repartirlas.
+    if (manifest.libraryPalettes.length > 0) {
+      expect(css, 'el CSS no usa las variables --pal-* de la biblioteca').toContain('--pal-');
+      expect(css, 'falta el bloque [data-palette-source]').toContain('[data-palette-source]');
+    }
+    // Cada par tipográfico que no sea el de por defecto necesita su regla.
+    for (const pair of manifest.fontPairs) {
+      if (pair === manifest.defaultFontPair) continue;
+      expect(css, `falta la regla [data-font-pair='${pair}']`).toMatch(
+        new RegExp(`\\[data-font-pair=['"]${pair}['"]\\]`),
+      );
+    }
+
+    for (const piece of manifest.pieces) {
+      const { default: Piece } = await load(
+        pieceModules,
+        `/src/collections/${folder}/${PIECE_FILES[piece]}.tsx`,
+      );
+      const base = buildProps(sample, piece, 'sample', 'en', false);
+      const paint = (props: PieceProps, label: string) => {
+        let html = '';
+        expect(() => {
+          html = renderToString(<Piece {...props} />);
+        }, label).not.toThrow();
+        const text = visibleText(html);
+        for (const forbidden of FORBIDDEN_OUTPUT) {
+          expect(text, `${label}: aparece "${forbidden}"`).not.toContain(forbidden);
+        }
+        return html;
+      };
+
+      for (const palette of collectionPaletteIds(manifest)) {
+        const label = `${piece} · paleta ${palette}`;
+        const html = paint(
+          { ...base, data: { ...base.data, appearance: { ...base.data.appearance, palette } } },
+          label,
+        );
+        expect(html, label).toContain(`data-palette="${palette}"`);
+        if (manifest.libraryPalettes.includes(palette)) {
+          expect(html, label).toContain('data-palette-source="library"');
+          expect(html, `${label}: faltan las variables de la paleta`).toContain('--pal-accent:');
+        }
+      }
+
+      if (manifest.customAccent) {
+        const palette = manifest.libraryPalettes[0];
+        const html = paint(
+          {
+            ...base,
+            data: {
+              ...base.data,
+              appearance: { ...base.data.appearance, palette, customAccent: '#0057B8' },
+            },
+          },
+          `${piece} · Mi color`,
+        );
+        expect(html, `${piece}: "Mi color" no llegó`).toContain('data-palette-source="custom"');
+        expect(html, `${piece}: "Mi color" no llegó`).toContain('--pal-accent:#0057B8');
+      }
+
+      for (const fontPair of manifest.fontPairs) {
+        paint(
+          { ...base, data: { ...base.data, appearance: { ...base.data.appearance, fontPair } } },
+          `${piece} · tipografía ${fontPair}`,
+        );
+      }
+
+      for (const level of MOTION_LEVELS) {
+        if (!manifest.motionLevels.includes(level)) continue;
+        const label = `${piece} · nivel ${level}`;
+        const html = paint(withLevel(base, level), label);
+        expect(html, label).toContain(`data-level="${level}"`);
+        // El interruptor visible "Animaciones", en las colecciones que lo llevan.
+        if (manifest.motionToggle) {
+          expect(html, `${label}: falta el interruptor de animaciones`).toContain(
+            'data-motion-toggle',
+          );
         }
       }
     }

@@ -15,11 +15,18 @@ const fonts = new Proxy({}, handler);
 // Si una colección nueva usa otra familia, agrégala aquí.
 export const {
   Bodoni_Moda,
+  Cinzel,
+  Cormorant_Garamond,
   DM_Mono,
   Figtree,
   Gloock,
   Hanken_Grotesk,
+  Instrument_Sans,
   Instrument_Serif,
+  Jost,
+  Manrope,
   Newsreader,
+  Pinyon_Script,
   Unbounded,
+  Work_Sans,
 } = fonts;

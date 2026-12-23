@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: '1'
+      # Deja abierta la página interna /dev/motion-kit para sus pruebas. En
+      # producción (Vercel) esta variable no existe y la página responde 404.
+      ENABLE_DEV_PAGES: '1'
     steps:
       - uses: actions/checkout@v7
 

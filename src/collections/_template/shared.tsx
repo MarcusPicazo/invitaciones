@@ -5,6 +5,10 @@ import type { EventView } from '../_contract/event-view';
 import type { EventData } from '../_contract/schema';
 import type { Translator } from '../_contract/text';
 import { pad, useCountdown } from '../_runtime';
+import { getKitTranslator } from '../_runtime/motion-kit/messages';
+import { MotionToggle } from '../_runtime/motion-kit/MotionLevel';
+
+import '../_runtime/motion-kit/kit.css';
 
 /**
  * Partes que comparten la invitación y la página del evento de esta colección.
@@ -33,6 +37,22 @@ export function LanguageButton({ data, locale, onLocaleChange }: LanguageButtonP
     >
       {localeNames[next]}
     </button>
+  );
+}
+
+/**
+ * Interruptor visible "Animaciones". Toda colección nueva lo muestra; sus textos
+ * salen de la biblioteca de movimiento. Va dentro de `MotionLevelProvider`.
+ */
+export function MotionSwitch({ locale }: { locale: Locale }) {
+  const kit = getKitTranslator(locale);
+  return (
+    <MotionToggle
+      className="tpl-motion"
+      label={kit('motion.label')}
+      on={kit('motion.on')}
+      off={kit('motion.off')}
+    />
   );
 }
 

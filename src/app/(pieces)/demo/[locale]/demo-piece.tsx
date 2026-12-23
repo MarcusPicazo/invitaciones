@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
+import { collectionPaletteIds } from '@/collections/_contract/appearance';
 import { DemoPieceHost } from '@/collections/_contract/DemoPieceHost';
 import {
   demoEventVariants,
@@ -98,7 +99,10 @@ export async function DemoPieceView({ target }: { target: DemoTarget }) {
       data={data}
       initialLocale={data.locales.includes(locale) ? locale : data.primaryLocale}
       guests={sample.guests}
-      palettes={manifest.palettes.map((palette) => palette.id)}
+      palettes={collectionPaletteIds(manifest)}
+      fontPairs={manifest.fontPairs}
+      motionLevels={manifest.motionLevels}
+      customAccent={manifest.customAccent}
       branding={branding}
       hrefs={hrefs}
     />

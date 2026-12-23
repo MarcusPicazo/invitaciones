@@ -50,31 +50,45 @@ async function capture(folder, slugs) {
         for (const locale of LOCALES) {
           for (const viewport of VIEWPORTS) {
             const { name, ...size } = viewport;
-            const context = await browser.newContext({
-              viewport: { width: size.width, height: size.height },
-              deviceScaleFactor: 1,
-              isMobile: size.isMobile,
-              hasTouch: size.hasTouch,
-              reducedMotion: 'reduce',
-            });
-            const page = await context.newPage();
-            await page.clock.install({ time: FROZEN_TIME });
-            await page.goto(`${baseUrl}/demo/${locale}/${slug}/${piece}${suffix}?motion=reduced`, {
-              waitUntil: 'networkidle',
-            });
-            await page.evaluate(() => document.fonts.ready);
-            // Deja correr los fundidos y recorre la página para disparar lo que carga al bajar.
-            await page.clock.runFor(4000);
-            const height = await page.evaluate(() => document.documentElement.scrollHeight);
-            for (let y = 0; y < height; y += 600) {
-              await page.evaluate((top) => window.scrollTo(0, top), y);
-              await page.clock.runFor(300);
-            }
-            await page.evaluate(() => window.scrollTo(0, 0));
-            await page.clock.runFor(2000);
             const file = `${slug}-${label}-${piece}-${locale}-${name}.png`;
-            await page.screenshot({ path: join(folder, file), fullPage: true });
-            await context.close();
+            const url = `${baseUrl}/demo/${locale}/${slug}/${piece}${suffix}?motion=reduced`;
+            const take = async () => {
+              const context = await browser.newContext({
+                viewport: { width: size.width, height: size.height },
+                deviceScaleFactor: 1,
+                isMobile: size.isMobile,
+                hasTouch: size.hasTouch,
+                reducedMotion: 'reduce',
+              });
+              const page = await context.newPage();
+              await page.clock.install({ time: FROZEN_TIME });
+              await page.goto(url, {
+                waitUntil: 'networkidle',
+              });
+              await page.evaluate(() => document.fonts.ready);
+              // Deja correr los fundidos y recorre la página para disparar lo que carga al bajar.
+              await page.clock.runFor(4000);
+              const height = await page.evaluate(() => document.documentElement.scrollHeight);
+              for (let y = 0; y < height; y += 600) {
+                await page.evaluate((top) => window.scrollTo(0, top), y);
+                await page.clock.runFor(300);
+              }
+              await page.evaluate(() => window.scrollTo(0, 0));
+              await page.clock.runFor(2000);
+              const shot = await page.screenshot({ fullPage: true });
+              await context.close();
+              return shot;
+            };
+            // Se repite hasta que dos tomas seguidas salgan iguales: así un fundido
+            // sorprendido a medias no se confunde con un cambio de diseño.
+            let shot = await take();
+            for (let attempt = 0; attempt < 4; attempt += 1) {
+              const again = await take();
+              const stable = shot.equals(again);
+              shot = again;
+              if (stable) break;
+            }
+            await writeFile(join(folder, file), shot);
             console.log(`✓ ${file}`);
           }
         }
