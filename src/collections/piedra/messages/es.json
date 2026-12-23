@@ -1,0 +1,142 @@
+{
+  "types": {
+    "wedding": "Nuestra boda",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces dieciséis",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Desliza",
+    "index": "Índice",
+    "indexLabel": "Secciones de esta página",
+    "closeIndex": "Cerrar el índice",
+    "top": "Portada",
+    "moveLight": "Mover la luz del monograma",
+    "lightHint": "Toca el relieve para mover la luz"
+  },
+  "gate": {
+    "for": "Una invitación para"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "Hay un lugar con tu nombre bajo los arcos.",
+      "other": "Hay {count} lugares con su nombre bajo los arcos."
+    },
+    "note": "Una nota para ti",
+    "parents": "Con la bendición de sus familias",
+    "when": "El día",
+    "siteTitle": "Todo lo demás está en nuestra página",
+    "siteText": "El recorrido hasta el altar, los horarios, el hospedaje y la mesa de regalos.",
+    "siteLink": "Ver todos los detalles",
+    "replay": "Ver entrar la luz otra vez"
+  },
+  "countdown": {
+    "title": "Faltan",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "Hoy es el día."
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Ceremonia",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir el mapa"
+  },
+  "nave": {
+    "label": "El camino al altar",
+    "kicker": "El camino al altar",
+    "date": "El día",
+    "time": "La hora",
+    "place": "El lugar",
+    "altar": "Los esperamos en el altar"
+  },
+  "story": {
+    "title": "Nuestra historia"
+  },
+  "schedule": {
+    "title": "El orden del día",
+    "surprise": "Una sorpresa",
+    "highlight": "Momento principal"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Por favor evita"
+  },
+  "lodging": {
+    "title": "Dónde hospedarte",
+    "code": "Código de reserva",
+    "book": "Reservar"
+  },
+  "gallery": {
+    "title": "Galería",
+    "photo": "Foto {number}",
+    "art": "Arte de la colección {number}",
+    "strip": "Galería de fotos, desliza hacia los lados"
+  },
+  "gifts": {
+    "title": "Mesa de regalos",
+    "open": "Abrir"
+  },
+  "notes": {
+    "title": "Para tomar en cuenta"
+  },
+  "closing": {
+    "title": "Hasta pronto"
+  },
+  "rsvp": {
+    "title": "¿Nos acompañas?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Unas palabras para nosotros (opcional)",
+    "send": "Enviar mi respuesta",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo otra vez.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneYes": {
+      "one": "Gracias. Tu lugar queda grabado en piedra.",
+      "other": "Gracias. Sus {count} lugares quedan grabados en piedra."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "doneLabel": "Respuesta recibida",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "kicker": "La celebración",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Abrir el álbum",
+    "coverAlt": "El lugar de {title}",
+    "coverArt": "Arcos de cantera, arte de la colección",
+    "dock": "Controles de la página"
+  },
+  "album": {
+    "kicker": "El álbum",
+    "intro": "Después de la boda, aquí se colgarán todas las fotos de nuestros invitados, sin recortes.",
+    "sampleNotice": "Estas son imágenes de muestra. El álbum real se abre con el evento.",
+    "niches": "Hornacinas: toca una para acercarla",
+    "wall": "Sala {number}",
+    "photo": "Imagen de muestra {number}",
+    "wallTitles": {
+      "arrival": "La llegada",
+      "ceremony": "La ceremonia",
+      "party": "La fiesta"
+    },
+    "count": {
+      "one": "{count} foto",
+      "other": "{count} fotos"
+    },
+    "siteLink": "Volver a la celebración"
+  }
+}

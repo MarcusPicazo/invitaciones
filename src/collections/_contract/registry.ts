@@ -4,6 +4,7 @@ import { manifest as contraluz } from '../contraluz/manifest';
 import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as marea } from '../marea/manifest';
 import { manifest as petalos } from '../petalos/manifest';
+import { manifest as piedra } from '../piedra/manifest';
 import { manifest as quinceVueltas } from '../quince-vueltas/manifest';
 import { manifest as velo } from '../velo/manifest';
 
@@ -52,6 +53,10 @@ export const registry = {
   petalos: {
     manifest: petalos,
     loadSample: () => import('../petalos/sample-data').then((module) => module.sample),
+  },
+  piedra: {
+    manifest: piedra,
+    loadSample: () => import('../piedra/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

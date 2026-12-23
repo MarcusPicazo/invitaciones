@@ -54,4 +54,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     site: dynamic(() => import('../petalos/EventSite')),
     album: dynamic(() => import('../petalos/Album')),
   },
+  piedra: {
+    invitation: dynamic(() => import('../piedra/Invitation')),
+    site: dynamic(() => import('../piedra/EventSite')),
+    album: dynamic(() => import('../piedra/Album')),
+  },
 };

@@ -1,0 +1,722 @@
+/*
+ * Piedra · página del evento: la portada con el arco del lugar, la nave (la
+ * cámara avanza por tres arcos hasta el altar), las secciones con su numeral
+ * romano, el cierre en penumbra y los controles (modo cine e índice).
+ *
+ * Todo va bajo `[data-piece='site']`: en el Estudio las tres piezas conviven en
+ * el mismo documento y comparten nombres de clase (`pd-hero`).
+ */
+.cl-piedra[data-piece='site'] {
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  .pd-hero {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(2.2rem, 7vw, 4rem);
+    min-height: 100svh;
+    padding: 6.5rem var(--pd-gutter) 4.5rem;
+    overflow: clip;
+    text-align: center;
+  }
+
+  .pd-hero-text {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .pd-hero-date {
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .pd-hero-date::before {
+    display: block;
+    width: 2.6rem;
+    height: 1px;
+    margin: 0.2rem auto 1.1rem;
+    background: var(--pd-tag);
+    content: '';
+  }
+
+  .pd-hero-place {
+    color: var(--pd-muted);
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .pd-hero-intro {
+    max-width: 30rem;
+    margin-top: 0.4rem;
+    text-wrap: pretty;
+  }
+
+  /* El lugar, visto por un arco: la foto o el video del anfitrión, o los arcos de la colección. */
+  .pd-cover {
+    position: relative;
+    width: min(70vw, 19rem);
+    overflow: clip;
+    border-radius: 999px 999px 0 0;
+    box-shadow:
+      0 0 0 0.5rem var(--pd-stone-1),
+      0 0 0 calc(0.5rem + 1px) var(--pd-line);
+
+    .pd-beams {
+      opacity: 0.55;
+    }
+  }
+
+  /* ── La nave ──────────────────────────────────────────────────────────── */
+
+  .pd-nave-wrap {
+    position: relative;
+    background: var(--pd-stone-1) var(--pd-grain);
+  }
+
+  .pd-nave-stage {
+    display: grid;
+    justify-items: center;
+  }
+
+  .pd-nave-plate {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: clamp(2.6rem, 8vw, 4rem) var(--pd-gutter) 1.6rem;
+    text-align: center;
+  }
+
+  .pd-meter {
+    display: none;
+  }
+
+  /* Lo que se ve al fondo: la luz del altar y el piso que huye hacia ella. */
+  .pd-nave-view {
+    position: relative;
+    width: 100%;
+    height: clamp(20rem, 62svh, 34rem);
+    overflow: clip;
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      #fff,
+      var(--pd-lit) 42%,
+      var(--pd-stone-1)
+    );
+  }
+
+  .pd-nave-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, #fff, transparent 72%);
+    opacity: var(--pd-glow, 0.35);
+  }
+
+  .pd-nave-floor {
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(to bottom, var(--pd-lit), var(--pd-stone-2));
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        #fff,
+        color-mix(in srgb, var(--pd-ray) 40%, transparent)
+      );
+      clip-path: polygon(47% 0, 53% 0, 84% 100%, 16% 100%);
+      content: '';
+    }
+  }
+
+  /* Los tres arcos, en reposo uno dentro del otro; `Nave` escribe su escala al avanzar. */
+  .pd-nave .pd-arch {
+    will-change: transform, opacity;
+
+    &[data-arch='1'] {
+      opacity: var(--pd-o1, 1);
+      transform: scale(var(--pd-s1, 1));
+    }
+    &[data-arch='2'] {
+      opacity: var(--pd-o2, 1);
+      transform: scale(var(--pd-s2, 0.54));
+    }
+    &[data-arch='3'] {
+      opacity: var(--pd-o3, 1);
+      transform: scale(var(--pd-s3, 0.29));
+    }
+  }
+
+  .pd-nave-text {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    width: 100%;
+    padding: 2rem var(--pd-gutter) clamp(3rem, 9vw, 5rem);
+    text-align: center;
+  }
+
+  .pd-stations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 58rem;
+
+    li {
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 0.35rem;
+      padding: 1.3rem 1rem 1.5rem;
+      border: 1px solid var(--pd-line);
+      background: var(--pd-base);
+    }
+
+    .pd-numeral {
+      font-size: 2.3rem;
+    }
+  }
+
+  .pd-station-value {
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.15rem, 4.4vw, 1.5rem) * var(--pd-display-scale));
+    font-variant-numeric: lining-nums;
+    font-weight: var(--pd-display-weight);
+    letter-spacing: var(--pd-display-track);
+    line-height: 1.22;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-station-detail {
+    color: var(--pd-muted);
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-altar {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+
+    .pd-label {
+      color: var(--pd-ink);
+    }
+  }
+
+  .pd-altar-names {
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.5rem, 6.4vw, 2.8rem) * var(--pd-display-scale));
+    font-weight: var(--pd-display-weight);
+    letter-spacing: var(--pd-display-track);
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * En `cine` la nave se fija y el scroll mueve la cámara. El alto se reserva
+   * desde el primer pintado (con el nivel real de la raíz, antes de que la
+   * biblioteca despierte): así nada brinca cuando llega el movimiento.
+   */
+  &[data-level='cine'] .pd-nave:not(:root[data-motion='reduced'] *) {
+    height: calc(4 * 100lvh);
+
+    > .mk-scene__stage {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+      overflow: clip;
+    }
+
+    &[data-pin='fixed'] > .mk-scene__stage {
+      position: relative;
+    }
+
+    .mk-scene__layer,
+    .pd-nave-stage,
+    .pd-nave-view,
+    .pd-nave-text,
+    .pd-stations {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: auto;
+      max-width: none;
+      height: auto;
+      padding: 0;
+    }
+
+    .pd-nave-plate {
+      position: absolute;
+      z-index: 2;
+      top: max(1.2rem, env(safe-area-inset-top));
+      left: 50%;
+      gap: 0.7rem;
+      width: max-content;
+      max-width: calc(100% - 2 * var(--pd-gutter));
+      padding: 0.8rem 1.4rem 0.9rem;
+      border: 1px solid var(--pd-line);
+      background: var(--pd-base);
+      translate: -50% 0;
+    }
+
+    /* Avance como instrumento: I · II · III sobre una regla que se llena. */
+    .pd-meter {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      width: 9rem;
+      padding-bottom: 0.5rem;
+      color: var(--pd-muted);
+      font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+
+    .pd-meter-track {
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--pd-line);
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        background: var(--pd-ink);
+        transform: scaleX(var(--pd-walk, 0));
+        transform-origin: 0 50%;
+        content: '';
+      }
+    }
+
+    /* Las paradas, de una en una, en el centro del vano. */
+    .pd-stations li,
+    .pd-altar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(72vw, 18.5rem);
+      opacity: var(--pd-show);
+      translate: -50% -50%;
+    }
+
+    .pd-stations li {
+      padding: 1.5rem 1.1rem 1.7rem;
+      box-shadow: 0 1.6rem 2.6rem -1.8rem var(--pd-shade);
+    }
+
+    .pd-stations .pd-numeral {
+      font-size: 3rem;
+    }
+
+    .pd-altar {
+      width: min(86vw, 30rem);
+    }
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .pd-countdown {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(3rem, 9vw, 5rem);
+  }
+
+  /* ── Orden del día ────────────────────────────────────────────────────── */
+
+  .pd-schedule {
+    display: grid;
+    max-width: 40rem;
+    text-align: left;
+
+    li {
+      display: grid;
+      grid-template-columns: 5.6rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--pd-line);
+    }
+    li:last-child {
+      border-bottom: 1px solid var(--pd-line);
+    }
+    li > div {
+      display: grid;
+      gap: 0.3rem;
+    }
+    time {
+      font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 1.15rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.35;
+    }
+    /* El momento principal: un filete del metal de la paleta. */
+    li[data-highlight] {
+      border-top: 2px solid var(--pd-fg);
+    }
+    li[data-highlight] .pd-schedule-title {
+      font-weight: 700;
+    }
+  }
+
+  .pd-schedule-title {
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .pd-secret summary,
+  .pd-notes summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .pd-secret summary {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+    text-transform: uppercase;
+  }
+
+  /* ── Historia: cuadros en hornacinas ──────────────────────────────────── */
+
+  .pd-story {
+    display: grid;
+    gap: clamp(3rem, 10vw, 5rem);
+
+    > li {
+      display: grid;
+      justify-items: center;
+      gap: 1.8rem;
+    }
+  }
+
+  .pd-niche {
+    position: relative;
+    width: min(62vw, 15rem);
+    aspect-ratio: 3 / 4;
+    overflow: clip;
+    border-radius: 999px 999px 0 0;
+    box-shadow:
+      0 0 0 0.45rem var(--pd-stone-1),
+      0 0 0 calc(0.45rem + 1px) var(--pd-line);
+  }
+
+  /* El sujeto va un poco más grande que su hornacina: así tiene hacia dónde moverse. */
+  .pd-niche-subject {
+    position: absolute;
+    inset: 0;
+    scale: 1.16;
+  }
+
+  .pd-niche-front {
+    opacity: 0.6;
+  }
+
+  .pd-story-text {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 26rem;
+  }
+
+  .pd-story-year {
+    color: var(--pd-carve);
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 2.6rem;
+    font-variant-numeric: lining-nums;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-shadow:
+      -1px -1px 0 color-mix(in srgb, var(--pd-here) 30%, #fff),
+      1px 1px 0 color-mix(in srgb, var(--pd-fg) 46%, var(--pd-here));
+  }
+
+  /* ── Vestimenta ───────────────────────────────────────────────────────── */
+
+  .pd-dress {
+    > .pd-lede {
+      margin-top: 1rem;
+    }
+  }
+
+  .pd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.8rem;
+
+    li {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--pd-line);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .pd-swatches {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    margin-top: 2.2rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.6rem;
+    }
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+    }
+  }
+
+  .pd-swatch {
+    width: 1.5rem;
+    height: 2rem;
+    border: 1px solid var(--pd-line);
+    border-radius: 999px 999px 0 0;
+  }
+
+  /* ── Galería: una arcada que se recorre de lado ───────────────────────── */
+
+  .pd-strip {
+    display: flex;
+    gap: clamp(1rem, 3vw, 1.8rem);
+    max-width: none;
+    margin-inline: calc(var(--pd-gutter) * -1);
+    padding: 0.6rem var(--pd-gutter) 1.2rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+
+    li {
+      flex: 0 0 clamp(11rem, 46vw, 14rem);
+      scroll-snap-align: center;
+    }
+
+    .mk-media {
+      overflow: clip;
+      border-radius: 999px 999px 0 0;
+      box-shadow:
+        0 0 0 0.4rem color-mix(in srgb, var(--pd-here) 60%, #fff),
+        0 0 0 calc(0.4rem + 1px) var(--pd-line);
+    }
+
+    figure {
+      padding: 0.5rem;
+    }
+
+    figcaption {
+      padding-top: 1rem;
+      color: var(--pd-muted);
+      font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+    }
+  }
+
+  /* ── Notas ────────────────────────────────────────────────────────────── */
+
+  .pd-notes {
+    max-width: 40rem;
+    text-align: left;
+
+    details {
+      border-top: 1px solid var(--pd-line);
+    }
+    details:last-child {
+      border-bottom: 1px solid var(--pd-line);
+    }
+    summary {
+      padding: 0.5rem 0;
+      font-weight: 500;
+    }
+    details p {
+      padding-bottom: 1.2rem;
+      color: var(--pd-muted);
+    }
+  }
+
+  /* ── Cierre, en penumbra ──────────────────────────────────────────────── */
+
+  .pd-closing {
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+    overflow: clip;
+
+    > .pd-beams {
+      max-width: none;
+      opacity: 0.2;
+    }
+
+    > :not(.pd-beams) {
+      position: relative;
+    }
+  }
+
+  .pd-closing-text {
+    max-width: 32rem;
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.15rem, 4.4vw, 1.7rem) * var(--pd-display-scale));
+    letter-spacing: var(--pd-display-track);
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .pd-signature {
+    color: var(--pd-tag);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .pd-more {
+    padding-bottom: 7rem;
+  }
+
+  /* ── Controles: modo cine e índice ────────────────────────────────────── */
+
+  .pd-dock {
+    position: fixed;
+    z-index: 30;
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    left: var(--pd-gutter);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+
+    .pd-pill {
+      background: var(--pd-base);
+      box-shadow: 0 0.6rem 1.4rem -0.9rem color-mix(in srgb, var(--pd-ink) 80%, transparent);
+    }
+
+    .mk-cinema[aria-pressed='true'] {
+      border-color: var(--pd-ink);
+      background: var(--pd-ink);
+      color: var(--pd-base);
+    }
+  }
+
+  /* La lista se abre desde la esquina del muelle (no del botón): así nunca se sale de la pantalla. */
+  .pd-index {
+    ol {
+      position: absolute;
+      bottom: calc(100% + 0.6rem);
+      left: 0;
+      display: grid;
+      width: max-content;
+      max-width: min(21rem, calc(100vw - 2 * var(--pd-gutter)));
+      max-height: 70svh;
+      padding: 0.5rem;
+      overflow-y: auto;
+      border: 1px solid var(--pd-line);
+      border-radius: 2px;
+      background: var(--pd-base);
+      box-shadow: 0 1.2rem 2.4rem -1.4rem color-mix(in srgb, var(--pd-ink) 80%, transparent);
+    }
+
+    ol[hidden] {
+      display: none;
+    }
+
+    a {
+      display: grid;
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      padding: 0.3rem 0.9rem;
+      color: var(--pd-ink);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    a span {
+      color: var(--pd-accent);
+      font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  @media (hover: hover) {
+    .pd-index a:hover {
+      background: var(--pd-soft);
+      color: var(--pd-on-soft);
+    }
+    .pd-index a:hover span {
+      color: inherit;
+    }
+  }
+
+  /* ── Escritorio ───────────────────────────────────────────────────────── */
+
+  @media (min-width: 900px) {
+    .pd-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      padding-inline: clamp(3rem, 8vw, 8rem);
+    }
+
+    .pd-cover {
+      width: min(100%, 23rem);
+    }
+
+    .pd-story > li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .pd-story > li .pd-niche {
+      justify-self: end;
+    }
+
+    .pd-story > li .pd-story-text {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .pd-story > li:nth-child(even) .pd-niche {
+      order: 2;
+      justify-self: start;
+    }
+
+    .pd-story > li:nth-child(even) .pd-story-text {
+      justify-self: end;
+      text-align: right;
+    }
+
+    .pd-strip {
+      justify-content: safe center;
+    }
+
+    .pd-strip li {
+      flex-basis: 15rem;
+    }
+  }
+}
