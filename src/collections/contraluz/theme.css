@@ -772,3 +772,53 @@
       visibility 0s !important;
   }
 }
+
+/*
+ * ── Paletas de la biblioteca (modo `tokens`) ───────────────────────────────
+ *
+ * Con una paleta de la biblioteca, o con "Mi color", `PieceRoot` pone en el
+ * elemento raíz las variables `--p-*` y aquí se reparten entre las variables
+ * de Contraluz. La paleta original ("atardecer") no pasa por este bloque.
+ *
+ * Contraluz es oscura: el fondo sale de `ink` y la bruma (el texto claro) de
+ * `base`. El sol toma `accent`, en su tono legible sobre `ink`: el sol es a la
+ * vez relleno (con texto en tinta encima) y color de texto sobre el fondo, y
+ * tiene que leerse en los dos papeles. Los tonos intermedios se derivan.
+ */
+
+/* El documento no ve las variables de la pieza: su fondo va escrito, por paleta. */
+:root:has(.cl-contraluz[data-palette='medianoche-oro']) {
+  background: #0c1222;
+}
+
+:root:has(.cl-contraluz[data-palette='bosque-oro']) {
+  background: #0f1f18;
+}
+
+:root:has(.cl-contraluz[data-palette='vino-rosa-viejo']) {
+  background: #2a0e16;
+}
+
+:root:has(.cl-contraluz[data-palette='salvia']) {
+  background: #1e2a24;
+}
+
+:root:has(.cl-contraluz[data-palette='marfil-champana']) {
+  background: #1c1a17;
+}
+
+.cl-contraluz[data-palette-mode='tokens'] {
+  --ctz-ink: var(--p-ink);
+  --ctz-pine: color-mix(in oklab, var(--p-ink) 88%, var(--p-accent2));
+  --ctz-pine2: color-mix(in oklab, var(--p-ink) 76%, var(--p-accent2));
+  --ctz-mist: var(--p-base);
+  --ctz-mist2: color-mix(in oklab, var(--p-base) 72%, var(--p-ink));
+  --ctz-sol: var(--p-accent-on-ink);
+  --ctz-sol2: color-mix(in oklab, var(--p-accent-on-ink) 90%, var(--p-base));
+  --ctz-sol3: color-mix(in oklab, var(--p-accent-on-ink) 80%, var(--p-base));
+  --ctz-rosa: color-mix(in oklab, var(--p-accent-on-ink) 45%, var(--p-base));
+  --ctz-paper: color-mix(in oklab, var(--p-base) 92%, var(--p-ink));
+  --ctz-hint: color-mix(in oklab, var(--p-base) 52%, var(--p-ink));
+  /* Sobre el sol, el énfasis va tono sobre tono: el blanco no se lee sobre un sol dorado. */
+  --ctz-snow: color-mix(in oklab, var(--p-ink) 62%, var(--p-accent-on-ink));
+}

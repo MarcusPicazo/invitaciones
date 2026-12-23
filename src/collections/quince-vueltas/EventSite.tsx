@@ -292,6 +292,7 @@ export default function EventSite(props: PieceProps) {
       piece="site"
       context={props}
       defaultPalette={manifest.defaultPalette}
+      defaults={{ fontPair: manifest.defaultFontPair, intro: manifest.defaultIntro }}
       className={fontClassName}
     >
       <Curtain curtainRef={curtain.ref} />

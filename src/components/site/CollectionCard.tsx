@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
-import type { CollectionManifest } from '@/collections/_contract/types';
+import { defaultCollectionPalette, type CollectionManifest } from '@/collections/_contract/types';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 
@@ -28,7 +28,7 @@ export async function CollectionCard({
   const tPieces = await getTranslations('Pieces');
   const name = manifest.name[locale];
   const thumbnail = manifest.thumbnails[locale].invitation;
-  const [dark, , accent] = manifest.palettes[0]?.swatches ?? [];
+  const [dark, , accent] = defaultCollectionPalette(manifest)?.swatches ?? [];
 
   return (
     <Link

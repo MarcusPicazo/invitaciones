@@ -22,6 +22,7 @@ export const manifest: CollectionManifest = {
   eventTypes: ['quince', 'sweet16'],
   pieces: ['invitation', 'site'],
   palettes: [
+    // Las dos originales, con sus colores en `theme.css`.
     {
       id: 'fucsia',
       name: { es: 'Fucsia', en: 'Fuchsia' },
@@ -32,8 +33,61 @@ export const manifest: CollectionManifest = {
       name: { es: 'Ultravioleta', en: 'Ultraviolet' },
       swatches: ['#150a2b', '#2c1560', '#f5eff9', '#ffc02e', '#8748f2'],
     },
+    // De la biblioteca (ver el bloque `[data-palette-mode='tokens']` al final
+    // de `theme.css`).
+    'oro-rosa-perla',
+    'lila-plata',
+    'rojo-oro',
+    'esmeralda-oro',
   ],
   defaultPalette: 'fucsia',
+  fontPairs: ['fiesta'],
+  defaultFontPair: 'fiesta',
+  intros: [{ id: 'contador', name: { es: 'Contador de vueltas', en: 'Lap counter' } }],
+  defaultIntro: 'contador',
+  // Secciones de la página del evento, en el orden en que se pintan. La corte
+  // sale de las personas del evento y los lugares de las sedes: no tienen
+  // interruptor. El cierre lleva los enlaces a las otras piezas.
+  sections: [
+    { id: 'story', fixed: false },
+    { id: 'court', fixed: true },
+    { id: 'schedule', fixed: false },
+    { id: 'venues', fixed: true },
+    { id: 'lodging', fixed: false },
+    { id: 'dressCode', fixed: false },
+    { id: 'gifts', fixed: false },
+    { id: 'music', fixed: false },
+    { id: 'notes', fixed: false },
+    { id: 'closing', fixed: true },
+  ],
+  sectionOrder: false,
+  // Quince Vueltas es pura ilustración: no usa fotos ni video del cliente.
+  mediaSlots: [
+    {
+      id: 'opening',
+      piece: 'invitation',
+      section: 'opening',
+      kind: 'none',
+      label: { es: 'Apertura de la invitación', en: 'Invitation opening' },
+    },
+    {
+      id: 'hero',
+      piece: 'site',
+      section: 'hero',
+      kind: 'none',
+      label: { es: 'Portada de la página del evento', en: 'Event page cover' },
+    },
+    {
+      id: 'story',
+      piece: 'site',
+      section: 'story',
+      kind: 'none',
+      label: { es: 'La festejada', en: 'The birthday girl' },
+    },
+  ],
+  webgl: false,
+  motionLevels: ['cine', 'suave', 'minimo'],
+  style: ['fiesta'],
   fonts: [
     { family: 'Gloock', role: 'display', preload: true },
     { family: 'Unbounded', role: 'mono', preload: true },

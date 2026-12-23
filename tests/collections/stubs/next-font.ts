@@ -13,13 +13,21 @@ const fonts = new Proxy({}, handler);
 
 // Las colecciones importan fuentes por nombre: se exportan las que están en uso.
 // Si una colección nueva usa otra familia, agrégala aquí.
+// Ya están todas las de los pares tipográficos de `fontPairs.ts`.
 export const {
   Bodoni_Moda,
+  Cinzel,
+  Cormorant_Garamond,
   DM_Mono,
   Figtree,
   Gloock,
   Hanken_Grotesk,
+  Instrument_Sans,
   Instrument_Serif,
+  Jost,
+  Manrope,
   Newsreader,
+  Pinyon_Script,
   Unbounded,
+  Work_Sans,
 } = fonts;

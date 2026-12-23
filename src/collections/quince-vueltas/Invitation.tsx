@@ -198,6 +198,7 @@ export default function Invitation(props: PieceProps) {
       piece="invitation"
       context={props}
       defaultPalette={manifest.defaultPalette}
+      defaults={{ fontPair: manifest.defaultFontPair, intro: manifest.defaultIntro }}
       className={fontClassName}
       data-intro={phase}
     >

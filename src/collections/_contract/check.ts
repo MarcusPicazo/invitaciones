@@ -1,9 +1,14 @@
 import { compareMessages, isParityClean } from '@/lib/i18n/message-keys';
 import { locales, type Locale } from '@/i18n/locales';
 
+import { fontPairFamilies, getFontPair } from './fontPairs';
+import { missingRequiredMedia, slotAccepts, slotMax } from './media';
+import { isLibraryPalette } from './palettes';
 import { eventDataSchema, type EventData, type PieceId } from './schema';
 import {
+  collectionHasPalette,
   collectionManifestSchema,
+  collectionPalettes,
   type CollectionManifest,
   type CollectionMessages,
   type CollectionSample,
@@ -39,16 +44,76 @@ export const PIECE_BUDGET = {
 /** Textos que nunca deben aparecer en el HTML de una pieza. */
 export const FORBIDDEN_OUTPUT = ['undefined', 'NaN', '[object Object]', 'Invalid Date'] as const;
 
-export function checkManifest(manifest: unknown, folder: string): string[] {
-  const result = collectionManifestSchema.safeParse(manifest);
+export function checkManifest(candidate: unknown, folder: string): string[] {
+  const result = collectionManifestSchema.safeParse(candidate);
   if (!result.success) {
     return result.error.issues.map(
       (issue) => `manifiesto.${issue.path.join('.')}: ${issue.message}`,
     );
   }
   const problems: string[] = [];
-  if (folder !== '_template' && result.data.slug !== folder) {
-    problems.push(`manifiesto.slug: "${result.data.slug}" no coincide con la carpeta "${folder}"`);
+  const manifest = result.data;
+  if (folder !== '_template' && manifest.slug !== folder) {
+    problems.push(`manifiesto.slug: "${manifest.slug}" no coincide con la carpeta "${folder}"`);
+  }
+  // Cada familia de cada par tipográfico debe estar declarada en `fonts`.
+  const declared = new Set(manifest.fonts.map((font) => font.family));
+  for (const id of manifest.fontPairs) {
+    const pair = getFontPair(id);
+    if (!pair) continue;
+    for (const family of fontPairFamilies(pair)) {
+      if (!declared.has(family)) {
+        problems.push(
+          `manifiesto.fontPairs: el par "${id}" usa "${family}", que falta en \`fonts\` (y en fonts.ts)`,
+        );
+      }
+    }
+  }
+  return problems;
+}
+
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** `true` si el CSS tiene un selector `[atributo='valor']` (con comillas simples o dobles). */
+function hasAttributeSelector(css: string, attribute: string, value: string): boolean {
+  return new RegExp(`\\[${attribute}=['"]${escapeRegExp(value)}['"]\\]`).test(css);
+}
+
+/**
+ * Revisa que el `theme.css` de la colección responda a lo que su manifiesto
+ * ofrece: el modo `tokens` si lista paletas de la biblioteca, cada paleta
+ * propia que no sea la de por defecto y cada par tipográfico adicional.
+ */
+export function checkTheme(css: string, manifest: CollectionManifest): string[] {
+  const problems: string[] = [];
+  if (!css.includes(`.cl-${manifest.slug}`)) {
+    problems.push(`theme.css: no usa la clase raíz ".cl-${manifest.slug}"`);
+  }
+  if (!hasAttributeSelector(css, 'data-motion', 'reduced')) {
+    problems.push("theme.css: falta el bloque de movimiento reducido ([data-motion='reduced'])");
+  }
+  const palettes = collectionPalettes(manifest);
+  if (
+    palettes.some((palette) => palette.source === 'library') &&
+    !hasAttributeSelector(css, 'data-palette-mode', 'tokens') &&
+    // Una colección que se pinta solo con la biblioteca puede usar `--p-*` directo.
+    !(palettes.every((palette) => palette.source === 'library') && css.includes('var(--p-'))
+  ) {
+    problems.push(
+      "theme.css: el manifiesto lista paletas de la biblioteca pero falta el bloque [data-palette-mode='tokens']",
+    );
+  }
+  for (const palette of palettes) {
+    if (palette.source !== 'own' || palette.id === manifest.defaultPalette) continue;
+    if (!hasAttributeSelector(css, 'data-palette', palette.id)) {
+      problems.push(`theme.css: falta la paleta propia [data-palette='${palette.id}']`);
+    }
+  }
+  for (const id of manifest.fontPairs) {
+    if (id === manifest.defaultFontPair) continue;
+    if (!hasAttributeSelector(css, 'data-font-pair', id)) {
+      problems.push(`theme.css: falta el par tipográfico [data-font-pair='${id}']`);
+    }
   }
   return problems;
 }
@@ -70,9 +135,56 @@ export function checkSample(sample: CollectionSample, manifest: CollectionManife
       );
     }
   }
-  const palette = data.appearance.palette;
-  if (palette && !manifest.palettes.some((candidate) => candidate.id === palette)) {
-    problems.push(`ejemplo.appearance.palette: "${palette}" no existe en el manifiesto`);
+  const { appearance } = data;
+  if (appearance.palette && !collectionHasPalette(manifest, appearance.palette)) {
+    problems.push(`ejemplo.appearance.palette: "${appearance.palette}" no existe en el manifiesto`);
+  }
+  if (appearance.customAccent && !isLibraryPalette(appearance.palette ?? manifest.defaultPalette)) {
+    problems.push(
+      'ejemplo.appearance.customAccent: "Mi color" solo se aplica sobre una paleta de la biblioteca',
+    );
+  }
+  if (
+    appearance.fontPair &&
+    !(manifest.fontPairs as readonly string[]).includes(appearance.fontPair)
+  ) {
+    problems.push(`ejemplo.appearance.fontPair: "${appearance.fontPair}" no está en el manifiesto`);
+  }
+  if (appearance.intro && !manifest.intros.some((intro) => intro.id === appearance.intro)) {
+    problems.push(`ejemplo.appearance.intro: "${appearance.intro}" no está en el manifiesto`);
+  }
+  if (appearance.motion && !manifest.motionLevels.includes(appearance.motion)) {
+    problems.push(`ejemplo.appearance.motion: la colección no soporta "${appearance.motion}"`);
+  }
+  for (const section of appearance.sections) {
+    if (!manifest.sections.some((candidate) => candidate.id === section.id)) {
+      problems.push(`ejemplo.appearance.sections: "${section.id}" no está en el manifiesto`);
+    }
+  }
+  // Espacios de medios: lo que el ejemplo llena debe caber, y lo obligatorio debe estar lleno.
+  for (const [slotId, items] of Object.entries(appearance.media)) {
+    const where = `ejemplo.appearance.media.${slotId}`;
+    const slot = manifest.mediaSlots.find((candidate) => candidate.id === slotId);
+    if (!slot) {
+      problems.push(`${where}: el manifiesto no declara ese espacio de medios`);
+      continue;
+    }
+    if (items.length > slotMax(slot)) {
+      problems.push(`${where}: caben ${slotMax(slot)} y hay ${items.length}`);
+    }
+    items.forEach((item, index) => {
+      if (!slotAccepts(slot, item.kind)) {
+        problems.push(`${where}.${index}: el espacio no admite "${item.kind}"`);
+      }
+      if (item.kind === 'video' && !item.poster) {
+        problems.push(`${where}.${index}: un video necesita su póster`);
+      }
+    });
+  }
+  for (const slot of missingRequiredMedia(manifest, data)) {
+    problems.push(
+      `ejemplo.appearance.media.${slot.id}: es obligatorio; llénalo con una ilustración de muestra`,
+    );
   }
   if (sample.guests.length === 0) {
     problems.push('ejemplo.guests: se necesita al menos un invitado de ejemplo');

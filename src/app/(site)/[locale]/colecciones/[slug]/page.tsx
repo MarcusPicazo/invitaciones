@@ -6,6 +6,7 @@ import { Suspense } from 'react';
 import { DEMO_PIECES, demoHref } from '@/collections/_contract/demo';
 import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/_contract/registry';
 import type { EventType } from '@/collections/_contract/schema';
+import { collectionPalettes } from '@/collections/_contract/types';
 import { PiecePreview } from '@/components/site/PiecePreview';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/locales';
@@ -102,7 +103,7 @@ async function Collection({ params }: Pick<Props, 'params'>) {
           <div className="flex flex-col gap-2">
             <dt className="label-caps text-muted">{t('palettes')}</dt>
             <dd className="flex flex-col gap-2">
-              {manifest.palettes.map((palette) => (
+              {collectionPalettes(manifest).map((palette) => (
                 <span key={palette.id} className="flex items-center gap-2">
                   <span className="flex" aria-hidden="true">
                     {palette.swatches.map((color) => (

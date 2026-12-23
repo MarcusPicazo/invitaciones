@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/_contract/registry';
+import { defaultCollectionPalette } from '@/collections/_contract/types';
 import { brand } from '@/config/brand';
 import { toLocale } from '@/i18n/locales';
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '@/lib/og/render';
@@ -26,13 +27,12 @@ export default async function Image({
   const { manifest } = getCollection(slug);
   const tTypes = await getTranslations({ locale, namespace: 'EventTypes' });
 
-  const palette =
-    manifest.palettes.find((candidate) => candidate.id === manifest.defaultPalette) ??
-    manifest.palettes[0];
+  const palette = defaultCollectionPalette(manifest);
   const swatches = palette?.swatches ?? [];
-  // Los colores de muestra van del más oscuro al acento.
+  // En una paleta propia los colores de muestra van del más oscuro al acento;
+  // en una de la biblioteca, la tinta va primero y el acento tiene nombre.
   const background = swatches[0] ?? '#0c0a09';
-  const accent = swatches.at(-1) ?? '#e3b04b';
+  const accent = palette?.tokens?.accentOnInk ?? swatches.at(-1) ?? '#e3b04b';
 
   return renderOgImage({
     kicker: manifest.eventTypes.map((type) => tTypes(type)).join(' · '),

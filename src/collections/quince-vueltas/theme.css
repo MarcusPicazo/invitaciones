@@ -1003,3 +1003,90 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * ── Paletas de la biblioteca (modo `tokens`) ───────────────────────────────
+ *
+ * Con una paleta de la biblioteca, o con "Mi color", `PieceRoot` pone en el
+ * elemento raíz las variables `--p-*` y aquí se reparten entre las variables
+ * de Quince Vueltas. Las paletas originales ("fucsia" y "ultravioleta") no
+ * pasan por este bloque.
+ *
+ * Cada variable conserva el papel que cumple en la original:
+ * - `rosa` es el color principal y casi siempre lleva texto claro encima
+ *   (menú, etiquetas, opción elegida): toma el tono de `accent` sobre el que
+ *   un texto claro se lee. Ese mismo tono se lee como texto sobre la crema.
+ * - `rosa2` es el acento sobre fondo oscuro.
+ * - `berm` es el segundo color: fondo con texto en tinta y acento sobre oscuro.
+ */
+
+/* El documento no ve las variables de la pieza: su fondo va escrito, por paleta. */
+:root:has(.cl-quince-vueltas[data-palette='oro-rosa-perla']) {
+  background: #2b1b1e;
+}
+
+:root:has(.cl-quince-vueltas[data-palette='lila-plata']) {
+  background: #231b33;
+}
+
+:root:has(.cl-quince-vueltas[data-palette='rojo-oro']) {
+  background: #1e0a0c;
+}
+
+:root:has(.cl-quince-vueltas[data-palette='esmeralda-oro']) {
+  background: #07231b;
+}
+
+.cl-quince-vueltas[data-palette-mode='tokens'] {
+  --qv-ink: var(--p-ink);
+  --qv-vino: color-mix(in oklab, var(--p-ink) 76%, var(--p-accent-on-base));
+  --qv-rosa: var(--p-accent-on-base);
+  --qv-rosa-d: var(--p-accent-on-base);
+  --qv-rosa2: var(--p-accent-on-ink);
+  --qv-berm: var(--p-accent2-on-ink);
+  --qv-dur: color-mix(in oklab, var(--p-accent2-on-ink) 50%, var(--p-base));
+  --qv-crema: var(--p-base);
+
+  /* Sobre fondo oscuro, la fecha gigante del pie va en el tono que sí se lee. */
+  .qv-ft-big {
+    color: var(--p-accent-on-ink);
+  }
+
+  /*
+   * Las secciones a todo color (cuenta regresiva, corte, cierre, menú) sí usan
+   * el `accent` de la paleta tal cual, y todo su texto va en el color que
+   * mejor se lee encima: tinta sobre un acento claro, crema sobre uno oscuro.
+   * Por eso ahí dentro la tinta y la crema valen lo mismo: los nombres de la
+   * corte se distinguen por su forma (relleno, cursiva, contorno), no por color.
+   */
+  .qv-s-rosa {
+    --qv-ink: var(--p-on-accent);
+    --qv-crema: var(--p-on-accent);
+    --qv-bg: var(--p-accent-fill);
+    --qv-fg: var(--p-on-accent);
+    --qv-ac: var(--p-on-accent);
+    --qv-line: color-mix(in srgb, var(--p-on-accent) 40%, transparent);
+    --qv-focus: var(--p-on-accent);
+
+    color: var(--p-on-accent);
+
+    .qv-btn {
+      --qv-fg: var(--p-on-accent);
+    }
+
+    .qv-btn-f,
+    .qv-btn-f:is(:hover, :focus-visible) {
+      --qv-fg: var(--p-on-accent);
+
+      color: var(--p-accent-fill);
+    }
+  }
+
+  .qv-menu {
+    background: var(--p-accent-fill);
+
+    li a::before {
+      color: var(--p-on-accent);
+    }
+  }
+}

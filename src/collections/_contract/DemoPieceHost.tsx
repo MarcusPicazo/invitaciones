@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 
 import type { Locale } from '@/i18n/locales';
 
+import { isMotionLevel } from './motion-level';
+import { isHexColor, isLibraryPalette, normalizeHex } from './palettes';
+import type { HostManifest } from './host-manifest';
 import { PieceHost } from './PieceHost';
 import type { CollectionSlug } from './registry';
 import { pickText } from './text';
@@ -24,8 +27,17 @@ interface DemoPieceHostProps {
   data: EventData;
   initialLocale: Locale;
   guests: SampleGuest[];
-  /** Paletas que ofrece la colección (sus `id`), para poder probarlas con `?palette=`. */
-  palettes: readonly string[];
+  /** Del manifiesto de la colección: lo que `PieceHost` necesita. */
+  manifest: HostManifest;
+  /**
+   * Lo que ofrece la colección (ids), para poder probarlo desde la dirección:
+   * `?palette=`, `?font=` e `?intro=`.
+   */
+  options: {
+    palettes: readonly string[];
+    fontPairs: readonly string[];
+    intros: readonly string[];
+  };
   /** Enlace "Create yours" del final de la invitación, en cada idioma. */
   branding: Record<Locale, BrandingContext>;
   /** Dirección de esta pieza y de las demás, en cada idioma. */
@@ -82,7 +94,11 @@ function parseAnswer(raw: string | null): RsvpAnswer | undefined {
  * - El invitado se elige con `#id` en la dirección (por ejemplo `#familia-rodriguez`).
  * - La confirmación se guarda solo en este navegador: no se envía a ningún lado.
  * - `?motion=reduced` y `?lite=1` permiten probar esos modos.
+ * - `?motion=cine|suave|minimo` pide un nivel de movimiento, como lo haría el
+ *   anfitrión en el Estudio.
  * - `?palette=<id>` muestra otra de las paletas de la colección.
+ * - `?accent=<hex sin #>` prueba "Mi color" (sobre una paleta de la biblioteca).
+ * - `?font=<par>` e `?intro=<id>` eligen par tipográfico y apertura.
  * - `?stress=long` pinta nombres muy largos y `?stress=minimal` deja vacío todo
  *   lo opcional: sirven para revisar que el diseño aguanta.
  */
@@ -92,7 +108,8 @@ export function DemoPieceHost({
   data,
   initialLocale,
   guests,
-  palettes,
+  manifest,
+  options,
   branding,
   hrefs,
 }: DemoPieceHostProps) {
@@ -152,13 +169,38 @@ export function DemoPieceHost({
     };
   }, [stress, data, guests]);
   const palette = query.get('palette');
+  const accent = query.get('accent');
+  const fontPair = query.get('font');
+  const intro = query.get('intro');
+  const motion = query.get('motion');
   const shownData = useMemo(() => {
-    let shown = stressed?.data ?? data;
-    if (palette && palettes.includes(palette)) {
-      shown = { ...shown, appearance: { ...shown.appearance, palette } };
+    const shown = stressed?.data ?? data;
+    // Solo pasa lo que la colección ofrece: una dirección mal escrita no rompe nada.
+    const appearance = { ...shown.appearance };
+    let changed = false;
+    if (palette && options.palettes.includes(palette)) {
+      appearance.palette = palette;
+      changed = true;
     }
-    return shown;
-  }, [stressed, data, palette, palettes]);
+    // "Mi color" necesita una paleta de la biblioteca que ponga la tinta y el fondo.
+    if (isHexColor(accent) && isLibraryPalette(appearance.palette)) {
+      appearance.customAccent = normalizeHex(accent);
+      changed = true;
+    }
+    if (fontPair && options.fontPairs.includes(fontPair)) {
+      appearance.fontPair = fontPair;
+      changed = true;
+    }
+    if (intro && options.intros.includes(intro)) {
+      appearance.intro = intro;
+      changed = true;
+    }
+    if (isMotionLevel(motion)) {
+      appearance.motion = motion;
+      changed = true;
+    }
+    return changed ? { ...shown, appearance } : shown;
+  }, [stressed, data, palette, accent, fontPair, intro, motion, options]);
 
   const guest = useMemo<GuestContext | undefined>(() => {
     if (piece !== 'invitation' || !sampleGuest) return undefined;
@@ -198,6 +240,7 @@ export function DemoPieceHost({
       key={`${sampleGuest?.id ?? 'guest'}:${stressed ? stress : 'sample'}`}
       collection={collection}
       piece={piece}
+      manifest={manifest}
       data={shownData}
       locale={shownLocale}
       onLocaleChange={handleLocaleChange}

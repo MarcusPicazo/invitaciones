@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { DemoPieceHost } from '@/collections/_contract/DemoPieceHost';
+import { hostManifest } from '@/collections/_contract/host-manifest';
 import {
   demoEventVariants,
   demoHref,
@@ -16,6 +17,7 @@ import {
   type CollectionSlug,
 } from '@/collections/_contract/registry';
 import { parseEventData, type EventType } from '@/collections/_contract/schema';
+import { collectionPalettes } from '@/collections/_contract/types';
 import { isLocale, locales, type Locale } from '@/i18n/locales';
 
 /**
@@ -98,7 +100,12 @@ export async function DemoPieceView({ target }: { target: DemoTarget }) {
       data={data}
       initialLocale={data.locales.includes(locale) ? locale : data.primaryLocale}
       guests={sample.guests}
-      palettes={manifest.palettes.map((palette) => palette.id)}
+      manifest={hostManifest(manifest)}
+      options={{
+        palettes: collectionPalettes(manifest).map((palette) => palette.id),
+        fontPairs: manifest.fontPairs,
+        intros: manifest.intros.map((intro) => intro.id),
+      }}
       branding={branding}
       hrefs={hrefs}
     />

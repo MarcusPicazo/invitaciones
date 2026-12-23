@@ -1,8 +1,10 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-import { REDUCED_MOTION_QUERY } from './prepaint';
+import type { MotionControl } from '../_contract/types';
+
+import { MOTION_OFF_KEY, REDUCED_MOTION_QUERY } from './prepaint';
 
 /**
  * Lo que el dispositivo del invitado pide: menos movimiento o modo ligero.
@@ -31,6 +33,55 @@ export function usePrefersReducedMotion(): boolean {
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
     () => false,
   );
+}
+
+const MOTION_SWITCH_EVENT = 'motion-switch-change';
+
+function subscribeToMotionSwitch(onChange: () => void) {
+  window.addEventListener(MOTION_SWITCH_EVENT, onChange);
+  // Otra pestaña del mismo sitio cambió el interruptor.
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(MOTION_SWITCH_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+/** Elección del invitado cuando el navegador no deja guardar (modo privado estricto). */
+let unsavedMotionOff = false;
+
+function readMotionOff(): boolean {
+  try {
+    return window.localStorage.getItem(MOTION_OFF_KEY) === '1';
+  } catch {
+    return unsavedMotionOff;
+  }
+}
+
+/**
+ * Interruptor "Animaciones ON/OFF" del invitado. La elección se guarda en su
+ * navegador (`localStorage`) y la comparten todas las piezas. `PREPAINT_SCRIPT`
+ * lee la misma clave antes del primer pintado, así que no hay destello.
+ */
+export function useMotionSwitch(): MotionControl {
+  const off = useSyncExternalStore(subscribeToMotionSwitch, readMotionOff, () => false);
+  const setEnabled = useCallback((enabled: boolean) => {
+    unsavedMotionOff = !enabled;
+    try {
+      if (enabled) window.localStorage.removeItem(MOTION_OFF_KEY);
+      else window.localStorage.setItem(MOTION_OFF_KEY, '1');
+    } catch {
+      // Sin almacenamiento la elección dura lo que dure la página.
+    }
+    // `PREPAINT_SCRIPT` pudo marcar <html> al cargar: al encender de nuevo se
+    // quita la marca, salvo que el sistema o la dirección sigan pidiendo calma.
+    const forced = /[?&]motion=(reduced|minimo)\b/.test(window.location.search);
+    if (enabled && !forced && !window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+      document.documentElement.removeAttribute('data-motion');
+    }
+    window.dispatchEvent(new Event(MOTION_SWITCH_EVENT));
+  }, []);
+  return useMemo(() => ({ enabled: !off, setEnabled }), [off, setEnabled]);
 }
 
 interface NavigatorHints {
