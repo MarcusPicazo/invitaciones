@@ -178,7 +178,7 @@ export function openingStage(progress: number): OpeningStage {
     outline: round(ramp(p, 0.03, 0.09) * (1 - ramp(p, 0.6, 0.72))),
     slit: round(slit),
     light: round(ramp(p, 0.36, 0.4) * (1 - ramp(p, 0.72, 0.88))),
-    names: round(ramp(p, 0.46, 0.58) * (1 - ramp(p, 0.74, 0.86))),
+    names: round(ramp(p, 0.46, 0.58) * (1 - ramp(p, 0.66, 0.74))),
     beam: round(ramp(p, 0.42, 0.62) * (1 - ramp(p, 0.74, 0.9))),
     push: round(1 + push * PUSH),
     wall: round(dusk * (1 - ramp(p, 0.9, 1))),

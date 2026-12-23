@@ -93,7 +93,9 @@
 
   .pd-niche-number {
     position: absolute;
-    inset: auto 0 0.5rem;
+    inset: auto 0 0;
+    padding: 0.35rem 0 0.3rem;
+    background: var(--pd-base);
     color: var(--pd-ink);
     font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
     font-size: 0.72rem;
