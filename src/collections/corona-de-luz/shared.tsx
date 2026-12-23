@@ -18,7 +18,7 @@ import type { MessageVars, Translator } from '../_contract/text';
 import { pad, useCountdown } from '../_runtime';
 import { Curtain, type CurtainHandle } from '../_runtime/motion-kit/Curtain';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
-import { MotionToggle, useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
+import { MotionToggle } from '../_runtime/motion-kit/MotionLevel';
 import { Particles, type ParticlesHandle } from '../_runtime/motion-kit/Particles';
 
 import { CrownStill, Glint } from './art';
@@ -326,6 +326,3 @@ export function eventDateLine(view: EventView, data: EventData, t: Translator): 
     time: view.time(data.time),
   });
 }
-
-/** `true` si el nivel deja mover cosas (todo menos `minimo`). */
-export const useMoves = () => useMotionLevel() !== 'minimo';
