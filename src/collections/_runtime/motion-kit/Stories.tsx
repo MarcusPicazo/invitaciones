@@ -14,6 +14,7 @@ import {
 
 import type { MotionLevel } from '../../_contract/motion-level';
 
+import { whileVisible } from './clock';
 import { useLevel } from './MotionLevel';
 import {
   applyAction,
@@ -75,7 +76,10 @@ export function Stories({
   const count = cards.length;
   const viewportRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(false);
+  // El avance automático espera a que las historias estén en pantalla.
+  const paused = held || !visible;
   const timing = useRef({ startedAt: 0, elapsed: 0 });
   const autoMs = level === 'minimo' ? 0 : Math.round(autoAdvance * 1000);
 
@@ -106,6 +110,12 @@ export function Stories({
     setIndex(next);
     onIndexChange?.(next);
   };
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || autoMs <= 0) return;
+    return whileVisible(viewport, setVisible);
+  }, [autoMs]);
 
   // Avance automático: un temporizador por tarjeta, que respeta las pausas.
   useEffect(() => {
@@ -139,7 +149,7 @@ export function Stories({
       aria-label={labels.region}
       aria-roledescription="carousel"
       data-mk-level={level}
-      data-paused={paused ? '' : undefined}
+      data-paused={autoMs > 0 && paused ? '' : undefined}
       data-auto={autoMs > 0 ? '' : undefined}
       style={{ '--mk-stories-ms': `${autoMs}ms` } as CSSProperties}
       onKeyDown={onKeyDown}
@@ -158,10 +168,10 @@ export function Stories({
         tabIndex={0}
         onScroll={onScroll}
         onClick={onTap}
-        onPointerDown={() => setPaused(true)}
-        onPointerUp={() => setPaused(false)}
-        onPointerCancel={() => setPaused(false)}
-        onPointerLeave={() => setPaused(false)}
+        onPointerDown={() => setHeld(true)}
+        onPointerUp={() => setHeld(false)}
+        onPointerCancel={() => setHeld(false)}
+        onPointerLeave={() => setHeld(false)}
       >
         {cards.map((card, cardIndex) => (
           <div
