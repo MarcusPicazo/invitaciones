@@ -1,0 +1,121 @@
+/*
+ * MediaFrame: marco de una foto o un video del cliente. Variables:
+ *   --mk-media-radius   radio de las esquinas
+ *   --mk-media-bg       fondo mientras carga (transparente por defecto)
+ *   --mk-media-pip-z    capa de la miniatura flotante (30)
+ */
+.mk-media {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.mk-media__stage,
+.mk-media__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mk-media__body {
+  overflow: hidden;
+  border-radius: var(--mk-media-radius, 0);
+  background: var(--mk-media-bg, transparent);
+}
+
+.mk-media__asset {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mk-media[data-fit='contain'] .mk-media__asset {
+  object-fit: contain;
+}
+
+.mk-media__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.mk-media__fallback > * {
+  width: 100%;
+  height: 100%;
+}
+
+.mk-media__sample {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.mk-media__control {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity var(--mk-dur, 0.6s);
+}
+
+.mk-media__control svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.mk-media__control:focus-visible {
+  outline: 2px solid var(--mk-accent, #fff);
+  outline-offset: 2px;
+}
+
+/* Sin reproducción automática, el botón va al centro: es la única forma de ver el video. */
+.mk-media[data-autoplay='false'][data-playing='false'] .mk-media__control {
+  inset: 0;
+  width: 64px;
+  height: 64px;
+  margin: auto;
+}
+
+.mk-media[data-autoplay='false'][data-playing='false'] .mk-media__control svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Variante picture-in-picture: la miniatura flota sobre lo que sigue. */
+.mk-media[data-pip='true'] .mk-media__stage {
+  z-index: var(--mk-media-pip-z, 30);
+  pointer-events: none;
+}
+
+.mk-media[data-pip='true'] .mk-media__body {
+  --mk-media-pip: 1;
+
+  pointer-events: auto;
+  will-change: transform;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 22%);
+}
+
+.mk-media[data-pip='true'] .mk-media__control {
+  transform: scale(calc(1 / var(--mk-media-pip, 1)));
+  transform-origin: 100% 100%;
+}

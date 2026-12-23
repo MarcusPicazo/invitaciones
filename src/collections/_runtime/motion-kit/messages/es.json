@@ -5,6 +5,7 @@
     "off": "No"
   },
   "intro": {
+    "label": "Bienvenida",
     "withSound": "Entrar con sonido",
     "withoutSound": "Entrar sin sonido",
     "enter": "Entrar",
@@ -12,11 +13,15 @@
     "replay": "Ver la apertura otra vez"
   },
   "sound": {
+    "label": "Sonido",
     "mute": "Silenciar la música",
     "unmute": "Poner la música"
   },
   "confirm": {
     "hold": "Mantén presionado para confirmar",
+    "stamp": "Toca el sello para confirmar",
+    "tear": "Rasga el boleto para confirmar",
+    "star": "Enciende tu estrella para confirmar",
     "holding": "No sueltes…",
     "tap": "Confirmar con un toque",
     "done": "Confirmado"

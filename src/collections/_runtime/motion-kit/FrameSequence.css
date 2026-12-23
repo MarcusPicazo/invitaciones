@@ -1,0 +1,42 @@
+/*
+ * FrameSequence: un póster real (`<img>`) y, encima, el lienzo donde se dibujan
+ * los cuadros. Con `data-pin`, el escenario ocupa la ventana mientras dura el tramo.
+ */
+.mk-frames {
+  position: relative;
+  width: 100%;
+}
+
+.mk-frames__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mk-frames[data-pin='true'] .mk-frames__stage {
+  height: 100vh;
+  height: 100svh;
+}
+
+.mk-frames__poster,
+.mk-frames__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mk-frames__poster {
+  object-fit: cover;
+}
+
+.mk-frames[data-fit='contain'] .mk-frames__poster {
+  object-fit: contain;
+}
+
+/* Cuando el lienzo ya pintó, el póster se oculta sin salir del árbol de accesibilidad. */
+.mk-frames[data-mk-live='true'] .mk-frames__poster {
+  opacity: 0;
+}

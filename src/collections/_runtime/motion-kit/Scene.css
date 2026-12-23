@@ -1,0 +1,61 @@
+/*
+ * Scene · sección fijada con scrub y capas en profundidad.
+ *
+ * Variables que la colección puede fijar en `.mk-scene`:
+ *   --mk-scene-travel   recorrido de la capa más cercana (24vh)
+ *   --mk-scene-zoom     cuánto crece la capa más cercana al avanzar (0)
+ *   --mk-scene-screen   alto de una "pantalla" (100lvh)
+ * Variables que escribe el módulo: --mk-progress (0 → 1) y, por capa, --mk-depth.
+ *
+ * Solo se fija con `data-pinned` (nivel `cine`). Sin él, y siempre que el
+ * sistema pida menos movimiento, las capas son contenido normal apilado.
+ */
+.mk-scene {
+  --mk-progress: 1;
+
+  position: relative;
+}
+
+.mk-scene__layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Las capas de fondo siguen detrás del contenido aunque la escena no se fije. */
+.mk-scene__layer[data-backdrop] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.mk-scene[data-pinned]:not(:root[data-motion='reduced'] *) {
+  --mk-progress: 0;
+
+  height: calc((var(--mk-scene-length, 2) + 1) * var(--mk-scene-screen, 100lvh));
+
+  > .mk-scene__stage {
+    position: sticky;
+    top: 0;
+    height: var(--mk-scene-screen, 100lvh);
+    overflow: clip;
+  }
+
+  /* Respaldo cuando un antepasado impide `sticky`: lo fija ScrollTrigger. */
+  &[data-pin='fixed'] > .mk-scene__stage {
+    position: relative;
+  }
+
+  /* Fijada, las capas se apilan en el orden en que están escritas. */
+  .mk-scene__layer {
+    position: absolute;
+    inset: 0;
+    z-index: auto;
+    transform: translate3d(
+        0,
+        calc((0.5 - var(--mk-progress)) * var(--mk-depth, 0) * var(--mk-scene-travel, 24vh)),
+        0
+      )
+      scale(calc(1 + var(--mk-progress) * var(--mk-depth, 0) * var(--mk-scene-zoom, 0)));
+    will-change: transform;
+  }
+}

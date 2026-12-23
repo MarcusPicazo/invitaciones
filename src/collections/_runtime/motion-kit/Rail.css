@@ -1,0 +1,137 @@
+/*
+ * Rail · barra vertical de progreso con capítulos.
+ *
+ * Variables: --mk-rail-z (40), --mk-rail-height (min(56vh, 420px)),
+ * --mk-accent (llenado y marca activa), --mk-ink, --mk-base.
+ * Cabe bien hasta unos 8 capítulos (cada marca es un botón de 44 px).
+ */
+.mk-rail {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-end: max(6px, env(safe-area-inset-right));
+  z-index: var(--mk-rail-z, 40);
+  width: 44px;
+  height: var(--mk-rail-height, min(56vh, 420px));
+  margin-block-start: calc(var(--mk-rail-height, min(56vh, 420px)) / -2);
+  color: var(--mk-ink, #14110f);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s linear,
+    visibility 0s linear 0.3s;
+}
+
+.mk-rail[data-side='start'] {
+  inset-inline: max(6px, env(safe-area-inset-left)) auto;
+}
+
+.mk-rail[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s linear;
+}
+
+.mk-rail__track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 2px;
+  margin-inline-start: -1px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.mk-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--mk-accent, currentColor);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.mk-rail__list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-rail__item {
+  position: absolute;
+  inset-block-start: calc(var(--mk-rail-at) * 100%);
+  inset-inline: 0;
+  height: 0;
+}
+
+.mk-rail__link {
+  position: absolute;
+  inset-block-start: -22px;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-rail__link:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
+.mk-rail__dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--mk-base, #f6f1e7);
+  transition:
+    transform var(--mk-dur, 0.6s) var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.3s linear;
+}
+
+.mk-rail__link[data-passed] .mk-rail__dot,
+.mk-rail__link[aria-current] .mk-rail__dot {
+  border-color: var(--mk-accent, currentColor);
+  background: var(--mk-accent, currentColor);
+}
+
+.mk-rail:not([data-level='minimo']) .mk-rail__link[aria-current] .mk-rail__dot {
+  transform: scale(1.45);
+}
+
+.mk-rail__label {
+  position: absolute;
+  inset-inline-end: calc(100% - 6px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mk-base, #f6f1e7);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s linear;
+}
+
+.mk-rail[data-side='start'] .mk-rail__label {
+  inset-inline: calc(100% - 6px) auto;
+}
+
+.mk-rail__link[aria-current] .mk-rail__label,
+.mk-rail__link:focus-visible .mk-rail__label {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .mk-rail__link:hover .mk-rail__label {
+    opacity: 1;
+  }
+}

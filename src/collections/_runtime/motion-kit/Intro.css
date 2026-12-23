@@ -1,0 +1,165 @@
+/*
+ * Intro · ritual de entrada.
+ *
+ * Variables que la colección puede fijar en `.mk-intro` (o en un antepasado):
+ *   --mk-intro-bg          fondo de la llegada (por defecto, --mk-base)
+ *   --mk-intro-ink         color del texto (por defecto, --mk-ink)
+ *   --mk-intro-backdrop    opacidad del fondo (1). Se puede atar a --mk-intro-progress
+ *   --mk-intro-z           z-index (100)
+ * Variable que escribe el módulo: --mk-intro-progress (0 → 1 durante la apertura).
+ */
+.mk-intro {
+  --mk-intro-progress: 0;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--mk-intro-z, 100);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--mk-intro-ink, var(--mk-ink, #14110f));
+  outline: none;
+  transition: opacity var(--mk-dur, 0.6s) linear;
+}
+
+.mk-intro[data-contained] {
+  position: absolute;
+}
+
+/*
+ * Respaldo sin JavaScript: mientras React no haya hidratado (`data-mk-armed`),
+ * corre una cuenta de 6 s y la superposición se retira sola. La pieza nunca
+ * queda tapada para siempre.
+ */
+.mk-intro:not([data-mk-armed]) {
+  animation: mk-intro-failsafe 0.7s linear 6s forwards;
+}
+
+/*
+ * El último tramo repite el estado final: así `visibility` cambia a `hidden`
+ * aunque el avance se quede a un pelo de 1 por redondeo.
+ */
+@keyframes mk-intro-failsafe {
+  85%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.mk-intro[data-phase='done'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-intro__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--mk-intro-bg, var(--mk-base, #f6f1e7));
+  opacity: var(--mk-intro-backdrop, 1);
+}
+
+.mk-intro__opening {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mk-intro__gate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 6vh, 56px);
+  width: min(100%, 34rem);
+  max-height: 100%;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  text-align: center;
+  transition:
+    opacity var(--mk-dur, 0.6s) var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform var(--mk-dur, 0.6s) var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    visibility 0s linear var(--mk-dur, 0.6s);
+}
+
+.mk-intro:not([data-phase='gate']) .mk-intro__gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mk-intro:not([data-level='minimo'], [data-phase='gate']) .mk-intro__gate {
+  transform: translate3d(0, -14px, 0) scale(0.985);
+}
+
+.mk-intro__content {
+  display: grid;
+  gap: 0.6em;
+  justify-items: center;
+}
+
+.mk-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mk-intro__button,
+.mk-intro__skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.6em;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    opacity 0.3s linear,
+    transform 0.3s var(--mk-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-intro__button--primary {
+  border-color: var(--mk-intro-ink, var(--mk-ink, #14110f));
+  background: var(--mk-intro-ink, var(--mk-ink, #14110f));
+  color: var(--mk-intro-bg, var(--mk-base, #f6f1e7));
+}
+
+.mk-intro__button:focus-visible,
+.mk-intro__skip:focus-visible {
+  outline: 2px solid var(--mk-accent, currentColor);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .mk-intro:not([data-level='minimo']) .mk-intro__button:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.mk-intro:not([data-level='minimo']) .mk-intro__button:active {
+  transform: scale(0.97);
+}
+
+.mk-intro__skip {
+  position: absolute;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  inset-inline-end: 20px;
+  min-height: 44px;
+  padding: 0 1.2em;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.mk-intro__skip[hidden] {
+  display: none;
+}

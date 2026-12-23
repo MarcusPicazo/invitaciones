@@ -1,0 +1,44 @@
+/*
+ * ImageTrail: zona con una estela de fotos. Variables que la colección puede fijar:
+ *   --mk-trail-size     ancho de cada foto (por defecto, entre 104 y 190 px)
+ *   --mk-trail-ratio    proporción de cada foto (4 / 5)
+ *   --mk-trail-radius   radio de las esquinas
+ */
+.mk-trail {
+  position: relative;
+}
+
+.mk-trail[data-active='true'] {
+  /* El arrastre horizontal del dedo es de la estela; el vertical sigue siendo scroll. */
+  touch-action: pan-y;
+}
+
+.mk-trail__layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.mk-trail[data-over='true'] > .mk-trail__layer {
+  z-index: 2;
+}
+
+.mk-trail__content {
+  position: relative;
+  z-index: 1;
+}
+
+.mk-trail__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--mk-trail-size, clamp(104px, 30vw, 190px));
+  aspect-ratio: var(--mk-trail-ratio, 4 / 5);
+  border-radius: var(--mk-trail-radius, 4px);
+  object-fit: cover;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+}

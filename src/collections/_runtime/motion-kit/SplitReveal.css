@@ -1,0 +1,64 @@
+/*
+ * SplitReveal · texto que se arma por piezas.
+ * El texto se ve desde el primer pintado; el estado oculto lo arma JavaScript.
+ */
+.mk-split {
+  position: relative;
+}
+
+/* El texto completo, solo para lectores de pantalla. */
+.mk-split__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mk-split__visual {
+  display: block;
+}
+
+:where(span, strong, em).mk-split > .mk-split__visual {
+  display: inline;
+}
+
+.mk-split__char,
+.mk-split__word {
+  will-change: transform, opacity;
+}
+
+/* Aire para que la máscara de línea no corte acentos ni las colas de g, j, p, y. */
+.mk-split__line-mask {
+  margin-block: -0.14em;
+  padding-block: 0.14em;
+}
+
+/*
+ * `prepaint`: oculto desde el primer pintado. Si JavaScript no llega a armarlo
+ * en 3 s, aparece solo.
+ */
+.mk-split[data-prepaint]:not([data-mk-armed]) > .mk-split__visual {
+  opacity: 0;
+  animation: mk-split-failsafe 0.3s linear 3s forwards;
+}
+
+@keyframes mk-split-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* `minimo`: un fundido del bloque completo. */
+.mk-split[data-mk-armed='fade'] > .mk-split__visual {
+  opacity: 0;
+  transition: opacity 0.3s linear;
+}
+
+.mk-split[data-mk-armed='fade'][data-mk-shown] > .mk-split__visual {
+  opacity: 1;
+}

@@ -5,6 +5,7 @@
     "off": "Off"
   },
   "intro": {
+    "label": "Welcome",
     "withSound": "Enter with sound",
     "withoutSound": "Enter without sound",
     "enter": "Enter",
@@ -12,11 +13,15 @@
     "replay": "Play the opening again"
   },
   "sound": {
+    "label": "Sound",
     "mute": "Mute music",
     "unmute": "Play music"
   },
   "confirm": {
     "hold": "Press and hold to confirm",
+    "stamp": "Press the seal to confirm",
+    "tear": "Tear the ticket to confirm",
+    "star": "Light your star to confirm",
     "holding": "Keep holding…",
     "tap": "Confirm with one tap",
     "done": "Confirmed"

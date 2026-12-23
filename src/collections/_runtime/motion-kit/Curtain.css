@@ -1,0 +1,75 @@
+/*
+ * Curtain · transición entre secciones y piezas.
+ *
+ * Variables: --mk-curtain-color (por defecto --mk-ink), --mk-curtain-ink (color
+ * del contenido, por defecto --mk-base), --mk-curtain-z (90).
+ */
+.mk-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mk-curtain-z, 90);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--mk-curtain-ink, var(--mk-base, #f6f1e7));
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.mk-curtain[data-contained] {
+  position: absolute;
+}
+
+/* Mientras tapa, la cortina se ve y detiene los toques. */
+.mk-curtain:not([data-state='idle']) {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mk-curtain__panel,
+.mk-curtain__band {
+  position: absolute;
+  inset-block: 0;
+  background: var(--mk-curtain-color, var(--mk-ink, #14110f));
+}
+
+.mk-curtain__panel {
+  inset-inline: 0;
+  will-change: clip-path;
+}
+
+/* Bandas verticales; cada una monta un píxel sobre la siguiente para que no se vea la costura. */
+.mk-curtain__band {
+  inset-inline-start: calc(var(--mk-band) * 100% / var(--mk-bands));
+  width: calc(100% / var(--mk-bands) + 1px);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.mk-curtain__content {
+  position: relative;
+  opacity: 0;
+}
+
+/* `minimo`: fundido del color completo. */
+.mk-curtain[data-level='minimo'] {
+  opacity: 0;
+  transition:
+    opacity 0.3s linear,
+    visibility 0s linear 0.3s;
+}
+
+.mk-curtain[data-level='minimo']:is([data-state='cover'], [data-state='covered']) {
+  opacity: 1;
+  transition: opacity 0.3s linear;
+}
+
+.mk-curtain[data-level='minimo'][data-state='uncover'] {
+  transition: opacity 0.3s linear;
+}
+
+.mk-curtain[data-level='minimo'] .mk-curtain__content {
+  opacity: 1;
+}
