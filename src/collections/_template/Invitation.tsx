@@ -21,30 +21,36 @@ import './theme.css';
  * textos de la colección (`t`).
  */
 export default function Invitation(props: PieceProps) {
-  const { data, locale, guest, rsvp, links, branding, reducedMotion, onLocaleChange } = props;
+  const { data, locale, guest, rsvp, links, branding, motionLevel, onLocaleChange } = props;
   const t = getTranslator(locale);
   const view = createEventView(data, locale);
   const form = useRsvpForm(guest, rsvp);
   const rootRef = useRef<HTMLDivElement>(null);
   const ids = useId();
 
-  // Movimiento con scroll: GSAP se carga después del primer pintado y solo si
-  // el invitado no pidió movimiento reducido. Se rehace al cambiar de idioma.
+  // motion-kit: aquí irá <MotionLevelProvider level={motionLevel}> envolviendo la
+  // pieza, y dentro <MotionToggle control={props.motionControl} /> (el interruptor
+  // visible "Animaciones ON/OFF"). Mientras, la pieza lee `motionLevel` directo.
+
+  // Movimiento con scroll: GSAP se carga después del primer pintado y nunca en
+  // el nivel `minimo`. En `suave` el recorrido y la duración son menores. Se
+  // rehace al cambiar de idioma o de nivel.
   useMotion(
     rootRef,
-    !reducedMotion,
+    motionLevel !== 'minimo',
     ({ gsap, root }) => {
+      const cine = motionLevel === 'cine';
       gsap.utils.toArray<HTMLElement>('[data-reveal]', root).forEach((element) => {
         gsap.from(element, {
-          y: 32,
+          y: cine ? 32 : 12,
           autoAlpha: 0,
-          duration: 0.9,
+          duration: cine ? 0.9 : 0.5,
           ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 85%' },
         });
       });
     },
-    [locale],
+    [locale, motionLevel],
   );
 
   const tagline = view.text(data.invitation.tagline) || t(`types.${data.type}`);
@@ -57,6 +63,7 @@ export default function Invitation(props: PieceProps) {
       piece="invitation"
       context={props}
       defaultPalette={manifest.defaultPalette}
+      defaults={{ fontPair: manifest.defaultFontPair, intro: manifest.defaultIntro }}
       className={fontClassName}
     >
       <LanguageButton data={data} locale={locale} onLocaleChange={onLocaleChange} />

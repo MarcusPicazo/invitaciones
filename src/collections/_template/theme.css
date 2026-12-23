@@ -3,46 +3,81 @@
  *
  * 1. Todo vive bajo la clase raíz `.cl-<slug>`: así no choca con la plataforma
  *    ni con otras colecciones.
- * 2. Las paletas son variables CSS que cambian con `data-palette`.
- * 3. Las animaciones de entrada van aquí, en CSS, para que arranquen en el
+ * 2. Los colores salen SOLO de las variables `--p-*` que `PieceRoot` pone en el
+ *    elemento raíz (modo `tokens`): la paleta de la biblioteca que eligió el
+ *    cliente, o "Mi color". Aquí no se escribe ningún color a mano.
+ *
+ *      --p-ink             texto (o fondo, en una colección oscura)
+ *      --p-base            fondo claro (o texto, en una colección oscura)
+ *      --p-accent          color de firma: rellenos, líneas, adornos
+ *      --p-accent2         color de apoyo
+ *      --p-soft            fondo secundario (puede ser claro u oscuro)
+ *      --p-accent-on-base  `accent` ya legible como texto sobre `base`
+ *      --p-accent-on-ink   `accent` ya legible como texto sobre `ink`
+ *      --p-accent2-on-base / --p-accent2-on-ink   lo mismo para `accent2`
+ *      --p-accent-fill     `accent` como relleno con texto encima (botones, bandas)
+ *      --p-on-accent       el texto que va sobre ese relleno (ink o base)
+ *      --p-on-soft         texto sobre un fondo `soft` (ink o base)
+ *
+ *    Para texto pequeño de color usa siempre las variantes `-on-*`: son las que
+ *    garantizan contraste AA. Los tonos intermedios se derivan con `color-mix`.
+ * 3. El par tipográfico se elige con `[data-font-pair='<id>']`.
+ * 4. Las animaciones de entrada van aquí, en CSS, para que arranquen en el
  *    primer pintado. Lo que depende del scroll va con `useMotion` (GSAP).
- * 4. El bloque de movimiento reducido al final es obligatorio.
+ * 5. Niveles de movimiento: `[data-motion-level='suave']` acorta y calma; el
+ *    bloque de movimiento reducido (`minimo`), al final, es obligatorio.
  */
 
-/* Color de fondo del documento mientras esta colección está en pantalla. */
+/*
+ * Color de fondo del documento mientras esta colección está en pantalla. El
+ * documento no ve las variables de la pieza: aquí sí va el color escrito, uno
+ * por paleta del manifiesto (su `base`, porque esta colección es clara).
+ */
 :root:has(.cl-plantilla) {
-  background: #101418;
-  color-scheme: dark;
-}
-:root:has(.cl-plantilla[data-palette='dia']) {
-  background: #f6f2ea;
+  background: #f6f1e7;
   color-scheme: light;
+}
+:root:has(.cl-plantilla[data-palette='salvia']) {
+  background: #f3f4ee;
+}
+:root:has(.cl-plantilla[data-palette='medianoche-oro']) {
+  background: #f2eee6;
 }
 
 .cl-plantilla {
-  --tpl-bg: #101418;
-  --tpl-fg: #f3efe7;
-  --tpl-muted: #a9a59c;
-  --tpl-accent: #d9a441;
-  --tpl-line: rgb(243 239 231 / 0.16);
+  /* Colección clara: el fondo es `base` y el texto `ink`. */
+  --tpl-bg: var(--p-base);
+  --tpl-fg: var(--p-ink);
+  --tpl-muted: color-mix(in oklab, var(--p-ink) 68%, var(--p-base));
+  /* Texto y líneas de color: la variante legible. */
+  --tpl-accent: var(--p-accent-on-base);
+  /* Rellenos (botones): el color de firma, con el texto que se lee encima. */
+  --tpl-fill: var(--p-accent-fill);
+  --tpl-on-fill: var(--p-on-accent);
+  --tpl-panel: var(--p-soft);
+  --tpl-on-panel: var(--p-on-soft);
+  --tpl-line: color-mix(in oklab, var(--p-ink) 16%, transparent);
   --tpl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Par tipográfico por defecto (`romantica`) y los demás que ofrece. */
+  --tpl-display: var(--tpl-font-cormorant), Georgia, serif;
+  --tpl-text: var(--tpl-font-figtree), system-ui, sans-serif;
+  --tpl-display-style: italic;
+
+  &[data-font-pair='moderna'] {
+    --tpl-display: var(--tpl-font-instrument-serif), Georgia, serif;
+    --tpl-text: var(--tpl-font-instrument-sans), system-ui, sans-serif;
+    --tpl-display-style: normal;
+  }
 
   position: relative;
   min-height: 100dvh;
   background: var(--tpl-bg);
   color: var(--tpl-fg);
-  font-family: var(--tpl-font-text), system-ui, sans-serif;
+  font-family: var(--tpl-text);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-
-  &[data-palette='dia'] {
-    --tpl-bg: #f6f2ea;
-    --tpl-fg: #1c1f24;
-    --tpl-muted: #5d5a54;
-    --tpl-accent: #b4541f;
-    --tpl-line: rgb(28 31 36 / 0.16);
-  }
 
   h1,
   h2,
@@ -80,7 +115,8 @@
   }
 
   .tpl-title {
-    font-family: var(--tpl-font-display), Georgia, serif;
+    font-family: var(--tpl-display);
+    font-style: var(--tpl-display-style);
     font-size: clamp(3rem, 14vw, 8rem);
     font-weight: 400;
     line-height: 0.95;
@@ -120,7 +156,7 @@
   }
 
   h2 {
-    font-family: var(--tpl-font-display), Georgia, serif;
+    font-family: var(--tpl-display);
     font-size: clamp(1.75rem, 6vw, 2.5rem);
     font-weight: 400;
     line-height: 1.1;
@@ -132,15 +168,26 @@
   }
 
   .tpl-big {
-    font-family: var(--tpl-font-display), Georgia, serif;
+    font-family: var(--tpl-display);
     font-size: 1.75rem;
     font-style: italic;
   }
 
   .tpl-note {
-    padding-left: 1rem;
-    border-left: 2px solid var(--tpl-accent);
+    padding: 1rem;
+    border-left: 2px solid var(--tpl-fill);
+    background: var(--tpl-panel);
+    color: var(--tpl-on-panel);
     font-style: italic;
+  }
+
+  /* Foto de portada del cliente (espacio de medios `cover`). Sin foto, no existe. */
+  .tpl-cover {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.75rem;
+    object-fit: cover;
   }
 
   .tpl-count {
@@ -150,7 +197,7 @@
     text-align: center;
 
     dd {
-      font-family: var(--tpl-font-display), Georgia, serif;
+      font-family: var(--tpl-display);
       font-size: clamp(2rem, 10vw, 3.5rem);
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -236,9 +283,9 @@
   .tpl-button {
     display: inline-block;
     justify-self: start;
-    border-color: var(--tpl-accent);
-    background: var(--tpl-accent);
-    color: var(--tpl-bg);
+    border-color: var(--tpl-fill);
+    background: var(--tpl-fill);
+    color: var(--tpl-on-fill);
     font-weight: 600;
     text-decoration: none;
 
@@ -278,9 +325,9 @@
     gap: 0.75rem;
 
     button[aria-pressed='true'] {
-      border-color: var(--tpl-accent);
-      background: var(--tpl-accent);
-      color: var(--tpl-bg);
+      border-color: var(--tpl-fill);
+      background: var(--tpl-fill);
+      color: var(--tpl-on-fill);
     }
   }
 
@@ -326,7 +373,7 @@
   }
 
   .tpl-done {
-    font-family: var(--tpl-font-display), Georgia, serif;
+    font-family: var(--tpl-display);
     font-size: 1.5rem;
     font-style: italic;
   }
@@ -346,10 +393,17 @@
   }
 }
 
+/* Nivel `suave`: la misma entrada, más corta y con menos recorrido. */
+.cl-plantilla[data-motion-level='suave'] .tpl-title [data-char] {
+  animation-duration: 0.6s;
+  animation-delay: calc(var(--i) * 20ms + 100ms);
+}
+
 /*
- * Movimiento reducido (obligatorio). El atributo puede venir del elemento raíz
- * de la pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del
- * primer pintado cuando el sistema del invitado lo pide).
+ * Movimiento reducido (obligatorio): es el nivel `minimo`. El atributo puede
+ * venir del elemento raíz de la pieza (`motionLevel === 'minimo'`) o de <html>
+ * (lo pone un script antes del primer pintado cuando el sistema del invitado lo
+ * pide o cuando apagó las animaciones con el interruptor).
  */
 :is([data-motion='reduced'] .cl-plantilla, .cl-plantilla[data-motion='reduced']) {
   .tpl-title [data-char] {

@@ -20,22 +20,63 @@ export const manifest: CollectionManifest = {
   },
   eventTypes: ['wedding', 'quince'],
   pieces: ['invitation', 'site'],
-  palettes: [
-    {
-      id: 'noche',
-      name: { es: 'Noche', en: 'Night' },
-      swatches: ['#101418', '#f3efe7', '#d9a441'],
-    },
-    {
-      id: 'dia',
-      name: { es: 'Día', en: 'Day' },
-      swatches: ['#f6f2ea', '#1c1f24', '#b4541f'],
-    },
-  ],
-  defaultPalette: 'noche',
+
+  // Paletas: ids de la biblioteca (`_contract/palettes.ts`). La colección no
+  // escribe colores: `theme.css` se pinta con las variables `--p-*` que le
+  // llegan. "Mi color" funciona solo, sobre cualquiera de estas.
+  palettes: ['marfil-champana', 'salvia', 'medianoche-oro'],
+  defaultPalette: 'marfil-champana',
+
+  // Pares tipográficos (`_contract/fontPairs.ts`), de uno a tres. Cada familia
+  // de cada par va en `fonts.ts` y en la lista `fonts` de abajo.
+  fontPairs: ['romantica', 'moderna'],
+  defaultFontPair: 'romantica',
   fonts: [
-    { family: 'Newsreader', role: 'display', preload: true },
-    { family: 'Figtree', role: 'text', preload: true },
+    { family: 'Cormorant Garamond', role: 'display', preload: false },
+    { family: 'Figtree', role: 'text', preload: false },
+    { family: 'Instrument Serif', role: 'display', preload: false },
+    { family: 'Instrument Sans', role: 'text', preload: false },
   ],
+
+  // Variantes de apertura de la invitación. Al menos una.
+  intros: [{ id: 'letras', name: { es: 'Letra por letra', en: 'Letter by letter' } }],
+  defaultIntro: 'letras',
+
+  // Secciones que la página del evento sabe pintar, en su orden por defecto.
+  // `fixed: true`: no se puede ocultar desde el Estudio.
+  sections: [
+    { id: 'countdown', fixed: false },
+    { id: 'venues', fixed: true },
+    { id: 'schedule', fixed: false },
+    { id: 'dressCode', fixed: false },
+    { id: 'gifts', fixed: false },
+    { id: 'notes', fixed: false },
+  ],
+  // `true` si tu página pinta las secciones en el orden de `appearance.sections`.
+  sectionOrder: false,
+
+  // Dónde puede ir una foto o un video del cliente. `none`: solo arte de la colección.
+  mediaSlots: [
+    {
+      id: 'opening',
+      piece: 'invitation',
+      section: 'opening',
+      kind: 'none',
+      label: { es: 'Apertura de la invitación', en: 'Invitation opening' },
+    },
+    {
+      id: 'cover',
+      piece: 'site',
+      section: 'hero',
+      kind: 'image',
+      requirement: 'optional',
+      aspect: '4:5',
+      label: { es: 'Foto de portada', en: 'Cover photo' },
+    },
+  ],
+
+  webgl: false,
+  motionLevels: ['cine', 'suave', 'minimo'],
+  style: ['clasica'],
   thumbnails,
 };

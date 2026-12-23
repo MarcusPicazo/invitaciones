@@ -88,7 +88,7 @@ export const sample: CollectionSample = {
       },
     },
     rsvp: { enabled: true, deadline: '2027-09-01' },
-    appearance: { palette: 'noche' },
+    appearance: { palette: 'marfil-champana' },
   },
   guests: [
     { id: 'familia-ejemplo', name: 'Familia Ejemplo', passes: 4 },

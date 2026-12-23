@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 
 import { createEventView } from '../_contract/event-view';
+import { mediaFor } from '../_contract/media';
 import type { PieceProps } from '../_contract/types';
 import { Chars, PieceRoot, useMotion } from '../_runtime';
 
@@ -18,27 +19,32 @@ import './theme.css';
  * activó. Una sección apagada o sin contenido no deja hueco ni título vacío.
  */
 export default function EventSite(props: PieceProps) {
-  const { data, locale, links, branding, reducedMotion, onLocaleChange } = props;
+  const { data, locale, links, branding, motionLevel, onLocaleChange } = props;
   const t = getTranslator(locale);
   const view = createEventView(data, locale);
   const rootRef = useRef<HTMLDivElement>(null);
   const { schedule, dressCode, gifts, notes, countdown } = data.sections;
+  // Espacio de medios `cover` (opcional): si el cliente no puso foto, no se pinta nada.
+  const cover = mediaFor(data, 'cover').find((item) => item.kind === 'image');
 
+  // motion-kit: aquí irá <MotionLevelProvider level={motionLevel}> y, dentro,
+  // <MotionToggle control={props.motionControl} />. Ver `Invitation.tsx`.
   useMotion(
     rootRef,
-    !reducedMotion,
+    motionLevel !== 'minimo',
     ({ gsap, root }) => {
+      const cine = motionLevel === 'cine';
       gsap.utils.toArray<HTMLElement>('[data-reveal]', root).forEach((element) => {
         gsap.from(element, {
-          y: 32,
+          y: cine ? 32 : 12,
           autoAlpha: 0,
-          duration: 0.9,
+          duration: cine ? 0.9 : 0.5,
           ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 85%' },
         });
       });
     },
-    [locale],
+    [locale, motionLevel],
   );
 
   return (
@@ -48,6 +54,7 @@ export default function EventSite(props: PieceProps) {
       piece="site"
       context={props}
       defaultPalette={manifest.defaultPalette}
+      defaults={{ fontPair: manifest.defaultFontPair, intro: manifest.defaultIntro }}
       className={fontClassName}
     >
       <LanguageButton data={data} locale={locale} onLocaleChange={onLocaleChange} />
@@ -64,6 +71,23 @@ export default function EventSite(props: PieceProps) {
             {view.date({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
           </p>
           {view.text(data.place) ? <p className="tpl-place">{view.text(data.place)}</p> : null}
+          {cover ? (
+            // Las piezas no dependen del optimizador de imágenes de Next: la foto
+            // ya llega redimensionada. El punto focal decide el recorte.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="tpl-cover"
+              src={cover.src}
+              width={cover.width}
+              height={cover.height}
+              alt={view.text(cover.alt)}
+              style={{
+                objectPosition: cover.focal
+                  ? `${cover.focal.x * 100}% ${cover.focal.y * 100}%`
+                  : undefined,
+              }}
+            />
+          ) : null}
         </header>
 
         {countdown.enabled ? (
