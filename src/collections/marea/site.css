@@ -656,10 +656,6 @@
     }
   }
 
-  .mr-curtain .mr-mono {
-    color: var(--mr-foam);
-  }
-
   /* ── Escritorio ───────────────────────────────────────────────────────── */
 
   @media (min-width: 900px) {

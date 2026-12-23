@@ -369,6 +369,11 @@
     }
   }
 
+  /* Sobre el agua de una cortina, el monograma va en espuma. */
+  .mk-curtain .mr-mono {
+    color: var(--mr-foam);
+  }
+
   .mr-mono-text {
     position: relative;
     display: flex;
