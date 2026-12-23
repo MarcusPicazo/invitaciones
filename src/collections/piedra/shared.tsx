@@ -93,9 +93,9 @@ export function Relief({ initials, label }: { initials: string[]; label: string 
         type="button"
         className="pd-relief-button"
         data-light={light}
-        aria-label={label}
         onClick={() => setLight((current) => (current + 1) % LIGHTS)}
       >
+        <span className="mk-sr">{label}</span>
         <Monogram initials={initials} />
       </button>
     </Tilt>

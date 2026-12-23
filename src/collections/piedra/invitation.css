@@ -36,9 +36,14 @@
       content: '';
     }
 
+    /*
+     * La llegada cuelga de arriba (no se centra): cuando llegan las fuentes y
+     * un renglón cambia de alto, lo de encima no se mueve.
+     */
     .mk-intro__gate {
+      align-self: start;
       gap: clamp(1.4rem, 4svh, 2.6rem);
-      padding-top: max(6.5rem, 14svh);
+      padding-top: max(7.5rem, 17svh);
     }
 
     .mk-intro__content {
@@ -64,7 +69,11 @@
     }
   }
 
+  /* Siempre reserva dos renglones: al llegar la fuente romana (más ancha) nada brinca. */
   .pd-gate-guest {
+    display: grid;
+    align-content: center;
+    min-height: 2.24em;
     max-width: 100%;
     font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
     font-size: calc(clamp(1.5rem, 7vw, 2.4rem) * var(--pd-display-scale));
@@ -77,6 +86,7 @@
   }
 
   .pd-gate-from {
+    min-height: 1.6em;
     color: var(--pd-muted);
     font-size: 0.95rem;
     text-wrap: balance;
@@ -101,6 +111,11 @@
     container-type: size;
   }
 
+  /* En la llegada la apertura no existe todavía: ni se pinta ni ocupa memoria. */
+  .pd-intro[data-phase='gate'] .pd-open {
+    visibility: hidden;
+  }
+
   .pd-open-night {
     position: absolute;
     inset: 0;
@@ -113,6 +128,9 @@
     position: absolute;
     inset: 0;
     transform: scale(var(--pd-push));
+  }
+
+  .pd-intro[data-phase='opening'] .pd-open-camera {
     will-change: transform;
   }
 
@@ -321,6 +339,9 @@
     padding: 1.2rem 1.4rem;
     border: 1px solid var(--pd-line);
     background: var(--pd-tint);
+
+    /* Sobre el fondo teñido el acento ya no alcanza el contraste. */
+    --pd-tag: var(--pd-fg);
   }
 
   .pd-parents {

@@ -615,6 +615,16 @@
     }
   }
 
+  /*
+   * Lo que queda bajo el primer pliegue no se maqueta ni se pinta hasta que se
+   * acerca: el arranque (y la llegada, que lo tapa todo) pesa menos.
+   */
+  .pd-section,
+  .pd-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 36rem;
+  }
+
   .pd-section[data-tone='soft'] {
     background-image: var(--pd-grain);
   }
