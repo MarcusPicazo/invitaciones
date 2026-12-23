@@ -23,6 +23,7 @@ export const EVENT_DATA_VERSION = 1;
 export const EVENT_TYPES = ['wedding', 'quince', 'sweet16', 'graduation', 'other'] as const;
 export const VENUE_KINDS = ['religious', 'civil', 'reception', 'other'] as const;
 export const GIFT_KINDS = ['registry', 'cash', 'transfer', 'other'] as const;
+export const TRAVEL_KINDS = ['flight', 'transfer', 'weather', 'packing', 'other'] as const;
 export const PIECE_IDS = ['invitation', 'site', 'album'] as const;
 
 const localeSchema = z.enum(locales);
@@ -207,6 +208,32 @@ const sectionsSchema = z.object({
             detail: localizedTextSchema.optional(),
             /** Código de reserva o tarifa especial. */
             code: z.string().trim().max(40).optional(),
+            url: httpUrl.optional(),
+          }),
+        )
+        .max(8)
+        .default([]),
+    })
+    .default({ enabled: false, items: [] }),
+
+  /**
+   * Viaje, para eventos de destino: cómo llegar (vuelos), traslados, clima y qué
+   * llevar. El hospedaje sigue en `lodging`. Las colecciones que no tienen esta
+   * sección simplemente la ignoran.
+   */
+  travel: z
+    .object({
+      ...sectionBase,
+      intro: localizedTextSchema.optional(),
+      items: z
+        .array(
+          z.object({
+            kind: z.enum(TRAVEL_KINDS),
+            /** Título propio; si falta, la colección usa el de su tipo ("Vuelos"). */
+            title: localizedTextSchema.optional(),
+            text: localizedTextSchema.optional(),
+            /** Lista corta: qué llevar, aeropuertos cercanos, horarios de traslado. */
+            list: z.array(localizedTextSchema).max(12).default([]),
             url: httpUrl.optional(),
           }),
         )
@@ -401,6 +428,7 @@ export type EventDataInput = z.input<typeof eventDataSchema>;
 export type EventType = (typeof EVENT_TYPES)[number];
 export type VenueKind = (typeof VENUE_KINDS)[number];
 export type GiftKind = (typeof GIFT_KINDS)[number];
+export type TravelKind = (typeof TRAVEL_KINDS)[number];
 export type PieceId = (typeof PIECE_IDS)[number];
 export type LocalizedText = z.output<typeof localizedTextSchema>;
 export type Photo = z.output<typeof photoSchema>;

@@ -1,0 +1,927 @@
+/*
+ * Marea · estilos comunes de las tres piezas (prefijo `mr-`).
+ *
+ * 1. Todo vive bajo `.cl-marea`.
+ * 2. Marea no tiene paletas propias: los colores llegan como `--pal-*` (paletas
+ *    de la biblioteca y "Mi color") y aquí se reparten. Es una colección clara:
+ *    `base` es la arena y `ink` el texto; `accent2` es el mar y `accent` el sol.
+ * 3. La luz cambia con la hora del evento: `--mr-sun-x`, `--mr-sun-y` y
+ *    `--mr-warm` llegan en línea desde `lightProps` (`shared.tsx`).
+ * 4. Lo primero que se ve entra con CSS; lo que depende del scroll, con
+ *    `useMareaMotion`. Solo se animan `transform`, `opacity` y `clip-path`.
+ * 5. El bloque de movimiento reducido del final es obligatorio.
+ */
+
+/* Fondo del documento: es lo que se ve al rebotar el scroll. */
+:root:has(.cl-marea) {
+  background: #f8f2e8;
+  color-scheme: light;
+}
+:root:has(.cl-marea[data-palette='azul-polvo-plata']) {
+  background: #f2f5f8;
+}
+:root:has(.cl-marea[data-palette='durazno-oliva']) {
+  background: #fbf4ec;
+}
+:root:has(.cl-marea[data-palette='medianoche-oro']) {
+  background: #f2eee6;
+}
+
+.cl-marea {
+  --mr-sand: #f8f2e8;
+  --mr-ink: #2a2320;
+  --mr-soft: #f0e4d2;
+  --mr-on-soft: #2a2320;
+  --mr-accent: #a8472d;
+  --mr-accent-on-ink: #e8846a;
+  --mr-accent-raw: #e8846a;
+  --mr-sea-raw: #2e6f8e;
+
+  /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
+  &[data-palette-source] {
+    --mr-sand: var(--pal-base);
+    --mr-ink: var(--pal-ink);
+    --mr-soft: var(--pal-soft);
+    --mr-on-soft: var(--pal-on-soft);
+    --mr-accent: var(--pal-accent-on-base);
+    --mr-accent-on-ink: var(--pal-accent-on-ink);
+    --mr-accent-raw: var(--pal-accent);
+    --mr-sea-raw: var(--pal-accent2);
+  }
+
+  /* En azul polvo y plata, el mar es el azul (la plata queda para la espuma). */
+  &[data-palette='azul-polvo-plata'] {
+    --mr-sea-raw: var(--pal-accent);
+  }
+
+  --mr-sea: var(--mr-sea-raw);
+  --mr-deep: color-mix(in srgb, var(--mr-sea-raw) 66%, var(--mr-ink));
+  --mr-foam: color-mix(in srgb, var(--mr-sand) 35%, #fff);
+  --mr-gold: color-mix(in srgb, var(--mr-accent-raw) 50%, #ffd58a);
+  --mr-sun-x: 72%;
+  --mr-sun-y: 36%;
+  --mr-warm: 80%;
+  --mr-gutter: clamp(1.25rem, 5vw, 4rem);
+  --mr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mr-names-delay: 2.9s;
+  /* Grano de arena: ruido fijo, se pinta una sola vez por baldosa. */
+  --mr-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 .9 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Color del texto, del fondo y de las etiquetas en la franja donde se está. */
+  --mr-fg: var(--mr-ink);
+  --mr-here: var(--mr-sand);
+  --mr-tag: var(--mr-accent);
+
+  [data-tone='soft'] {
+    --mr-fg: var(--mr-on-soft);
+    --mr-here: var(--mr-soft);
+    --mr-tag: var(--mr-on-soft);
+  }
+
+  [data-tone='ink'] {
+    --mr-fg: var(--mr-sand);
+    --mr-here: var(--mr-ink);
+    --mr-tag: var(--mr-accent-on-ink);
+  }
+
+  &,
+  [data-tone] {
+    --mr-muted: color-mix(in srgb, var(--mr-fg) 76%, var(--mr-here));
+    --mr-line: color-mix(in srgb, var(--mr-fg) 24%, transparent);
+    --mr-tint: color-mix(in srgb, var(--mr-fg) 6%, var(--mr-here));
+  }
+
+  /* Sobre una tarjeta teñida el acento ya no alcanza el contraste: las etiquetas van en tinta. */
+  .mr-venues li,
+  .mr-cards > li {
+    --mr-tag: var(--mr-fg);
+  }
+
+  /* Biblioteca de movimiento: sus controles toman los colores de Marea. */
+  --mk-ink: var(--mr-ink);
+  --mk-base: var(--mr-sand);
+  --mk-accent: var(--mr-ink);
+  --mk-curtain-color: var(--mr-deep);
+  --mk-curtain-ink: var(--mr-foam);
+
+  /* Pares tipográficos. */
+  --mr-font-display: var(--mr-font-moderna-display);
+  --mr-font-text: var(--mr-font-moderna-text);
+  --mr-display-scale: 1.08;
+  --mr-display-track: -0.015em;
+
+  &[data-font-pair='editorial'] {
+    --mr-font-display: var(--mr-font-editorial-display);
+    --mr-font-text: var(--mr-font-editorial-text);
+    --mr-display-scale: 0.96;
+    --mr-display-track: -0.025em;
+  }
+
+  &[data-level='suave'] {
+    --mr-names-delay: 1.9s;
+  }
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--mr-sand) var(--mr-grain);
+  color: var(--mr-ink);
+  font-family: var(--mr-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  /* Sin peso propio (`:where`): no pisan los controles de la biblioteca de movimiento. */
+  :where(button, input, textarea) {
+    color: inherit;
+    font: inherit;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mr-fg);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  /* ── Arte ─────────────────────────────────────────────────────────────── */
+
+  .mr-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mr-a-sky {
+    fill: color-mix(in srgb, var(--mr-gold) 42%, var(--mr-sand));
+  }
+  [data-tint='1'] .mr-a-sky {
+    fill: color-mix(in srgb, var(--mr-accent-raw) 34%, var(--mr-sand));
+  }
+  [data-tint='2'] .mr-a-sky {
+    fill: color-mix(in srgb, var(--mr-sea-raw) 20%, var(--mr-foam));
+  }
+  .mr-a-sun {
+    fill: color-mix(in srgb, var(--mr-gold) 55%, #fff);
+  }
+  .mr-a-sea {
+    fill: var(--mr-sea);
+  }
+  .mr-a-deep {
+    fill: var(--mr-deep);
+  }
+  .mr-a-foam {
+    fill: var(--mr-foam);
+  }
+  .mr-a-far {
+    fill: color-mix(in srgb, var(--mr-deep) 42%, var(--mr-sand));
+  }
+  .mr-a-shore {
+    fill: var(--mr-soft);
+  }
+  .mr-a-sandline,
+  .mr-a-glint {
+    fill: none;
+    stroke: var(--mr-foam);
+    stroke-linecap: round;
+    stroke-width: 3;
+  }
+  .mr-a-glint {
+    stroke-opacity: 0.5;
+  }
+  .mr-a-land {
+    fill: color-mix(in srgb, var(--mr-ink) 80%, var(--mr-deep));
+    stroke: color-mix(in srgb, var(--mr-ink) 80%, var(--mr-deep));
+  }
+  .mr-a-drape {
+    fill: var(--mr-foam);
+    stroke: color-mix(in srgb, var(--mr-ink) 30%, transparent);
+    stroke-width: 0.6;
+  }
+
+  .mr-edge {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* El mar quieto: tres láminas que apenas se mecen. */
+  .mr-shoreline {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(64px, 13svh, 128px);
+    overflow: clip;
+    pointer-events: none;
+    transition: opacity 1.4s linear;
+
+    .mr-edge {
+      position: absolute;
+      bottom: 0;
+      left: -4%;
+      width: max(108%, 56rem);
+      animation: mr-sway 9s ease-in-out infinite alternate;
+    }
+    .mr-a-deep {
+      height: 100%;
+      opacity: 0.4;
+    }
+    .mr-a-sea {
+      height: 74%;
+      opacity: 0.5;
+      animation-duration: 7s;
+      animation-direction: alternate-reverse;
+    }
+    .mr-a-foam {
+      height: 74%;
+      fill: none;
+      stroke: var(--mr-foam);
+      stroke-width: 3;
+      vector-effect: non-scaling-stroke;
+      animation-duration: 7s;
+      animation-direction: alternate-reverse;
+
+      path {
+        vector-effect: non-scaling-stroke;
+      }
+    }
+  }
+
+  /* Con el lienzo encendido, el mar quieto le cede el lugar. */
+  .mr-sea ~ .mr-shoreline {
+    opacity: 0;
+  }
+
+  /*
+   * El lienzo del mar. Sus colores salen de aquí: `Sea.tsx` los lee de estas
+   * propiedades (agua, agua profunda, espuma y sombra de las huellas).
+   */
+  .mr-sea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: var(--mr-sea);
+    outline: 0 solid var(--mr-deep);
+    text-decoration-color: var(--mr-foam);
+    caret-color: var(--mr-ink);
+  }
+
+  /* El sol (o la luna): su lugar y su calidez dependen de la hora del evento. */
+  .mr-sun {
+    position: absolute;
+    top: var(--mr-sun-y);
+    left: var(--mr-sun-x);
+    width: min(92vw, 40rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--mr-gold) var(--mr-warm), #fff) 0,
+      color-mix(in srgb, var(--mr-gold) 58%, transparent) 16%,
+      color-mix(in srgb, var(--mr-gold) 22%, transparent) 50%,
+      transparent 100%
+    );
+    translate: -50% -50%;
+    pointer-events: none;
+    animation: mr-breathe 8s ease-in-out infinite alternate;
+  }
+
+  &[data-light='day'] .mr-sun {
+    opacity: 0.75;
+  }
+
+  &[data-light='night'] .mr-sun {
+    width: min(70vw, 28rem);
+    background: radial-gradient(
+      closest-side,
+      #fff 0 11%,
+      color-mix(in srgb, var(--mr-sea-raw) 30%, transparent) 13%,
+      color-mix(in srgb, var(--mr-sea-raw) 10%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  .mr-mark {
+    display: block;
+    width: 3.4rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: var(--mr-tag);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+
+  .mr-mono {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 5.5rem;
+    aspect-ratio: 1;
+    color: var(--mr-fg);
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+    }
+
+    .mr-a-ring {
+      stroke: var(--mr-gold);
+      stroke-width: 1.5;
+    }
+    .mr-a-wave {
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 1.5;
+    }
+  }
+
+  /* Sobre el agua de una cortina, el monograma va en espuma. */
+  .mk-curtain .mr-mono {
+    color: var(--mr-foam);
+  }
+
+  .mr-mono-text {
+    position: relative;
+    display: flex;
+    gap: 0.3em;
+    margin-top: -0.5rem;
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  /* ── Texto ────────────────────────────────────────────────────────────── */
+
+  .mr-label {
+    color: var(--mr-tag);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .mr-muted {
+    color: var(--mr-muted);
+  }
+
+  .mr-h2,
+  .mr-h3,
+  .mr-big {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: var(--mr-display-track);
+    overflow-wrap: anywhere;
+  }
+
+  .mr-h2 {
+    font-size: calc(clamp(2.4rem, 7.6vw, 4.6rem) * var(--mr-display-scale));
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .mr-h3 {
+    font-size: calc(clamp(1.45rem, 4.2vw, 1.95rem) * var(--mr-display-scale));
+    line-height: 1.14;
+  }
+
+  .mr-big {
+    font-size: calc(clamp(2rem, 6.4vw, 3.6rem) * var(--mr-display-scale));
+    font-style: italic;
+    line-height: 1.05;
+  }
+
+  .mr-lede {
+    max-width: 36rem;
+    font-size: 1.125rem;
+  }
+
+  /* ── Controles ────────────────────────────────────────────────────────── */
+
+  .mr-top {
+    position: absolute;
+    z-index: 5;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: var(--mr-gutter);
+    left: var(--mr-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mr-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1.1em;
+    border: 1px solid var(--mr-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mr-sand) 82%, transparent);
+    color: var(--mr-ink);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mr-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mr-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 2.2em;
+    border: 1px solid var(--mr-fg);
+    border-radius: 999px;
+    background: var(--mr-fg);
+    color: var(--mr-here);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (hover: hover) {
+    .mr-button:not(:disabled):hover {
+      background: transparent;
+      color: var(--mr-fg);
+    }
+  }
+
+  /* ── Los nombres, escritos en la arena ────────────────────────────────── */
+
+  .mr-names-box {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .mr-names {
+    --mr-names-size: clamp(2rem, 8.4cqi, 4.6rem);
+
+    /* Hundidos en la arena: la luz les pega por abajo y la sombra queda arriba. */
+    color: color-mix(in srgb, var(--mr-ink) 84%, var(--mr-sand));
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(var(--mr-names-size) * var(--mr-display-scale));
+    font-weight: 400;
+    letter-spacing: var(--mr-display-track);
+    line-height: 0.96;
+    text-shadow:
+      0 0.018em 0 rgb(255 255 255 / 75%),
+      0 -0.012em 0 color-mix(in srgb, var(--mr-ink) 34%, transparent);
+    overflow-wrap: anywhere;
+
+    &[data-size='xl'] {
+      --mr-names-size: clamp(3.8rem, min(24cqi, 19svh), 12rem);
+    }
+    &[data-size='l'] {
+      --mr-names-size: clamp(3rem, min(16cqi, 17svh), 9.4rem);
+    }
+    &[data-size='m'] {
+      --mr-names-size: clamp(2.4rem, min(11cqi, 13svh), 6.6rem);
+    }
+    &[data-size='s'] {
+      line-height: 1.02;
+    }
+  }
+
+  .mr-names-visual,
+  .mr-name {
+    display: block;
+  }
+
+  .mr-amp {
+    display: block;
+    margin-block: 0.08em 0.12em;
+    color: var(--mr-accent);
+    font-size: max(0.4em, 1.5rem);
+    font-style: italic;
+    line-height: 1;
+    text-shadow: none;
+  }
+
+  .mr-word {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  /* Con `data-run`, cada palabra se escribe de izquierda a derecha, como con el dedo. */
+  .mr-names[data-run] .mr-word {
+    animation: mr-write 1.3s var(--mr-ease) both;
+    animation-delay: calc(var(--i) * 420ms + var(--mr-names-delay));
+  }
+
+  .mr-names[data-run] .mr-amp {
+    animation: mr-fade 0.8s linear both;
+    animation-delay: calc(var(--mr-names-delay) + 500ms);
+  }
+
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  .mr-hero-text {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: clamp(0.9rem, 2.4svh, 1.6rem);
+    width: 100%;
+    text-align: center;
+  }
+
+  .mr-hero-date {
+    font-size: 1.02rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .mr-hero-place {
+    color: var(--mr-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mr-hero-foot {
+    position: absolute;
+    right: 0;
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
+    left: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    color: var(--mr-ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .mr-scroll::after {
+    display: block;
+    width: 1px;
+    height: 1.6rem;
+    margin: 0.45rem auto 0;
+    background: currentColor;
+    content: '';
+    transform-origin: top;
+    animation: mr-drip 2.4s var(--mr-ease) infinite;
+  }
+
+  /* ── Secciones ────────────────────────────────────────────────────────── */
+
+  .mr-section {
+    position: relative;
+    padding: clamp(4.5rem, 13vw, 8.5rem) var(--mr-gutter);
+    background: var(--mr-here);
+    color: var(--mr-fg);
+
+    > * {
+      max-width: 66rem;
+      margin-inline: auto;
+    }
+
+    &:not([data-tone]) {
+      background: none;
+    }
+
+    &[data-tone='soft'] {
+      background-image: var(--mr-grain);
+    }
+  }
+
+  /* El canto de agua con el que llega una franja de color. */
+  .mr-section > .mr-section-edge {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: -4%;
+    width: 108%;
+    max-width: none;
+    height: clamp(34px, 9vw, 76px);
+    margin: 0;
+    fill: var(--mr-here);
+    transform-origin: 50% 100%;
+    transition: transform 1.6s var(--mr-ease);
+  }
+
+  &[data-mr-armed] .mr-section-edge:not([data-mr-in]) {
+    transform: translate3d(-2.5%, 0, 0) scaleY(0.12);
+  }
+
+  .mr-head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2.2rem, 6vw, 4rem);
+  }
+
+  .mr-head-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--mr-tag);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  /* Bloques que suben con la marea al asomarse. */
+  [data-mr-rise] {
+    transition:
+      opacity 0.9s linear,
+      transform 1.2s var(--mr-ease);
+  }
+
+  &[data-mr-armed] [data-mr-rise]:not([data-mr-in]) {
+    opacity: 0;
+    transform: translate3d(0, 1.8rem, 0);
+  }
+
+  [data-mr-in='now'] {
+    transition: none;
+  }
+
+  &[data-level='suave'] {
+    [data-mr-rise] {
+      transition-duration: 0.6s, 0.7s;
+    }
+    &[data-mr-armed] [data-mr-rise]:not([data-mr-in]) {
+      transform: translate3d(0, 0.8rem, 0);
+    }
+    .mr-section > .mr-section-edge {
+      transition-duration: 0.9s;
+    }
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .mr-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.4rem, 2vw, 1.5rem);
+    max-width: 34rem;
+    margin-top: 1rem;
+    text-align: center;
+
+    dd {
+      font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: calc(clamp(2.2rem, 11vw, 4.4rem) * var(--mr-display-scale));
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    dt {
+      margin-top: 0.5rem;
+      color: var(--mr-muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  }
+
+  .mr-count-done {
+    margin-top: 1rem;
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 2rem;
+    font-style: italic;
+  }
+
+  /* ── Lugares ──────────────────────────────────────────────────────────── */
+
+  .mr-venues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+
+    li {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+      padding: clamp(1.4rem, 4vw, 2rem);
+      border: 1px solid var(--mr-line);
+      border-radius: 1.4rem;
+      background: var(--mr-tint);
+    }
+  }
+
+  .mr-venue-time {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .mr-venue-note {
+    margin-top: 0.3rem;
+    font-size: 0.98rem;
+  }
+
+  /* ── Enlaces entre piezas y pie ───────────────────────────────────────── */
+
+  .mr-more {
+    display: grid;
+    justify-items: center;
+    gap: 1.4rem;
+    text-align: center;
+  }
+
+  .mr-more-title {
+    font-family: var(--mr-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(clamp(1.8rem, 6vw, 2.8rem) * var(--mr-display-scale));
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .mr-footer {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 3rem var(--mr-gutter) max(2.5rem, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .mr-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mr-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Niveles ──────────────────────────────────────────────────────────── */
+
+  &[data-level='suave'] {
+    .mr-shoreline .mr-edge,
+    .mr-sun {
+      animation: none;
+    }
+  }
+
+  &:is([data-level='minimo'], [data-lite='true']) {
+    .mr-shoreline .mr-edge,
+    .mr-sun,
+    .mr-scroll::after {
+      animation: none;
+    }
+    .mr-names[data-run] :is(.mr-word, .mr-amp) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes mr-sway {
+  from {
+    transform: translate3d(-2.4%, 0, 0);
+  }
+  to {
+    transform: translate3d(2.4%, 0, 0);
+  }
+}
+
+@keyframes mr-breathe {
+  from {
+    opacity: 0.82;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes mr-write {
+  from {
+    opacity: 0.3;
+    clip-path: inset(-12% 100% -12% -6%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-12% -6% -12% -6%);
+  }
+}
+
+@keyframes mr-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mr-drip {
+  0% {
+    transform: scaleY(0);
+  }
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio): nada se desplaza, se mece ni se escribe.
+ * Queda todo a la vista y los cambios son fundidos cortos.
+ */
+:is([data-motion='reduced'] .cl-marea, .cl-marea[data-motion='reduced']) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-mr-rise],
+  .mr-section-edge {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .mr-names :is(.mr-word, .mr-amp) {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+
+  .mr-shoreline .mr-edge,
+  .mr-sun,
+  .mr-scroll::after {
+    animation: none;
+  }
+}

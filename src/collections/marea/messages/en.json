@@ -1,0 +1,147 @@
+{
+  "types": {
+    "wedding": "Our wedding by the sea",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Scroll",
+    "index": "Index",
+    "indexLabel": "Sections of this page",
+    "closeIndex": "Close the index",
+    "top": "Cover",
+    "day": "Day",
+    "night": "Night"
+  },
+  "gate": {
+    "for": "An invitation for"
+  },
+  "invitation": {
+    "greeting": "Dear {name},",
+    "invite": {
+      "one": "We saved one place by the sea for you.",
+      "other": "We saved {count} places by the sea for you."
+    },
+    "note": "A note for you",
+    "parents": "Together with their families",
+    "when": "The day",
+    "sandHint": "Run a finger across the sand",
+    "travelTitle": "It’s a trip, too",
+    "travelText": "Flights, transfers, weather and what to pack are waiting on our page.",
+    "travelLink": "Plan the trip",
+    "siteTitle": "Everything else lives on our page",
+    "siteLink": "See all the details",
+    "replay": "Bring the tide back in"
+  },
+  "countdown": {
+    "title": "Until the tide brings us together",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Today is the day."
+  },
+  "venues": {
+    "title": "Where and when",
+    "religious": "Ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open the map"
+  },
+  "travel": {
+    "title": "The trip",
+    "flight": "Flights",
+    "transfer": "Transfers",
+    "weather": "Weather",
+    "packing": "What to pack",
+    "other": "Good to know",
+    "open": "Open the link",
+    "panorama": "The coast, from day to night",
+    "art": "Collection artwork"
+  },
+  "story": {
+    "title": "Our story"
+  },
+  "schedule": {
+    "title": "The day, tide by tide",
+    "surprise": "A surprise",
+    "highlight": "Main moment"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors we love",
+    "avoid": "Please avoid"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code",
+    "book": "Book a room"
+  },
+  "gallery": {
+    "title": "Postcards",
+    "photo": "Photo {number}",
+    "art": "Collection artwork {number}",
+    "strip": "Photo gallery, scroll sideways"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "closing": {
+    "title": "See you on the shore"
+  },
+  "rsvp": {
+    "title": "Will you come to the shore?",
+    "deadline": "Please reply by {date}",
+    "yes": "I’ll be there",
+    "no": "I can’t make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "A few words for us (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneYes": {
+      "one": "Thank you. Your place by the sea is waiting.",
+      "other": "Thank you. Your {count} places by the sea are waiting."
+    },
+    "doneNo": "Thank you for letting us know. We’ll miss you.",
+    "doneLabel": "Reply received",
+    "edit": "Change my reply"
+  },
+  "site": {
+    "kicker": "The celebration",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "Open the album",
+    "coverAlt": "Cover of {title}",
+    "dock": "Page controls"
+  },
+  "album": {
+    "kicker": "The album",
+    "intro": "After the wedding, every photo from our guests will wash up here, never cropped.",
+    "sampleNotice": "These are sample images. The real album opens with the event.",
+    "drift": "Postcards drifting on the tide",
+    "wall": "Strip {number}",
+    "photo": "Sample image {number}",
+    "wallTitles": {
+      "arrival": "The arrival",
+      "ceremony": "The ceremony on the sand",
+      "party": "The party under the stars"
+    },
+    "count": {
+      "one": "{count} photo",
+      "other": "{count} photos"
+    },
+    "siteLink": "Back to the celebration"
+  }
+}

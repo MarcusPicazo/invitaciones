@@ -1,0 +1,147 @@
+{
+  "types": {
+    "wedding": "Nuestra boda frente al mar",
+    "quince": "Mis XV años",
+    "sweet16": "Mis dulces dieciséis",
+    "graduation": "Mi graduación",
+    "other": "Nuestra celebración"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Desliza",
+    "index": "Índice",
+    "indexLabel": "Secciones de esta página",
+    "closeIndex": "Cerrar el índice",
+    "top": "Portada",
+    "day": "Día",
+    "night": "Noche"
+  },
+  "gate": {
+    "for": "Una invitación para"
+  },
+  "invitation": {
+    "greeting": "Hola, {name}:",
+    "invite": {
+      "one": "Te guardamos un lugar frente al mar.",
+      "other": "Les guardamos {count} lugares frente al mar."
+    },
+    "note": "Una nota para ti",
+    "parents": "Junto con sus familias",
+    "when": "El día",
+    "sandHint": "Pasa el dedo por la arena",
+    "travelTitle": "También es un viaje",
+    "travelText": "Vuelos, traslados, clima y qué llevar te esperan en nuestra página.",
+    "travelLink": "Planear el viaje",
+    "siteTitle": "Todo lo demás vive en nuestra página",
+    "siteLink": "Ver todos los detalles",
+    "replay": "Que vuelva a subir la marea"
+  },
+  "countdown": {
+    "title": "Para que la marea nos junte",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos",
+    "done": "Hoy es el día."
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Ceremonia",
+    "civil": "Ceremonia civil",
+    "reception": "Recepción",
+    "other": "Lugar",
+    "map": "Abrir el mapa"
+  },
+  "travel": {
+    "title": "El viaje",
+    "flight": "Vuelos",
+    "transfer": "Traslados",
+    "weather": "Clima",
+    "packing": "Qué llevar",
+    "other": "Para tomar en cuenta",
+    "open": "Abrir el enlace",
+    "panorama": "La costa, del día a la noche",
+    "art": "Arte de la colección"
+  },
+  "story": {
+    "title": "Nuestra historia"
+  },
+  "schedule": {
+    "title": "El día, ola por ola",
+    "surprise": "Una sorpresa",
+    "highlight": "Momento principal"
+  },
+  "dressCode": {
+    "title": "Código de vestimenta",
+    "recommended": "Colores que nos encantan",
+    "avoid": "Por favor evita"
+  },
+  "lodging": {
+    "title": "Dónde hospedarte",
+    "code": "Código de reserva",
+    "book": "Reservar"
+  },
+  "gallery": {
+    "title": "Postales",
+    "photo": "Foto {number}",
+    "art": "Arte de la colección {number}",
+    "strip": "Galería de fotos, desliza hacia los lados"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir"
+  },
+  "notes": {
+    "title": "Para tomar en cuenta"
+  },
+  "closing": {
+    "title": "Nos vemos en la orilla"
+  },
+  "rsvp": {
+    "title": "¿Vienes a la orilla?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos asistirán?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "message": "Unas palabras para nosotros (opcional)",
+    "send": "Enviar mi respuesta",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo otra vez.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneYes": {
+      "one": "Gracias. Tu lugar frente al mar te espera.",
+      "other": "Gracias. Sus {count} lugares frente al mar los esperan."
+    },
+    "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
+    "doneLabel": "Respuesta recibida",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "kicker": "La celebración",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Abrir el álbum",
+    "coverAlt": "Portada de {title}",
+    "dock": "Controles de la página"
+  },
+  "album": {
+    "kicker": "El álbum",
+    "intro": "Después de la boda, aquí llegarán todas las fotos de nuestros invitados, sin recortes.",
+    "sampleNotice": "Estas son imágenes de muestra. El álbum real se abre con el evento.",
+    "drift": "Postales a la deriva sobre la marea",
+    "wall": "Tira {number}",
+    "photo": "Imagen de muestra {number}",
+    "wallTitles": {
+      "arrival": "La llegada",
+      "ceremony": "La ceremonia en la arena",
+      "party": "La fiesta bajo las estrellas"
+    },
+    "count": {
+      "one": "{count} foto",
+      "other": "{count} fotos"
+    },
+    "siteLink": "Volver a la celebración"
+  }
+}

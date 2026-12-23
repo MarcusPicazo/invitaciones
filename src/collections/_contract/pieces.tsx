@@ -39,4 +39,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     site: dynamic(() => import('../carta/EventSite')),
     album: dynamic(() => import('../carta/Album')),
   },
+  marea: {
+    invitation: dynamic(() => import('../marea/Invitation')),
+    site: dynamic(() => import('../marea/EventSite')),
+    album: dynamic(() => import('../marea/Album')),
+  },
 };

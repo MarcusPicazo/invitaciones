@@ -83,3 +83,10 @@ export const cruiseEase = (time: number) => 0.5 - Math.cos(clamp(time) * Math.PI
 /** Teclas que no cuentan como "el invitado tomó el control" (modificadoras solas). */
 export const isPassiveKey = (key: string) =>
   key === 'Shift' || key === 'Control' || key === 'Alt' || key === 'Meta' || key === 'CapsLock';
+
+/**
+ * `true` si al detener el modo cine con este gesto hay que cortar a mano el
+ * tramo en curso. La rueda ya la sigue Lenis; un toque, un clic o una tecla no
+ * mueven nada por sí solos, y sin el corte la página seguiría hasta la parada.
+ */
+export const cutsCruise = (eventType: string | undefined) => eventType !== 'wheel';
