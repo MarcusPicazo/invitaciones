@@ -485,17 +485,26 @@
     outline: none;
   }
 
-  .st-obertura:is([data-estado='activa'], [data-estado='saliendo']) {
+  .st-portada:is([data-obertura='activa'], [data-obertura='saliendo']) .st-obertura {
     display: grid;
   }
 
-  .st-obertura[data-estado='saliendo'] {
+  /* Tapa el hero desde antes de que llegue el HTML de la obertura: nunca se asoma. */
+  .st-portada[data-obertura='activa']::before {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--tinta);
+    content: '';
+  }
+
+  .st-portada[data-obertura='saliendo'] .st-obertura {
     pointer-events: none;
     animation: st-cortina-sale 500ms var(--ease-quint) both;
   }
 
   /* Mientras dura, la página no se desplaza (y no brinca al soltarla). */
-  html:has(.st-obertura[data-estado='activa']) {
+  html:has(.st-portada[data-obertura='activa']) {
     overflow: hidden;
     scrollbar-gutter: stable;
   }
@@ -604,22 +613,16 @@
     margin-left: -0.03em;
   }
 
-  .st-hero__line {
+  /* El bloque sube entero; cada palabra engorda a su tiempo (peso variable). */
+  .st-hero__rise {
     display: block;
-    overflow: clip;
-    overflow-clip-margin: 0.1em;
-    padding-block: 0.02em 0.16em;
-  }
-
-  .st-hero__line + .st-hero__line {
-    margin-top: -0.17em;
+    padding-bottom: 0.12em;
+    animation: st-hero-sube 1100ms var(--ease-expo) both;
   }
 
   .st-hero__word {
-    display: inline-block;
-    transform-origin: 0 100%;
-    animation: st-hero-palabra 1100ms var(--ease-expo) both;
-    animation-delay: calc(var(--i) * 150ms);
+    animation: st-hero-peso 1100ms var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 200ms);
   }
 
   .st-hero__word--oro {
@@ -627,44 +630,27 @@
     font-style: italic;
     font-weight: 420;
     letter-spacing: -0.045em;
-    animation-name: st-hero-remate;
   }
 
-  /* Entra moviéndose y ya visible a medias (no desde opacidad 0): no retrasa el LCP. */
-  @keyframes st-hero-palabra {
+  /* Entra moviéndose y ya visible (no desde opacidad 0): no retrasa el LCP. */
+  @keyframes st-hero-sube {
     from {
-      clip-path: inset(0 0 46% 0);
-      font-weight: 100;
-      transform: translateY(0.34em);
-    }
-
-    to {
-      clip-path: inset(-10% -10% -30% -10%);
-      font-weight: 560;
-      transform: none;
+      transform: translateY(0.24em);
     }
   }
 
-  @keyframes st-hero-remate {
+  @keyframes st-hero-peso {
     from {
-      clip-path: inset(0 0 46% 0);
       font-weight: 100;
-      transform: translateY(0.34em);
-    }
-
-    to {
-      clip-path: inset(-10% -10% -30% -10%);
-      font-weight: 420;
-      transform: none;
     }
   }
 
   /* La entrada del titular espera a que la obertura se retire. */
-  .sitio:has(.st-obertura[data-estado='activa']) .st-hero__word {
+  .st-portada[data-obertura='activa'] :is(.st-hero__rise, .st-hero__word) {
     animation-play-state: paused;
   }
 
-  .sitio[data-level='minimo'] .st-hero__word {
+  .sitio[data-level='minimo'] :is(.st-hero__rise, .st-hero__word) {
     animation: none;
   }
 
@@ -718,10 +704,11 @@
     position: relative;
     z-index: 1;
     display: flex;
-    width: min(62vw, 300px);
+    width: min(100%, 340px);
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    white-space: nowrap;
   }
 
   .st-hero__demo {

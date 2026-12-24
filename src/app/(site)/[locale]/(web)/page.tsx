@@ -43,19 +43,25 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Obertura (solo la primera visita de la sesión) y hero. */}
-      <Overture
-        brand={<Wordmark size="md" filled />}
-        tagline={brand.tagline[locale]}
-        labels={{
-          title: t('overture.title'),
-          withSound: t('overture.withSound'),
-          withoutSound: t('overture.withoutSound'),
-          hint: t('overture.hint'),
-        }}
-      />
-      <script dangerouslySetInnerHTML={{ __html: overtureScript }} />
-      <Hero locale={locale} />
+      {/*
+        Hero y obertura (solo la primera visita de la sesión). El script va primero:
+        decide antes de pintar nada si esta visita tiene obertura. El hero va antes
+        que la obertura para que el titular esté en el primer pintado.
+      */}
+      <div id="portada" className="st-portada" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: overtureScript }} />
+        <Hero locale={locale} />
+        <Overture
+          brand={<Wordmark size="md" filled />}
+          tagline={brand.tagline[locale]}
+          labels={{
+            title: t('overture.title'),
+            withSound: t('overture.withSound'),
+            withoutSound: t('overture.withoutSound'),
+            hint: t('overture.hint'),
+          }}
+        />
+      </div>
 
       {/* Franja de atributos */}
       <section className="border-line border-y">

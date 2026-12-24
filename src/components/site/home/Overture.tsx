@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 import { playSiteCue, setSiteSound } from '../site-sound';
 
-import { OVERTURE_KEY } from './overture-script';
+import { OVERTURE_HOST_ID, OVERTURE_KEY } from './overture-script';
 
 const AUTO_ENTER_MS = 6000;
 const LEAVE_MS = 520;
@@ -15,7 +15,8 @@ const LEAVE_MS = 520;
  * invitación, en miniatura.
  *
  * - Solo en la primera visita de la sesión (`sessionStorage`). Un script en
- *   línea la enciende antes del primer pintado; sin JavaScript, con movimiento
+ *   línea (`overture-script.ts`) la enciende antes del primer pintado, en el
+ *   envoltorio `#portada`; sin JavaScript, con movimiento
  *   reducido o con las animaciones apagadas no existe y el hero aparece directo.
  * - Dura 1.2 s: la marca se escribe (0.6 s), el eslogan sube por palabras
  *   (0.4 s) y aparecen "Entrar con sonido" / "Entrar sin sonido".
@@ -36,7 +37,8 @@ export function Overture({ brand, tagline, labels }: OvertureProps) {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || root.dataset.estado !== 'activa') return;
+    const host = document.getElementById(OVERTURE_HOST_ID);
+    if (!root || !host || host.dataset.obertura !== 'activa') return;
     let left = false;
     const timers: number[] = [];
 
@@ -50,10 +52,10 @@ export function Overture({ brand, tagline, labels }: OvertureProps) {
       }
       setSiteSound(sound);
       if (sound) playSiteCue('enter');
-      root.dataset.estado = 'saliendo';
+      host.dataset.obertura = 'saliendo';
       timers.push(
         window.setTimeout(() => {
-          root.dataset.estado = 'vista';
+          host.dataset.obertura = 'vista';
         }, LEAVE_MS),
       );
     };
@@ -88,7 +90,6 @@ export function Overture({ brand, tagline, labels }: OvertureProps) {
       role="dialog"
       aria-label={labels.title}
       tabIndex={-1}
-      suppressHydrationWarning
       onPointerDown={(event) => {
         if (!(event.target as HTMLElement).closest('[data-obertura-entrar]')) {
           leaveRef.current(false);

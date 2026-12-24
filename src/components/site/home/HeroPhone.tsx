@@ -155,7 +155,7 @@ export function HeroPhone({ items, labels }: HeroPhoneProps) {
           autoEnter
           interactive={false}
           priority
-          sizes="(min-width: 768px) 340px, 62vw"
+          sizes="(min-width: 768px) 340px, 46vw"
         >
           {awake ? (
             <Curtain

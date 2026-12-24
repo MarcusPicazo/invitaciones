@@ -72,12 +72,15 @@ export async function Hero({ locale }: { locale: Locale }) {
             className="st-hero__title titular-gigante"
             style={{ '--ancho': headlineEm(word, flourish) } as CSSProperties}
           >
-            <span className="st-hero__line">
+            {/*
+              Un solo bloque de texto: así el titular (y no el póster) es lo más
+              grande del primer pintado en celular, y el LCP no espera a la imagen.
+            */}
+            <span className="st-hero__rise">
               <span className="st-hero__word" style={{ '--i': 0 } as CSSProperties}>
                 {word}
-              </span>
-            </span>{' '}
-            <span className="st-hero__line">
+              </span>{' '}
+              <br />
               <em
                 className="st-hero__word st-hero__word--oro"
                 style={{ '--i': 1 } as CSSProperties}
