@@ -60,7 +60,8 @@
       "previous": "Previous collection",
       "next": "Next collection",
       "hint": "Drag sideways",
-      "personalizeName": "Personalize {collection}"
+      "personalizeName": "Personalize {collection}",
+      "open": "{collection}: open the live demo"
     },
     "how": {
       "kicker": "How it works",

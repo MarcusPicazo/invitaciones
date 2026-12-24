@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/i18n/locales';
 
 import { LivePhone, type LivePhonePoster } from '../LivePhone';
+import { playSiteCue } from '../site-sound';
 import { useSiteMotionLevel } from '../SiteMotion';
 
 /**
@@ -53,6 +54,7 @@ export function Bilingual({ sides, labels }: BilingualProps) {
   const show = (next: number) => {
     setTouched(true);
     setIndex(next);
+    playSiteCue('tap');
   };
 
   return (

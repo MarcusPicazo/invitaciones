@@ -39,7 +39,7 @@ export async function SiteFooter() {
   ) as Record<Locale, string>;
 
   return (
-    <footer id="cierre" className="st-cierre" data-capitulo="">
+    <footer id="cierre" className="st-cierre">
       <FooterEgg
         labels={{
           button: t('egg.button'),

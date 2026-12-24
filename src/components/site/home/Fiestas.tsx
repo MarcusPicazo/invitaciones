@@ -60,6 +60,8 @@ const ART: Record<(typeof CARDS)[number], ReactNode> = {
 export async function Fiestas({ locale }: { locale: Locale }) {
   const t = await getTranslations('Home.culture');
   const tHome = await getTranslations('Home');
+  const tCollections = await getTranslations('Collections');
+  const tPieces = await getTranslations('Pieces');
   const { manifest } = getCollection(BILINGUAL);
 
   // El idioma de la página va primero; el otro es el que descubre el toque.
@@ -72,14 +74,19 @@ export async function Fiestas({ locale }: { locale: Locale }) {
       code: code.toUpperCase(),
       src: demoHref(code, BILINGUAL, 'invitation'),
       title: tHome('hero.frameTitle', { collection }),
-      poster: thumbnail ? { ...thumbnail, alt: tHome('heroAlt', { collection }) } : undefined,
+      poster: thumbnail
+        ? {
+            ...thumbnail,
+            alt: tCollections('thumbnailAlt', { piece: tPieces('invitation'), collection }),
+          }
+        : undefined,
       switchLabel: t('bilingual.switchTo', { language: localeNames[code] }),
       status: t('bilingual.status', { language: localeNames[code] }),
     };
   }) as [BilingualSide, BilingualSide];
 
   return (
-    <section id="fiestas" className="st-fiestas" aria-labelledby="fiestas-titulo" data-capitulo="">
+    <section id="fiestas" className="st-fiestas" aria-labelledby="fiestas-titulo">
       <ChapterHead
         id="fiestas-titulo"
         count="05"

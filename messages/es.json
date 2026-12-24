@@ -60,7 +60,8 @@
       "previous": "Colección anterior",
       "next": "Colección siguiente",
       "hint": "Arrastra hacia los lados",
-      "personalizeName": "Personalizar {collection}"
+      "personalizeName": "Personalizar {collection}",
+      "open": "{collection}: abrir la demo en vivo"
     },
     "how": {
       "kicker": "Cómo funciona",

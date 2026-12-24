@@ -136,4 +136,41 @@ da por vista con `page.addInitScript(() => sessionStorage.setItem('sitio:obertur
 - `home/Hero.tsx` + `home/HeroPhone.tsx`: hero de la portada (`HERO_COLLECTIONS` son las que rotan).
 - `src/lib/site/fit-text.ts`: `headlineEm(palabra, remate)` estima el ancho de un titular
   gigante para fijar `--ancho` desde el servidor (sin medir en el navegador).
-- `SiteFooter.tsx`: pie sobrio; el cierre con Wordmark gigante y easter egg lo reemplaza.
+- `SiteFooter.tsx`: el cierre de todo el sitio (`#cierre`): Wordmark gigante con su sorpresa
+  (`FooterEgg`), enlaces, idioma e interruptores de animaciones y de sonido (`SiteSoundToggle`).
+
+## Portada · capítulos debajo del hero (`home/`, `src/styles/sitio-portada.css`)
+
+La portada (`(web)/page.tsx`) es: `ChapterProgress` · hero · `Reel` · `HowItWorks` ·
+`ThreePieces` · `InkBrush` · papel (`Fiestas` + `PriceScene` + `InkCurtain`) · y el cierre,
+que es `SiteFooter`. Piezas que sirven en otras páginas:
+
+| Pieza                                 | Qué da                                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `PriceScene` (`../PriceScene.tsx`)    | Escena del precio completa (servidor). Props en su comentario; ver abajo                |
+| `home/ScrollScene`                    | Capítulo fijado (`sticky`, solo CSS) con avance por scroll: `onProgress`, `marks`→pasos |
+| `home/ViewProgress`                   | Escribe `--p` (0→1) mientras su elemento cruza la pantalla                              |
+| `home/Reveal`                         | Pone `data-visto` la primera vez que entra en pantalla (el CSS anima)                   |
+| `home/ChapterHead` + `chapterEm`      | Contador mono + titular serif que engorda + bajada                                      |
+| `home/Ink` (`InkBrush`, `InkCurtain`) | Pincelada de tinta a papel y cortina de papel a tinta (adorno, por scroll)              |
+| `home/ChapterProgress`                | Puntos a la derecha (`Rail`) en escritorio y línea por tramos arriba en celular         |
+| `src/lib/site/last-focus.ts`          | `setLastFocus` / `getLastFocus`: la última colección en foco (la usa el cierre)         |
+
+```tsx
+<PriceScene locale={locale} />                                          // portada: papel + enlace a precios
+<PriceScene locale={locale} headingLevel="h1" detailsLink={false} />    // página de precios
+<PriceScene locale={locale} tone="tinta" currency="mxn" id="precio" />  // sobre oscuro, abre en pesos
+```
+
+`PriceScene` es un `<article>` que pinta su propio fondo (`tone`: `papel` | `tinta`), lee
+todo de `src/config/pricing.ts` y trae el numeral con scramble, el conmutador USD/MXN
+(`aria-live`), la lista en cascada, la nota de impresos y el botón al Estudio. Para salir de
+un capítulo de papel hacia el pie, pon `<InkCurtain />` al final (dentro de un contenedor
+con fondo `bg-marfil`).
+
+Reglas de estos capítulos: un capítulo de papel lleva `data-tono="papel"` (la barra de
+progreso cambia a tinta); sobre papel el texto pequeño va en tinta (`--oro-oscuro` solo
+alcanza AA en texto grande y líneas); los estados "antes de animar" van bajo
+`@media (scripting: enabled)` y `.sitio:not([data-level='minimo'])`, para que sin JavaScript
+o sin animaciones todo se lea en su estado final. Quien enfoque una colección (catálogo,
+página de colección) puede llamar a `setLastFocus` para que la sorpresa del cierre use su color.

@@ -31,6 +31,8 @@ export async function Reel({ locale }: { locale: Locale }) {
   const t = await getTranslations('Home.reel');
   const tHome = await getTranslations('Home');
   const tNav = await getTranslations('Nav');
+  const tCollections = await getTranslations('Collections');
+  const tPieces = await getTranslations('Pieces');
 
   // Orden del catálogo dentro de cada grupo; los grupos, en el orden de arriba.
   const ordered = GROUPS.flatMap((group) =>
@@ -51,17 +53,22 @@ export async function Reel({ locale }: { locale: Locale }) {
       tagline: manifest.tagline[locale],
       href,
       frameTitle: tHome('hero.frameTitle', { collection: name }),
-      poster: thumbnail ? { ...thumbnail, alt: tHome('heroAlt', { collection: name }) } : undefined,
+      poster: thumbnail
+        ? {
+            ...thumbnail,
+            alt: tCollections('thumbnailAlt', { piece: tPieces('invitation'), collection: name }),
+          }
+        : undefined,
       accent,
       particles: particlesForEvent(manifest.eventTypes[0]),
-      openLabel: tHome('hero.openDemo', { collection: name }),
+      openLabel: t('open', { collection: name }),
       personalizeLabel: t('personalizeName', { collection: name }),
       group: first ? { numeral: NUMERALS[group], label: t(`groups.${group}`) } : undefined,
     };
   });
 
   return (
-    <section id="reel" className="st-reel" aria-labelledby="reel-titulo" data-capitulo="">
+    <section id="reel" className="st-reel" aria-labelledby="reel-titulo">
       <ChapterHead
         id="reel-titulo"
         count="02"

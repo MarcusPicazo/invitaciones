@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { onTick } from '@/collections/_runtime/motion-kit/clock';
 
+import { playSiteCue } from './site-sound';
 import { useSiteMotionLevel } from './SiteMotion';
 
 /**
@@ -129,6 +130,7 @@ export function PriceStage({ options, defaultId, labels }: PriceStageProps) {
             onClick={() => {
               setAnnounce(true);
               setActiveId(option.id);
+              playSiteCue('tap');
             }}
           >
             {option.code}

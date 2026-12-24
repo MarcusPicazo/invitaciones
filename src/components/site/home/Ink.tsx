@@ -45,7 +45,7 @@ const STROKES = [11, 23, 37, 53, 71].map((seed, index, all) => ({
 
 export function InkBrush() {
   return (
-    <ViewProgress className="st-pincel" from={0.95} to={0.1}>
+    <ViewProgress className="st-pincel" from={0.95} to={0.3}>
       {STROKES.map(({ d, index }) => (
         <svg
           key={index}

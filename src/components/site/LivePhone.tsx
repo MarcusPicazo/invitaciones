@@ -162,6 +162,37 @@ export function LivePhone({
     onLiveChangeRef.current?.(isLive);
   }, [isLive]);
 
+  // Una pieza decorativa no puede quedarse con el foco de la página: si su
+  // documento lo toma al cargar (un diálogo de apertura que se enfoca solo),
+  // vuelve a donde estaba. Si no, el teclado de quien navega se queda dentro.
+  useEffect(() => {
+    if (interactive || !isLive) return;
+    let last: HTMLElement | null = null;
+    const remember = (event: FocusEvent) => {
+      if (event.target instanceof HTMLElement && event.target !== frameRef.current) {
+        last = event.target;
+      }
+    };
+    if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      last = document.activeElement;
+    }
+    const giveBack = () => {
+      // El aviso llega antes de que cambie `activeElement`: se revisa enseguida.
+      window.setTimeout(() => {
+        const frame = frameRef.current;
+        if (!frame || document.activeElement !== frame) return;
+        if (last?.isConnected) last.focus({ preventScroll: true });
+        else frame.blur();
+      }, 0);
+    };
+    document.addEventListener('focusin', remember);
+    window.addEventListener('blur', giveBack);
+    return () => {
+      document.removeEventListener('focusin', remember);
+      window.removeEventListener('blur', giveBack);
+    };
+  }, [interactive, isLive]);
+
   // La apertura de la invitación espera un toque: se da por la persona, sin sonido.
   useEffect(() => {
     if (!autoEnter || !shown) return;

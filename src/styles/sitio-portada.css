@@ -71,6 +71,8 @@
     gap: clamp(16px, 3.2vw, 40px);
     min-height: 100svh;
     padding: 28px var(--st-margen) 104px;
+    /* Los resplandores no ensanchan la página (tampoco cuando la escena no se fija). */
+    overflow: clip;
   }
 
   @media (min-width: 768px) {
@@ -183,6 +185,8 @@
 
   .st-reel {
     position: relative;
+    /* El resplandor del teléfono en foco no ensancha la página. */
+    overflow-x: clip;
     padding-block: clamp(72px, 13vw, 150px) clamp(40px, 8vw, 96px);
   }
 

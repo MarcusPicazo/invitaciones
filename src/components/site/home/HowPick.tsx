@@ -6,6 +6,7 @@ import type { LiveAccent } from '@/lib/site/live-accent';
 
 import { setLiveAccent } from '../LiveAccent';
 import { LivePhone, type LivePhonePoster } from '../LivePhone';
+import { playSiteCue } from '../site-sound';
 import { useSiteMotionLevel } from '../SiteMotion';
 
 import { ScrollScene } from './ScrollScene';
@@ -62,7 +63,12 @@ export function HowPick({ head, headId, palettes, fonts, phone, labels }: HowPic
   const marks = Array.from({ length: steps }, (_, index) => 0.12 + (index * 0.72) / steps);
 
   const onStep = (step: number | null) => {
-    if (step === null) return;
+    // Sin fijar (animaciones apagadas): vuelve a como viene la colección.
+    if (step === null) {
+      setPalette(0);
+      setFont(0);
+      return;
+    }
     setPalette(Math.min(step, palettes.length - 1));
     setFont(Math.max(0, step - (palettes.length - 1)));
   };
@@ -134,6 +140,7 @@ export function HowPick({ head, headId, palettes, fonts, phone, labels }: HowPic
                   }
                   onClick={() => {
                     setAsked(true);
+                    playSiteCue('tap');
                     setPalette(index);
                   }}
                 >
@@ -158,6 +165,7 @@ export function HowPick({ head, headId, palettes, fonts, phone, labels }: HowPic
                   style={{ '--i': palettes.length + index } as CSSProperties}
                   onClick={() => {
                     setAsked(true);
+                    playSiteCue('tap');
                     setFont(index);
                   }}
                 >

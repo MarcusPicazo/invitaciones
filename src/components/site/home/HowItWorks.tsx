@@ -39,6 +39,8 @@ const GUESTS = [
 export async function HowItWorks({ locale }: { locale: Locale }) {
   const t = await getTranslations('Home.how');
   const tHome = await getTranslations('Home');
+  const tCollections = await getTranslations('Collections');
+  const tPieces = await getTranslations('Pieces');
 
   const pick = getCollection(PICK).manifest;
   const pickName = pick.name[locale];
@@ -69,7 +71,7 @@ export async function HowItWorks({ locale }: { locale: Locale }) {
   }).format(SAMPLE_DATE);
 
   return (
-    <section id="como" className="st-como-grupo" aria-labelledby="como-titulo" data-capitulo="">
+    <section id="como" className="st-como-grupo" aria-labelledby="como-titulo">
       <h2 id="como-titulo" className="sr-only">
         {t('kicker')}
       </h2>
@@ -117,7 +119,13 @@ export async function HowItWorks({ locale }: { locale: Locale }) {
           src: demoHref(locale, PICK, 'invitation'),
           title: tHome('hero.frameTitle', { collection: pickName }),
           poster: pickThumbnail
-            ? { ...pickThumbnail, alt: tHome('heroAlt', { collection: pickName }) }
+            ? {
+                ...pickThumbnail,
+                alt: tCollections('thumbnailAlt', {
+                  piece: tPieces('invitation'),
+                  collection: pickName,
+                }),
+              }
             : undefined,
         }}
         labels={{ palettes: t('pick.palettes'), fonts: t('pick.fonts'), collection: pickName }}
