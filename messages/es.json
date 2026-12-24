@@ -35,32 +35,81 @@
     "strip": {
       "weddings": "Bodas",
       "quince": "XV años",
-      "sweet16": "Sweet 16",
-      "bilingual": "Inglés y español",
-      "personal": "Un link por invitado",
-      "noApp": "Sin descargar nada"
+      "sweet16": "Sweet 16"
+    },
+    "chapters": {
+      "label": "Capítulos",
+      "portada": "Apertura",
+      "reel": "El reel",
+      "como": "Cómo funciona",
+      "piezas": "Tres piezas",
+      "fiestas": "Nuestras fiestas",
+      "precio": "Precio",
+      "cierre": "Créditos"
+    },
+    "reel": {
+      "kicker": "El reel",
+      "title": "En <em>cartelera.</em>",
+      "lede": "{count} colecciones, cada una con su propia apertura. Lleva una al centro y mírala moverse.",
+      "groups": {
+        "weddings": "Bodas",
+        "quince": "XV años y Sweet 16",
+        "graduation": "Graduaciones"
+      },
+      "trackLabel": "Reel de colecciones",
+      "previous": "Colección anterior",
+      "next": "Colección siguiente",
+      "hint": "Arrastra hacia los lados",
+      "personalizeName": "Personalizar {collection}"
     },
     "how": {
       "kicker": "Cómo funciona",
-      "title": "Llenas tus datos <em>una sola vez</em>",
-      "steps": {
-        "choose": {
-          "title": "Elige una colección",
-          "text": "Cada colección es un diseño completo. Ábrela y mírala moverse antes de decidir."
+      "counter": "{kicker} · {step}/3",
+      "write": {
+        "title": "Escríbelo <em>una vez.</em>",
+        "text": "Nombres, fecha, lugares, itinerario y regalos. Los capturas una sola vez y llenan todas las piezas.",
+        "summary": "Un formulario se llena solo: los nombres, la fecha y el lugar aparecen en la invitación conforme se escriben.",
+        "form": "Tu evento",
+        "saved": "Guardado",
+        "invited": "Te invitamos",
+        "fields": {
+          "names": "Nombres",
+          "date": "Fecha",
+          "venue": "Lugar"
         },
-        "fill": {
-          "title": "Cuenta tu evento",
-          "text": "Nombres, fecha, lugares, itinerario y regalos. Lo capturas una vez y alimenta todas las piezas."
-        },
-        "share": {
-          "title": "Comparte un link por invitado",
-          "text": "Cada quien abre su invitación con su nombre y sus pases, y confirma en dos toques."
+        "sample": {
+          "names": "Valeria & Mateo",
+          "venue": "Hacienda Los Olivos"
         }
+      },
+      "pick": {
+        "title": "Elige una colección, <em>hazla tuya.</em>",
+        "text": "Cada colección trae paletas y tipografías pensadas para combinar. Toca una y mira cambiar la invitación real.",
+        "palettes": "Paleta",
+        "fonts": "Tipografía"
+      },
+      "send": {
+        "title": "Manda un link <em>por invitado.</em>",
+        "text": "Cada quien abre su invitación con su nombre y sus pases, y confirma en dos toques.",
+        "list": "Invitados de muestra",
+        "dear": "Para",
+        "sent": "Links",
+        "seats": "{count, plural, one {# pase} other {# pases}}",
+        "guests": {
+          "a": "The Millers",
+          "b": "Familia Rodríguez",
+          "c": "Tía Carmen",
+          "d": "Ana y Luis",
+          "e": "Abuela Rosa",
+          "f": "Los Okafor"
+        },
+        "cta": "Pruébala como invitado"
       }
     },
     "pieces": {
       "kicker": "Lo que incluye",
-      "title": "Un diseño, <em>tres piezas</em>",
+      "title": "Un diseño, <em>tres piezas.</em>",
+      "shown": "En pantalla: las tres piezas de {collection}",
       "invitation": {
         "title": "Invitación personal",
         "text": "Cada invitado abre un link con su nombre y sus pases, y confirma en dos toques."
@@ -74,50 +123,52 @@
         "text": "Los invitados suben fotos desde un código QR, sin app y sin cuenta."
       }
     },
-    "collections": {
-      "kicker": "Colecciones",
-      "title": "Diseños que <em>se mueven</em>",
-      "lede": "No son plantillas de formulario. Cada colección tiene su propia apertura, su tipografía y su manera de contar el día.",
-      "all": "Ver todas las colecciones"
-    },
-    "demo": {
-      "kicker": "Demo en vivo",
-      "title": "Pruébala <em>como invitado</em>",
-      "lede": "Esta es la invitación real de {collection}, con datos de ejemplo. Tócala, deslízala y confirma: nada se envía."
-    },
     "culture": {
       "kicker": "Hecha para nuestras fiestas",
-      "title": "Padrinos, chambelanes, misa y vals <em>tienen su lugar</em>",
-      "items": {
-        "roles": {
-          "title": "Campos propios",
-          "text": "Padres, padrinos, damas y chambelanes no van en un cuadro de texto libre: cada uno tiene su espacio."
+      "title": "Padrinos, chambelanes, misa y vals <em>tienen su lugar.</em>",
+      "cards": {
+        "wedding": {
+          "title": "Bodas",
+          "text": "Padres y padrinos con nombre, la ceremonia y la recepción con su hora y su lugar."
         },
-        "bilingual": {
-          "title": "Dos idiomas, un botón",
-          "text": "La familia de aquí y la de allá leen la misma invitación, cada quien en su idioma."
+        "quince": {
+          "title": "XV años",
+          "text": "La corte de honor con sus damas y chambelanes, la misa y el vals, cada uno en su espacio."
         },
-        "privacy": {
-          "title": "Datos que se borran",
-          "text": "Los contactos de tus invitados se usan solo para tu evento y se eliminan 90 días después."
+        "sweet16": {
+          "title": "Sweet 16",
+          "text": "La corte, el itinerario de la noche y el código de vestimenta, con el mismo cuidado que unos XV."
         }
-      }
+      },
+      "bilingual": {
+        "kicker": "Dos idiomas, un botón",
+        "title": "Español <em>and English.</em>",
+        "text": "La familia de aquí y la de allá leen la misma invitación, cada quien en su idioma. Toca el teléfono para cambiar.",
+        "group": "Idioma de la invitación",
+        "tap": "Toca",
+        "switchTo": "Ver la invitación en {language}",
+        "status": "La invitación se muestra en {language}"
+      },
+      "privacy": "Los contactos de tus invitados se usan solo para tu evento y se eliminan 90 días después."
     },
-    "pricing": {
-      "kicker": "Precio",
-      "title": "Un solo precio, <em>todo incluido</em>",
-      "lede": "Diseña y mira la vista previa gratis. Pagas una sola vez, al publicar.",
-      "details": "Ver qué incluye"
-    },
-    "closing": {
-      "title": "Mira una colección <em>en movimiento</em>",
-      "text": "Dos minutos bastan para saber si es para tu fiesta."
+    "price": {
+      "status": "{price} {currency}, un solo pago por evento",
+      "details": "Ver qué incluye",
+      "printNote": "Las invitaciones impresas a juego están en camino. Por ahora, todo aquí es digital."
     }
   },
   "Footer": {
     "rights": "© {year} {brand}",
     "contact": "Contacto",
-    "nav": "Pie de página"
+    "nav": "Pie de página",
+    "home": "Inicio",
+    "sound": "Sonido",
+    "egg": {
+      "button": "Mantén presionado para una sorpresa",
+      "hint": "Mantén presionado",
+      "holding": "Sigue presionando…",
+      "phrase": "Lo mejor de cada fiesta es quién llega."
+    }
   },
   "NotFound": {
     "title": "Esta página no existe",

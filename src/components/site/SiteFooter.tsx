@@ -4,26 +4,29 @@ import { brand } from '@/config/brand';
 import { localeNames, locales, toLocale, type Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 
+import { FooterEgg } from './FooterEgg';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { SiteMotionToggle } from './SiteMotion';
+import { SiteSoundToggle } from './SiteSoundToggle';
 import { Wordmark } from './Wordmark';
 
 /** Año fijo de arranque: evita leer el reloj al renderizar páginas estáticas. */
 const COPYRIGHT_YEAR = 2026;
 
 const NAV = [
+  { href: '/', key: 'home' },
   { href: '/colecciones', key: 'collections' },
   { href: '/precios', key: 'pricing' },
   { href: '/privacidad', key: 'privacy' },
   { href: '/terminos', key: 'terms' },
 ] as const;
 
-const LINK =
-  'text-marfil-2 hover:text-oro inline-flex min-h-11 items-center text-sm transition-colors';
-
 /**
- * Pie del sitio: sobrio y funcional (enlaces, idioma e interruptor de
- * animaciones). Sin JavaScript es además la navegación completa del sitio.
+ * Cierre del sitio (capítulo 7 de la portada y pie de todas las páginas): el
+ * `Wordmark` gigante en line-art, que guarda una sorpresa (`FooterEgg`), los
+ * enlaces, el idioma y los interruptores de animaciones y de sonido.
+ *
+ * Sin JavaScript es además la navegación completa del sitio.
  */
 export async function SiteFooter() {
   const locale = toLocale(await getLocale());
@@ -36,37 +39,45 @@ export async function SiteFooter() {
   ) as Record<Locale, string>;
 
   return (
-    <footer className="border-raya border-t pb-24 md:pb-0">
-      <div className="wrap flex flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between">
-        <div className="flex max-w-sm flex-col gap-3">
-          <Link href="/" className="self-start">
-            <Wordmark draw="none" className="text-[2rem]!" />
-          </Link>
-          <p className="voz-mono text-marfil-2/80">{brand.tagline[locale]}</p>
-        </div>
+    <footer id="cierre" className="st-cierre" data-capitulo="">
+      <FooterEgg
+        labels={{
+          button: t('egg.button'),
+          hint: t('egg.hint'),
+          holding: t('egg.holding'),
+          phrase: t('egg.phrase'),
+        }}
+      >
+        <Wordmark size="xl" draw="manual" />
+      </FooterEgg>
+
+      <div className="st-cierre__fila">
+        <p className="st-cierre__lema voz-mono">{brand.tagline[locale]}</p>
         <nav aria-label={t('nav')}>
-          <ul className="flex flex-wrap gap-x-8 gap-y-1">
+          <ul className="st-cierre__enlaces">
             {NAV.map((item) => (
               <li key={item.key}>
-                <Link href={item.href} className={LINK}>
-                  {tNav(item.key)}
+                <Link href={item.href} className="st-cierre__enlace">
+                  {item.key === 'home' ? t('home') : tNav(item.key)}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={`mailto:${brand.contactEmail}`} className={LINK}>
+              <a href={`mailto:${brand.contactEmail}`} className="st-cierre__enlace">
                 {t('contact')}
               </a>
             </li>
           </ul>
         </nav>
       </div>
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 pb-8">
+
+      <div className="st-cierre__base">
         <p className="voz-mono text-marfil-2/70">
           {t('rights', { year: COPYRIGHT_YEAR, brand: brand.name })}
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="st-cierre__controles">
           <SiteMotionToggle label={tNav('animations')} on={tNav('on')} off={tNav('off')} />
+          <SiteSoundToggle label={t('sound')} on={tNav('on')} off={tNav('off')} />
           <LocaleSwitcher current={locale} label={tCommon('language')} switchLabels={switchTo} />
         </div>
       </div>

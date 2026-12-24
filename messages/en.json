@@ -35,32 +35,81 @@
     "strip": {
       "weddings": "Weddings",
       "quince": "Quinceañeras",
-      "sweet16": "Sweet 16",
-      "bilingual": "English and Spanish",
-      "personal": "One link per guest",
-      "noApp": "Nothing to download"
+      "sweet16": "Sweet 16"
+    },
+    "chapters": {
+      "label": "Chapters",
+      "portada": "Opening",
+      "reel": "The reel",
+      "como": "How it works",
+      "piezas": "Three pieces",
+      "fiestas": "Our celebrations",
+      "precio": "Pricing",
+      "cierre": "Credits"
+    },
+    "reel": {
+      "kicker": "The reel",
+      "title": "Now <em>showing.</em>",
+      "lede": "{count} collections, each with its own opening. Bring one to the center and watch it play.",
+      "groups": {
+        "weddings": "Weddings",
+        "quince": "Quinceañeras & Sweet 16",
+        "graduation": "Graduations"
+      },
+      "trackLabel": "Collections reel",
+      "previous": "Previous collection",
+      "next": "Next collection",
+      "hint": "Drag sideways",
+      "personalizeName": "Personalize {collection}"
     },
     "how": {
       "kicker": "How it works",
-      "title": "Enter your details <em>just once</em>",
-      "steps": {
-        "choose": {
-          "title": "Pick a collection",
-          "text": "Each collection is a complete design. Open it and watch it move before you decide."
+      "counter": "{kicker} · {step}/3",
+      "write": {
+        "title": "Write it <em>once.</em>",
+        "text": "Names, date, venues, schedule and registry. Enter them one time and they fill every piece.",
+        "summary": "A form fills itself in: the names, the date and the venue appear on the invitation as they are typed.",
+        "form": "Your event",
+        "saved": "Saved",
+        "invited": "You are invited",
+        "fields": {
+          "names": "Names",
+          "date": "Date",
+          "venue": "Venue"
         },
-        "fill": {
-          "title": "Tell us about your event",
-          "text": "Names, date, venues, schedule and registry. Enter them once and they power every piece."
-        },
-        "share": {
-          "title": "Share one link per guest",
-          "text": "Each guest opens an invitation with their name and seats, and RSVPs in two taps."
+        "sample": {
+          "names": "Valeria & Mateo",
+          "venue": "Hacienda Los Olivos"
         }
+      },
+      "pick": {
+        "title": "Pick a collection, <em>make it yours.</em>",
+        "text": "Every collection comes with palettes and type pairings chosen to work together. Tap one and watch the real invitation change.",
+        "palettes": "Palette",
+        "fonts": "Type"
+      },
+      "send": {
+        "title": "Send one link <em>per guest.</em>",
+        "text": "Each guest opens an invitation with their name and their seats, and RSVPs in two taps.",
+        "list": "Sample guests",
+        "dear": "For",
+        "sent": "Links",
+        "seats": "{count, plural, one {# seat} other {# seats}}",
+        "guests": {
+          "a": "The Millers",
+          "b": "Familia Rodríguez",
+          "c": "Tía Carmen",
+          "d": "Ana & Luis",
+          "e": "Grandma Rose",
+          "f": "The Okafors"
+        },
+        "cta": "Try it as a guest"
       }
     },
     "pieces": {
       "kicker": "What you get",
-      "title": "One design, <em>three pieces</em>",
+      "title": "One design, <em>three pieces.</em>",
+      "shown": "Shown: the three pieces of {collection}",
       "invitation": {
         "title": "Personal invitation",
         "text": "Each guest opens a link with their name and seats, and RSVPs in two taps."
@@ -74,50 +123,52 @@
         "text": "Guests upload photos from a QR code. No app, no account."
       }
     },
-    "collections": {
-      "kicker": "Collections",
-      "title": "Designs that <em>move</em>",
-      "lede": "These are not form templates. Each collection has its own opening, its own type and its own way of telling the day.",
-      "all": "See all collections"
-    },
-    "demo": {
-      "kicker": "Live demo",
-      "title": "Try it <em>as a guest</em>",
-      "lede": "This is the real {collection} invitation, with sample data. Tap it, scroll it and RSVP: nothing is sent."
-    },
     "culture": {
       "kicker": "Made for our celebrations",
-      "title": "Padrinos, chambelanes, mass and waltz <em>have their place</em>",
-      "items": {
-        "roles": {
-          "title": "Dedicated fields",
-          "text": "Parents, padrinos, damas and chambelanes don’t go in a free-text box: each has its own space."
+      "title": "Padrinos, chambelanes, mass and waltz <em>have their place.</em>",
+      "cards": {
+        "wedding": {
+          "title": "Weddings",
+          "text": "Parents and padrinos by name, the ceremony and the reception each with its own time and place."
         },
-        "bilingual": {
-          "title": "Two languages, one button",
-          "text": "Family here and family there read the same invitation, each in their own language."
+        "quince": {
+          "title": "Quinceañeras",
+          "text": "The court of honor with its damas and chambelanes, the mass and the waltz, each in its own space."
         },
-        "privacy": {
-          "title": "Data that gets deleted",
-          "text": "Your guests’ contact details are used only for your event and removed 90 days after it."
+        "sweet16": {
+          "title": "Sweet 16",
+          "text": "The court, the schedule of the night and the dress code, with the same care as a quince."
         }
-      }
+      },
+      "bilingual": {
+        "kicker": "Two languages, one button",
+        "title": "English <em>y español.</em>",
+        "text": "Family here and family there read the same invitation, each in their own language. Tap the phone to switch.",
+        "group": "Invitation language",
+        "tap": "Tap",
+        "switchTo": "Show the invitation in {language}",
+        "status": "Showing the invitation in {language}"
+      },
+      "privacy": "Your guests’ contact details are used only for your event and removed 90 days after it."
     },
-    "pricing": {
-      "kicker": "Pricing",
-      "title": "One price, <em>everything included</em>",
-      "lede": "Design and preview for free. Pay once, when you publish.",
-      "details": "See what’s included"
-    },
-    "closing": {
-      "title": "Watch a collection <em>in motion</em>",
-      "text": "Two minutes is all it takes to know if it’s right for your celebration."
+    "price": {
+      "status": "{price} {currency}, one payment per event",
+      "details": "See what’s included",
+      "printNote": "Matching printed invitations are in the works. For now, everything here is digital."
     }
   },
   "Footer": {
     "rights": "© {year} {brand}",
     "contact": "Contact",
-    "nav": "Footer"
+    "nav": "Footer",
+    "home": "Home",
+    "sound": "Sound",
+    "egg": {
+      "button": "Press and hold for a surprise",
+      "hint": "Press and hold",
+      "holding": "Keep holding…",
+      "phrase": "The best part of every party is who shows up."
+    }
   },
   "NotFound": {
     "title": "This page does not exist",
