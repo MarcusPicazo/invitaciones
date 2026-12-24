@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+// La obertura solo sale en la primera visita de la sesión (ver `sitio-cimientos.spec.ts`).
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.sessionStorage.setItem('sitio:obertura', '1'));
+});
+
 test.describe('página de inicio', () => {
   test('la raíz abre en inglés, el idioma por defecto', async ({ page }) => {
     const response = await page.goto('/');
@@ -11,13 +16,13 @@ test.describe('página de inicio', () => {
   test('existe en español', async ({ page }) => {
     await page.goto('/es');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('créditos de apertura');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Créditos iniciales.');
   });
 
   test('existe en inglés', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('opening credits');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Opening credits.');
   });
 
   test('el selector cambia de idioma sin perder la página', async ({ page }) => {

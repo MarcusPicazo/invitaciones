@@ -15,6 +15,12 @@ const PAGES = [
 const RAW_KEY =
   /\b(Meta|Common|Nav|Home|Footer|NotFound|Pieces|EventTypes|Collections|Pricing|Legal)\.[a-z][A-Za-z]+/;
 
+// La obertura de la portada solo sale en la primera visita de la sesión; sus
+// pruebas están en `sitio-cimientos.spec.ts`. Aquí se da por vista.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.sessionStorage.setItem('sitio:obertura', '1'));
+});
+
 test.describe('páginas de la plataforma', () => {
   for (const pair of PAGES) {
     for (const locale of ['es', 'en'] as const) {
@@ -56,11 +62,17 @@ test.describe('páginas de la plataforma', () => {
 });
 
 test.describe('navegación', () => {
-  test('el encabezado lleva a colecciones y precios', async ({ page }) => {
+  test('la píldora lleva a colecciones y precios', async ({ page }) => {
     await page.goto('/es');
-    const nav = page.getByRole('navigation', { name: 'Principal' });
-    await nav.getByRole('link', { name: 'Colecciones' }).click();
+    await page.getByRole('button', { name: 'Abrir menú' }).click();
+    await page
+      .getByRole('navigation', { name: 'Principal' })
+      .getByRole('link', { name: 'Colecciones' })
+      .click();
     await expect(page).toHaveURL(/\/es\/colecciones$/);
+    // El menú se cierra solo al cambiar de página.
+    await expect(page.getByRole('navigation', { name: 'Principal' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Abrir menú' }).click();
     await page
       .getByRole('navigation', { name: 'Principal' })
       .getByRole('link', { name: 'Precio' })

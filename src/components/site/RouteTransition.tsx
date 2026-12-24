@@ -11,11 +11,11 @@ import { useLayoutEffect, useRef, ViewTransition } from 'react';
  * `<Link>` o `router.push()` la dispara.
  *
  * - **Con View Transitions** (Chromium, Safari y Firefox recientes): React abre
- *   la transición porque la marca de abajo cambia de `key` con la ruta. La
- *   página vieja se queda pintada, la cortina sube y la nueva se descubre. El
- *   dibujo está en `src/styles/sitio.css` (`html[data-ruta='cambiando']`).
- * - **Sin soporte**: una cortina fija (`.st-cortina`) cubre de golpe la página
- *   nueva, ya pintada, y se retira en 450 ms.
+ *   la transición porque la marca de abajo cambia de `key` con la ruta. La foto
+ *   de la página vieja se recoge hacia arriba, deja ver la cortina
+ *   (`.st-cortina`) y esta se recoge sobre la página nueva.
+ * - **Sin soporte**: la misma cortina cubre de golpe la página nueva, ya
+ *   pintada, y se retira en 450 ms.
  * - **Movimiento reducido o animaciones apagadas**: fundido de 200 ms.
  *
  * Para que un elemento viaje de una página a otra (el teléfono del catálogo a
@@ -35,16 +35,13 @@ export function RouteTransition() {
     previous.current = pathname;
     const root = document.documentElement;
     const native = typeof document.startViewTransition === 'function';
-    if (native) {
-      root.dataset.ruta = 'cambiando';
-    } else {
-      // Reinicia la animación de la cortina de respaldo.
-      const curtain = curtainRef.current;
-      if (curtain) {
-        curtain.dataset.state = 'idle';
-        void curtain.offsetWidth;
-        curtain.dataset.state = 'play';
-      }
+    if (native) root.dataset.ruta = 'cambiando';
+    // Reinicia la animación de la cortina.
+    const curtain = curtainRef.current;
+    if (curtain) {
+      curtain.dataset.state = 'idle';
+      void curtain.offsetWidth;
+      curtain.dataset.state = native ? 'play-vt' : 'play';
     }
     const timer = window.setTimeout(() => {
       delete root.dataset.ruta;

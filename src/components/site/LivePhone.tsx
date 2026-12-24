@@ -212,6 +212,8 @@ export function LivePhone({
             className="st-phone__frame"
             tabIndex={interactive ? undefined : -1}
             aria-hidden={interactive ? undefined : true}
+            // Decorativa: ni recibe toques ni puede quedarse con el foco de la página.
+            inert={!interactive}
             onLoad={() => setLoaded(src)}
           />
         ) : null}

@@ -353,15 +353,22 @@
   .st-cortina {
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 55;
     background: var(--acento-vivo);
     pointer-events: none;
     visibility: hidden;
   }
 
+  /* Sin View Transitions: tapa de golpe la página nueva y se recoge. */
   .st-cortina[data-state='play'] {
     visibility: visible;
     animation: st-cortina-sale 450ms var(--ease-quint) both;
+  }
+
+  /* Con View Transitions: espera tapada bajo la foto de la página vieja y se recoge después. */
+  .st-cortina[data-state='play-vt'] {
+    visibility: visible;
+    animation: st-cortina-relevo 450ms var(--ease-quint) both;
   }
 
   @keyframes st-cortina-sale {
@@ -374,6 +381,17 @@
     }
   }
 
+  @keyframes st-cortina-relevo {
+    0%,
+    34% {
+      clip-path: inset(0);
+    }
+
+    100% {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
   @keyframes st-desaparece {
     to {
       opacity: 0;
@@ -382,6 +400,11 @@
 
   .sitio[data-level='minimo'] .st-cortina[data-state='play'] {
     animation: st-desaparece 200ms linear both;
+  }
+
+  .sitio[data-level='minimo'] .st-cortina[data-state='play-vt'] {
+    visibility: hidden;
+    animation: none;
   }
 
   /* ── Teléfono vivo ────────────────────────────────────────────────────── */
@@ -788,23 +811,20 @@
 
 /* ── View Transitions entre rutas (van fuera de la capa: son del documento) ── */
 
-/* La píldora viaja aparte: la cortina pasa por debajo de ella. */
+/*
+ * Cómo se arma la cortina con View Transitions: React no captura la página
+ * nueva como imagen de `root` (solo la vieja), así que la foto de la página
+ * vieja se recoge hacia arriba y deja ver el documento vivo, donde la cortina
+ * `.st-cortina` (del color del acento vivo) espera tapando y luego se recoge
+ * también. La píldora viaja aparte, por encima.
+ */
 ::view-transition-group(st-pildora) {
   z-index: 2;
-}
-
-html[data-ruta='cambiando']::view-transition-image-pair(root) {
-  background: var(--acento-vivo);
 }
 
 html[data-ruta='cambiando']::view-transition-old(root) {
   mix-blend-mode: normal;
   animation: st-ruta-sale 450ms cubic-bezier(0.83, 0, 0.17, 1) both;
-}
-
-html[data-ruta='cambiando']::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation: st-ruta-entra 450ms cubic-bezier(0.83, 0, 0.17, 1) both;
 }
 
 @keyframes st-ruta-sale {
@@ -818,32 +838,13 @@ html[data-ruta='cambiando']::view-transition-new(root) {
   }
 }
 
-@keyframes st-ruta-entra {
-  0%,
-  34% {
-    clip-path: inset(100% 0 0 0);
-  }
-
-  100% {
-    clip-path: inset(0);
-  }
-}
-
 @keyframes st-ruta-funde {
-  from {
+  to {
     opacity: 0;
   }
 }
 
 /* Animaciones apagadas o movimiento reducido: fundido de 200 ms. */
-html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-image-pair(root) {
-  background: none;
-}
-
 html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-old(root) {
-  animation: none;
-}
-
-html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-new(root) {
   animation: st-ruta-funde 200ms linear both;
 }

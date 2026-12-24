@@ -7,6 +7,9 @@ import { DEMO_PIECES, demoHref } from '@/collections/_contract/demo';
 import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/_contract/registry';
 import type { EventType } from '@/collections/_contract/schema';
 import { PiecePreview } from '@/components/site/PiecePreview';
+import { LiveAccent } from '@/components/site/LiveAccent';
+import { PillMode } from '@/components/site/PillMode';
+import { collectionLiveAccent } from '@/lib/site/collection-accent';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/locales';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -81,6 +84,12 @@ async function Collection({ params }: Pick<Props, 'params'>) {
 
   return (
     <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-start">
+      {/* El sitio toma el color de la colección y la píldora ofrece personalizarla. */}
+      <LiveAccent accent={collectionLiveAccent(manifest)} />
+      <PillMode
+        mode="personalize"
+        href={{ pathname: '/estudio/[collection]', params: { collection: slug } }}
+      />
       <div className="flex flex-col gap-8">
         <Link href="/colecciones" className="label-caps text-muted hover:text-gold-2 self-start">
           ← {t('back')}
