@@ -177,3 +177,14 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **Se retiraron los componentes del sitio anterior** (`SiteHeader`, `CollectionCard`, `CollectionFilter`, `PiecePreview`, `PriceCard`, `CurrencySwitch`, `SectionHeading`, `PhoneFrame`).
 - **Miniaturas de Constelación regeneradas:** la de la invitación en español era la de Marea (se cruzaron al unir ramas en la tanda 4).
 - **Dos pruebas de la portada se afianzaron** (la demo que se enciende puede llevarse el foco un instante; la pieza espera su turno entre las piezas vivas): fallaban a ratos con el equipo cargado.
+
+## Etapa 2.5 — Tanda 7.1: herramientas del pulido
+
+- **`Pinned` es un módulo nuevo, no una ampliación de `Scene`:** se fija con `position: sticky` y mide el avance con el reloj único, sin ScrollTrigger; por eso funciona también en nivel "suave". No se fija sin JavaScript ni en pantallas de menos de 500 px de alto.
+- **`SceneTransition` es una costura entre dos secciones** (no una cortina a pantalla completa, que sigue siendo `Curtain`): el color del capítulo siguiente entra recortado sobre el final del anterior y avanza con el scroll. La sección siguiente debe tener el mismo fondo que la transición.
+- **"Giro de quince" (`spin15`)** es un barrido de reloj con un anillo de 15 marcas; quince vueltas reales en menos de un segundo no se verían.
+- **`BigWord` no usa SplitText:** el texto ya viene partido desde el servidor y todo es CSS; su tamaño se estima sin medir en el navegador (queda algo conservador y se afina por colección).
+- **`Countdown`:** la primera unidad va gigante y el resto en una línea; con movimiento mínimo queda una sola línea de texto.
+- **`Persistent` cambia de estado por capítulo** (transición de 1.4 s), no va atado al scroll cuadro a cuadro; vive en un ancla pegada dentro de la pieza, no fija a la ventana, para servir también dentro del marco del Estudio.
+- **La tira (`filmstrip`) se arma con el propio navegador**, sin dependencias nuevas, y fuerza el nivel "cine" (el equipo de la nube baja solo a "suave").
+- **Por afinar al usarlas:** la pincelada (`brush`) se ve de hebras rectas y el giro de página sin curvatura; el imán de `Pinned` en celular (`snap`) hay que sentirlo en un iPhone real antes de usarlo en todas las escenas.
