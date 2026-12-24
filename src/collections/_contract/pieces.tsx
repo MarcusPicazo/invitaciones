@@ -69,4 +69,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     site: dynamic(() => import('../neon-dulce/EventSite')),
     album: dynamic(() => import('../neon-dulce/Album')),
   },
+  promocion: {
+    invitation: dynamic(() => import('../promocion/Invitation')),
+    site: dynamic(() => import('../promocion/EventSite')),
+    album: dynamic(() => import('../promocion/Album')),
+  },
 };

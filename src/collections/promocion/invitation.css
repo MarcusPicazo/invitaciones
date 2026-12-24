@@ -1,0 +1,587 @@
+/*
+ * Promoción · invitación: llegada ("Cargando…"), apertura (cuenta de años),
+ * lanzamiento del birrete, carta al invitado, confirmación y la variante en
+ * historias. Todo bajo `[data-piece='invitation']`.
+ */
+.cl-promocion[data-piece='invitation'] {
+  /* ── Llegada ───────────────────────────────────────────────────────────── */
+
+  .pr-intro {
+    --mk-intro-z: 100;
+    text-align: left;
+  }
+
+  .pr-intro .mk-intro__content {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    width: 100%;
+    text-align: left;
+  }
+
+  .pr-intro .mk-intro__gate {
+    padding-top: 4.6rem;
+  }
+
+  .pr-gate__guest {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .pr-gate__guest strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-gate__loading {
+    display: grid;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.8rem;
+    color: var(--pr-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* La barra de carga: se llena sola (es un juego: no hay nada que cargar). */
+  .pr-gate__bar {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    background: var(--pr-hair);
+  }
+
+  .pr-gate__bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--pr-fill);
+    transform-origin: 0 50%;
+    animation: pr-load 1.8s 0.2s var(--pr-ease) both;
+  }
+
+  /* El nombre con su título llena el ancho de la llegada, sea cual sea. */
+  .pr-intro .mk-intro__content {
+    container-type: inline-size;
+  }
+
+  .pr-gate__name {
+    max-width: 100%;
+    font-family: var(--pr-display);
+    font-size: clamp(
+      1.6rem,
+      calc(min(100vw - 3.4rem, 30rem) / (var(--pr-len, 9) * var(--pr-char) * 1.06)),
+      7rem
+    );
+    font-size: clamp(1.6rem, calc(100cqi / (var(--pr-len, 9) * var(--pr-char) * 1.06)), 7rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: var(--pr-lead);
+    text-transform: var(--pr-case);
+    overflow-wrap: anywhere;
+    /* Una palabra por renglón, con cualquier fuente: al llegar la tipografía nada salta. */
+    word-spacing: 100vw;
+  }
+
+  .pr-gate__date {
+    font-weight: 600;
+  }
+
+  .pr-gate__date::first-letter {
+    text-transform: uppercase;
+  }
+
+  /* Los botones de la llegada: rectos y con el color de la escuela. */
+  .pr-intro .mk-intro__button,
+  .pr-intro .mk-intro__skip {
+    border-radius: 0;
+    font-weight: 700;
+  }
+
+  .pr-intro .mk-intro__button {
+    color: var(--pr-paper);
+  }
+
+  .pr-intro .mk-intro__button--primary {
+    border-color: var(--pr-fill);
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+  }
+
+  /* ── Apertura: los años corren ─────────────────────────────────────────── */
+
+  /* Al final, la apertura se retira con el barrido diagonal de la colección. */
+  .pr-intro[data-phase='opening'] {
+    --pr-wipe: clamp(0, (var(--mk-intro-progress, 0) - 0.82) * 5.6, 1);
+    clip-path: polygon(
+      calc(var(--pr-wipe) * 150%) 0,
+      100% 0,
+      100% 100%,
+      calc(var(--pr-wipe) * 150% - 50%) 100%
+    );
+  }
+
+  .pr-intro[data-phase='gate'] .pr-opening {
+    opacity: 0;
+  }
+
+  .pr-opening {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    justify-items: start;
+    padding: 1.3rem;
+  }
+
+  .pr-opening__year {
+    font-family: var(--pr-display);
+    font-size: min(calc((100vw - 2.6rem) / (4 * var(--pr-char))), 24rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pr-opening__bar {
+    display: block;
+    width: 100%;
+    height: 8px;
+    background: var(--pr-hair);
+  }
+
+  .pr-opening__bar span {
+    display: block;
+    height: 100%;
+    background: var(--pr-fill);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  /* ── El lanzamiento ────────────────────────────────────────────────────── */
+
+  .pr-toss {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    width: 100%;
+  }
+
+  /* El lienzo cubre la portada entera; nunca recibe toques. */
+  .pr-toss__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Colores del birrete en el lienzo (los lee `CapToss`). */
+    color: var(--pr-paper);
+    border-top: 0 solid color-mix(in oklab, var(--pr-paper) 62%, var(--pr-ink));
+    outline: 0 solid var(--pr-accent);
+  }
+
+  .pr-toss__cap {
+    position: relative;
+    z-index: 4;
+    width: clamp(108px, 30vw, 150px);
+    padding: 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .pr-toss__cap:active {
+    cursor: grabbing;
+  }
+
+  /* El birrete "respira" para invitar a tocarlo. */
+  .pr-toss__cap .pr-cap {
+    animation: pr-bob 2.6s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+
+  /* En la mano o en el aire lo pinta el lienzo: el dibujo quieto se esconde. */
+  .pr-toss[data-flying] .pr-toss__cap .pr-cap {
+    opacity: 0;
+    animation: none;
+  }
+
+  .pr-toss__hint {
+    color: var(--pr-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .pr-toss__done {
+    min-height: 1.4em;
+    color: var(--pr-accent);
+    font-family: var(--pr-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    animation: pr-flash 2.8s linear both;
+  }
+
+  .pr-tossing {
+    position: relative;
+    justify-items: center;
+    min-height: 78svh;
+    align-content: end;
+    overflow: clip;
+  }
+
+  /* ── Carta al invitado ─────────────────────────────────────────────────── */
+
+  .pr-letter__to {
+    font-family: var(--pr-display);
+    font-size: clamp(1.5rem, 7vw, 3rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 1.02;
+    text-transform: var(--pr-case);
+    overflow-wrap: anywhere;
+  }
+
+  .pr-letter__passes {
+    color: var(--pr-accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .pr-letter__note {
+    padding-left: 1rem;
+    border-left: 4px solid var(--pr-fill);
+    font-style: italic;
+  }
+
+  .pr-letter__parents {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .pr-letter__parents li {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  /* ── Confirmación ──────────────────────────────────────────────────────── */
+
+  .pr-rsvp__card {
+    border-left-width: 1px;
+    border-top: 4px solid var(--pr-fill);
+    justify-items: stretch;
+  }
+
+  .pr-form {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .pr-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .pr-choice button {
+    min-height: 56px;
+    padding: 0.5em;
+    border: 2px solid var(--pr-paper);
+    border-radius: 0;
+    background: transparent;
+    color: var(--pr-paper);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pr-choice button + button {
+    border-left: 0;
+  }
+
+  .pr-choice button[aria-pressed='true'] {
+    background: var(--pr-paper);
+    color: var(--pr-night);
+  }
+
+  .pr-stepper {
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+
+  .pr-stepper__row {
+    display: inline-grid;
+    grid-template-columns: 52px 72px 52px;
+    align-items: stretch;
+    justify-self: start;
+    border: 2px solid var(--pr-paper);
+  }
+
+  .pr-stepper button {
+    min-height: 52px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--pr-paper);
+    font: inherit;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pr-stepper button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .pr-stepper output {
+    display: grid;
+    place-items: center;
+    border-inline: 2px solid var(--pr-paper);
+    font-family: var(--pr-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .pr-field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .pr-field input,
+  .pr-field textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8em 0.9em;
+    border: 2px solid var(--pr-ghost);
+    border-radius: 0;
+    background: var(--pr-night);
+    color: var(--pr-paper);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .pr-field textarea {
+    resize: vertical;
+  }
+
+  .pr-form__error {
+    color: var(--pr-paper);
+    font-weight: 700;
+  }
+
+  /* El ritual: mantener presionado el birrete. */
+  .pr-ritual {
+    --mk-confirm-size: 132px;
+    justify-self: center;
+    color: var(--pr-paper);
+  }
+
+  .pr-ritual .mk-confirm__motif {
+    width: 58%;
+  }
+
+  .pr-done {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+
+  .pr-done__cap {
+    width: 96px;
+  }
+
+  .pr-done__title {
+    color: var(--pr-paper) !important;
+    font-family: var(--pr-display);
+    font-size: clamp(1.5rem, 7vw, 2.6rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 1;
+    text-transform: var(--pr-case);
+  }
+
+  /* ── Variante en historias ─────────────────────────────────────────────── */
+
+  .pr-deck {
+    padding: 0;
+  }
+
+  .pr-stories {
+    --mk-stories-radius: 0px;
+    --mk-stories-bg: var(--pr-night);
+    --mk-stories-ink: var(--pr-paper);
+    --mk-stories-bar: var(--pr-paper);
+    width: 100%;
+    height: 100svh;
+    min-height: 34rem;
+    aspect-ratio: auto;
+  }
+
+  /* La barra de progreso baja para no encimarse con los controles fijos. */
+  .pr-stories .mk-stories__bars {
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px);
+  }
+
+  .pr-story {
+    position: relative;
+    display: grid;
+    align-content: end;
+    gap: 0.9rem;
+    justify-items: start;
+    height: 100%;
+    padding: 5.6rem 1.3rem 3rem;
+    background: var(--pr-night);
+    overflow: hidden;
+  }
+
+  .pr-story--date,
+  .pr-story--place,
+  .pr-story--you {
+    align-content: center;
+  }
+
+  .pr-story--date,
+  .pr-story--you {
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+
+    .pr-label,
+    .pr-story__hint {
+      color: var(--pr-on-fill);
+    }
+  }
+
+  .pr-story > :not(.pr-hero__year) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pr-story .pr-hero__year {
+    top: 7rem;
+  }
+
+  .pr-story__huge {
+    font-family: var(--pr-display);
+    font-size: min(46vw, 20rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 0.82;
+  }
+
+  .pr-story__big {
+    font-family: var(--pr-display);
+    font-size: clamp(1.8rem, 9vw, 4.4rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 0.98;
+    text-transform: var(--pr-case);
+    overflow-wrap: anywhere;
+  }
+
+  .pr-story__line {
+    font-size: clamp(1.05rem, 4.4vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .pr-story__line::first-letter {
+    text-transform: uppercase;
+  }
+
+  .pr-story__hint {
+    margin-top: 1rem;
+    color: var(--pr-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  &[data-level='minimo'],
+  &[data-lite='true'] {
+    .pr-toss__cap .pr-cap,
+    .pr-gate__bar::after,
+    .pr-toss__done {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .pr-opening {
+      padding-inline: clamp(2rem, 6vw, 5rem);
+    }
+
+    .pr-rsvp__card {
+      max-width: 40rem;
+    }
+
+    .pr-story {
+      padding-inline: clamp(2rem, 6vw, 5rem);
+    }
+  }
+}
+
+@keyframes pr-load {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pr-bob {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(5deg);
+  }
+}
+
+@keyframes pr-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
+  }
+}
+
+:is(
+  [data-motion='reduced'] .cl-promocion,
+  .cl-promocion[data-motion='reduced']
+)[data-piece='invitation'] {
+  .pr-toss__cap .pr-cap,
+  .pr-gate__bar::after,
+  .pr-toss__done {
+    animation: none !important;
+  }
+}

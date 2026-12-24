@@ -1,0 +1,799 @@
+/*
+ * Promoción · estilos comunes de las tres piezas.
+ *
+ * 1. Todo vive bajo `.cl-promocion`.
+ * 2. Las paletas son de la biblioteca: llegan como `--pal-*` y se reparten en
+ *    las variables `--pr-*` (bloque `[data-palette-source]`). Fondo oscuro
+ *    (`ink`): es el que mejor sostiene letras gigantes en el color de la escuela.
+ * 3. Solo se animan `transform`, `opacity` y `clip-path`.
+ * 4. Niveles: `cine` (todo), `suave` (entradas cortas, cinta lenta) y `minimo`
+ *    (quieto). El bloque de movimiento reducido está al final.
+ */
+
+/* Fondo del documento: lo que se ve al rebotar el scroll. */
+:root:has(.cl-promocion) {
+  background: #0b152a;
+  color-scheme: dark;
+}
+:root:has(.cl-promocion[data-palette='vino-crema']) {
+  background: #240c13;
+}
+:root:has(.cl-promocion[data-palette='grafito-blanco']) {
+  background: #101010;
+}
+
+.cl-promocion {
+  /* Paleta por defecto (marino y oro), por si no llegaran las variables. */
+  --pr-ink: #0e1a33;
+  --pr-paper: #f4f2ec;
+  --pr-accent: #d4b46a;
+  --pr-fill: #d4b46a;
+  --pr-on-fill: #0e1a33;
+  --pr-second: #5b6b8f;
+
+  --pr-night: color-mix(in oklab, var(--pr-ink) 82%, black);
+  --pr-surface: color-mix(in oklab, var(--pr-ink) 90%, var(--pr-paper));
+  --pr-muted: color-mix(in oklab, var(--pr-paper) 80%, var(--pr-ink));
+  --pr-hair: color-mix(in srgb, var(--pr-paper) 20%, transparent);
+  --pr-ghost: color-mix(in srgb, var(--pr-paper) 34%, transparent);
+
+  --pr-display: var(--pr-font-grotesca-display), Unbounded, 'Arial Black', system-ui, sans-serif;
+  --pr-body: var(--pr-font-grotesca-text), Manrope, system-ui, sans-serif;
+  /* Ancho medio de una letra del título, en em: de ahí sale el tamaño del nombre. */
+  --pr-char: 0.86;
+  --pr-weight: 800;
+  --pr-case: uppercase;
+  --pr-track: -0.03em;
+  --pr-lead: 0.94;
+  --pr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Colores de los módulos de la biblioteca. */
+  --mk-ink: var(--pr-paper);
+  --mk-base: var(--pr-night);
+  --mk-accent: var(--pr-accent);
+  --mk-intro-bg: var(--pr-night);
+  --mk-intro-ink: var(--pr-paper);
+  --mk-curtain-color: var(--pr-fill);
+  --mk-curtain-ink: var(--pr-on-fill);
+  --mk-media-bg: var(--pr-surface);
+  --mk-media-radius: 0px;
+  --mk-confirm-accent: var(--pr-accent);
+  --mk-confirm-base: var(--pr-night);
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--pr-night);
+  color: var(--pr-paper);
+  font-family: var(--pr-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  &[data-palette-source] {
+    --pr-ink: var(--pal-ink);
+    --pr-paper: var(--pal-base);
+    --pr-accent: var(--pal-accent-on-ink);
+    --pr-fill: var(--pal-accent);
+    --pr-on-fill: var(--pal-on-accent);
+    --pr-second: var(--pal-accent2);
+  }
+
+  &[data-font-pair='moderna'] {
+    --pr-display: var(--pr-font-moderna-display), 'Instrument Serif', Georgia, serif;
+    --pr-body: var(--pr-font-moderna-text), 'Instrument Sans', system-ui, sans-serif;
+    --pr-char: 0.43;
+    --pr-weight: 400;
+    --pr-case: none;
+    --pr-track: -0.02em;
+    --pr-lead: 0.9;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul,
+  dl,
+  dd,
+  figure,
+  blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pr-accent);
+    outline-offset: 3px;
+  }
+
+  .pr-main,
+  .pr-footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Confeti: capa fija, sin toques ────────────────────────────────────── */
+
+  .pr-confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  /* ── El birrete ────────────────────────────────────────────────────────── */
+
+  .pr-cap {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pr-cap__skull {
+    fill: color-mix(in oklab, var(--pr-paper) 62%, var(--pr-ink));
+  }
+
+  .pr-cap__board {
+    fill: var(--pr-paper);
+  }
+
+  .pr-cap__cord {
+    fill: none;
+    stroke: var(--pr-accent);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .pr-cap__tassel,
+  .pr-cap__button {
+    fill: var(--pr-accent);
+  }
+
+  /* ── Láminas de la colección ───────────────────────────────────────────── */
+
+  .pr-plate {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pr-plate__bg {
+    fill: var(--pr-surface);
+  }
+
+  .pr-plate[data-tone='1'] .pr-plate__bg {
+    fill: color-mix(in oklab, var(--pr-ink) 70%, var(--pr-second));
+  }
+
+  .pr-plate__band {
+    fill: var(--pr-fill);
+    opacity: 0.9;
+  }
+
+  .pr-plate[data-tone='2'] .pr-plate__band {
+    fill: var(--pr-second);
+  }
+
+  .pr-plate__ink {
+    fill: var(--pr-night);
+  }
+
+  .pr-plate__paper {
+    fill: var(--pr-paper);
+  }
+
+  .pr-plate__accent {
+    fill: var(--pr-accent);
+  }
+
+  .pr-plate__line {
+    fill: none;
+    stroke: var(--pr-night);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pr-plate__dots {
+    fill: var(--pr-paper);
+    opacity: 0.7;
+  }
+
+  /* ── Transición: barrido diagonal ──────────────────────────────────────── */
+
+  .pr-sweep {
+    --mk-curtain-z: 120;
+  }
+
+  .pr-sweep__cap {
+    width: min(34vw, 150px);
+    --pr-paper: var(--pr-on-fill);
+    --pr-accent: var(--pr-on-fill);
+  }
+
+  /* ── Controles fijos ───────────────────────────────────────────────────── */
+
+  .pr-controls {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    z-index: 110;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+  }
+
+  .pr-controls__lang,
+  .pr-controls__motion,
+  .pr-controls__sound {
+    min-height: 44px;
+    border: 1px solid var(--pr-ghost);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--pr-night) 78%, transparent);
+    color: var(--pr-paper);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pr-controls__lang {
+    padding: 0 1.1em;
+  }
+
+  .pr-controls__sound {
+    width: 44px;
+  }
+
+  /* ── Textos ────────────────────────────────────────────────────────────── */
+
+  .pr-label {
+    color: var(--pr-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .pr-title {
+    font-family: var(--pr-display);
+    font-size: clamp(2rem, 10.5vw, 5.4rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: var(--pr-lead);
+    text-transform: var(--pr-case);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-text {
+    max-width: 34em;
+    color: var(--pr-muted);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-text--lead {
+    color: var(--pr-paper);
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  .pr-small {
+    color: var(--pr-muted);
+    font-size: 0.9rem;
+  }
+
+  .pr-big {
+    font-family: var(--pr-display);
+    font-size: clamp(1.7rem, 8vw, 4rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 1;
+    text-transform: var(--pr-case);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pr-accent);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pr-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0.6em 1.6em;
+    border: 2px solid var(--pr-fill);
+    border-radius: 0;
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.3s var(--pr-ease);
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+
+  .pr-button--ghost {
+    border-color: var(--pr-paper);
+    background: transparent;
+    color: var(--pr-paper);
+  }
+
+  /* ── El nombre gigante ─────────────────────────────────────────────────── */
+
+  .pr-name {
+    font-family: var(--pr-display);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: var(--pr-lead);
+    text-transform: var(--pr-case);
+  }
+
+  .pr-name__first {
+    display: block;
+    /* La palabra más larga ocupa el ancho disponible; nunca se desborda. */
+    font-size: clamp(
+      1.9rem,
+      calc(min(100vw - 2.6rem, 66rem) / (var(--pr-len, 9) * var(--pr-char))),
+      12rem
+    );
+  }
+
+  .pr-name__last {
+    display: block;
+    margin-top: 0.7em;
+    color: var(--pr-accent);
+    font-family: var(--pr-body);
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Portada ───────────────────────────────────────────────────────────── */
+
+  .pr-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.6rem;
+    min-height: 100svh;
+    padding: 5.4rem 1.3rem 2rem;
+    overflow: clip;
+  }
+
+  /* El año, enorme y en contorno, detrás de todo: dos renglones en celular. */
+  .pr-hero__year {
+    position: absolute;
+    top: 4.4rem;
+    left: 0.7rem;
+    z-index: 0;
+    color: transparent;
+    font-family: var(--pr-display);
+    font-size: min(calc((100vw - 1.6rem) / (2 * var(--pr-char) * 1.14)), 30svh);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 0.8;
+    white-space: nowrap;
+    -webkit-text-stroke: 2px var(--pr-hair);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pr-hero__year span {
+    display: block;
+  }
+
+  .pr-hero__year span + span {
+    -webkit-text-stroke-color: color-mix(in srgb, var(--pr-accent) 62%, transparent);
+  }
+
+  .pr-hero__text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .pr-hero__degree {
+    font-size: clamp(1.1rem, 4.6vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .pr-hero__date {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .pr-hero__date::first-letter {
+    text-transform: uppercase;
+  }
+
+  .pr-hero__place {
+    color: var(--pr-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ── Cinta de letras ───────────────────────────────────────────────────── */
+
+  .pr-marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-block: 2px solid var(--pr-paper);
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+    contain: content;
+  }
+
+  .pr-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: pr-marquee 38s linear infinite;
+  }
+
+  .pr-marquee p {
+    display: flex;
+    flex: none;
+  }
+
+  .pr-marquee span {
+    padding: 0.7em 0.9em;
+    font-family: var(--pr-display);
+    font-size: clamp(0.95rem, 4vw, 1.3rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: 0;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pr-marquee span::after {
+    content: '✦';
+    margin-left: 1.8em;
+  }
+
+  /* ── Secciones ─────────────────────────────────────────────────────────── */
+
+  .pr-section {
+    display: grid;
+    gap: 1.6rem;
+    justify-items: start;
+    padding: 4.2rem 1.3rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .pr-section + .pr-section {
+    border-top: 1px solid var(--pr-hair);
+  }
+
+  .pr-section__head {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+    width: 100%;
+  }
+
+  .pr-section__no {
+    display: inline-block;
+    padding: 0.35em 0.7em;
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+    font-family: var(--pr-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  .pr-card {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    width: 100%;
+    padding: 1.4rem 1.2rem;
+    border: 1px solid var(--pr-hair);
+    border-left: 4px solid var(--pr-fill);
+    background: var(--pr-surface);
+    overflow-wrap: anywhere;
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--pr-muted);
+    }
+
+    .pr-label {
+      color: var(--pr-accent);
+    }
+  }
+
+  .pr-cards,
+  .pr-venues {
+    display: grid;
+    gap: 0.9rem;
+    width: 100%;
+  }
+
+  .pr-venue__name {
+    font-family: var(--pr-display);
+    font-size: clamp(1.2rem, 5.4vw, 1.9rem) !important;
+    font-weight: var(--pr-weight) !important;
+    letter-spacing: var(--pr-track);
+    line-height: 1.05 !important;
+    text-transform: var(--pr-case);
+  }
+
+  .pr-venue__time {
+    color: var(--pr-paper) !important;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  /* ── Cuenta regresiva ──────────────────────────────────────────────────── */
+
+  .pr-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    border: 2px solid var(--pr-paper);
+  }
+
+  .pr-count__unit {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    padding: 1.1rem 0.2rem 0.9rem;
+    min-width: 0;
+  }
+
+  .pr-count__unit + .pr-count__unit {
+    border-left: 2px solid var(--pr-paper);
+  }
+
+  .pr-count dd {
+    font-family: var(--pr-display);
+    font-size: clamp(1.25rem, 6.4vw, 3.4rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pr-count dt {
+    color: var(--pr-accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── Enlaces a las otras piezas ────────────────────────────────────────── */
+
+  .pr-more {
+    justify-items: stretch;
+  }
+
+  .pr-more__links {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .pr-footer {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+    padding: 2rem 1.3rem 3rem;
+    border-top: 1px solid var(--pr-hair);
+  }
+
+  .pr-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--pr-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Entradas al hacer scroll (se arman desde JavaScript) ──────────────── */
+
+  [data-rise][data-armed] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.7s linear,
+      transform 0.9s var(--pr-ease);
+  }
+
+  [data-rise][data-armed][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Los títulos entran con el barrido diagonal de la colección. */
+  [data-wipe][data-armed] {
+    clip-path: polygon(0 0, 0 0, -24% 100%, 0 100%);
+    transition: clip-path 1s var(--pr-ease);
+  }
+
+  [data-wipe][data-armed][data-in] {
+    clip-path: polygon(0 0, 124% 0, 100% 100%, 0 100%);
+  }
+
+  &[data-level='suave'] {
+    [data-rise][data-armed] {
+      transform: translate3d(0, 12px, 0);
+      transition-duration: 0.4s, 0.5s;
+    }
+
+    [data-wipe][data-armed] {
+      transition-duration: 0.6s;
+    }
+
+    .pr-marquee__track {
+      animation-duration: 64s;
+    }
+  }
+
+  &[data-level='minimo'],
+  &[data-lite='true'] {
+    [data-rise],
+    [data-wipe] {
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+      transition: none;
+    }
+
+    .pr-marquee__track {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .pr-controls {
+      top: 18px;
+      right: 18px;
+    }
+
+    .pr-hero {
+      padding: 6rem clamp(2rem, 6vw, 5rem) 3rem;
+    }
+
+    .pr-hero__year {
+      top: 5rem;
+      left: clamp(1.6rem, 5vw, 4.4rem);
+      font-size: min(calc((100vw - 8rem) / (4 * var(--pr-char) * 1.14)), 46svh);
+    }
+
+    .pr-hero__year span {
+      display: inline;
+    }
+
+    .pr-section {
+      padding: 6rem clamp(2rem, 6vw, 5rem);
+    }
+
+    .pr-footer {
+      padding-inline: clamp(2rem, 6vw, 5rem);
+    }
+
+    .pr-cards,
+    .pr-venues {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .pr-more__links {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .pr-name__first {
+      font-size: clamp(
+        1.9rem,
+        calc(min(100vw - 10rem, 66rem) / (var(--pr-len, 9) * var(--pr-char))),
+        12rem
+      );
+    }
+  }
+}
+
+@keyframes pr-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*
+ * Movimiento reducido: solo fundidos. Nada se traslada, gira ni se barre; la
+ * cinta se queda quieta y el birrete no vuela.
+ */
+:is([data-motion='reduced'] .cl-promocion, .cl-promocion[data-motion='reduced']) {
+  [data-rise],
+  [data-wipe] {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pr-marquee__track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

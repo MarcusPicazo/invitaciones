@@ -1,0 +1,141 @@
+{
+  "common": {
+    "and": "&",
+    "titled": "{name}, {honorific}",
+    "classOf": "Class of {year}",
+    "controls": "Language, animations and sound"
+  },
+  "gate": {
+    "for": "An invitation for",
+    "loading": "Loading…"
+  },
+  "opening": {
+    "label": "Years of late nights"
+  },
+  "hero": {
+    "tagline": "I’m graduating!",
+    "at": "{date} · {time}"
+  },
+  "toss": {
+    "label": "Toss the cap",
+    "title": "Toss the cap",
+    "hint": "Drag the cap and let it go. Or just tap it.",
+    "hintTap": "Tap the cap to toss it.",
+    "done": "Cap in the air!"
+  },
+  "marquee": {
+    "cheer": "We did it!"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "I’m saving you a seat to celebrate.",
+      "other": "I’m saving you {count} seats to celebrate."
+    },
+    "parents": "With my family’s pride",
+    "linksTitle": "Everything else",
+    "siteLink": "See all the details",
+    "albumLink": "See the album"
+  },
+  "stories": {
+    "label": "The invitation in cards",
+    "hint": "Tap to continue",
+    "when": "When",
+    "where": "Where",
+    "you": "And you",
+    "last": "See you there",
+    "end": "Tap once more to RSVP"
+  },
+  "countdown": {
+    "title": "Almost there",
+    "today": "It’s today!",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
+  },
+  "venues": {
+    "title": "Where and when",
+    "religious": "Thanksgiving Mass",
+    "civil": "Commencement ceremony",
+    "reception": "Party",
+    "other": "Venue",
+    "map": "Get directions",
+    "mapOf": "Get directions to {name}"
+  },
+  "rsvp": {
+    "title": "Are you coming?",
+    "deadline": "RSVP by {date}",
+    "yes": "I’ll be there",
+    "no": "I can’t make it",
+    "passes": "How many are coming?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Allergies or dietary restrictions",
+    "message": "A few words for me",
+    "send": "Send reply",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The RSVP date has passed.",
+    "doneTitle": "Seat saved!",
+    "doneYes": {
+      "one": "Thank you! One seat is waiting for you.",
+      "other": "Thank you! {count} seats are waiting for you."
+    },
+    "doneNo": "Thanks for letting me know. I’ll miss you.",
+    "edit": "Change my reply"
+  },
+  "site": {
+    "label": "More about the graduation",
+    "portrait": "Portrait of {name}",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "See the album"
+  },
+  "people": {
+    "parents": "With my family’s pride"
+  },
+  "story": {
+    "title": "The road here"
+  },
+  "voices": {
+    "title": "Voices",
+    "listen": "Voice message from {name}",
+    "transcript": "Transcript"
+  },
+  "schedule": {
+    "title": "The program",
+    "surprise": "Surprise"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Suggested colors",
+    "avoid": "Please avoid"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open",
+    "openOf": "Open {name}"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Code: {code}",
+    "book": "Book",
+    "bookOf": "Book at {name}"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "album": {
+    "label": "Album",
+    "title": "The day’s album",
+    "intro": "This is where the graduation photos will live: the family’s, the friends’ and yours. For now, here’s how it will look.",
+    "sample": "Sample image",
+    "photo": "Sample image {number} of {total}",
+    "count": {
+      "one": "{count} sample image",
+      "other": "{count} sample images"
+    },
+    "siteLink": "See the graduation",
+    "invitationLink": "Back to my invitation"
+  }
+}

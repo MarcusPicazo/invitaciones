@@ -168,6 +168,8 @@ export function DemoPieceHost({
   const palette = query.get('palette');
   const fontPair = query.get('font');
   const accent = query.get('accent');
+  // `?intro=<id>`: otra variante de apertura. La pieza ignora las que no conoce.
+  const intro = query.get('intro');
   const shownData = useMemo(() => {
     let shown = stressed?.data ?? data;
     if (palette && palettes.includes(palette)) {
@@ -175,6 +177,9 @@ export function DemoPieceHost({
     }
     if (fontPair && fontPairs.includes(fontPair)) {
       shown = { ...shown, appearance: { ...shown.appearance, fontPair } };
+    }
+    if (intro && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(intro) && intro.length <= 40) {
+      shown = { ...shown, appearance: { ...shown.appearance, intro } };
     }
     if (customAccent && accent && /^[0-9a-fA-F]{6}$/.test(accent)) {
       // "Mi color" parte de una paleta de la biblioteca (de ahí salen tinta y fondo).
@@ -186,7 +191,7 @@ export function DemoPieceHost({
       };
     }
     return shown;
-  }, [stressed, data, palette, palettes, fontPair, fontPairs, accent, customAccent]);
+  }, [stressed, data, palette, palettes, fontPair, fontPairs, intro, accent, customAccent]);
   const levelParam = query.get('level');
 
   const guest = useMemo<GuestContext | undefined>(() => {

@@ -1,0 +1,56 @@
+/*
+ * Promoción · álbum (vista estática): portada y pared de láminas de muestra.
+ * Todo bajo `[data-piece='album']`.
+ */
+.cl-promocion[data-piece='album'] {
+  .pr-hero--album {
+    min-height: 72svh;
+  }
+
+  .pr-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Cada tercera lámina ocupa la fila entera: la pared respira. */
+  .pr-wall li:nth-child(3n + 1) {
+    grid-column: span 2;
+  }
+
+  .pr-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 2px solid var(--pr-paper);
+  }
+
+  .pr-wall li:nth-child(3n + 1) .pr-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .pr-frame__tag {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.4em 0.7em;
+    background: var(--pr-night);
+    color: var(--pr-paper);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 760px) {
+    .pr-wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pr-wall li:nth-child(3n + 1) {
+      grid-column: span 2;
+    }
+  }
+}
