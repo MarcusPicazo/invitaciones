@@ -126,7 +126,8 @@
   }
 
   /* Durante la apertura, lo que no es el nombre espera a que el letrero prenda. */
-  .nd-hero[data-opening] :is(.nd-hero__rest, .nd-hero__deco, .nd-name__last, .mk-stories__bars) {
+  .nd-hero[data-opening]
+    :is(.nd-hero__rest, .nd-hero__deco, .nd-name__last, .mk-stories__bars, .mk-stories__pause) {
     opacity: var(--nd-reveal, 0);
   }
 

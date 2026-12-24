@@ -107,9 +107,11 @@ describe('GuideStep', () => {
     expect(within(card).getByText('Great at night')).toBeInTheDocument();
     expect(within(card).getByText('Pure illustration')).toBeInTheDocument();
     expect(within(card).getByText('Close to your color')).toBeInTheDocument();
-    // Solo hay una colección para ese tipo de evento: no se ofrece la de bodas.
+    // Solo se ofrecen colecciones de ese tipo de evento (nunca la de bodas) y, con
+    // Neón Dulce, ya hay tres: no hace falta avisar que vienen más diseños.
     expect(screen.queryByTestId('guide-result-contraluz')).toBeNull();
-    expect(screen.getByText('More designs are on the way.')).toBeInTheDocument();
+    expect(screen.getByTestId('guide-result-neon-dulce')).toBeInTheDocument();
+    expect(screen.queryByText('More designs are on the way.')).toBeNull();
     expect(studio.data().type).toBe('sweet16');
 
     fireEvent.click(card);
