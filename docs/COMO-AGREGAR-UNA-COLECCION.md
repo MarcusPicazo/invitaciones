@@ -283,6 +283,7 @@ Con la app corriendo (`npm run dev`):
 | `…?palette=<id>`                        | Otra paleta de la colección                 |
 | `…?accent=RRGGBB`                       | "Mi color"                                  |
 | `…?font=<id>`                           | Otro par tipográfico                        |
+| `…?intro=<id>`                          | Otra variante de apertura de la colección   |
 | `…?level=cine`, `suave` o `minimo`      | Fuerza el nivel de movimiento               |
 | `/demo/en/<slug>/invitation/<tipo>`     | Otro tipo de evento que la colección admita |
 | `/es/colecciones/<slug>`                | La colección en el catálogo                 |
@@ -309,6 +310,14 @@ Revísala a 390 px de ancho y en escritorio, en los dos idiomas.
   a qué idioma cambia;
 - que ninguna fuente lleve precarga;
 - que el peso de cada pieza respete el presupuesto.
+
+## Datos propios de una graduación
+
+`EventData` trae dos bloques opcionales pensados para graduaciones (los demás tipos de
+evento los ignoran): `graduation` (escuela, carrera o título, tratamiento que estrena,
+generación y año de inicio) y `sections.voices` (mensajes cortos de familia y amigos; su
+texto es la transcripción si el mensaje lleva audio en un espacio de medios `audio`).
+La colección Promoción es el ejemplo.
 
 ## Si el esquema no alcanza
 

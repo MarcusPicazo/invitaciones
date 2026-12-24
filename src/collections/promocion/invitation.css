@@ -66,17 +66,27 @@
     animation: pr-load 1.8s 0.2s var(--pr-ease) both;
   }
 
+  /* El nombre con su título llena el ancho de la llegada, sea cual sea. */
+  .pr-intro .mk-intro__content {
+    container-type: inline-size;
+  }
+
   .pr-gate__name {
+    max-width: 100%;
     font-family: var(--pr-display);
     font-size: clamp(
-      1.8rem,
-      calc(min(100vw - 3.4rem, 40rem) / (var(--pr-len, 9) * var(--pr-char))),
+      1.6rem,
+      calc(min(100vw - 3.4rem, 30rem) / (var(--pr-len, 9) * var(--pr-char) * 1.06)),
       7rem
     );
+    font-size: clamp(1.6rem, calc(100cqi / (var(--pr-len, 9) * var(--pr-char) * 1.06)), 7rem);
     font-weight: var(--pr-weight);
     letter-spacing: var(--pr-track);
     line-height: var(--pr-lead);
     text-transform: var(--pr-case);
+    overflow-wrap: anywhere;
+    /* Una palabra por renglón, con cualquier fuente: al llegar la tipografía nada salta. */
+    word-spacing: 100vw;
   }
 
   .pr-gate__date {
