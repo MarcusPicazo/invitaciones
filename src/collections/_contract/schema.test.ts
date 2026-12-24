@@ -65,3 +65,41 @@ describe('sections.travel (viaje, para eventos de destino)', () => {
     for (const kind of TRAVEL_KINDS) expect(withItem({ kind })).toBe(true);
   });
 });
+
+describe('graduation y sections.voices (graduaciones)', () => {
+  it('son opcionales: un evento sin ellos sigue siendo válido', () => {
+    const data = eventDataSchema.parse(base);
+    expect(data.graduation).toEqual({});
+    expect(data.sections.voices).toEqual({ enabled: false, items: [] });
+  });
+
+  it('guarda escuela, título, tratamiento, generación y las voces de la familia', () => {
+    const data = eventDataSchema.parse({
+      ...base,
+      type: 'graduation',
+      graduation: {
+        school: 'Instituto Sierra Clara',
+        degree: { es: 'Licenciatura en Arquitectura' },
+        honorific: { es: 'Arq.' },
+        classYear: 2027,
+        startYear: 2022,
+      },
+      sections: {
+        voices: {
+          enabled: true,
+          items: [{ name: 'Abuela Carmen', role: { es: 'Abuela' }, text: { es: 'Lo lograste.' } }],
+        },
+      },
+    });
+    expect(data.graduation.school).toBe('Instituto Sierra Clara');
+    expect(data.graduation.classYear).toBe(2027);
+    expect(data.sections.voices.items).toHaveLength(1);
+  });
+
+  it('rechaza años imposibles y voces sin nombre', () => {
+    const ok = (extra: object) => eventDataSchema.safeParse({ ...base, ...extra }).success;
+    expect(ok({ graduation: { classYear: 1492 } })).toBe(false);
+    expect(ok({ graduation: { classYear: 2027.5 } })).toBe(false);
+    expect(ok({ sections: { voices: { items: [{ name: '', text: { es: 'x' } }] } } })).toBe(false);
+  });
+});

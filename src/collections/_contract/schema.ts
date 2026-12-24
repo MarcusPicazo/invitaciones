@@ -257,6 +257,31 @@ const sectionsSchema = z.object({
     .object({ ...sectionBase, photos: z.array(photoSchema).max(40).default([]) })
     .default({ enabled: false, photos: [] }),
 
+  /**
+   * Voces: mensajes cortos de la familia y los amigos (graduaciones). El texto es
+   * también la transcripción si el mensaje lleva audio (espacio de medios de la
+   * colección, en el mismo orden). Las colecciones sin esta sección la ignoran.
+   */
+  voices: z
+    .object({
+      ...sectionBase,
+      intro: localizedTextSchema.optional(),
+      items: z
+        .array(
+          z.object({
+            /** Quién habla: "Abuela Carmen". */
+            name: line(120),
+            /** Parentesco o relación: "Mamá", "Mejor amiga". */
+            role: localizedTextSchema.optional(),
+            /** El mensaje. Si hay audio, es su transcripción. */
+            text: localizedTextSchema,
+          }),
+        )
+        .max(12)
+        .default([]),
+    })
+    .default({ enabled: false, items: [] }),
+
   /** Música. Nunca se reproduce sola: siempre empieza con un toque del invitado. */
   music: z
     .object({
@@ -309,6 +334,26 @@ export const eventDataSchema = z
     godparents: z.array(personSchema).max(24).default([]),
     damas: z.array(personSchema).max(24).default([]),
     chambelanes: z.array(personSchema).max(24).default([]),
+
+    // ── Graduación ──────────────────────────────────────────────────────────
+    /**
+     * Datos propios de una graduación. Todo es opcional: los demás tipos de
+     * evento no lo usan y los eventos ya guardados siguen siendo válidos.
+     */
+    graduation: z
+      .object({
+        /** Escuela o universidad como se muestra: "Instituto Sierra Clara". */
+        school: z.string().trim().max(140).optional(),
+        /** Carrera o título: "Licenciatura en Arquitectura". */
+        degree: localizedTextSchema.optional(),
+        /** Tratamiento que estrena: "Lic.", "Arq.", "Dra.". */
+        honorific: localizedTextSchema.optional(),
+        /** Generación (año en que se gradúa). Si falta, el año de la fecha del evento. */
+        classYear: z.number().int().min(1900).max(2200).optional(),
+        /** Año en que empezó la carrera. */
+        startYear: z.number().int().min(1900).max(2200).optional(),
+      })
+      .default({}),
 
     // ── Lugares ─────────────────────────────────────────────────────────────
     venues: z.array(venueSchema).max(6).default([]),

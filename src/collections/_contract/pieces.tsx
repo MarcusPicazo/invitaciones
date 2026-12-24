@@ -64,4 +64,9 @@ export const pieces: Record<CollectionSlug, Partial<Record<PieceId, PieceCompone
     site: dynamic(() => import('../corona-de-luz/EventSite')),
     album: dynamic(() => import('../corona-de-luz/Album')),
   },
+  promocion: {
+    invitation: dynamic(() => import('../promocion/Invitation')),
+    site: dynamic(() => import('../promocion/EventSite')),
+    album: dynamic(() => import('../promocion/Album')),
+  },
 };

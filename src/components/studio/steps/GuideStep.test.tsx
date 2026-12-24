@@ -45,9 +45,18 @@ describe('GuideStep', () => {
     expect(screen.getByTestId('guide-option-wedding')).toHaveTextContent('Wedding');
     expect(screen.getByTestId('guide-option-quince')).toBeInTheDocument();
     expect(screen.getByTestId('guide-option-sweet16')).toBeInTheDocument();
-    expect(screen.queryByTestId('guide-option-graduation')).toBeNull();
+    expect(screen.getByTestId('guide-option-graduation')).toHaveTextContent('Graduation');
     expect(screen.queryByTestId('guide-option-other')).toBeNull();
     expect(screen.getByTestId('guide-back')).toBeDisabled();
+  });
+
+  it('una graduación enciende la colección de graduación con su tipo de evento', () => {
+    const { studio } = setup();
+    pick('graduation');
+    expect(studio.setCollection).toHaveBeenCalledWith('promocion');
+    expect(studio.manifest().slug).toBe('promocion');
+    expect(studio.data().type).toBe('graduation');
+    expect(studio.data().appearance.palette).toBe('marino-oro');
   });
 
   it('cada respuesta enciende la vista previa: cambia de colección y de paleta', () => {
