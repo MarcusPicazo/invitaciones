@@ -6,7 +6,7 @@ import { Faq } from '@/components/site/catalog/Faq';
 import { NoScriptStyle } from '@/components/site/catalog/NoScriptStyle';
 import { PillMode } from '@/components/site/PillMode';
 import { PriceScene } from '@/components/site/PriceScene';
-import { CURRENCIES, currencyForLocale, PRODUCT } from '@/config/pricing';
+import { PRODUCT } from '@/config/pricing';
 import { Link } from '@/i18n/navigation';
 import { toLocale } from '@/i18n/locales';
 import { headlineEm } from '@/lib/site/fit-text';
@@ -39,7 +39,6 @@ export async function generateMetadata(
 export default async function PricingPage() {
   const locale = toLocale(await getLocale());
   const t = await getTranslations('Pricing');
-  const currency = currencyForLocale(locale);
   const months = PRODUCT.albumRetentionMonths;
 
   // "One price. <em>Everything included.</em>": la palabra recta y su remate.
