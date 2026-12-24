@@ -95,9 +95,10 @@ export function ScrollScene({
       },
       { rootMargin: '25% 0px' },
     );
+    // La primera medida la hace el observador (después del layout): medir aquí,
+    // al montar, obligaría al navegador a calcular toda la página una vez por escena.
     observer.observe(root);
     root.dataset.armada = '';
-    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 

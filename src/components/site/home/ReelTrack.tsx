@@ -4,10 +4,13 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
   type PointerEvent,
 } from 'react';
+
+import { createPortal } from 'react-dom';
 
 import { Track } from '@/collections/_runtime/motion-kit/Track';
 import { Link } from '@/i18n/navigation';
@@ -61,6 +64,7 @@ const DRAG_START_PX = 6;
 /** Cuánto sigue la banda después de soltarla (ms de la velocidad final). */
 const INERTIA_MS = 260;
 const LEAVE_MS = 380;
+const subscribeNothing = () => () => {};
 
 export function ReelTrack({ items, labels }: ReelTrackProps) {
   const level = useSiteMotionLevel();
@@ -70,6 +74,11 @@ export function ReelTrack({ items, labels }: ReelTrackProps) {
   const [active, setActive] = useState(0);
   const [settled, setSettled] = useState(0);
   const [inView, setInView] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
   const drag = useRef<{ startX: number; lastX: number; lastT: number; v: number; moved: boolean }>(
     null,
   );
@@ -236,7 +245,13 @@ export function ReelTrack({ items, labels }: ReelTrackProps) {
           ))}
         </ul>
       )}
-      <span ref={coverRef} className="st-reel__salida" aria-hidden="true" />
+      {/* Cubre toda la ventana: cuelga del documento, no de la sección (que se contiene sola). */}
+      {mounted
+        ? createPortal(
+            <span ref={coverRef} className="st-reel__salida" aria-hidden="true" />,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

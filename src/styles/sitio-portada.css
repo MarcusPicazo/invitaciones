@@ -62,6 +62,9 @@
 
   .st-escena {
     position: relative;
+    /* Lejos de la pantalla no se calcula ni se pinta (tampoco al re-teñir el sitio). */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 880px;
   }
 
   .st-escena__fija {
@@ -185,9 +188,16 @@
 
   .st-reel {
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
     /* El resplandor del teléfono en foco no ensancha la página. */
     overflow-x: clip;
     padding-block: clamp(72px, 13vw, 150px) clamp(40px, 8vw, 96px);
+  }
+
+  /* Fijada, la banda mide su recorrido al montarse: ahí la sección siempre se calcula. */
+  .st-reel:has(.mk-track[data-mode='pinned']) {
+    content-visibility: visible;
   }
 
   .st-reel > .st-cap__head {
@@ -262,16 +272,27 @@
     flex-direction: column;
     gap: 14px;
     transform-origin: 50% 55%;
-    transition:
-      transform 700ms var(--ease-expo),
-      opacity 420ms linear;
+    transition: transform 700ms var(--ease-expo);
+  }
+
+  .st-reel__abre,
+  .st-reel__pie {
+    transition: opacity 420ms linear;
   }
 
   /* Las que no están al centro esperan más pequeñas y apagadas. */
   @media (scripting: enabled) {
     .st-reel__banda[data-modo='banda'] .st-reel__item:not([data-activa]) {
-      opacity: 0.46;
       transform: scale(0.9);
+    }
+
+    /* Se apaga el teléfono; el texto baja poco para seguir leyéndose (AA). */
+    .st-reel__banda[data-modo='banda'] .st-reel__item:not([data-activa]) .st-reel__abre {
+      opacity: 0.5;
+    }
+
+    .st-reel__banda[data-modo='banda'] .st-reel__item:not([data-activa]) .st-reel__pie {
+      opacity: 0.74;
     }
   }
 
@@ -328,7 +349,7 @@
   }
 
   .st-reel__num {
-    color: rgb(228 218 203 / 0.72);
+    color: var(--marfil-2);
   }
 
   .st-reel__nombre {
@@ -444,7 +465,8 @@
   }
 
   .st-escribe__guardado:not([data-on]) {
-    opacity: 0.25;
+    visibility: hidden;
+    opacity: 0;
   }
 
   .st-escribe__campo {
@@ -1096,6 +1118,9 @@
   /* ── 5 · Hecho para nuestras fiestas ──────────────────────────────────── */
 
   .st-fiestas {
+    /* Lejos de la pantalla no se calcula ni se pinta (el alto se recuerda). */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1500px;
     display: grid;
     gap: clamp(40px, 8vw, 88px);
     padding: clamp(32px, 6vw, 72px) var(--st-margen) clamp(56px, 10vw, 120px);
@@ -1292,6 +1317,8 @@
     --pr-raya: rgb(15 14 13 / 0.2);
     --pr-realce: var(--oro-oscuro);
 
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
     display: grid;
     gap: clamp(36px, 7vw, 72px);
     padding: clamp(48px, 9vw, 112px) var(--st-margen) clamp(56px, 10vw, 120px);
@@ -1494,6 +1521,8 @@
   /* ── 7 · Cierre (pie del sitio) ───────────────────────────────────────── */
 
   .st-cierre {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
     position: relative;
     display: grid;
     overflow: clip;

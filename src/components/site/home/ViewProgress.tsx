@@ -51,8 +51,8 @@ export function ViewProgress({
       },
       { rootMargin: '30% 0px' },
     );
+    // La primera medida la hace el observador, después del layout.
     observer.observe(element);
-    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
