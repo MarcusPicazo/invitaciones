@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './sitio.css';
 @import './sitio-portada.css';
+@import './sitio-catalogo.css';
 
 /*
  * Estilos de la plataforma (inicio, catálogo, panel).
