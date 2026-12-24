@@ -146,3 +146,146 @@ Correcciones por escena (por impacto):
   etiqueta «The night, in pictures».
 - **Escena 2 · La promesa (pant. 2.5–3.0):** media pantalla vacía sobre el párrafo → subir la
   frase o darle el aire con el cartel fundido en ella.
+
+## Ronda 2 · 2026-12-24 (jurado de la segunda sesión de relevo)
+
+Tiras: las doce regeneradas (invitation-, site- y album- × movil, escritorio, movil-reducido y
+escritorio-reducido); se abrieron las seis de celular y las tres de escritorio.
+
+Capturas propias (celular 390 × 844, `level=cine`, servidor en el puerto 3100): las tres
+piezas completas en inglés cada 0.4 pantallas (invitación 10.8 pantallas de scroll, página
+23.8, álbum 6.8); tramos cada 0.1 en la portada (0–0.9), los cuatro cambios de capítulo de la
+invitación (1.5–2.4, 3.5–4.4, 4.9–5.8, 7.7–8.6) y en la página 4.3–5.2, 11.4–12.3, 15.5–16.4,
+18.3–19.2 y 19.6–21.5; ráfagas de 100 a 1000 ms después de cruzar las hojas rápidas
+(momentos→regalos, regalos→hospedaje, hospedaje→notas, programa→vestimenta); la apertura en
+ocho tiempos; toque sostenido del dedo sobre la cuenta (centro y aro); las tres piezas con
+`reducedMotion: 'reduce'`; invitación, página y álbum en español; la página en escritorio
+(1280 × 800). Las posiciones se citan como «pant. N» (pantallas de scroll desde arriba).
+
+Veredicto: **No pasa** (invitación: Móvil 7 · página: Móvil 7 · álbum: Móvil 7)
+
+Todo lo que reprobó la ronda 1 está corregido y comprobado (lista abajo). Lo único que la
+detiene es nuevo y solo se ve **en español**: al avanzar la portada, la línea de la fecha se
+sale de la pantalla por los dos lados (las tres piezas comparten la portada), y en el programa
+de la página la hora queda pegada al título del momento estelar. Son dos arreglos chicos; con
+ellos pasa.
+
+Correcciones de la ronda 1, una por una:
+
+| Lo que se pidió                                       | ¿Hecho? | Qué se ve ahora                                                                                                                                                                                          |
+| ----------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Una pantalla con solo el cartel tras cada hoja        | Sí      | Invitación: «The path» solo de pant. 5.3 a 5.5 y «The clearing» de 8.2 a 8.5; página: «Our story» 4.5–4.7, «The evening» 11.7–11.8. Ningún tramo pasa de 0.4 pantallas.                                  |
+| Todos los capítulos entran igual                      | Sí      | Cartel solo en 2 actos de la invitación, 4 de la página y 1 del álbum; los demás entran con el saludo a medio escribir, la cifra, la frase, la palabra gigante, la cinta o su título en grande.          |
+| Títulos repetidos a media pantalla                    | Sí      | Tras «The path» ya solo queda «Follow the lanterns»; tras «Dress code» va directo «Evening formal».                                                                                                      |
+| Cúmulo de luciérnagas sobre la línea de la cuenta     | Sí      | Llegando de un salto (como las tiras) la línea «until the lights come on» queda limpia en inglés y en español (invitación pant. 4.4–4.8; página 3.6–4.0).                                                |
+| Al tocar no se ve hueco                               | Sí      | Con el dedo en el centro el aro se abre y se enciende entero; con el dedo sobre el aro (280, 380) ese lado queda vacío y los segundos libres; 2.5 s después todo volvió.                                 |
+| Las ramas en 5 capas no se leen                       | Sí      | De pant. 0 a 0.3 las matas claras con filo dorado se van a sus esquinas y quedan las capas hondas, que siguen abriéndose hasta 0.9. Se lee «aparto las ramas». Sigue siendo lo más discreto de la pieza. |
+| Movimiento reducido: la cuenta es una línea           | Sí      | Cifra gigante «324» quieta con el enjambre alrededor y sin el rótulo de tocar (invitación reducida pant. 2.0; página reducida 2.4).                                                                      |
+| «Dear The Bennetts,»                                  | Sí      | «To the Bennetts,»; en español «Familia Ortega:».                                                                                                                                                        |
+| «lanterns» encendida fuera de orden                   | Sí      | El mensaje se ilumina en orden: «One night» (2.8) → «…would not» (3.2) → completo (3.5).                                                                                                                 |
+| «Event 0000000»                                       | Sí      | «Look us up as “Renata & Julián”. Event 50318274.»                                                                                                                                                       |
+| Cintas de láminas chicas (página y álbum)             | Sí      | La lámina principal mide unos 470–500 px de alto en 844 (56–60 %), las vecinas asoman más chicas y a otra altura (página 16.2–18.7; álbum 3.2–6.0).                                                      |
+| Álbum: cartel «Álbum» de sobra y media pantalla vacía | Sí      | Sin ese cartel; la promesa entra sola tras la hoja (pant. 2.0) y se queda quieta hasta 2.4.                                                                                                              |
+
+### Invitación
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                                                                                                                                                                                          |
+| -------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 Apertura           | 9    | Las dos ramas se apartan (0.3–1.6 s) y la luciérnaga escribe «Renata» y «Julián» (2.4–5.2 s). Cuenta el jardín sin una palabra de más.                                                                                                                                     |
+| 2 Scroll             | 8    | Cuatro con scroll propio: ramas y fecha (0–1.5), carta que se escribe y se ilumina en orden (2.1–3.5), camino con faroles y resplandor (5.6–7.9), guirnalda foco por foco (8.6–10.0). La cuenta responde al dedo.                                                          |
+| 3 Transiciones       | 8    | Hoja en los cuatro cambios, cada una desde un sitio distinto (1.6–1.9, 3.6–4.1, 5.0–5.4, 7.9–8.3) y con cambio de tono de noche.                                                                                                                                           |
+| 4 Ritmo              | 8    | Ya no hay pantallas de cartel. Quedan cuatro respiros de 0.2–0.4 pantallas sin contenido (2.0; 4.1–4.2; 5.3–5.5; 8.2–8.5): tolerables, pero «The clearing» está en el límite.                                                                                              |
+| 5 Composición        | 8    | Fecha gigante (1.2–1.6) y «Coming?» bajo la guirnalda (8.8–10.0) a pantalla completa; carta a la izquierda con sangría, cifra centrada, camino a sangre con texto que alterna de lado.                                                                                     |
+| 6 Anti-IA            | 8    | Sin tarjetas, sin cajitas, sin pilas repetidas; grano y follaje en todos los capítulos.                                                                                                                                                                                    |
+| 7 Vocabulario propio | 9    | Hoja, faroles, sendero, enjambre, guirnalda. No se confunde con ninguna otra.                                                                                                                                                                                              |
+| 8 Móvil              | 7    | **En español** la línea «sábado, 13 de noviembre de 2027 · 6:00 p.m.» toca los dos bordes en pant. 0.5 y se corta en 0.6–0.7 (se lee «ábado … 6:00 p.m» sin la «s» ni el punto final). En inglés cabe. Además una luz del enjambre se posa sobre los segundos (pant. 4.4). |
+| 9 Texto y datos      | 8    | «To the Bennetts,» / «Familia Ortega:»; «¿Vienes? te guardamos lugar»; fechas y horas con el formato de cada idioma. Con voz en los dos.                                                                                                                                   |
+| 10 Accesibilidad     | 8    | Reducido completo y sin encimados: cifra gigante quieta, carteles como rótulos, camino y guirnalda encendidos. Detalle: bajo «324 DAYS» la línea repite «324 days · 5 hours · 17 minutes».                                                                                 |
+
+Correcciones por escena:
+
+- **Escena 1 · Portada, en español (pant. 0.4–0.7) — obligatoria:** al acercarse la cámara, la
+  línea de fecha y hora crece hasta salirse: en 0.5 toca los dos bordes y en 0.6–0.7 pierde la
+  primera y la última letra → la línea nunca debe pasar del ancho de la pantalla menos los
+  márgenes (unos 20 px por lado) en ningún punto del tramo: que se parta en dos renglones
+  («sábado, 13 de noviembre de 2027» / «6:00 p.m.») cuando no quepa, o que esa línea no crezca
+  con la cámara, o que se desvanezca antes de llegar al borde. Probarla en español a 390 y a
+  360 px de ancho.
+
+Mejoras opcionales (no impiden pasar):
+
+- **Escena 3 · La espera (pant. 4.4–4.8):** una luz del aro queda encima del último dígito de
+  los segundos y del final de «SECONDS» → dejar libre la fila de horas, minutos y segundos igual
+  que ya se dejó libre la línea de abajo.
+- **Cartel «The path» / «El camino» (pant. 5.3–5.5):** la luciérnaga guía se queda posada sobre
+  la palabra («pa·th», «cam·ino») → que espere al lado del cartel, no encima.
+- **Cartel «The clearing» (pant. 8.2–8.5):** 0.4 pantallas con el cartel arriba y nada más →
+  que la guirnalda apagada ya cruce el centro de la pantalla desde que la hoja termina.
+- **Movimiento reducido · La espera:** quitar «324 days» de la línea pequeña (dejar «5 hours ·
+  17 minutes») o quitar el rótulo «DAYS» de arriba; hoy se lee dos veces.
+
+### Página del evento
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                                                                                                                                                                                     |
+| -------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 Apertura           | 8    | La misma portada, viva desde el primer cuadro; sin apertura propia (entra directo).                                                                                                                                                                                   |
+| 2 Scroll             | 8    | Seis: ramas y fecha (0–1.5), historia con láminas que se relevan y el año gigante detrás (4.8–8.4), camino (9.2–11.4), luna que cruza y programa que se enciende (12.0–14.0), cinta (16.2–18.7), firma escrita con luz y guirnalda (22.0–23.6).                       |
+| 3 Transiciones       | 8    | Hoja en los once cambios. Las rápidas también: en ráfaga se ve la hoja crecer a los 100–260 ms y cubrir antes de los 450 ms (18.7→18.8, 19.55→19.7, 20.5→20.6).                                                                                                       |
+| 4 Ritmo              | 8    | De 30.8 a 23.8 pantallas. Cartel solo: 0.2–0.3 pantallas como mucho. Quedan dos pantallas vacías cortas tras una hoja (2.0 y 16.0–16.1). Picos claros: fecha, historia, camino, vestimenta, cinta, cierre.                                                            |
+| 5 Composición        | 8    | Dos columnas desiguales (bienvenida), lámina con año detrás, a sangre (camino), horas a la izquierda, «Evening formal» a pantalla completa, cinta, renglones a la derecha, numerales en oro, columna angosta. «Good to know» queda muy sola: dos renglones en 844 px. |
+| 6 Anti-IA            | 8    | Ya no entran todos igual. Regalos, hospedaje y notas siguen siendo tres «título en cursiva + renglones» seguidos (18.8–21.5), aunque cada uno alineado distinto: es el tramo más plano.                                                                               |
+| 7 Vocabulario propio | 9    | Luna, faroles, año detrás de la lámina, luces del código de vestimenta, firma de luz.                                                                                                                                                                                 |
+| 8 Móvil              | 7    | **En español:** la misma línea de fecha cortada en la portada (pant. 0.6: «ábado, 13 de noviembre de 2027 · 6:00 p.m») y, en el programa, «10:00 p.m.Primer baile» sin espacio entre la hora y el título (pant. 13.2–13.8). En inglés las dos cosas están bien.       |
+| 9 Texto y datos      | 8    | «Too many pots. Not one of them died.», «Someone is missing. You.», «Con que vengas, basta. Si insistes, hay dos caminos.» Número de evento creíble.                                                                                                                  |
+| 10 Accesibilidad     | 8    | Reducido completo: cifra gigante, cuatro recuerdos con su año, camino, programa entero, cinta como carrusel, cierre con firma. Queda media pantalla vacía bajo el carrusel (reducido pant. 11.4).                                                                     |
+
+Correcciones por escena:
+
+- **Escena 1 · Portada, en español (pant. 0.4–0.7) — obligatoria:** la misma de la invitación
+  (la línea de fecha y hora se sale por los dos bordes).
+- **Escena 6 · La noche, en español (pant. 12.6–14.4) — obligatoria:** en el momento estelar la
+  hora y el título se tocan: «10:00 p.m.Primer baile» → la columna de la hora debe medir lo que
+  mida la hora más larga del idioma («10:00 p.m.») y dejar el mismo espacio que en los otros
+  renglones (unos 14 px) antes del título; revisar que «First dance» siga alineado con los
+  demás títulos en inglés.
+
+Mejoras opcionales (no impiden pasar):
+
+- **Vestimenta → Momentos (pant. 15.9–16.1; escritorio pant. 16.5):** una pantalla vacía tras
+  la hoja y, en escritorio, se ve una franja recta de dos tonos sin nada → que la etiqueta
+  «Moments» y la primera lámina ya estén en pantalla cuando la hoja termina.
+- **Carteles «Our story» y «El camino» (pant. 4.6–4.7, 8.8–9.2):** la luciérnaga guía se posa
+  encima de la palabra → a un lado.
+- **Escena 11 · Para tomar nota (pant. 20.6–21.5):** dos renglones cerrados en una pantalla
+  entera → abrir el primero por defecto o sumar una línea con voz bajo el título.
+- **Escena 3 · La espera:** igual que en la invitación (luz sobre los segundos; «324 days»
+  repetido en reducido).
+- **Movimiento reducido · Momentos (pant. 11.4):** media pantalla vacía bajo el carrusel →
+  recortar el alto del capítulo al de la lámina.
+
+### Álbum
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                                                                                        |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 Apertura           | 8    | Portada con «Album» y, al bajar, «The night / in pictures» a pantalla completa (pant. 0.8–1.2).                                                                          |
+| 2 Scroll             | 8    | Ramas que se abren a la palabra gigante (0–1.2) y cinta horizontal de seis láminas (3.2–6.0).                                                                            |
+| 3 Transiciones       | 8    | Hoja en los tres cambios (1.2–1.6, 2.8, 6.4), desde tres esquinas.                                                                                                       |
+| 4 Ritmo              | 8    | De 9.7 a 6.8 pantallas: palabra gigante (pico) → promesa quieta (pausa) → cinta (pico) → lámina a sangre (cierre). Un solo cartel, «One by one», que entra con la cinta. |
+| 5 Composición        | 8    | Centrado, izquierda con la cuenta sola a la derecha, cinta a sangre con láminas de 56–60 % del alto y giros distintos, cierre a sangre con «Bring your light.» encima.   |
+| 6 Anti-IA            | 8    | Láminas propias, sin huecos; «Sample image» honesto y discreto.                                                                                                          |
+| 7 Vocabulario propio | 8    | Luna, faroles, arco, constelación, mesa, guirnalda: las mismas láminas del jardín.                                                                                       |
+| 8 Móvil              | 7    | **En español** la línea de fecha de la portada se corta igual (pant. 0.4–0.5: «sábado, 13 de noviembre de 2027 · 6:00 p.m.» de borde a borde y luego sin la «s»).        |
+| 9 Texto y datos      | 8    | «Every guest adds their photos. Until then, these are samples.» / «Mientras tanto, estas son de muestra.»                                                                |
+| 10 Accesibilidad     | 8    | Reducido completo: palabra gigante, promesa, carrusel y cierre. Media pantalla vacía bajo el carrusel (reducido pant. 3.0–3.5).                                          |
+
+Correcciones por escena:
+
+- **Escena 1 · Portada, en español (pant. 0.3–0.6) — obligatoria:** la misma de la invitación
+  (la línea de fecha y hora se sale por los dos bordes).
+
+Mejoras opcionales (no impiden pasar):
+
+- **Escena 2 · La promesa (pant. 2.0–2.4):** la mitad de arriba queda vacía → subir el bloque
+  un poco o dejar asomar una rama clara arriba.
+- **Movimiento reducido · La cinta (pant. 3.0–3.5):** media pantalla vacía bajo el carrusel →
+  recortar el alto del capítulo.
