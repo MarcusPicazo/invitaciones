@@ -90,8 +90,11 @@ test.describe('el reel', () => {
       })
       .toBeLessThan(24);
 
+    // La demo que se enciende puede llevarse el foco un instante: se vuelve a la banda.
+    await track.focus();
     await page.keyboard.press('End');
     await expect.poll(() => activeSlug(page)).toBe('promocion');
+    await track.focus();
     await page.keyboard.press('Home');
     await expect.poll(() => activeSlug(page)).toBe('contraluz');
 
@@ -222,7 +225,8 @@ test.describe('cómo funciona', () => {
 
     await scrubTo(page, scene, 0.02);
     await expect(palettes.first()).toHaveAttribute('aria-pressed', 'true');
-    await expect(frame).toHaveAttribute('src', '/demo/en/velo/invitation');
+    // La pieza espera su turno entre las piezas vivas: con el equipo cargado tarda más.
+    await expect(frame).toHaveAttribute('src', '/demo/en/velo/invitation', { timeout: 30_000 });
 
     await scrubTo(page, scene, 0.2);
     await expect(palettes.nth(1)).toHaveAttribute('aria-pressed', 'true');

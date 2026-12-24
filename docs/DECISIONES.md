@@ -153,3 +153,27 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **La demo acepta `?intro=<id>`** para ver una apertura que no es la de por defecto (historias en Neón Dulce y Promoción, cúpula en Corona de Luz). Un id desconocido deja la de siempre.
 - **"Guíame" del Estudio** ya ofrece graduación (recomienda Promoción) y, con tres colecciones de Sweet 16, dejó de mostrar "vienen más diseños" para ese tipo; se ajustaron esas pruebas.
 - **Catálogo y portada no se tocaron:** muestran las 12 colecciones con el diseño de la etapa 2 hasta el rediseño de la tanda 6.
+
+## Etapa 2.5 — Tanda 6: el sitio también es una invitación
+
+- **La etapa pasó a 8 tandas** (Marcus, 24 de diciembre): la 7 es el pulido de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) y la 8 el cierre.
+- **Las piezas vivas del sitio son la demo real dentro de un marco** (`LivePhone`): primero la miniatura, la demo solo cuando hace falta, y nunca más de 2 a la vez en celular, 3 en escritorio o 1 en equipo modesto (`live-slots`). Para re-teñir se cambia la dirección de la demo (`?palette=`, `?font=`).
+- **Sin tipografías nuevas:** Fraunces (su peso variable hace el "de fino a negrita") y Geist; la voz mono es la del sistema.
+- **Acento vivo:** el color de la colección en foco se escribe en la raíz del sitio; si es muy oscuro se usa el de apoyo, y como texto solo si alcanza contraste AA.
+- **Obertura:** 1.2 s, una vez por sesión, se va con cualquier toque o tecla y sola a los 6 s. Sin JavaScript, con movimiento reducido o con animaciones apagadas no existe. El titular va antes que ella en el HTML para que la carga no dependa de la obertura.
+- **Colecciones del hero:** Contraluz, Quince Vueltas, Pétalos, Neón Dulce y Promoción (una por tipo de fiesta, con colores distintos). Jardín Nocturno quedó fuera porque su demo no arranca hasta el primer gesto.
+- **Tamaño de los titulares gigantes:** lo estima el servidor según la palabra (`fit-text`), para que quepan en una línea en los dos idiomas sin medir en el navegador.
+- **Píldora:** el menú es un desplegable con foco atrapado. Cada página declara su modo con `PillMode` ("Create yours" por defecto, "Personalize" en una colección).
+- **Transición entre páginas:** View Transitions de React donde existe; si no, una cortina que tapa y se recoge. Nunca pantalla en blanco. Al abrir una demo desde el reel, cortina propia del color de la colección.
+- **Escenas con scroll del sitio:** se fijan con `position: sticky` y una escucha pasiva (`ScrollScene`), no con `Scene` de la biblioteca, porque deben funcionar también en equipos modestos. No se fijan sin JavaScript, con movimiento reducido ni en pantallas muy bajas. Las "secuencias" son DOM y CSS, no carpetas de imágenes.
+- **Reel:** en celular se desliza con el dedo (nativo, con imán al centro); en escritorio el scroll vertical lo mueve y también se arrastra. No tiene imán en escritorio.
+- **No se activó el aterrizaje automático del scroll** en la portada: pelea con las escenas fijadas. Los puntos de progreso llevan a cada capítulo con scroll suave.
+- **"Hazla tuya" usa la demo real de Velo;** "Un enlace por invitado" abre Contraluz con el invitado de muestra; las tres piezas muestran las miniaturas de Velo; el bloque bilingüe usa Quince Vueltas.
+- **El cierre es el pie de todo el sitio** (nombre gigante, sorpresa, enlaces e interruptores). El nombre ya no es enlace a inicio (mantener presionado un enlace abre el menú del celular): hay un enlace "Home" aparte.
+- **Oro sobre papel solo en texto grande y líneas** (no alcanza contraste para texto pequeño, que va en tinta).
+- **Catálogo:** el filtro de estilo solo ofrece estilos que existen para el evento elegido; la etiqueta de graduación se llama "Toga y birrete". La paleta elegida en una tarjeta viaja a la página de la colección.
+- **Página de colección:** los textos de apertura, firma y momento "wow" de las 12 viven en `messages` (`CollectionChapters`), no en las colecciones. Qué pieza muestra cada capítulo está en `src/lib/site/collection-chapters.ts`. Se genera completa en el servidor (sin `Suspense`) para que se lea sin JavaScript y el teléfono pueda "viajar".
+- **Precios:** se quitó "Cómo se paga" en tres pasos; su contenido pasó a dos preguntas del acordeón.
+- **Se retiraron los componentes del sitio anterior** (`SiteHeader`, `CollectionCard`, `CollectionFilter`, `PiecePreview`, `PriceCard`, `CurrencySwitch`, `SectionHeading`, `PhoneFrame`).
+- **Miniaturas de Constelación regeneradas:** la de la invitación en español era la de Marea (se cruzaron al unir ramas en la tanda 4).
+- **Dos pruebas de la portada se afianzaron** (la demo que se enciende puede llevarse el foco un instante; la pieza espera su turno entre las piezas vivas): fallaban a ratos con el equipo cargado.
