@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { CSSProperties } from 'react';
 
+import { Magnetic } from '@/collections/_runtime/motion-kit/Magnetic';
 import {
   CURRENCIES,
   currencyForLocale,
@@ -119,9 +120,12 @@ export async function PriceScene({
 
       <div className="st-precio__pie">
         <div className="st-precio__botones">
-          <Link href="/estudio" className="st-precio__cta label-caps">
-            {tCommon('createYours')}
-          </Link>
+          {/* Magnético solo con puntero fino (Phantom.Land, Noomo). */}
+          <Magnetic strength={0.3} max={18}>
+            <Link href="/estudio" className="st-precio__cta label-caps">
+              {tCommon('createYours')}
+            </Link>
+          </Magnetic>
           {detailsLink ? (
             <Link href="/precios" className="st-precio__detalle voz-mono">
               {tPrice('details')}

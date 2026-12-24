@@ -892,13 +892,16 @@
     z-index: 1;
   }
 
+  /* Solo el motivo de la invitación: el nombre lo pone cada teléfono. */
   .st-envia__fondo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top;
+    object-position: 50% 40%;
+    transform: scale(1.75);
+    transform-origin: 50% 46%;
   }
 
   .st-envia__para {
@@ -1082,12 +1085,18 @@
     left: -2%;
     width: 104%;
     height: 34.5%;
-    clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0);
+    /* El frente del brochazo va inclinado, como la punta de una brocha. */
+    clip-path: polygon(0 0, calc(var(--k) * 110%) 0, calc(var(--k) * 110% - 10%) 100%, 0 100%);
     fill: var(--marfil);
   }
 
   .st-pincel__trazo:nth-child(even) {
-    clip-path: inset(0 0 0 calc((1 - var(--k)) * 100%));
+    clip-path: polygon(
+      100% 0,
+      calc(100% - var(--k) * 110%) 0,
+      calc(110% - var(--k) * 110%) 100%,
+      100% 100%
+    );
   }
 
   /* ── Capítulos de papel ───────────────────────────────────────────────── */

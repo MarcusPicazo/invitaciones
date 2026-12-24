@@ -172,6 +172,15 @@ test.describe('el reel fijado (escritorio, nivel cine)', () => {
     // Sigue fijada: la banda no se ha ido de la pantalla.
     const stage = await track.locator('.mk-track__stage').boundingBox();
     expect(Math.abs(stage?.y ?? 99)).toBeLessThan(2);
+
+    // Arrastrar con el ratón también la mueve (avanza el scroll de la página).
+    const before = await page.evaluate(() => window.scrollY);
+    await page.mouse.move(700, 420);
+    await page.mouse.down();
+    await page.mouse.move(640, 420, { steps: 3 });
+    await page.mouse.move(400, 420, { steps: 6 });
+    await page.mouse.up();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 200);
   });
 });
 
