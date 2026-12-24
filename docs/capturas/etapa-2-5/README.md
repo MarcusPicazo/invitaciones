@@ -47,3 +47,17 @@ mínimos, movimiento reducido).
 
 `tanda-6/antes/` y `tanda-6/despues/` con su `COMPARACION.md` (qué se mueve en cada
 capítulo) y `DEMOS.md` (las demos no cambiaron).
+
+## Tanda 7 — pulido cinematográfico
+
+- `tanda-7/herramientas/`: las herramientas del pulido en `/dev/motion-kit`, en celular
+  (390 px) y escritorio (1280 px): las doce transiciones de `SceneTransition` a medio
+  camino (`scrub`) y arrancando solas (`play`), `Pinned` (también con una transición `hold`
+  encima), `BigWord`, las seis pieles de `Countdown`, `Persistent` y `Texture`.
+- `tanda-7/_antes/<colección>/`: tiras de Velo (invitación) y Piedra (página) antes del
+  pulido, para comparar.
+- `tanda-7/<colección>/`: las tiras de cada pieza (`<pieza>-movil.jpg`,
+  `<pieza>-escritorio.jpg`, y `-reducido`) y el acta del jurado (`JURADO.md`).
+
+Para generar una tira: `npm run filmstrip -- <colección> <invitation|site|album>` con la app
+corriendo en el puerto 3100 (o `--base=<url>`). Cómo leerla y calificarla: `docs/JURADO.md`.

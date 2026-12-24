@@ -21,7 +21,8 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run collections:check",
     "collections:check": "vitest run --config vitest.collections.config.mts",
     "collections:previews": "node scripts/collection-previews.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "filmstrip": "node scripts/filmstrip.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

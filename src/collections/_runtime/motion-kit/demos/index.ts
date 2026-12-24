@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/locales';
 
 import { groupA } from './group-a';
 import { groupB } from './group-b';
+import { groupC } from './group-c';
 
 /** Una demostración del tablero `/dev/motion-kit`. */
 export interface KitDemo {
@@ -13,4 +14,4 @@ export interface KitDemo {
   Demo: ComponentType<{ locale: Locale }>;
 }
 
-export const demos: KitDemo[] = [...groupA, ...groupB];
+export const demos: KitDemo[] = [...groupA, ...groupB, ...groupC];

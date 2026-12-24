@@ -19,7 +19,7 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                         | Terminada |
 | 5     | Neón Dulce y Promoción                                               | Terminada |
 | 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)           | Terminada |
-| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | Sigue     |
+| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | En curso  |
 | 8     | Cierre: documentación e informe final                                | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
@@ -206,12 +206,41 @@ Pendientes conocidos (van a la revisión final de la tanda 8):
 - El sonido del sitio es un solo toque corto; el filtro al pasar sobre botones no se hizo.
 - Quedaron textos sin uso en `messages` (`Pricing.how.*`).
 
-### Tanda 7 — qué sigue
+### Tanda 7 — pulido cinematográfico (en curso)
 
-El pulido cinematográfico de las 12 colecciones, según
-[`ETAPA-2-5-PULIDO.md`](ETAPA-2-5-PULIDO.md) (léelo entero: es el encargo de la tanda y se
-divide en sub-tandas 7.1 a 7.6). Incluye, por pedido de Marcus, a Contraluz y Quince
-Vueltas dentro de la plataforma.
+El encargo está en [`ETAPA-2-5-PULIDO.md`](ETAPA-2-5-PULIDO.md). Va por sub-tandas, cada
+una con su rama `etapa25/tanda-7-<n>` y su PR:
+
+| Sub-tanda | Qué entrega                                               | Estado    |
+| --------- | --------------------------------------------------------- | --------- |
+| 7.1       | Herramientas: transiciones, escenas fijadas, tira, jurado | Terminada |
+| 7.2       | Velo, Jardín Nocturno, Carta, Marea                       | Sigue     |
+| 7.3       | Constelación, Pétalos, Piedra                             | Pendiente |
+| 7.4       | Corona de Luz, Neón Dulce, Promoción                      | Pendiente |
+| 7.5       | Contraluz y Quince Vueltas (su versión en la plataforma)  | Pendiente |
+| 7.6       | Estudio y catálogo con las piezas pulidas                 | Pendiente |
+
+**7.1 — qué quedó** (todo en `src/collections/_runtime/motion-kit/`, con su guía en la
+sección "Herramientas del pulido" del `README.md` y su demostración en `/dev/motion-kit`):
+
+- `SceneTransition`: las 12 transiciones entre capítulos (pincelada, hoja, giro de página,
+  ola, iris, pétalos, cortina de piedra, brillo, apagón, barrido diagonal, atardecer y
+  giro de quince), que avanzan con el scroll.
+- `Pinned`: escena que se queda fija mientras algo se transforma (también en equipos
+  modestos). `BigWord`: palabra o cifra a pantalla completa. `Countdown`: la cuenta
+  regresiva como escena, con seis pieles. `Persistent`: el elemento que viaja por toda la
+  pieza. `Texture`: fondo con grano, papel o tinta.
+- `npm run filmstrip -- <colección> <pieza>`: recorre una pieza y guarda una tira de 12
+  capturas en celular y 8 en escritorio en `docs/capturas/etapa-2-5/tanda-7/`. Es lo que
+  revisa Marcus y lo que califica el jurado.
+- `docs/JURADO.md` (la rúbrica) y `src/collections/_template/GUION.md` (plantilla del guion
+  de escenas de cada colección).
+
+**Cómo se hace cada colección (7.2 a 7.5):** un ayudante escribe `GUION.md` en la carpeta
+de la colección, la reconstruye por escenas y corre `filmstrip`; otro ayudante que no la
+construyó hace de jurado con `docs/JURADO.md` y deja su acta en
+`docs/capturas/etapa-2-5/tanda-7/<colección>/JURADO.md`; se corrige hasta tener 8 o más en
+todo (máximo tres rondas).
 
 Para quien releve: en un árbol de trabajo, `node_modules` debe copiarse con enlaces duros
 (`cp -al`), no con enlace simbólico (Turbopack no lo sigue); hay que quitar los árboles ya

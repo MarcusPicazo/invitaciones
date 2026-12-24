@@ -1,0 +1,225 @@
+/*
+ * SceneTransition · transición entre dos capítulos al hacer scroll.
+ *
+ * Variables que la colección puede fijar en `.mk-st` (o por props):
+ *   --mk-st-to       fondo del capítulo que entra (por defecto, --mk-base)
+ *   --mk-st-ink      color del texto dentro del panel (--mk-ink)
+ *   --mk-st-accent   color de los adornos (--mk-accent)
+ *   --mk-st-from     color del capítulo que sale (reverso de la hoja en pageTurn)
+ *   --mk-st-dark     negro del apagón (#050308)
+ *   --mk-st-screen   alto de una "pantalla" (100lvh: cubre aunque la barra del navegador se esconda)
+ *   --mk-st-z        z-index (2)
+ * Variables que escribe el módulo: --p (0 → 1), --mk-st-travel, --mk-st-overlap.
+ *
+ * Sin `data-pinned` (nivel `minimo`), con movimiento reducido, sin JavaScript
+ * o con `data-pin='flow'`, no ocupa tramo: el panel es un bloque normal.
+ */
+.mk-st {
+  position: relative;
+  z-index: var(--mk-st-z, 2);
+  color: var(--mk-st-ink, var(--mk-ink, inherit));
+}
+
+.mk-st__panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--mk-st-to, var(--mk-base, #f6f1e7));
+}
+
+.mk-st__panel:empty {
+  display: none;
+}
+
+/*
+ * Capas de adorno: solo se ven cuando la transición está fijada. Su aspecto por
+ * defecto es "una pasada del color de acento"; cada transición lo cambia abajo.
+ */
+.mk-st__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  opacity: 0;
+  background: color-mix(
+    in srgb,
+    var(--mk-st-accent, var(--mk-accent, currentColor)) 62%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Lo que queda del tramo por debajo del solape sigue con el color del capítulo que sale. */
+.mk-st::before {
+  position: absolute;
+  inset: calc(var(--mk-st-overlap, 1) * var(--mk-st-screen, 100lvh)) 0 0;
+  z-index: -1;
+  display: none;
+  background: var(--mk-st-from, transparent);
+  content: '';
+}
+
+/* Respaldo (movimiento reducido y `minimo`): un fundido de 200 ms al llegar. */
+.mk-st[data-mk-armed='fade'] > .mk-st__stage > .mk-st__panel {
+  opacity: 0;
+  transition: opacity 0.2s linear !important;
+}
+
+.mk-st[data-mk-armed='fade'][data-mk-shown] > .mk-st__stage > .mk-st__panel {
+  opacity: 1;
+}
+
+@media (scripting: enabled) {
+  .mk-st[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    height: calc((1 + var(--mk-st-travel, 0.9)) * var(--mk-st-screen, 100lvh));
+    margin-top: calc(var(--mk-st-overlap, 1) * -1 * var(--mk-st-screen, 100lvh));
+    pointer-events: none;
+
+    &::before {
+      display: block;
+    }
+
+    > .mk-st__stage {
+      position: sticky;
+      top: 0;
+      height: var(--mk-st-screen, 100lvh);
+      overflow: clip;
+      contain: layout paint;
+    }
+
+    .mk-st__panel {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      will-change: clip-path;
+    }
+
+    /* El panel solo recibe toques cuando ya se ve (el recorte también recorta los toques). */
+    &:is([data-state='during'], [data-state='after']) .mk-st__panel {
+      pointer-events: auto;
+    }
+
+    /* Si JavaScript no llega a armarla en 6 s, el panel aparece solo. */
+    &:not([data-mk-armed]) .mk-st__panel {
+      animation: mk-st-failsafe 0.3s linear 6s forwards;
+    }
+
+    .mk-st__fx {
+      display: block;
+    }
+  }
+}
+
+@keyframes mk-st-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Adornos por transición (solo existen cuando está fijada) ── */
+
+/* iris: un aro del color de acento rodea el círculo. */
+.mk-st[data-preset='iris'] .mk-st__fx {
+  background: var(--mk-st-accent, var(--mk-accent, currentColor));
+}
+
+/* pageTurn: el reverso de la hoja vieja y la sombra del doblez. */
+.mk-st[data-preset='pageTurn'] .mk-st__fx[data-fx='0'] {
+  z-index: 3;
+  background: color-mix(in srgb, var(--mk-st-from, var(--mk-base, #f6f1e7)) 84%, #000);
+}
+
+.mk-st[data-preset='pageTurn'] .mk-st__fx[data-fx='1'] {
+  z-index: 2;
+  background: rgb(0 0 0 / 0.2);
+}
+
+/* petals: tres pétalos sueltos que salen volando. */
+.mk-st[data-preset='petals'] .mk-st__fx:not([data-fx='0']) {
+  inset: auto;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 9vmin;
+  height: 14vmin;
+  margin: -7vmin 0 0 -4.5vmin;
+  border-radius: 80% 10% 80% 10%;
+  background: var(--mk-st-accent, var(--mk-accent, currentColor));
+}
+
+/* stoneCurtain: el canto en sombra de cada losa. */
+.mk-st[data-preset='stoneCurtain'] .mk-st__fx {
+  background: color-mix(in srgb, var(--mk-st-to, var(--mk-base, #f6f1e7)) 62%, #000);
+}
+
+/* glowSweep: una franja de luz montada sobre el borde del barrido. */
+.mk-st[data-preset='glowSweep'] .mk-st__fx {
+  inset: 0 auto 0 0;
+  z-index: 3;
+  width: max(140px, 42%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--mk-st-accent, var(--mk-accent, #fff)) 55%, transparent) 28%,
+    rgb(255 255 255 / 0.92) 50%,
+    color-mix(in srgb, var(--mk-st-accent, var(--mk-accent, #fff)) 55%, transparent) 72%,
+    transparent
+  );
+  transform-origin: 0 0;
+}
+
+/* blackout: el negro por encima de todo y el tubo que se enciende. */
+.mk-st[data-preset='blackout'] .mk-st__fx[data-fx='0'] {
+  z-index: 3;
+  background: var(--mk-st-dark, #050308);
+}
+
+.mk-st[data-preset='blackout'] .mk-st__fx[data-fx='1'] {
+  inset: calc(50% - 2px) 12% auto;
+  z-index: 4;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--mk-st-accent, var(--mk-accent, #fff));
+  box-shadow:
+    0 0 12px var(--mk-st-accent, var(--mk-accent, #fff)),
+    0 0 42px var(--mk-st-accent, var(--mk-accent, #fff));
+}
+
+/* diagonalWipe: dos franjas gráficas por delante del barrido. */
+.mk-st[data-preset='diagonalWipe'] .mk-st__fx[data-fx='0'] {
+  background: var(--mk-st-accent, var(--mk-accent, currentColor));
+}
+
+.mk-st[data-preset='diagonalWipe'] .mk-st__fx[data-fx='1'] {
+  background: var(--mk-st-to, var(--mk-base, #f6f1e7));
+}
+
+/* sunset: la escena se entibia y un resplandor monta sobre el horizonte que sube. */
+.mk-st[data-preset='sunset'] .mk-st__fx[data-fx='0'] {
+  background: var(--mk-st-accent, var(--mk-accent, currentColor));
+}
+
+.mk-st[data-preset='sunset'] .mk-st__fx[data-fx='1'] {
+  inset: 0 0 auto;
+  /* `46%`: la misma cifra que usa `sceneTransition.logic.ts` para colocarlo. */
+  height: 46%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--mk-st-accent, var(--mk-accent, currentColor)) 85%, transparent) 62%,
+    var(--mk-st-to, var(--mk-base, #f6f1e7))
+  );
+}
+
+/* spin15: el anillo de quince marcas que gira mientras el reloj barre. */
+.mk-st[data-preset='spin15'] .mk-st__fx {
+  inset: calc(50% - 39vmin) auto auto calc(50% - 39vmin);
+  z-index: 3;
+  width: 78vmin;
+  height: 78vmin;
+  background: var(--mk-st-accent, var(--mk-accent, currentColor));
+  mask: var(--mk-st-ring) center / contain no-repeat;
+}

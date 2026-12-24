@@ -1,0 +1,37 @@
+/*
+ * Texture · fondo texturizado en una sola capa.
+ *
+ * Cubre a su contenedor (que debe tener `position: relative`). El dibujo es una
+ * loseta SVG con ruido usada como máscara sobre un color liso: el navegador la
+ * pinta una vez y la repite; nada se repinta al hacer scroll.
+ *
+ * Variables que la colección puede fijar en `.mk-texture`:
+ *   --mk-texture-color    color de la textura (currentColor)
+ *   --mk-texture-opacity  intensidad
+ *   --mk-texture-size     lado de la loseta
+ *   --mk-texture-z        z-index (0)
+ *
+ * Se apaga en modo ligero (ahorro de datos, poca memoria).
+ */
+.mk-texture {
+  position: absolute;
+  inset: 0;
+  z-index: var(--mk-texture-z, 0);
+  display: block;
+  background-color: var(--mk-texture-color, currentColor);
+  opacity: var(--mk-texture-opacity, 0.14);
+  mask-image: var(--mk-texture-image);
+  mask-size: var(--mk-texture-size, 200px) var(--mk-texture-size, 200px);
+  mask-repeat: repeat;
+  pointer-events: none;
+}
+
+[data-lite='true'] .mk-texture {
+  display: none;
+}
+
+@media (prefers-reduced-data: reduce) {
+  .mk-texture {
+    display: none;
+  }
+}

@@ -201,6 +201,32 @@ Todo el movimiento sale de `src/collections/_runtime/motion-kit/` (lee su `READM
   sonidos, el botón "Entrar con sonido / sin sonido" en la apertura. Nunca suena nada sin
   un gesto del invitado.
 
+## Pulido cinematográfico: guion, tira y jurado
+
+Una colección no está terminada cuando funciona, sino cuando **cada sección es una escena**.
+Las reglas (R1–R6) y la lista anti-IA están en `docs/ETAPA-2-5-PULIDO.md`. El proceso:
+
+1. **Guion antes que código.** Copia `src/collections/_template/GUION.md` a la carpeta de la
+   colección y llénalo: escenas por pieza con su tramo de scroll, qué se transforma, la
+   transición de salida, el elemento persistente, los dos momentos a pantalla completa y la
+   curva de energía. Compruébalo contra R1–R6 y la lista anti-IA antes de construir.
+2. **Construye con las herramientas del pulido** (`motion-kit/README.md`, sección
+   "Herramientas del pulido"): `Pinned` para las escenas con scroll propio,
+   `SceneTransition` en **todos** los cambios de capítulo, `BigWord` para los momentos a
+   pantalla completa, `Persistent` para el hilo de la pieza, `Countdown` con la piel de la
+   colección y `Texture` para la superficie. Commits pequeños que compilen y pasen las pruebas.
+3. **Mira la tira.** Con la app corriendo (`npm run build:offline && npm run start -- --port 3100`):
+   `npm run filmstrip -- <colección> invitation` (y `site`, `album`, y cada una con
+   `--motion=reduced`). ¿Se ve cine o se ve documento?
+4. **Jurado.** Un ayudante que no construyó la colección recibe las tiras, el guion y
+   `docs/JURADO.md`, y califica diez criterios de 0 a 10. Pasa con 8 o más en todos. Si no,
+   devuelve correcciones por escena; se corrige y se vuelve a calificar. Máximo tres rondas;
+   si no pasa, se anota en `docs/DECISIONES.md` qué falta y por qué. El acta queda en
+   `docs/capturas/etapa-2-5/tanda-7/<colección>/JURADO.md`.
+5. **Cierre.** `npm run collections:check`, Lighthouse en celular (rendimiento ≥ 90,
+   accesibilidad ≥ 95), las pruebas de Playwright de la colección, capturas antes/después y
+   las tiras de movimiento reducido.
+
 ## Reglas que no se negocian
 
 **Datos**
