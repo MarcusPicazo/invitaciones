@@ -254,7 +254,11 @@ export function Scrub({ as = 'div', children, ...rest }: ScrubProps) {
       element.style.setProperty('--v', through);
       element.style.setProperty('--t', read);
     };
-    measure();
+    // Al montar no se mide (medir cada sección obliga al navegador a maquetar la
+    // página una vez por cada una, en pleno arranque): se parte de cero, que es lo
+    // cierto para lo que queda abajo, y el reloj mide al acercarse a la pantalla.
+    element.style.setProperty('--v', '0');
+    element.style.setProperty('--t', '0');
     element.dataset.vlLive = '';
     const stop = onVisibleTick(element, measure);
     return () => {
