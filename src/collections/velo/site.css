@@ -335,7 +335,7 @@
   .vl-frame-text {
     display: grid;
     gap: 0.6rem;
-    max-width: 24rem;
+    width: min(100%, 24rem);
     text-align: center;
   }
 
@@ -889,7 +889,7 @@
         will-change: transform;
       }
 
-      .vl-bigdate-n:nth-of-type(2) {
+      .vl-bigdate-n[data-mid] {
         transform: translate3d(calc((1 - var(--q)) * 70vw), 0, 0);
       }
 
@@ -989,8 +989,9 @@
         grid-row: 1;
         align-self: end;
         margin-bottom: -0.3em;
-        font-size: calc(min(50vw, 30svh) * var(--vl-display-scale));
-        opacity: clamp(0, calc(1 - var(--d) * 1.9), 1);
+        font-size: calc(min(36vw, 26svh) * var(--vl-display-scale));
+        white-space: nowrap;
+        opacity: clamp(0, calc(1.2 - var(--d) * 1.9), 1);
         transform: translate3d(calc((var(--q) - 0.5) * 120vw), 0, 0);
         will-change: transform;
       }
@@ -998,7 +999,7 @@
       .vl-frame-text {
         grid-row: 3;
         align-self: start;
-        opacity: clamp(0, calc(1 - var(--d) * 3.6), 1);
+        opacity: clamp(0, calc(1.55 - var(--d) * 4), 1);
         transform: translate3d(0, calc(var(--d) * 4rem), 0);
       }
     }
@@ -1039,7 +1040,11 @@
     }
 
     .vl-plate-arch {
-      max-height: 78svh;
+      width: min(100%, 56svh);
+      justify-self: end;
+    }
+
+    .vl-plate:nth-child(even) .vl-plate-arch {
       justify-self: start;
     }
   }
@@ -1070,10 +1075,12 @@
   }
 }
 
-.cl-velo[data-piece='site'] .vl-more-mono {
-  width: clamp(7rem, 34vw, 12rem);
-
-  .vl-mono-text {
-    font-size: clamp(2.4rem, 11vw, 4rem);
-  }
+/* Los nombres, enormes y en cursiva, dentro del último brochazo. */
+.cl-velo[data-piece='site'] .vl-end-names {
+  font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+  font-size: calc(clamp(3rem, 15vw, 8.5rem) * var(--vl-display-scale));
+  font-style: italic;
+  letter-spacing: var(--vl-display-track);
+  line-height: 0.96;
+  overflow-wrap: anywhere;
 }

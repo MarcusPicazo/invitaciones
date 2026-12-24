@@ -140,7 +140,7 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
     >
       <span ref={washRef} className="vl-cut-wash" aria-hidden="true" />
       <div ref={paintRef} className={`vl-cut-paint vl-t-${to}`} data-align={align}>
-        <Texture kind="grain" opacity={0.09} seed={7} />
+        <Texture kind="grain" color="var(--vl-c-ink)" opacity={0.09} seed={7} />
         {children ? (
           <div className="vl-cut-body">
             {mark ? (
@@ -226,6 +226,7 @@ export function BigDate({ view, label }: { view: EventView; label?: string }) {
         <span
           key={index}
           className="vl-bigdate-n"
+          data-mid={index === 1 ? '' : undefined}
           style={{ '--i': index } as CSSProperties}
           aria-hidden="true"
         >

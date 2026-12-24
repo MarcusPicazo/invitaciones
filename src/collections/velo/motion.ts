@@ -52,9 +52,15 @@ export function grain(index: number, seed = 1): number {
   return value - Math.floor(value);
 }
 
-/** Avance (0–1) de la pasada `index`: cada una arranca un poco después de la anterior. */
+export const BRUSH_PASSES = PASS_EDGES.length - 1;
+
+/**
+ * Avance (0–1) de la pasada `index` (0 es la de arriba). Se pinta de abajo
+ * hacia arriba: lo último que queda del capítulo anterior está arriba de la
+ * pantalla, y así es lo último que se cubre.
+ */
 export function passProgress(progress: number, index: number): number {
-  const start = index * PASS_STAGGER;
+  const start = (BRUSH_PASSES - 1 - index) * PASS_STAGGER;
   return curve.brocha(progressIn(clamp(progress), start, start + PASS_WINDOW));
 }
 
@@ -67,13 +73,11 @@ export function passReach(local: number): number {
   return lerp(-(REACH + 0.04), 1 + 0.09, clamp(local));
 }
 
-export const BRUSH_PASSES = PASS_EDGES.length - 1;
-
 /**
  * El brochazo como `clip-path: path(…)` para una caja de `width × height` px.
  *
- * Cinco pasadas anchas, una debajo de otra, que van y vienen (izquierda a
- * derecha, luego de regreso). Cada una tiene los cantos ondulados y termina en
+ * Cinco pasadas anchas, una encima de otra, que van y vienen (izquierda a
+ * derecha, luego de regreso) y suben desde el pie de la pantalla. Cada una tiene los cantos ondulados y termina en
  * una punta de cerdas redondeadas y desiguales: se lee como pintura, no como
  * una persiana. Todas las pasadas giran en el mismo sentido para que se sumen
  * (regla `nonzero`).

@@ -52,8 +52,9 @@ describe('brochazo', () => {
   });
 
   it('las pasadas arrancan una tras otra y todas terminan', () => {
-    expect(passProgress(0.1, 0)).toBeGreaterThan(0);
-    expect(passProgress(0.1, BRUSH_PASSES - 1)).toBe(0);
+    // Empieza la de abajo: lo que queda del capítulo anterior está arriba.
+    expect(passProgress(0.1, BRUSH_PASSES - 1)).toBeGreaterThan(0);
+    expect(passProgress(0.1, 0)).toBe(0);
     for (let pass = 0; pass < BRUSH_PASSES; pass += 1) expect(passProgress(1, pass)).toBe(1);
   });
 
@@ -74,9 +75,13 @@ describe('brochazo', () => {
   });
 
   it('a medio camino las pasadas van y vienen: una entra por la izquierda y otra por la derecha', () => {
-    const [first, second] = brushPath(0.3, 1000, 800).slice(6, -2).split('Z');
-    expect(Math.min(...xs(first ?? ''))).toBeLessThan(0);
-    expect(Math.max(...xs(second ?? ''))).toBeGreaterThan(1000);
+    const passes = brushPath(0.2, 1000, 800).slice(6, -2).split('Z').filter(Boolean);
+    const [upper, lower] = passes.slice(-2);
+    // La de más abajo (par) entra por la izquierda; la de encima (impar), por la derecha.
+    expect(Math.min(...xs(lower ?? ''))).toBeLessThan(0);
+    expect(Math.max(...xs(lower ?? ''))).toBeLessThan(1000);
+    expect(Math.max(...xs(upper ?? ''))).toBeGreaterThan(1000);
+    expect(Math.min(...xs(upper ?? ''))).toBeGreaterThan(0);
   });
 
   it('completo cubre todo el ancho en cada pasada', () => {

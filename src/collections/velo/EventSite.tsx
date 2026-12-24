@@ -61,7 +61,7 @@ const VEIL = {
   countdown: { x: 50, y: 50, scale: 1.5, rotate: -22, opacity: 0.3 },
   venues: { x: 90, y: 50, rotate: 98, opacity: 0.85 },
   story: { x: 50, y: 8, scale: 1.3, rotate: 3, opacity: 0.32 },
-  schedule: { x: 92, y: 55, scale: 0.9, rotate: 80, opacity: 0.8 },
+  schedule: { x: 98, y: 55, scale: 0.9, rotate: 84, opacity: 0.8 },
   dressCode: { x: 50, y: 52, scale: 1.7, rotate: -14, opacity: 0.55 },
   lodging: { x: 8, y: 50, rotate: 94, opacity: 0.8 },
   gifts: { x: 50, y: 10, scale: 1.1, rotate: -3, opacity: 0.8 },
@@ -248,7 +248,10 @@ export default function EventSite(props: PieceProps) {
     box.style.transform = style.transform;
     box.style.clipPath = style.clipPath;
     // La etiqueta con los nombres solo se lee con la foto a sangre.
-    zone.style.setProperty('--vl-bleed', (clamp((grow - 0.86) * 8) * (1 - shrink)).toFixed(3));
+    zone.style.setProperty(
+      '--vl-bleed',
+      (clamp((grow - 0.86) * 8) * clamp(1 - shrink * 5)).toFixed(3),
+    );
     zone.dataset.cover = state.shrink >= 1 ? 'gone' : shrink > 0 ? 'pip' : 'grow';
   };
 
@@ -743,7 +746,9 @@ export default function EventSite(props: PieceProps) {
           {links.invitation || links.album ? (
             <>
               <Cut from={end.tone} to={endTone} hold={end.pinned} align="center">
-                <Monogram initials={initials} className="vl-more-mono" />
+                <p className="vl-end-names" aria-hidden="true">
+                  {view.title}
+                </p>
               </Cut>
               <nav
                 className={`vl-more vl-t-${endTone}`}

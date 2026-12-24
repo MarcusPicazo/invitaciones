@@ -260,7 +260,7 @@
   .vl-message {
     max-width: 21em;
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(1.55rem, 6.3vw, 3.1rem) * var(--vl-display-scale));
+    font-size: calc(clamp(1.9rem, 7.7vw, 3.4rem) * var(--vl-display-scale));
     font-style: var(--vl-display-style);
     line-height: 1.2;
     text-wrap: pretty;
@@ -709,7 +709,7 @@
         will-change: transform;
       }
 
-      .vl-bigdate-n:nth-of-type(2) {
+      .vl-bigdate-n[data-mid] {
         transform: translate3d(calc((1 - var(--q)) * 64vw), 0, 0) scale(calc(0.7 + var(--q) * 0.3));
       }
 
@@ -725,7 +725,7 @@
       }
 
       .vl-w {
-        opacity: clamp(0.14, calc(var(--p) * 1.85 * var(--n) - var(--i)), 1);
+        opacity: clamp(0.18, calc(var(--p) * 1.85 * var(--n) - var(--i)), 1);
       }
 
       .vl-seats {

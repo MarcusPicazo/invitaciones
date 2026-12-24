@@ -566,9 +566,10 @@
     --vl-line: color-mix(in srgb, var(--vl-ink) 22%, transparent);
   }
 
+  /* Aire abajo: el capítulo se lee entero antes de que el brochazo siguiente lo alcance. */
   .vl-section {
     padding: clamp(2.5rem, 8vw, 6rem) max(var(--vl-gutter), calc((100% - 70rem) / 2))
-      clamp(4.5rem, 13vw, 9.5rem);
+      max(clamp(4.5rem, 13vw, 9.5rem), 24svh);
   }
 
   /* ── El papel y el velo (capas fijas detrás del contenido) ────────────── */
@@ -737,7 +738,7 @@
   }
 
   /* La cifra de en medio, en el color de firma y en cursiva: el remate. */
-  .vl-bigdate-n:nth-of-type(2) {
+  .vl-bigdate-n[data-mid] {
     color: var(--vl-accent);
     font-style: italic;
   }
