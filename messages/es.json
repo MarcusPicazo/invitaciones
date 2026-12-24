@@ -13,8 +13,22 @@
   },
   "Home": {
     "kicker": "Invitaciones digitales cinematográficas",
-    "title": "Tu fiesta merece <em>créditos de apertura</em>",
-    "lede": "Una invitación animada con el nombre de cada invitado, la página completa del evento y un álbum compartido. Todo con el mismo diseño, en español e inglés.",
+    "hero": {
+      "word": "Créditos",
+      "flourish": "iniciales.",
+      "nowShowing": "En pantalla",
+      "openDemo": "Abrir la demo en vivo de {collection}",
+      "pickGroup": "Colección en pantalla",
+      "pick": "Mostrar {collection}",
+      "frameTitle": "Invitación de {collection}, en movimiento con datos de ejemplo"
+    },
+    "overture": {
+      "title": "Bienvenida",
+      "withSound": "Entrar con sonido",
+      "withoutSound": "Entrar sin sonido",
+      "hint": "Toca en cualquier parte para saltar"
+    },
+    "lede": "Una invitación animada para cada invitado, la página del evento y un álbum compartido. Un solo diseño, en español e inglés.",
     "ctaCollections": "Ver colecciones",
     "ctaPricing": "Ver precio",
     "heroAlt": "Invitación de la colección {collection} en un celular",
@@ -150,7 +164,14 @@
     "collections": "Colecciones",
     "pricing": "Precio",
     "privacy": "Privacidad",
-    "terms": "Términos"
+    "terms": "Términos",
+    "home": "{brand} · Inicio",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "personalize": "Personalizar",
+    "animations": "Animaciones",
+    "on": "Sí",
+    "off": "No"
   },
   "Pricing": {
     "metaTitle": "Precio",

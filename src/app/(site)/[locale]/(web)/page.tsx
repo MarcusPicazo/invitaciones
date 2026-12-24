@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { demoHref } from '@/collections/_contract/demo';
 import { collectionSlugs, listCollections } from '@/collections/_contract/registry';
 import { CollectionCard } from '@/components/site/CollectionCard';
-import { PhoneFrame } from '@/components/site/PhoneFrame';
+import { Hero } from '@/components/site/home/Hero';
+import { Overture } from '@/components/site/home/Overture';
+import { overtureScript } from '@/components/site/home/overture-script';
 import { PiecePreview } from '@/components/site/PiecePreview';
 import { PriceCard } from '@/components/site/PriceCard';
 import { buttonClass, richEm, SectionHeading } from '@/components/site/SectionHeading';
+import { Wordmark } from '@/components/site/Wordmark';
+import { brand } from '@/config/brand';
 import { Link } from '@/i18n/navigation';
 import { defaultLocale, toLocale } from '@/i18n/locales';
 import { localizedPaths } from '@/lib/seo/metadata';
@@ -40,57 +43,19 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Portada */}
-      <section className="wrap grid items-center gap-14 pt-10 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16 lg:pb-28">
-        <div className="flex flex-col gap-8">
-          <p className="label-caps text-gold">{t('kicker')}</p>
-          <h1 className="font-display max-w-[13ch] text-[clamp(2.9rem,9.5vw,7.25rem)] leading-[0.92] tracking-[-0.035em] text-balance">
-            {t.rich('title', richEm)}
-          </h1>
-          <p className="text-paper-2 max-w-xl text-[clamp(1.1rem,2.2vw,1.35rem)] leading-snug">
-            {t('lede')}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/colecciones" className={buttonClass.primary}>
-              {t('ctaCollections')}
-            </Link>
-            <Link href="/precios" className={buttonClass.secondary}>
-              {t('ctaPricing')}
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative mx-auto flex w-full max-w-[460px] justify-center">
-          {collections.slice(0, 2).map((manifest, index) => {
-            const thumbnail = manifest.thumbnails[locale].invitation;
-            return (
-              <PhoneFrame
-                key={manifest.slug}
-                className={
-                  index === 0
-                    ? 'z-10 max-w-[240px] -rotate-3'
-                    : 'mt-14 -ml-12 max-w-[240px] rotate-6 opacity-90'
-                }
-              >
-                {thumbnail ? (
-                  <Image
-                    src={thumbnail.src}
-                    width={thumbnail.width}
-                    height={thumbnail.height}
-                    alt={t('heroAlt', { collection: manifest.name[locale] })}
-                    sizes="240px"
-                    loading="eager"
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    placeholder={thumbnail.blurDataURL ? 'blur' : 'empty'}
-                    blurDataURL={thumbnail.blurDataURL}
-                    className="size-full object-cover object-top"
-                  />
-                ) : null}
-              </PhoneFrame>
-            );
-          })}
-        </div>
-      </section>
+      {/* Obertura (solo la primera visita de la sesión) y hero. */}
+      <Overture
+        brand={<Wordmark size="md" filled />}
+        tagline={brand.tagline[locale]}
+        labels={{
+          title: t('overture.title'),
+          withSound: t('overture.withSound'),
+          withoutSound: t('overture.withoutSound'),
+          hint: t('overture.hint'),
+        }}
+      />
+      <script dangerouslySetInnerHTML={{ __html: overtureScript }} />
+      <Hero locale={locale} />
 
       {/* Franja de atributos */}
       <section className="border-line border-y">

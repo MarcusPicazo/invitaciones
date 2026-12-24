@@ -13,8 +13,22 @@
   },
   "Home": {
     "kicker": "Cinematic digital invitations",
-    "title": "Your celebration deserves <em>opening credits</em>",
-    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in English and Spanish.",
+    "hero": {
+      "word": "Opening",
+      "flourish": "credits.",
+      "nowShowing": "Now showing",
+      "openDemo": "Open the {collection} live demo",
+      "pickGroup": "Collection on display",
+      "pick": "Show {collection}",
+      "frameTitle": "{collection} invitation, playing with sample data"
+    },
+    "overture": {
+      "title": "Welcome",
+      "withSound": "Enter with sound",
+      "withoutSound": "Enter without sound",
+      "hint": "Tap anywhere to skip"
+    },
+    "lede": "An animated invitation for every guest, an event website and a shared album. One design, English and Spanish.",
     "ctaCollections": "Browse collections",
     "ctaPricing": "See pricing",
     "heroAlt": "{collection} collection invitation on a phone",
@@ -150,7 +164,14 @@
     "collections": "Collections",
     "pricing": "Pricing",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "home": "{brand} · Home",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "personalize": "Personalize",
+    "animations": "Animations",
+    "on": "On",
+    "off": "Off"
   },
   "Pricing": {
     "metaTitle": "Pricing",

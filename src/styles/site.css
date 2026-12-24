@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './sitio.css';
 
 /*
  * Estilos de la plataforma (inicio, catálogo, panel).
@@ -22,6 +23,63 @@
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /*
+   * Sitio público (tanda 6). Los valores viven en `:root`, más abajo: aquí solo
+   * se les da nombre de utilidad (`bg-tinta`, `text-marfil`, `text-oro`,
+   * `bg-vivo`, `text-vivo-texto`, `text-sobre-vivo`…). El Estudio sigue usando
+   * `ink`, `paper` y `gold`, que no cambian.
+   */
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-marfil: var(--marfil);
+  --color-marfil-2: var(--marfil-2);
+  --color-oro: var(--oro);
+  --color-oro-oscuro: var(--oro-oscuro);
+  --color-vivo: var(--acento-vivo);
+  --color-vivo-texto: var(--acento-vivo-texto);
+  --color-sobre-vivo: var(--sobre-acento-vivo);
+  --color-velo: var(--velo-vivo);
+  --color-raya: rgb(242 236 226 / 0.16);
+}
+
+/*
+ * Tokens del sitio público: el único lugar donde se cambian.
+ * (`src/lib/site/live-accent.ts` repite tinta, marfil y oro para calcular el
+ * contraste; una prueba comprueba que coincidan con estos).
+ */
+:root {
+  --tinta: #0f0e0d;
+  --tinta-2: #1a1715;
+  --marfil: #f2ece2;
+  --marfil-2: #e4dacb;
+  --oro: #d4af6a;
+  --oro-oscuro: #9a7a3a;
+  /* Texto que se escribe encima del acento vivo (botones). No se interpola. */
+  --sobre-acento-vivo: #0f0e0d;
+}
+
+/*
+ * Acento vivo: el color de la colección en foco. Lo escribe `setLiveAccent`
+ * (`src/components/site/LiveAccent.tsx`) en `<html>`. Al estar registrados como
+ * colores, el navegador los interpola: 600 ms hacia la paleta nueva.
+ */
+@property --acento-vivo {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #d4af6a;
+}
+
+@property --acento-vivo-texto {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #d4af6a;
+}
+
+@property --velo-vivo {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(212 175 106 / 0.12);
 }
 
 @layer base {
@@ -82,4 +140,39 @@
   margin-inline: auto;
   max-width: 1320px;
   padding-inline: clamp(20px, 5vw, 72px);
+}
+
+/* ── Las tres voces del sitio público ──────────────────────────────────────── */
+
+/* Serif con carácter: titulares y cursivas. */
+@utility voz-serif {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* Mono: fechas, numerales y etiquetas técnicas. */
+@utility voz-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Titular de una palabra gigante ("Opening" + remate en cursiva). */
+@utility titular-gigante {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--titular, clamp(4.4rem, 21.5vw, 13.5rem));
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 0.84;
+}
+
+/* Velo: el resplandor radial que re-tiñe el fondo detrás de una pieza. */
+@utility velo-vivo {
+  background: radial-gradient(closest-side, var(--velo-vivo), transparent);
 }

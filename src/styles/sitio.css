@@ -1,0 +1,849 @@
+/*
+ * Sitio público (tanda 6): cimientos y hero.
+ *
+ * Todo cuelga de la raíz `.sitio` (la pinta `SiteMotionProvider` en el layout de
+ * `(web)`) o lleva el prefijo `st-`: el Estudio comparte la hoja de estilos y
+ * nada de esto lo alcanza. Los tokens (`--tinta`, `--marfil`, `--oro`,
+ * `--acento-vivo`…) están en `site.css`.
+ *
+ * Reglas de movimiento: solo `transform`, `opacity` y `clip-path` (la única
+ * excepción es el peso variable del titular, que pide el documento); lo primero
+ * que se ve entra moviéndose, no desde opacidad 0; y con
+ * `.sitio[data-level='minimo']` o `prefers-reduced-motion` todo queda quieto o
+ * en fundidos de 200 ms.
+ */
+
+@layer components {
+  /* ── Raíz ─────────────────────────────────────────────────────────────── */
+
+  .sitio {
+    --st-margen: clamp(20px, 5vw, 72px);
+
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    flex: 1;
+    flex-direction: column;
+    background: var(--tinta);
+    color: var(--marfil);
+  }
+
+  /* El acento vivo se interpola hacia la paleta nueva en 600 ms. */
+  html:has(.sitio) {
+    transition:
+      --acento-vivo 600ms var(--ease-quint),
+      --acento-vivo-texto 600ms var(--ease-quint),
+      --velo-vivo 600ms var(--ease-quint);
+  }
+
+  .sitio :focus-visible {
+    outline-color: var(--marfil);
+  }
+
+  @keyframes st-aparece {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes st-sube {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* ── Wordmark ─────────────────────────────────────────────────────────── */
+
+  .st-wordmark {
+    --st-wm-dash: 8em;
+
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .st-wordmark[data-size='sm'] {
+    font-size: 1.45rem;
+  }
+
+  .st-wordmark[data-size='md'] {
+    font-size: clamp(3.4rem, 17vw, 6.5rem);
+  }
+
+  .st-wordmark[data-size='xl'] {
+    font-size: clamp(5rem, 27vw, 24rem);
+  }
+
+  .st-wordmark__sizer {
+    display: block;
+    padding-inline: 0.02em 0.08em;
+    visibility: hidden;
+  }
+
+  .st-wordmark__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .st-wordmark__stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: max(0.8px, 0.011em);
+  }
+
+  .st-wordmark__fill {
+    fill: currentColor;
+  }
+
+  /* En espera: el contorno aún no se escribe. */
+  [data-wordmark='wait'] .st-wordmark[data-draw='manual'] tspan {
+    stroke-dasharray: var(--st-wm-dash);
+    stroke-dashoffset: var(--st-wm-dash);
+  }
+
+  [data-wordmark='wait'] .st-wordmark[data-draw='manual'] .st-wordmark__fill {
+    opacity: 0;
+  }
+
+  .st-wordmark[data-draw='load'] tspan,
+  [data-wordmark='play'] .st-wordmark[data-draw='manual'] tspan {
+    stroke-dasharray: var(--st-wm-dash);
+    animation: st-wm-escribe calc(var(--st-wm-dur) * 0.62) var(--ease-quint) both;
+    animation-delay: calc(var(--st-wm-i) / var(--st-wm-n) * var(--st-wm-dur) * 0.38);
+  }
+
+  .st-wordmark[data-draw='load'] .st-wordmark__fill,
+  [data-wordmark='play'] .st-wordmark[data-draw='manual'] .st-wordmark__fill {
+    animation: st-aparece 320ms linear both;
+    animation-delay: calc(var(--st-wm-dur) * 0.8);
+  }
+
+  /* Ya relleno, el contorno sobra en tamaño pequeño. */
+  .st-wordmark[data-filled][data-size='sm'] .st-wordmark__stroke {
+    stroke-width: 0.6px;
+  }
+
+  @keyframes st-wm-escribe {
+    from {
+      stroke-dashoffset: var(--st-wm-dash);
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .sitio[data-level='minimo'] .st-wordmark tspan,
+  .sitio[data-level='minimo'] .st-wordmark__fill {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dasharray: none !important;
+  }
+
+  /* ── Píldora de navegación ────────────────────────────────────────────── */
+
+  .st-pill {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    max-width: calc(100vw - 24px);
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    translate: -50% 0;
+    view-transition-name: st-pildora;
+  }
+
+  @media (min-width: 768px) {
+    .st-pill {
+      top: 18px;
+      bottom: auto;
+      flex-direction: column-reverse;
+    }
+  }
+
+  .st-pill__bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    height: 56px;
+    align-items: center;
+    gap: 2px;
+    border-radius: 999px;
+    padding: 6px;
+  }
+
+  .st-pill__back {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--color-raya);
+    border-radius: inherit;
+    background: rgb(26 23 21 / 0.82);
+    box-shadow:
+      0 18px 40px -18px rgb(0 0 0 / 0.9),
+      inset 0 1px 0 rgb(242 236 226 / 0.06);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .st-pill__brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0 12px 2px 16px;
+    color: var(--marfil);
+  }
+
+  .st-pill__action {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--oro);
+    padding-inline: 18px;
+    color: var(--tinta);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: st-pill-accion 450ms var(--ease-expo) both;
+  }
+
+  .st-pill[data-mode='personalize'] .st-pill__action {
+    background: var(--acento-vivo);
+    color: var(--sobre-acento-vivo);
+  }
+
+  @keyframes st-pill-accion {
+    from {
+      clip-path: inset(0 0 0 100% round 999px);
+      transform: translateX(-12px);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0 round 999px);
+      transform: none;
+    }
+  }
+
+  .st-pill__toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--marfil);
+  }
+
+  .st-pill__line {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.5;
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    transition: transform 320ms var(--ease-expo);
+  }
+
+  .st-pill[data-open] .st-pill__line--a {
+    transform: translateY(3px) rotate(45deg);
+  }
+
+  .st-pill[data-open] .st-pill__line--b {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+
+  .st-pill__menu {
+    width: min(340px, calc(100vw - 24px));
+    border: 1px solid var(--color-raya);
+    border-radius: 28px;
+    background: rgb(26 23 21 / 0.97);
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.95);
+    padding: 10px 10px 12px;
+    transform-origin: 50% 100%;
+    animation: st-pill-menu 420ms var(--ease-expo) both;
+  }
+
+  @media (min-width: 768px) {
+    .st-pill__menu {
+      transform-origin: 50% 0;
+    }
+  }
+
+  @keyframes st-pill-menu {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+
+  .st-pill__links > li,
+  .st-pill__tools {
+    animation: st-sube 480ms var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 55ms + 60ms);
+  }
+
+  .st-pill__link {
+    display: flex;
+    min-height: 58px;
+    align-items: baseline;
+    gap: 14px;
+    border-radius: 18px;
+    padding: 12px 14px;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    transition: background-color 200ms linear;
+  }
+
+  .st-pill__link:hover,
+  .st-pill__link[aria-current='page'] {
+    background: rgb(242 236 226 / 0.07);
+  }
+
+  .st-pill__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--color-raya);
+    padding: 12px 4px 0;
+  }
+
+  .sitio[data-level='minimo'] :is(.st-pill__menu, .st-pill__links > li, .st-pill__tools) {
+    animation: st-aparece 200ms linear both;
+  }
+
+  .sitio[data-level='minimo'] .st-pill__action {
+    animation: st-aparece 200ms linear both;
+  }
+
+  /* ── Transición entre rutas ───────────────────────────────────────────── */
+
+  /* Marca invisible que cambia con la ruta: abre la View Transition (RouteTransition.tsx). */
+  .st-ruta-marca {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  /* Cortina de respaldo, para navegadores sin View Transitions. */
+  .st-cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--acento-vivo);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .st-cortina[data-state='play'] {
+    visibility: visible;
+    animation: st-cortina-sale 450ms var(--ease-quint) both;
+  }
+
+  @keyframes st-cortina-sale {
+    from {
+      clip-path: inset(0);
+    }
+
+    to {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  @keyframes st-desaparece {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .sitio[data-level='minimo'] .st-cortina[data-state='play'] {
+    animation: st-desaparece 200ms linear both;
+  }
+
+  /* ── Teléfono vivo ────────────────────────────────────────────────────── */
+
+  .st-phone {
+    --st-phone-k: 1;
+
+    position: relative;
+    aspect-ratio: 9 / 18.6;
+    width: 100%;
+    border: 7px solid var(--tinta-2);
+    border-radius: 2.5rem;
+    background: var(--tinta-2);
+    box-shadow:
+      0 0 0 1px rgb(242 236 226 / 0.12),
+      0 50px 90px -40px rgb(0 0 0 / 0.95);
+  }
+
+  .st-phone__screen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: calc(2.5rem - 7px);
+    background: var(--tinta);
+  }
+
+  .st-phone__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /*
+   * La demo se pinta a 390 px de ancho (el celular para el que se diseñan las
+   * piezas) y se escala al tamaño del marco: `--st-phone-k` lo escribe LivePhone.
+   */
+  .st-phone__frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--st-phone-k));
+    height: calc(100% / var(--st-phone-k));
+    border: 0;
+    opacity: 0;
+    transform: scale(var(--st-phone-k));
+    transform-origin: 0 0;
+    transition: opacity 420ms linear;
+  }
+
+  .st-phone[data-live] .st-phone__frame {
+    opacity: 1;
+  }
+
+  .st-phone[data-inert] .st-phone__frame {
+    pointer-events: none;
+  }
+
+  /* ── Obertura ─────────────────────────────────────────────────────────── */
+
+  .st-obertura {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: 22px;
+    background: var(--tinta);
+    padding: 24px;
+    color: var(--marfil);
+    text-align: center;
+  }
+
+  .st-obertura:focus {
+    outline: none;
+  }
+
+  .st-obertura:is([data-estado='activa'], [data-estado='saliendo']) {
+    display: grid;
+  }
+
+  .st-obertura[data-estado='saliendo'] {
+    pointer-events: none;
+    animation: st-cortina-sale 500ms var(--ease-quint) both;
+  }
+
+  /* Mientras dura, la página no se desplaza (y no brinca al soltarla). */
+  html:has(.st-obertura[data-estado='activa']) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .st-obertura__lema {
+    display: flex;
+    max-width: 22ch;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.28em;
+    color: var(--marfil-2);
+    font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+    font-style: italic;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .st-obertura__palabra {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.14em;
+  }
+
+  .st-obertura__palabra > span {
+    display: inline-block;
+    animation: st-obertura-palabra 400ms var(--ease-expo) both;
+    animation-delay: calc(600ms + var(--i) * 45ms);
+  }
+
+  @keyframes st-obertura-palabra {
+    from {
+      transform: translateY(120%);
+    }
+  }
+
+  .st-obertura__botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    animation: st-sube 300ms var(--ease-expo) 900ms both;
+  }
+
+  .st-obertura__boton {
+    min-height: 46px;
+    cursor: pointer;
+    border: 1px solid var(--color-raya);
+    border-radius: 999px;
+    padding-inline: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition:
+      border-color 200ms linear,
+      background-color 200ms linear;
+  }
+
+  .st-obertura__boton:hover {
+    border-color: var(--oro);
+  }
+
+  .st-obertura__boton--oro {
+    border-color: var(--oro);
+    background: var(--oro);
+    color: var(--tinta);
+  }
+
+  .st-obertura__pista {
+    color: rgb(242 236 226 / 0.62);
+    animation: st-aparece 300ms linear 1100ms both;
+  }
+
+  /* ── Hero ─────────────────────────────────────────────────────────────── */
+
+  .st-hero {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    gap: clamp(36px, 8vw, 64px);
+    padding: clamp(40px, 9vw, 72px) var(--st-margen) 72px;
+  }
+
+  .st-hero__copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 4vw, 30px);
+  }
+
+  .st-hero {
+    /* Ancho disponible para el titular. */
+    --st-hero-ancho: calc(100vw - 2 * var(--st-margen));
+  }
+
+  .st-hero__title {
+    /*
+     * El tamaño sale del ancho estimado de la palabra más larga del idioma
+     * (`--ancho`, en em; lo calcula el servidor): siempre cabe en una línea.
+     */
+    --titular: min(13.5rem, 24svh, calc(var(--st-hero-ancho) / var(--ancho)));
+
+    margin-block: -0.04em -0.1em;
+    margin-left: -0.03em;
+  }
+
+  .st-hero__line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.1em;
+    padding-block: 0.02em 0.16em;
+  }
+
+  .st-hero__line + .st-hero__line {
+    margin-top: -0.17em;
+  }
+
+  .st-hero__word {
+    display: inline-block;
+    transform-origin: 0 100%;
+    animation: st-hero-palabra 1100ms var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 150ms);
+  }
+
+  .st-hero__word--oro {
+    color: var(--oro);
+    font-style: italic;
+    font-weight: 420;
+    letter-spacing: -0.045em;
+    animation-name: st-hero-remate;
+  }
+
+  /* Entra moviéndose y ya visible a medias (no desde opacidad 0): no retrasa el LCP. */
+  @keyframes st-hero-palabra {
+    from {
+      clip-path: inset(0 0 46% 0);
+      font-weight: 100;
+      transform: translateY(0.34em);
+    }
+
+    to {
+      clip-path: inset(-10% -10% -30% -10%);
+      font-weight: 560;
+      transform: none;
+    }
+  }
+
+  @keyframes st-hero-remate {
+    from {
+      clip-path: inset(0 0 46% 0);
+      font-weight: 100;
+      transform: translateY(0.34em);
+    }
+
+    to {
+      clip-path: inset(-10% -10% -30% -10%);
+      font-weight: 420;
+      transform: none;
+    }
+  }
+
+  /* La entrada del titular espera a que la obertura se retire. */
+  .sitio:has(.st-obertura[data-estado='activa']) .st-hero__word {
+    animation-play-state: paused;
+  }
+
+  .sitio[data-level='minimo'] .st-hero__word {
+    animation: none;
+  }
+
+  .st-hero__lede {
+    max-width: 34ch;
+    color: var(--marfil-2);
+    font-size: clamp(1.05rem, 2.1vw, 1.3rem);
+    line-height: 1.4;
+  }
+
+  .st-hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .st-hero__stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .st-hero__velo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: min(150vw, 900px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  /* Luz suave que sigue al puntero (o al giroscopio): solo se traslada. */
+  .st-hero__luz {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: min(90vw, 520px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(242 236 226 / 0.1), transparent);
+    pointer-events: none;
+    translate: -50% -50%;
+    transform: translate3d(calc(var(--mk-tilt-x, 0) * 22vw), calc(var(--mk-tilt-y, 0) * 18vh), 0);
+  }
+
+  .st-hero__rotulo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(62vw, 300px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .st-hero__demo {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--acento-vivo-texto);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--acento-vivo) 55%, transparent);
+    text-underline-offset: 5px;
+  }
+
+  .st-hero__phone {
+    position: relative;
+    z-index: 1;
+    width: min(62vw, 300px);
+    transform: perspective(1100px) rotateY(calc(var(--mk-tilt-x, 0) * 3deg))
+      rotateX(calc(var(--mk-tilt-y, 0) * -3deg));
+  }
+
+  .st-hero__ticks {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  .st-hero__tick {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .st-hero__tick > span {
+    position: relative;
+    width: 30px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(242 236 226 / 0.24);
+  }
+
+  .st-hero__tick > span::after {
+    position: absolute;
+    inset: 0;
+    background: var(--st-tick, var(--oro));
+    content: '';
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .st-hero__tick[aria-pressed='true'] > span::after {
+    transform: none;
+  }
+
+  /* Mientras rota sola, la raya de la colección en foco se llena en 9 s. */
+  .st-hero__stage[data-rotating] .st-hero__tick[aria-pressed='true'] > span::after {
+    animation: st-hero-raya 9s linear both;
+  }
+
+  @keyframes st-hero-raya {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .st-hero {
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 30vw);
+      align-items: center;
+      --st-hero-ancho: calc(
+        100vw - 2 * var(--st-margen) - max(300px, 30vw) - clamp(32px, 5vw, 80px)
+      );
+
+      column-gap: clamp(32px, 5vw, 80px);
+      padding-block: 104px 56px;
+    }
+
+    .st-hero__rotulo,
+    .st-hero__phone {
+      width: min(100%, 340px);
+    }
+  }
+}
+
+/* ── View Transitions entre rutas (van fuera de la capa: son del documento) ── */
+
+/* La píldora viaja aparte: la cortina pasa por debajo de ella. */
+::view-transition-group(st-pildora) {
+  z-index: 2;
+}
+
+html[data-ruta='cambiando']::view-transition-image-pair(root) {
+  background: var(--acento-vivo);
+}
+
+html[data-ruta='cambiando']::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: st-ruta-sale 450ms cubic-bezier(0.83, 0, 0.17, 1) both;
+}
+
+html[data-ruta='cambiando']::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: st-ruta-entra 450ms cubic-bezier(0.83, 0, 0.17, 1) both;
+}
+
+@keyframes st-ruta-sale {
+  0% {
+    clip-path: inset(0);
+  }
+
+  58%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes st-ruta-entra {
+  0%,
+  34% {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes st-ruta-funde {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Animaciones apagadas o movimiento reducido: fundido de 200 ms. */
+html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-image-pair(root) {
+  background: none;
+}
+
+html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-ruta='cambiando']:has(.sitio[data-level='minimo'])::view-transition-new(root) {
+  animation: st-ruta-funde 200ms linear both;
+}
