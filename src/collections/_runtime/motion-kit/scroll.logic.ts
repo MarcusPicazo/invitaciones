@@ -59,10 +59,13 @@ export function stepToward(
   return target > value ? Math.min(target, value + step) : Math.max(target, value - step);
 }
 
-/** Cuántas marcas (umbrales 0–1) ya pasó el avance. */
+/**
+ * Cuántas marcas (umbrales 0–1) ya pasó el avance. Con un pelo de tolerancia:
+ * cuando el scroll aterriza justo en una marca (`snap`) se queda a medio píxel.
+ */
 export function stepAt(progress: number, marks: readonly number[]): number {
   let step = 0;
-  for (const mark of marks) if (progress >= mark) step += 1;
+  for (const mark of marks) if (progress >= mark - 0.002) step += 1;
   return step;
 }
 

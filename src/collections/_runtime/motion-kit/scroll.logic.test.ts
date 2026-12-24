@@ -82,6 +82,7 @@ describe('scroll · pasos y texto', () => {
   it('cuenta las marcas que ya pasaron', () => {
     expect(stepAt(0, [0.2, 0.5, 0.8])).toBe(0);
     expect(stepAt(0.2, [0.2, 0.5, 0.8])).toBe(1);
+    expect(stepAt(0.1995, [0.2, 0.5, 0.8])).toBe(1);
     expect(stepAt(0.79, [0.2, 0.5, 0.8])).toBe(2);
     expect(stepAt(1, [0.2, 0.5, 0.8])).toBe(3);
     expect(stepAt(0.5, [])).toBe(0);
