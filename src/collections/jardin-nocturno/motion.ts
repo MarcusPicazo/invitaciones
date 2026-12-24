@@ -2,8 +2,6 @@
 
 import { useEffect, useState, type DependencyList, type RefObject } from 'react';
 
-import { loadKitGsap } from '../_runtime/motion-kit/clock';
-import { cubicBezier, durationFor, type Bezier } from '../_runtime/motion-kit/easings';
 import type { MotionLevel } from '../_runtime/motion-kit/levels';
 
 import { boxOutline, leafClip, leafOutline } from './foliage';
@@ -13,22 +11,10 @@ import { boxOutline, leafClip, leafOutline } from './foliage';
  *
  * Las escenas fijadas (ramas que se abren, carta escrita con luz, camino,
  * guirnalda) las mueve el CSS con el avance `--p` de `Pinned`. Aquí queda lo
- * que entra una sola vez al llegar a pantalla: bloques que suben y las láminas
- * que se descubren con la máscara de hoja. Todo se arma desde JavaScript: si no
- * carga, la página se lee completa.
+ * que entra una sola vez al llegar a pantalla (bloques que suben con la curva
+ * de la luciérnaga) y la máscara de hoja de la historia. Todo se arma desde
+ * JavaScript: si no carga, la página se lee completa.
  */
-
-/**
- * Las tres curvas de la colección (las mismas que `--jn-ease-*` en el CSS):
- * - `drift`: el vuelo de la luciérnaga, lento al salir y con planeo largo;
- * - `part`: ramas y hojas, con peso al arrancar;
- * - `glow`: la luz, que se enciende de golpe y se asienta despacio.
- */
-export const JN_EASE = {
-  drift: [0.3, 0, 0.1, 1],
-  part: [0.7, 0, 0.2, 1],
-  glow: [0.1, 0.7, 0.1, 1],
-} as const satisfies Record<string, Bezier>;
 
 const WAKE_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll'];
 
@@ -58,9 +44,11 @@ const LEAF = leafOutline(12);
 const LEAF_BOX = boxOutline(LEAF);
 
 /**
- * Entradas de lo que va en flujo normal: `[data-rise]` sube con la curva de la
- * luciérnaga y `[data-leaf]` se descubre con la máscara de hoja. Lo que ya está
- * a la vista al cargar no se esconde. En `minimo` no hace nada.
+ * Entradas de lo que va en flujo normal: `[data-rise]` sube al llegar a
+ * pantalla. Un solo observador los arma (`data-jn-armed`) y los suelta
+ * (`data-jn-shown`); el movimiento es una transición CSS, sin medir nada ni
+ * pedir cuadros. Lo que ya está a la vista al cargar no se esconde. En `minimo`
+ * no hace nada.
  */
 export function useJardinMotion(
   rootRef: RefObject<HTMLElement | null>,
@@ -70,80 +58,31 @@ export function useJardinMotion(
   useEffect(() => {
     const root = rootRef.current;
     if (!root || level === 'minimo') return;
-
-    let cancelled = false;
-    let context: { revert: () => void } | undefined;
-    let stopWatching = () => {};
-    const cine = level === 'cine';
-
-    void loadKitGsap().then(({ gsap }) => {
-      if (cancelled) return;
-      const drift = cubicBezier(JN_EASE.drift);
-      const part = cubicBezier(JN_EASE.part);
-      context = gsap.context(() => {
-        const seconds = durationFor(level, 1.1);
-        const entrances = new Map<Element, () => void>();
-        const viewport = window.innerHeight;
-        const below = (element: Element) => element.getBoundingClientRect().top > viewport * 0.9;
-
-        gsap.utils.toArray<HTMLElement>('[data-rise]', root).forEach((element) => {
-          if (!below(element)) return;
-          gsap.set(element, { y: cine ? 34 : 16, autoAlpha: 0 });
-          entrances.set(element, () => {
-            gsap.to(element, { y: 0, autoAlpha: 1, duration: seconds, ease: drift });
-          });
-        });
-        // Transición propia: la máscara de hoja que descubre cada lámina.
-        gsap.utils.toArray<HTMLElement>('[data-leaf]', root).forEach((element, index) => {
-          if (!below(element)) return;
-          const mask = { progress: 0 };
-          const apply = () => {
-            element.style.clipPath = leafClip(mask.progress, LEAF, LEAF_BOX);
-          };
-          apply();
-          entrances.set(element, () => {
-            gsap.to(mask, {
-              progress: 1,
-              duration: durationFor(level, 1.5),
-              delay: (index % 3) * 0.08,
-              ease: part,
-              onUpdate: apply,
-              onComplete: () => {
-                element.style.clipPath = '';
-              },
-            });
-          });
-        });
-
-        const late = gsap.context(() => {});
-        const watcher = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const enter = entrances.get(entry.target);
-              watcher.unobserve(entry.target);
-              entrances.delete(entry.target);
-              // Dentro del contexto: lo que se cree aquí también se deshace al desmontar.
-              if (enter) late.add(enter);
-            }
-          },
-          { rootMargin: '0px 0px -10% 0px' },
-        );
-        entrances.forEach((_enter, element) => watcher.observe(element));
-        stopWatching = () => {
-          watcher.disconnect();
-          late.revert();
-        };
-      }, root);
-    });
-
+    const elements = Array.from(root.querySelectorAll<HTMLElement>('[data-rise]'));
+    const seen = new WeakSet<Element>();
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const element = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            element.dataset.jnShown = '';
+            watcher.unobserve(element);
+          } else if (!seen.has(element) && entry.boundingClientRect.top > 0) {
+            // Solo se esconde lo que todavía está por debajo de la pantalla.
+            element.dataset.jnArmed = '';
+          }
+          seen.add(element);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    elements.forEach((element) => watcher.observe(element));
     return () => {
-      cancelled = true;
-      stopWatching();
-      context?.revert();
-      root.querySelectorAll<HTMLElement>('[data-leaf]').forEach((element) => {
-        element.style.clipPath = '';
-      });
+      watcher.disconnect();
+      for (const element of elements) {
+        delete element.dataset.jnArmed;
+        delete element.dataset.jnShown;
+      }
     };
     // Las dependencias las decide quien llama (idioma, datos).
     // eslint-disable-next-line react-hooks/exhaustive-deps

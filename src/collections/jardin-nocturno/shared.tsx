@@ -109,7 +109,7 @@ export function Fireflies({
   children: ReactNode;
 }) {
   const level = useMotionLevel();
-  const awake = useAwake(level !== 'minimo' && !lite && !hold, 3000);
+  const awake = useAwake(level !== 'minimo' && !lite && !hold, 9000);
   const particles = useRef<ParticlesHandle>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
 

@@ -8,14 +8,14 @@ claro donde es la fiesta. La noche empieza fría y verde y termina cálida.
 
 ## Vocabulario
 
-| Pieza del vocabulario       | En esta colección                                                                                                                                                                                                                                                     |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Elemento persistente (R4)   | **La luciérnaga guía**: un punto de luz con halo y estela, por delante del contenido. En cada capítulo cambia de sitio, tamaño y temperatura (ver tablas).                                                                                                            |
-| Transición entre capítulos  | `leaf` de `SceneTransition`, en `scrub` entre los capítulos grandes y en `play` (0.7 s) entre los de logística. El origen de la hoja alterna de lado y cada capítulo cambia de tono de noche (musgo, noche, tinta, brasa), así la hoja siempre separa dos colores.    |
-| Textura de fondo            | `grain` de `Texture` con el color de la luz (`--jn-glow`), al 9 %, sobre cada capítulo; el claro final suma un resplandor cálido.                                                                                                                                     |
-| Curvas propias              | `--jn-ease-drift` (0.3, 0, 0.1, 1): el vuelo de la luciérnaga, lento al salir y con planeo largo. `--jn-ease-part` (0.7, 0, 0.2, 1): ramas y hojas, con peso al arrancar. `--jn-ease-glow` (0.1, 0.7, 0.1, 1): la luz que se enciende de golpe y se asienta despacio. |
-| Piel de la cuenta regresiva | **Propia, de luciérnagas**, sobre `Countdown` (dígitos con `scramble`): la cifra de días gigante dentro de un enjambre de sesenta luciérnagas; cada segundo se apaga una y al minuto vuelven todas.                                                                   |
-| Tipografía gigante          | Cormorant Garamond (o Bodoni Moda con el par editorial), pesos `[300, 600]` con eje variable, remate en cursiva dorada.                                                                                                                                               |
+| Pieza del vocabulario       | En esta colección                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Elemento persistente (R4)   | **La luciérnaga guía**: un punto de luz con halo y estela, por delante del contenido. En cada capítulo cambia de sitio, tamaño y temperatura (ver tablas).                                                                                                                                                                                                                            |
+| Transición entre capítulos  | `leaf` de `SceneTransition`, en `scrub` entre los capítulos grandes y en `play` (0.75 s) entre los de logística. El origen de la hoja alterna de sitio, cada capítulo cambia de tono de noche (musgo, noche, ocaso, tinta, brasa) y dentro de la hoja se descubre **el cartel del capítulo** (su nombre en cursiva gigante, con una rama en línea de oro), como el rótulo de un acto. |
+| Textura de fondo            | `grain` de `Texture` con el color de la luz (`--jn-glow`), al 10 %, en una sola capa fija sobre toda la pieza; además, follaje en las esquinas de cada capítulo y resplandor cálido en el claro.                                                                                                                                                                                      |
+| Curvas propias              | `--jn-ease-drift` (0.3, 0, 0.1, 1): el vuelo de la luciérnaga, lento al salir y con planeo largo. `--jn-ease-part` (0.7, 0, 0.2, 1): ramas y hojas, con peso al arrancar. `--jn-ease-glow` (0.1, 0.7, 0.1, 1): la luz que se enciende de golpe y se asienta despacio.                                                                                                                 |
+| Piel de la cuenta regresiva | **Propia, de luciérnagas**, sobre `Countdown` (dígitos con `scramble`): la cifra de días gigante dentro de un enjambre de sesenta luciérnagas; cada segundo se apaga una y al minuto vuelven todas.                                                                                                                                                                                   |
+| Tipografía gigante          | Cormorant Garamond (o Bodoni Moda con el par editorial), pesos `[300, 600]` con eje variable, remate en cursiva dorada.                                                                                                                                                                                                                                                               |
 
 ## Invitación personal
 
@@ -32,13 +32,13 @@ Escenas con scroll propio: **1, 2, 4 y 5** (y la 3 responde al dedo).
 
 **Elemento persistente, estado por capítulo:**
 
-| Capítulo | Posición (x, y en %) | Escala | Color      | Qué cuenta                                                    |
-| -------- | -------------------- | ------ | ---------- | ------------------------------------------------------------- |
-| `hero`   | 70, 30               | 1      | luz        | Espera junto a los nombres que acaba de escribir.             |
-| `letter` | 14, 22               | 0.7    | luz        | Se posa arriba a la izquierda: es la pluma de la carta.       |
-| `count`  | 50, 16               | 1.6    | luz        | Sube y se queda sobre la cifra, como la primera del enjambre. |
-| `path`   | 84, 34               | 0.9    | oro        | Va por delante, del lado hacia el que se camina.              |
-| `rsvp`   | 50, 78               | 2.6    | luz cálida | Baja al claro y se abre: es la luz de la fiesta.              |
+| Capítulo | Posición (x, y en %) | Escala | Color      | Qué cuenta                                                            |
+| -------- | -------------------- | ------ | ---------- | --------------------------------------------------------------------- |
+| `hero`   | 70, 30               | 1      | luz        | Espera junto a los nombres que acaba de escribir.                     |
+| `letter` | 14, 22               | 0.7    | luz        | Se posa arriba a la izquierda: es la pluma de la carta.               |
+| `count`  | 50, 16               | 1.6    | luz        | Sube y se queda sobre la cifra, como la primera del enjambre.         |
+| `path`   | 84, 34               | 0.9    | oro        | Va por delante, del lado hacia el que se camina.                      |
+| `rsvp`   | 90, 12               | 1.3    | luz cálida | Se aparta a una esquina, junto a la guirnalda: no tapa el formulario. |
 
 **Momentos a pantalla completa (R3):**
 
@@ -75,8 +75,8 @@ Escenas con scroll propio: **1, 4, 5, 6, 8 y 12** (seis).
 
 **Elemento persistente, estado por capítulo:** `hero` 70,30 · `people` 12,60 (0.6) ·
 `countdown` 50,16 (1.6) · `story` 86,18 (0.8, oro) · `venues` 84,34 (0.9, oro) · `schedule`
-10,24 (0.7) · `dressCode` 50,84 (1.2) · `gallery` 16,14 (0.7, oro) · `gifts` 88,30 (0.6) ·
-`lodging` 12,74 (0.6) · `notes` 14,18 (0.6) · `closing` 50,78 (2.6, cálida).
+10,24 (0.7) · `dressCode` 88,16 (1.1) · `gallery` 16,14 (0.7, oro) · `gifts` 88,30 (0.6) ·
+`lodging` 12,74 (0.6) · `notes` 14,18 (0.6) · `closing` 90,12 (1.3, cálida).
 
 **Momentos a pantalla completa (R3):** 1) la fecha gigante del claro (escena 1); 2) el
 código de vestimenta gigante (escena 7); además, la cifra de días (3) y la firma con luz (12).
@@ -96,7 +96,7 @@ una) → el claro (pico final).
 | 4   | `last` · Trae tu luz     | 1 pantalla                      | Una **lámina a sangre** con la frase de cierre encima y los enlaces. | —                   | Imagen a sangre, texto abajo                         | pico    | —                    |
 
 **Elemento persistente:** `hero` 70,30 · `intro` 84,22 (0.7) · `plates` 14,14 (0.7, oro) ·
-`last` 50,36 (2.2, cálida).
+`last` 50,24 (2.2, cálida).
 
 **Momentos a pantalla completa (R3):** 1) la palabra gigante del álbum (escena 1); 2) la
 lámina a sangre con texto encima (escena 4).
@@ -108,6 +108,13 @@ lámina a sangre con texto encima (escena 4).
 | `cine`   | Todo: lienzo de luciérnagas, inclinación del teléfono, vaivén de las ramas, estela de la guía.                                                                             |
 | `suave`  | Un tercio de luciérnagas y sin seguir al dedo (solo al toque), sin inclinación ni vaivén. Las escenas fijadas y las transiciones siguen.                                   |
 | `minimo` | Nada se fija: cada escena en flujo normal y en su estado final (ramas abiertas, nombres escritos, faroles y guirnalda encendidos, cinta como carrusel nativo); sin lienzo. |
+
+## Los carteles
+
+Cada hoja trae dentro el nombre del capítulo que entra (decorativo, `aria-hidden`; el título
+real sigue en el capítulo como encabezado). Invitación: «Para ti», «La espera», «El camino»,
+«El claro». Página: el título de cada sección. Álbum: «Álbum», «Una por una», «El claro».
+Con movimiento reducido quedan como rótulos entre capítulos, con un fundido de 200 ms.
 
 ## Chequeo de las reglas
 
@@ -138,8 +145,11 @@ Ningún capítulo incumple. Cómo se evita cada punto:
 ## Rendimiento
 
 - El LCP son los nombres (texto en el HTML, sin estado oculto). La portada se siente viva
-  desde el primer pintado con CSS (vaivén de ramas y ocho luciérnagas en CSS); el lienzo
-  llega con el primer gesto o a los 3 s.
+  desde el primer pintado sin esperar a nadie: las ramas se mecen (CSS, nivel `cine`), la
+  luciérnaga guía flota y hay nueve luciérnagas quietas en CSS. El lienzo con las que vuelan
+  y huyen del dedo llega con el primer gesto o a los 9 s (antes, toda la pieza esperaba 10 s).
+- Nada anima dentro de un SVG ni pide cuadros fuera de pantalla: las entradas son
+  transiciones CSS que suelta un solo `IntersectionObserver`.
 - Las capas del follaje se mueven con `translate`/`scale` atados a `--p` de `Pinned` (sin
   JavaScript por cuadro). Solo `transform`, `opacity` y `clip-path`.
 - Medios de muestra: láminas SVG de la colección (`art.tsx`), sin fotos.

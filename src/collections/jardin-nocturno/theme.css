@@ -53,7 +53,11 @@
   --jn-body: var(--jn-font-romantica-text), Figtree, system-ui, sans-serif;
   --jn-names-scale: 1;
 
-  /* Las tres curvas de la colección (las mismas de `motion.ts`). */
+  /*
+   * Las tres curvas de la colección: `drift` es el vuelo de la luciérnaga (lento al
+   * salir, planeo largo), `part` las ramas y hojas (con peso al arrancar) y `glow`
+   * la luz (se enciende de golpe y se asienta despacio).
+   */
   --jn-ease-drift: cubic-bezier(0.3, 0, 0.1, 1);
   --jn-ease-part: cubic-bezier(0.7, 0, 0.2, 1);
   --jn-ease-glow: cubic-bezier(0.1, 0.7, 0.1, 1);
@@ -306,7 +310,10 @@
     animation-delay: -5s;
   }
 
-  /* Luciérnagas de la portada, en CSS: están desde el primer pintado. */
+  /*
+   * Luciérnagas de la portada, en CSS: están desde el primer pintado, quietas (animarlas
+   * costaba hilo principal durante la carga). Las que vuelan llegan con el lienzo.
+   */
   .jn-garden__sparks i {
     position: absolute;
     top: calc(16% + mod(var(--i) * 37, 62) * 1%);
@@ -318,12 +325,7 @@
     box-shadow:
       0 0 6px 1px var(--jn-glow),
       0 0 18px 5px color-mix(in srgb, var(--jn-glow) 34%, transparent);
-    opacity: 0.7;
-    animation:
-      jn-spark-drift calc(9s + var(--i) * 1.3s) var(--jn-ease-drift) calc(var(--i) * -1.7s) infinite
-        alternate,
-      jn-spark-blink calc(3.2s + var(--i) * 0.45s) ease-in-out calc(var(--i) * -0.8s) infinite
-        alternate;
+    opacity: 0.75;
 
     &:nth-child(3n) {
       width: 3px;
@@ -1102,14 +1104,6 @@
     opacity: clamp(0, calc((var(--jn-lit) - var(--i)) * 0.16), 0.16);
   }
 
-  &[data-level='cine'] .jn-swarm g:nth-child(3n) {
-    animation: jn-spark-blink 2.8s ease-in-out infinite alternate;
-  }
-
-  &[data-level='cine'] .jn-swarm g:nth-child(4n + 1) {
-    animation: jn-spark-blink 4.1s ease-in-out -1.4s infinite alternate;
-  }
-
   .jn-count__lead {
     font-family: var(--jn-display);
     font-size: clamp(1.5rem, 6.4vw, 2.1rem);
@@ -1229,10 +1223,6 @@
 
   .jn-lantern__flame {
     fill: var(--jn-glow);
-  }
-
-  &[data-level='cine'] .jn-path__lantern[data-on] .jn-lantern__flame {
-    animation: jn-flicker 3.2s ease-in-out infinite alternate;
   }
 
   .jn-path__head {
@@ -2268,6 +2258,18 @@
     line-height: 0.92;
   }
 
+  /* Lo que entra una vez al llegar a pantalla: sube con la curva de la luciérnaga. */
+  [data-rise][data-jn-armed] {
+    transition:
+      opacity 0.7s linear,
+      translate 1.2s var(--jn-ease-drift);
+
+    &:not([data-jn-shown]) {
+      opacity: 0;
+      translate: 0 30px;
+    }
+  }
+
   /* ── Pantallas anchas ──────────────────────────────────────────────────── */
 
   @media (min-width: 760px) {
@@ -2296,22 +2298,15 @@
 
   /* ── Niveles de movimiento ─────────────────────────────────────────────── */
 
-  &[data-level='suave'] {
-    .jn-hero__scroll::after,
-    .jn-garden__sparks i {
-      animation-name: none, jn-spark-blink;
-    }
-
-    .jn-hero__scroll::after {
-      animation: none;
-    }
+  &[data-level='suave'] .jn-hero__scroll::after {
+    animation: none;
   }
 
   &[data-level='minimo'],
   &[data-lite='true'] {
     .jn-cluster svg,
     .jn-hero__scroll::after,
-    .jn-garden__sparks i,
+    .jn-fly,
     .jn-done__halo {
       animation: none;
     }
@@ -2633,26 +2628,6 @@
   }
 }
 
-@keyframes jn-spark-drift {
-  from {
-    transform: translate3d(-18px, 14px, 0);
-  }
-
-  to {
-    transform: translate3d(26px, -30px, 0);
-  }
-}
-
-@keyframes jn-spark-blink {
-  from {
-    opacity: 0.2;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes jn-hover {
   from {
     transform: translate3d(-5px, 4px, 0);
@@ -2680,16 +2655,6 @@
   }
 }
 
-@keyframes jn-flicker {
-  from {
-    opacity: 0.72;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes jn-pulse {
   from {
     transform: scale(0.8);
@@ -2709,11 +2674,8 @@
  */
 :is([data-motion='reduced'] .cl-jardin-nocturno, .cl-jardin-nocturno[data-motion='reduced']) {
   .jn-cluster svg,
-  .jn-garden__sparks i,
   .jn-fly,
-  .jn-swarm g,
   .jn-hero__scroll::after,
-  .jn-lantern__flame,
   .jn-done__halo {
     animation: none;
   }
