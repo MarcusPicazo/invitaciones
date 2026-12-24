@@ -435,6 +435,11 @@
     .mk-st.vl-cut[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *)
     + .vl-wall {
     margin-top: -27lvh;
+
+    /* En ancho el título es mucho más alto: la pared sube menos para no pisarlo. */
+    @media (min-width: 60rem) {
+      margin-top: -6lvh;
+    }
   }
 
   .cl-velo[data-piece='album'] .vl-wall[data-vl-live] .vl-wall-strip li {
