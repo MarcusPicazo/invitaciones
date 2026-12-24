@@ -757,7 +757,12 @@ function useScatter(sceneRef: RefObject<HTMLDivElement | null>, enabled: boolean
         }
         const away = rim - distance;
         const angle = distance < 1 ? index : Math.atan2(dy, dx);
-        const toY = Math.min(box.bottom - 8, Math.max(box.top + 8, y + Math.sin(angle) * away));
+        // El tope no es una raya: cada una se queda a su altura cerca del borde.
+        const margin = 8 + ((index * 13) % 6) * 9;
+        const toY = Math.min(
+          box.bottom - margin,
+          Math.max(box.top + margin, y + Math.sin(angle) * away),
+        );
         fly.style.translate = `${((Math.cos(angle) * away) / matrix.a).toFixed(1)}px ${(
           (toY - y) /
           matrix.d
