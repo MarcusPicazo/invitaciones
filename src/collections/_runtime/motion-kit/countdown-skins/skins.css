@@ -1,0 +1,112 @@
+/*
+ * Adornos de las pieles de `Countdown` (se cargan con la piel, no con el módulo).
+ * Solo `transform` y `opacity`; se pausan con `.mk-countdown[data-paused]`.
+ */
+
+/* ── constellation ── */
+.mk-cd-sky {
+  width: min(100cqi, 80svh);
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mk-cd-sky__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.mk-cd-sky__star {
+  animation: mk-cd-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes mk-cd-twinkle {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── sand ── */
+.mk-cd-sand {
+  height: min(96cqi, 70svh);
+  aspect-ratio: 120 / 200;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mk-cd-sand__glass {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.mk-cd-sand__top {
+  opacity: 0.85;
+  transform: scaleY(calc(1 - var(--mk-cd-fallen, 0)));
+  transform-origin: 60px 96px;
+  transition: transform 1s linear;
+}
+
+.mk-cd-sand__bottom {
+  opacity: 0.85;
+  transform: scaleY(var(--mk-cd-fallen, 0));
+  transform-origin: 60px 186px;
+  transition: transform 1s linear;
+}
+
+.mk-cd-sand__grains circle {
+  animation: mk-cd-grain 0.9s linear infinite;
+}
+
+.mk-cd-sand__grains circle:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.mk-cd-sand__grains circle:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes mk-cd-grain {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0.4;
+    transform: translate3d(0, 78px, 0);
+  }
+}
+
+/* ── petals ── */
+.mk-cd-flower {
+  width: min(104cqi, 82svh);
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mk-cd-flower__petal {
+  opacity: 0.5;
+  transition:
+    transform 1.6s cubic-bezier(0.3, 0, 0.7, 1),
+    opacity 1.6s linear;
+}
+
+.mk-cd-flower g:nth-child(even) .mk-cd-flower__petal {
+  opacity: 0.32;
+}
+
+.mk-cd-flower g .mk-cd-flower__petal[data-gone] {
+  opacity: 0;
+  transform: translate3d(0, -70px, 0) rotate(var(--mk-cd-turn, 40deg)) scale(0.7);
+}

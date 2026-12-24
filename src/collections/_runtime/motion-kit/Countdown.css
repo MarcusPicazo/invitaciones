@@ -1,0 +1,400 @@
+/*
+ * Countdown · la cuenta regresiva como escena.
+ *
+ * Variables que la colección puede fijar en `.mk-countdown`:
+ *   --mk-cd-ink      color de los dígitos (currentColor)
+ *   --mk-cd-accent   color de firma: adorno, tubos, filo (--mk-accent)
+ *   --mk-cd-card     fondo de la paleta o de la hoja (pieles `flip` y `pages`)
+ *   --mk-cd-card-ink color del dígito sobre la paleta
+ *   --mk-cd-font     familia de los dígitos (inherit)
+ *   --mk-cd-size     tamaño del dígito protagonista
+ *   --mk-cd-flip     duración de la caída de una hoja (0.46s)
+ *
+ * La primera unidad es la protagonista; las demás van en una línea debajo.
+ * En `minimo` solo existe `.mk-countdown__line`: una frase.
+ */
+.mk-countdown {
+  position: relative;
+  container-type: inline-size;
+  color: var(--mk-cd-ink, currentColor);
+}
+
+/* El texto completo, solo para lectores de pantalla. */
+.mk-countdown__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mk-countdown__line {
+  margin: 0;
+  font-family: var(--mk-cd-font, inherit);
+  font-size: clamp(1.35rem, 6cqi, 2.4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mk-countdown__scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(100cqi, 78svh);
+  padding-block: 8cqi;
+  /* El adorno puede ser más ancho que la escena: nunca ensancha la página. */
+  overflow: clip;
+  isolation: isolate;
+}
+
+.mk-countdown__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  color: var(--mk-cd-accent, var(--mk-accent, currentColor));
+  pointer-events: none;
+}
+
+.mk-countdown__groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3cqi 6cqi;
+  font-family: var(--mk-cd-font, inherit);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: center;
+}
+
+.mk-countdown__group {
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+  font-size: clamp(1.4rem, 7.2cqi, 3rem);
+}
+
+/* La protagonista ocupa su propio renglón. */
+.mk-countdown__group[data-lead] {
+  flex-basis: 100%;
+  gap: 0.08em;
+  font-size: var(--mk-cd-size, clamp(5rem, 36cqi, 15rem));
+  line-height: 0.86;
+}
+
+.mk-countdown__digits {
+  display: inline-flex;
+  gap: 0.04em;
+}
+
+.mk-countdown__digit {
+  position: relative;
+  display: inline-block;
+  /* Ancho fijo: un dígito que baila no mueve a sus vecinos. */
+  min-width: 0.62em;
+  text-align: center;
+}
+
+.mk-countdown__face {
+  display: block;
+}
+
+.mk-countdown__label {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: max(0.62rem, 0.22em);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.mk-countdown__group[data-lead] .mk-countdown__label {
+  font-size: max(0.7rem, 0.075em);
+  letter-spacing: 0.42em;
+}
+
+/* ── Cambio `flip`: tres hojas sobre el dígito nuevo ── */
+.mk-countdown__leaves {
+  position: absolute;
+  inset: 0;
+}
+
+.mk-countdown__leaf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--mk-cd-card, var(--mk-base, #f6f1e7));
+  color: var(--mk-cd-card-ink, inherit);
+  backface-visibility: hidden;
+}
+
+.mk-countdown__leaf--was-bottom {
+  clip-path: inset(50% 0 0 0);
+}
+
+.mk-countdown__leaf--was-top {
+  clip-path: inset(0 0 50% 0);
+  animation: mk-cd-fold-down var(--mk-cd-flip, 0.46s) cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+
+.mk-countdown__leaf--now-bottom {
+  clip-path: inset(50% 0 0 0);
+  animation: mk-cd-fold-in var(--mk-cd-flip, 0.46s) cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes mk-cd-fold-down {
+  0% {
+    transform: perspective(5em) rotateX(0deg);
+  }
+
+  50%,
+  100% {
+    transform: perspective(5em) rotateX(-90deg);
+  }
+}
+
+@keyframes mk-cd-fold-in {
+  0%,
+  50% {
+    transform: perspective(5em) rotateX(90deg);
+  }
+
+  100% {
+    transform: perspective(5em) rotateX(0deg);
+  }
+}
+
+/* ── Piel `flip`: tablero de paletas ── */
+.mk-countdown[data-skin='flip'] {
+  --mk-cd-card: #17140f;
+  --mk-cd-card-ink: #f6f1e7;
+
+  .mk-countdown__groups {
+    align-items: start;
+    gap: 5cqi 3.4cqi;
+  }
+
+  .mk-countdown__digit {
+    min-width: 0.78em;
+    padding: 0.14em 0.04em 0.1em;
+    border-radius: 0.09em;
+    background: var(--mk-cd-card);
+    color: var(--mk-cd-card-ink);
+  }
+
+  /* El eje de la paleta. */
+  .mk-countdown__digit::after {
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    z-index: 2;
+    height: 2px;
+    background: color-mix(in srgb, var(--mk-cd-card) 55%, #000);
+    content: '';
+  }
+
+  .mk-countdown__leaf {
+    padding: 0.14em 0.04em 0.1em;
+  }
+
+  .mk-countdown__group[data-lead] {
+    --mk-cd-size: clamp(4.4rem, 30cqi, 13rem);
+
+    line-height: 0.95;
+  }
+
+  .mk-countdown__group[data-lead] .mk-countdown__digits {
+    gap: 0.06em;
+    /* Las paletas grandes se inclinan un poco: un tablero, no una rejilla. */
+    transform: rotate(-2.5deg);
+  }
+
+  .mk-countdown__group:not([data-lead]) {
+    font-size: clamp(1.7rem, 9.5cqi, 4rem);
+  }
+}
+
+/* ── Piel `pages`: la hoja vieja pasa como en un calendario de taco ── */
+.mk-countdown[data-skin='pages'] {
+  --mk-cd-card: #fbf6ea;
+  --mk-cd-card-ink: #1d1a16;
+
+  .mk-countdown__digits {
+    gap: 0.1em;
+  }
+
+  .mk-countdown__digit {
+    min-width: 0.74em;
+    padding: 0.2em 0.06em 0.1em;
+    border-radius: 0.04em;
+    background: var(--mk-cd-card);
+    color: var(--mk-cd-card-ink);
+    /* El canto del taco de hojas. */
+    box-shadow:
+      0 0.03em 0 color-mix(in srgb, var(--mk-cd-card) 80%, #000),
+      0 0.06em 0 var(--mk-cd-card),
+      0 0.09em 0 color-mix(in srgb, var(--mk-cd-card) 72%, #000);
+  }
+
+  /* La tira de donde se arrancan las hojas. */
+  .mk-countdown__digit::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.12em;
+    border-radius: inherit;
+    background: var(--mk-cd-accent, var(--mk-accent, currentColor));
+    content: '';
+  }
+
+  .mk-countdown__leaf {
+    padding: 0.2em 0.06em 0.1em;
+  }
+
+  .mk-countdown__leaf--was-bottom,
+  .mk-countdown__leaf--now-bottom {
+    display: none;
+  }
+
+  /* Una sola hoja entera, que se levanta desde arriba y se va. */
+  .mk-countdown__leaf--was-top {
+    clip-path: none;
+    transform-origin: 50% 0;
+    animation: mk-cd-tear var(--mk-cd-flip, 0.6s) cubic-bezier(0.5, 0, 0.8, 0.5) forwards;
+  }
+
+  .mk-countdown__group[data-lead] {
+    gap: 0.2em;
+  }
+
+  .mk-countdown__group[data-lead] .mk-countdown__digit:nth-child(odd) {
+    transform: rotate(-3deg);
+  }
+
+  .mk-countdown__group[data-lead] .mk-countdown__digit:nth-child(even) {
+    transform: rotate(2deg) translate3d(0, 0.04em, 0);
+  }
+}
+
+@keyframes mk-cd-tear {
+  0% {
+    opacity: 1;
+    transform: perspective(5em) rotateX(0deg);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: perspective(5em) rotateX(84deg) translate3d(0, -0.2em, 0);
+  }
+}
+
+/* ── Piel `neon`: tubos ── */
+.mk-countdown[data-skin='neon'] {
+  .mk-countdown__face {
+    color: color-mix(in srgb, var(--mk-cd-accent, var(--mk-accent, #ff4fa3)) 30%, #fff);
+    /* Sombra fija (no se anima): el halo del tubo. */
+    text-shadow:
+      0 0 0.06em var(--mk-cd-accent, var(--mk-accent, #ff4fa3)),
+      0 0 0.22em var(--mk-cd-accent, var(--mk-accent, #ff4fa3)),
+      0 0 0.6em color-mix(in srgb, var(--mk-cd-accent, var(--mk-accent, #ff4fa3)) 60%, transparent);
+  }
+
+  .mk-countdown__group[data-lead] .mk-countdown__digits {
+    transform: rotate(-4deg);
+  }
+
+  /* Un tubo recto bajo cada unidad pequeña. */
+  .mk-countdown__group:not([data-lead]) .mk-countdown__digits {
+    padding-bottom: 0.18em;
+    border-bottom: 2px solid var(--mk-cd-accent, var(--mk-accent, #ff4fa3));
+  }
+
+  /* El último dígito (el que más cambia) parpadea como un tubo cansado. */
+  .mk-countdown__group[data-unit='seconds'] .mk-countdown__digit:last-child {
+    animation: mk-cd-buzz 2.6s steps(1, end) infinite;
+  }
+}
+
+.mk-countdown[data-paused] .mk-countdown__digit,
+.mk-countdown[data-paused] .mk-countdown__scenery * {
+  animation-play-state: paused;
+}
+
+@keyframes mk-cd-buzz {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  41% {
+    opacity: 0.55;
+  }
+
+  44% {
+    opacity: 1;
+  }
+
+  47% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── Pieles con adorno: los dígitos van desnudos sobre el dibujo ── */
+.mk-countdown:is([data-skin='constellation'], [data-skin='sand'], [data-skin='petals']) {
+  .mk-countdown__scene {
+    min-height: min(118cqi, 84svh);
+  }
+}
+
+.mk-countdown[data-skin='constellation'] {
+  .mk-countdown__group[data-lead] {
+    font-weight: 200;
+    letter-spacing: -0.02em;
+  }
+
+  .mk-countdown__groups {
+    max-width: 62cqi;
+  }
+}
+
+.mk-countdown[data-skin='sand'] {
+  .mk-countdown__groups {
+    justify-content: start;
+    width: 100%;
+    padding-inline: 6cqi;
+    text-align: start;
+  }
+
+  .mk-countdown__group {
+    justify-items: start;
+  }
+
+  .mk-countdown__group[data-lead] {
+    --mk-cd-size: clamp(4.5rem, 30cqi, 13rem);
+  }
+
+  .mk-countdown__scenery {
+    place-items: center end;
+    padding-inline-end: 4cqi;
+  }
+}
+
+.mk-countdown[data-skin='petals'] {
+  .mk-countdown__group[data-lead] {
+    font-style: italic;
+  }
+}
