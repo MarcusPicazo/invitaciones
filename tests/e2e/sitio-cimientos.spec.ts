@@ -162,7 +162,8 @@ test.describe('píldora de navegación', () => {
     await page.goto('/en/pricing');
     await page.getByRole('button', { name: 'Open menu' }).click();
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-    await page.getByRole('heading', { level: 1 }).click();
+    // El titular de precios ahora es gigante y su centro queda bajo el menú: se toca la bajada.
+    await page.locator('.st-precio__bajada').click();
     await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
   });
 
