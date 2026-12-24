@@ -16,6 +16,7 @@ describe('scroll · avance de un bloque fijado', () => {
     expect(stickyProgress(-800, 2400, 800)).toBe(0.5);
     expect(stickyProgress(-1600, 2400, 800)).toBe(1);
     expect(stickyProgress(-5000, 2400, 800)).toBe(1);
+    expect(stickyProgress(-1599.4, 2400, 800)).toBe(1);
   });
 
   it('un bloque que no es más alto que la pantalla solo tiene antes y después', () => {

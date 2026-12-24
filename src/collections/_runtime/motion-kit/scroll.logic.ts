@@ -13,6 +13,9 @@ import { clamp } from './easings';
 export function stickyProgress(top: number, height: number, viewport: number): number {
   const travel = height - viewport;
   if (travel <= 0) return top <= 0 ? 1 : 0;
+  // A menos de un píxel del final cuenta como final: una escena que cierra la
+  // página no puede pasarse de largo y el scroll se queda en medios píxeles.
+  if (-top >= travel - 1) return 1;
   return clamp(-top / travel);
 }
 

@@ -5,11 +5,12 @@ import { clamp } from './easings';
  * letra sin medir en el navegador), piezas del revelado y su escalonado.
  */
 
-const NARROW = new Set(Array.from("iíìïljtrfI.,;:'’!¡·|1"));
+const NARROW = new Set(Array.from("iíìïlj.,;:'’!¡·|1"));
+const SLIM = new Set(Array.from('trfI'));
 const WIDE = new Set(Array.from('mwMWœæ@'));
 
 export interface EmOptions {
-  /** Cursiva: en casi todas las familias es más angosta. */
+  /** Cursiva: suele ser un poco más angosta. */
   italic?: boolean;
   /** `letter-spacing` en `em`. */
   tracking?: number;
@@ -19,7 +20,7 @@ export interface EmOptions {
 
 /**
  * Ancho aproximado de un texto en `em`: letras angostas, anchas, mayúsculas,
- * cifras y el resto. No es exacto (cada familia es distinta): `ratio` lo ajusta
+ * cifras y el resto, calibrado por lo alto (con el peso más grueso). No es exacto (cada familia es distinta): `ratio` lo ajusta
  * y `BigWord` deja un margen de aire.
  */
 export function estimateEm(
@@ -31,12 +32,13 @@ export function estimateEm(
   for (const glyph of glyphs) {
     if (glyph === ' ' || glyph === '\u00a0') width += 0.26;
     else if (NARROW.has(glyph)) width += 0.29;
-    else if (WIDE.has(glyph)) width += 0.84;
-    else if (/\d/.test(glyph)) width += 0.56;
-    else if (glyph !== glyph.toLowerCase()) width += 0.7;
-    else width += 0.52;
+    else if (SLIM.has(glyph)) width += 0.4;
+    else if (WIDE.has(glyph)) width += 0.86;
+    else if (/\d/.test(glyph)) width += 0.58;
+    else if (glyph !== glyph.toLowerCase()) width += 0.72;
+    else width += 0.55;
   }
-  return Math.max(0.5, width * ratio * (italic ? 0.86 : 1) + tracking * glyphs.length);
+  return Math.max(0.5, width * ratio * (italic ? 0.95 : 1) + tracking * glyphs.length);
 }
 
 /** Tamaño del remate respecto a la palabra: pequeño debajo, igual en el mismo renglón. */

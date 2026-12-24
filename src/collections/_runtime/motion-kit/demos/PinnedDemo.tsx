@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import type { Locale } from '@/i18n/locales';
 
 import { Pinned, usePinnedProgress } from '../Pinned';
+import { SceneTransition } from '../SceneTransition';
 
 import './group-c.css';
 
@@ -18,6 +19,7 @@ const SAMPLE = {
       'Vows at six, under the arches.',
       'Dinner when the light turns gold.',
     ],
+    after: 'Then, the party.',
   },
   es: {
     label: 'Escena fijada de muestra',
@@ -28,8 +30,12 @@ const SAMPLE = {
       'Votos a las seis, bajo los arcos.',
       'Cena cuando la luz se vuelve oro.',
     ],
+    after: 'Después, la fiesta.',
   },
-} satisfies Record<Locale, unknown>;
+} satisfies Record<
+  Locale,
+  { label: string; kicker: string; title: string; steps: string[]; after: string }
+>;
 
 /** Lee el avance con el gancho, sin volver a renderizar. */
 function Meter() {
@@ -47,7 +53,8 @@ function Meter() {
 
 /**
  * Tres pantallas fijadas: la ventana crece hasta quedar a sangre (`--p`), el
- * sol baja y las tres líneas se relevan por pasos (`data-step`).
+ * sol baja y las tres líneas se relevan por pasos (`data-step`). Al final, una
+ * transición con `hold` la cubre sin que la escena se mueva.
  */
 export default function PinnedDemo({ locale }: { locale: Locale }) {
   const sample = SAMPLE[locale];
@@ -72,6 +79,11 @@ export default function PinnedDemo({ locale }: { locale: Locale }) {
           </ol>
         </div>
       </Pinned>
+      {/* `hold`: la escena fijada sigue quieta debajo mientras la ola la cubre. */}
+      <SceneTransition preset="wave" hold travel={0.8} to="#1c2233" accent="#f6c66f" />
+      <section className="mkc-pinned__after">
+        <p className="mkc-title">{sample.after}</p>
+      </section>
     </div>
   );
 }

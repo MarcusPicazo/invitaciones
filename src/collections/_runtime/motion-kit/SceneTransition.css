@@ -22,6 +22,8 @@
 
 .mk-st__panel {
   position: relative;
+  display: grid;
+  place-items: center;
   background: var(--mk-st-to, var(--mk-base, #f6f1e7));
 }
 

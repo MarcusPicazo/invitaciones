@@ -222,6 +222,16 @@
   transform: none;
 }
 
+.mkc-pinned__after {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: 0 20px;
+  background: #1c2233;
+  color: #f3ead8;
+  text-align: center;
+}
+
 /* En flujo normal (`minimo`, pantallas bajas): estado final, todo a la vista. */
 .mkc-pinned:not([data-pinned]) .mkc-pinned__steps li,
 .mkc-pinned[data-pin='flow'] .mkc-pinned__steps li {
