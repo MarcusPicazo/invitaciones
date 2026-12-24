@@ -12,7 +12,8 @@ import { useSound } from '../_runtime/motion-kit/Sound';
 
 import { Monogram } from './art';
 import { brushMask } from './brush';
-import { ChapterHead, useSettled } from './shared';
+import { Scrub } from './scenes';
+import { useSettled } from './shared';
 
 interface RsvpProps {
   data: EventData;
@@ -25,8 +26,9 @@ interface RsvpProps {
 
 /**
  * Confirmación de asistencia de Velo. El formulario lo lleva `useRsvpForm`
- * (funciona sin animaciones); al enviar, una pincelada cubre la tarjeta y al
- * retirarse deja ver el agradecimiento.
+ * (funciona sin animaciones). La tarjeta llega bajo una seda que se levanta con
+ * el scroll; al enviar, una pincelada la cubre y al retirarse deja ver el
+ * agradecimiento. El título vive en el brochazo que abre el capítulo.
  */
 export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
   const form = useRsvpForm(guest, rsvp);
@@ -45,10 +47,14 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
   const done = form.status === 'done' && form.saved;
 
   return (
-    <section className="vl-section vl-rsvp" aria-label={t('rsvp.title')}>
-      <ChapterHead title={t('rsvp.title')} />
+    <Scrub
+      as="section"
+      className="vl-rsvp vl-t-bg"
+      data-chapter="rsvp"
+      aria-label={t('rsvp.title')}
+    >
       {data.rsvp.deadline && !done ? (
-        <p className="vl-label vl-rsvp-deadline">
+        <p className="vl-rsvp-deadline">
           {t('rsvp.deadline', {
             date: view.otherDate(data.rsvp.deadline, { day: 'numeric', month: 'long' }),
           })}
@@ -56,6 +62,8 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
       ) : null}
 
       <div className="vl-card" data-done={done ? '' : undefined}>
+        {/* La seda que cubre la tarjeta: se levanta con el scroll (solo con movimiento). */}
+        <span className="vl-card-veil" aria-hidden="true" />
         {settled ? (
           <Curtain ref={curtainRef} variant="mask" mask={brushMask} contained duration={0.7}>
             <Monogram initials={initials} />
@@ -161,6 +169,6 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
           </form>
         )}
       </div>
-    </section>
+    </Scrub>
   );
 }

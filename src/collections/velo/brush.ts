@@ -5,8 +5,8 @@ import type { CurtainMask } from '../_runtime/motion-kit/Curtain';
  *
  * `brushMask` es la máscara de la cortina (`Curtain variant="mask"`): un borde
  * irregular, como el de una brocha ancha, que barre la pantalla de izquierda a
- * derecha. `BRUSH_EDGE` es el mismo borde, quieto, para el canto de las
- * secciones de color.
+ * derecha. Se usa al saltar con el índice y al enviar la confirmación; el
+ * cambio de capítulo con el scroll es `brushPath` (en `motion.ts`).
  */
 
 /** Desvío de cada cerda (-1 a 1). Fijo: la pincelada es siempre la misma. */
@@ -34,15 +34,3 @@ export const brushMask: CurtainMask = (progress, stage) => {
     ? `polygon(0% 0%, ${edge}, 0% 100%)`
     : `polygon(${edge}, 100% 100%, 100% 0%)`;
 };
-
-/** Canto superior de una sección pintada: `d` de un trazo en un lienzo de 1200 × 48. */
-export const BRUSH_EDGE = (() => {
-  const steps = 60;
-  const points: string[] = [];
-  for (let index = 0; index <= steps; index += 1) {
-    const bristle = BRISTLES[(index * 7) % BRISTLES.length] ?? 0;
-    const swell = Math.sin(index * 0.42) * 9;
-    points.push(`${index * 20} ${round(24 + swell + bristle * 11)}`);
-  }
-  return `M0 48L${points.join('L')}L1200 48Z`;
-})();

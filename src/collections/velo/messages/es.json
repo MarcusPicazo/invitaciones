@@ -34,11 +34,26 @@
   },
   "countdown": {
     "title": "Para el sí",
-    "days": "días",
-    "hours": "horas",
-    "minutes": "minutos",
-    "seconds": "segundos",
-    "done": "Hoy es el día."
+    "done": "Hoy es el día.",
+    "unit": {
+      "days": {
+        "one": "día",
+        "other": "días"
+      },
+      "hours": {
+        "one": "hora",
+        "other": "horas"
+      },
+      "minutes": {
+        "one": "minuto",
+        "other": "minutos"
+      },
+      "seconds": {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    },
+    "soon": "Menos de un minuto"
   },
   "venues": {
     "title": "Dónde y cuándo",

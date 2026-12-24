@@ -34,11 +34,26 @@
   },
   "countdown": {
     "title": "Until we say yes",
-    "days": "days",
-    "hours": "hours",
-    "minutes": "minutes",
-    "seconds": "seconds",
-    "done": "Today is the day."
+    "done": "Today is the day.",
+    "unit": {
+      "days": {
+        "one": "day",
+        "other": "days"
+      },
+      "hours": {
+        "one": "hour",
+        "other": "hours"
+      },
+      "minutes": {
+        "one": "minute",
+        "other": "minutes"
+      },
+      "seconds": {
+        "one": "second",
+        "other": "seconds"
+      }
+    },
+    "soon": "Less than a minute"
   },
   "venues": {
     "title": "Where and when",

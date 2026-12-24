@@ -42,35 +42,47 @@
 }
 
 .cl-velo {
-  --vl-bg: #f6f1e7;
-  --vl-ink: #1c1a17;
-  --vl-soft: #efe6d6;
+  /* Colores de la paleta, tal cual. Los capítulos de color los reparten abajo. */
+  --vl-c-bg: #f6f1e7;
+  --vl-c-ink: #1c1a17;
+  --vl-c-soft: #efe6d6;
   --vl-on-soft: #1c1a17;
-  --vl-accent: #7d6332;
+  --vl-c-accent: #7d6332;
   --vl-accent-on-ink: #c9a96e;
   --vl-accent-raw: #c9a96e;
   --vl-accent2: #8c7a5b;
 
   /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
   &[data-palette-source] {
-    --vl-bg: var(--pal-base);
-    --vl-ink: var(--pal-ink);
-    --vl-soft: var(--pal-soft);
+    --vl-c-bg: var(--pal-base);
+    --vl-c-ink: var(--pal-ink);
+    --vl-c-soft: var(--pal-soft);
     --vl-on-soft: var(--pal-on-soft);
-    --vl-accent: var(--pal-accent-on-base);
+    --vl-c-accent: var(--pal-accent-on-base);
     --vl-accent-on-ink: var(--pal-accent-on-ink);
     --vl-accent-raw: var(--pal-accent);
     --vl-accent2: var(--pal-accent2);
   }
 
-  --vl-muted: color-mix(in srgb, var(--vl-ink) 74%, var(--vl-bg));
-  --vl-line: color-mix(in srgb, var(--vl-ink) 22%, transparent);
-  --vl-paper: color-mix(in srgb, var(--vl-bg) 45%, #fff);
-  --vl-paint: color-mix(in srgb, var(--vl-accent-raw) 62%, var(--vl-bg));
+  /* Los cuatro colores de capítulo: marfil, lino, tinta y pintura (el acento rebajado). */
+  --vl-tone-bg: var(--vl-c-bg);
+  --vl-tone-soft: var(--vl-c-soft);
+  --vl-tone-ink: var(--vl-c-ink);
+  --vl-tone-paint: color-mix(in srgb, var(--vl-accent-raw) 30%, var(--vl-c-bg));
+
+  --vl-bg: var(--vl-c-bg);
+  --vl-ink: var(--vl-c-ink);
+  --vl-soft: var(--vl-c-soft);
+  --vl-accent: var(--vl-c-accent);
   --vl-label: var(--vl-accent);
+  --vl-paper: color-mix(in srgb, var(--vl-c-bg) 45%, #fff);
+  --vl-paint: color-mix(in srgb, var(--vl-accent-raw) 62%, var(--vl-c-bg));
   --vl-gutter: clamp(1.25rem, 5vw, 4rem);
-  --vl-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --vl-ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* Las tres curvas de Velo (los mismos números que `motion.ts`). */
+  --vl-seda: cubic-bezier(0.22, 0.82, 0.14, 1);
+  --vl-caida: cubic-bezier(0.6, 0, 0.12, 1);
+  --vl-brocha: cubic-bezier(0.76, 0.02, 0.32, 1);
   --vl-names-delay: 0.2s;
   --vl-stagger: 70ms;
 
@@ -79,7 +91,10 @@
   --mk-base: var(--vl-bg);
   --mk-accent: var(--vl-ink);
   --mk-curtain-color: var(--vl-paint);
-  --mk-curtain-ink: var(--vl-ink);
+  --mk-curtain-ink: var(--vl-c-ink);
+  --mk-ease: var(--vl-seda);
+  --mk-persistent-dur: 1.7s;
+  --mk-persistent-ease: var(--vl-seda);
 
   /* Pares tipográficos. */
   --vl-font-display: var(--vl-font-editorial-display);
@@ -104,6 +119,8 @@
   }
 
   position: relative;
+  /* Su propia pila: el velo y el papel viven detrás del contenido (capas negativas). */
+  isolation: isolate;
   min-height: 100dvh;
   overflow-x: clip;
   background: var(--vl-bg);
@@ -158,7 +175,11 @@
 
   /* ── Arte ─────────────────────────────────────────────────────────────── */
 
+  /* El arte siempre se pinta con la paleta tal cual, también dentro de un capítulo oscuro. */
   .vl-art {
+    --vl-ink: var(--vl-c-ink);
+    --vl-soft: var(--vl-c-soft);
+
     display: block;
     width: 100%;
     height: 100%;
@@ -438,7 +459,7 @@
   }
 
   .vl-names[data-run] .vl-ch-f {
-    animation: vl-ink 1.3s var(--vl-ease) both;
+    animation: vl-ink 1.3s var(--vl-seda) both;
     animation-delay: calc(var(--i) * var(--vl-stagger) + var(--vl-names-delay) + 0.3s);
   }
 
@@ -479,77 +500,215 @@
     }
   }
 
-  /* ── Secciones y capítulos ────────────────────────────────────────────── */
+  /* ── Capítulos de color ───────────────────────────────────────────────── */
+
+  /*
+   * Cada capítulo lleva su color (`vl-t-*`). El fondo se pinta en una capa
+   * negativa de la raíz: así el velo (capa -1) pasa por encima del color y por
+   * debajo del texto. Dentro de un capítulo, `--vl-bg` y `--vl-ink` son los
+   * suyos, y lo que se deriva de ellos se vuelve a calcular.
+   */
+  .vl-t-bg,
+  .vl-t-soft,
+  .vl-t-ink,
+  .vl-t-paint {
+    position: relative;
+    color: var(--vl-ink);
+
+    &::before {
+      position: absolute;
+      inset: -1px 0;
+      z-index: -2;
+      background: var(--vl-bg);
+      content: '';
+      pointer-events: none;
+    }
+  }
+
+  .vl-t-bg {
+    --vl-bg: var(--vl-tone-bg);
+    --vl-ink: var(--vl-c-ink);
+    --vl-accent: var(--vl-c-accent);
+    --vl-label: var(--vl-accent);
+  }
+
+  .vl-t-soft {
+    --vl-bg: var(--vl-tone-soft);
+    --vl-ink: var(--vl-on-soft);
+    --vl-accent: var(--vl-on-soft);
+    --vl-label: color-mix(in srgb, var(--vl-on-soft) 80%, var(--vl-tone-soft));
+  }
+
+  .vl-t-paint {
+    --vl-bg: var(--vl-tone-paint);
+    --vl-ink: var(--vl-c-ink);
+    --vl-accent: var(--vl-c-ink);
+    --vl-label: color-mix(in srgb, var(--vl-c-ink) 82%, var(--vl-tone-paint));
+  }
+
+  .vl-t-ink {
+    --vl-bg: var(--vl-tone-ink);
+    --vl-ink: var(--vl-c-bg);
+    --vl-accent: var(--vl-accent-on-ink);
+    --vl-label: var(--vl-accent-on-ink);
+
+    .vl-a-line {
+      stroke: var(--vl-c-bg);
+    }
+  }
+
+  &,
+  .vl-t-bg,
+  .vl-t-soft,
+  .vl-t-ink,
+  .vl-t-paint {
+    --vl-muted: color-mix(in srgb, var(--vl-ink) 76%, var(--vl-bg));
+    --vl-line: color-mix(in srgb, var(--vl-ink) 22%, transparent);
+  }
 
   .vl-section {
-    position: relative;
-    padding: clamp(4.5rem, 13vw, 9.5rem) max(var(--vl-gutter), calc((100% - 70rem) / 2));
-
-    &[data-tone='soft'] {
-      --vl-label: color-mix(in srgb, var(--vl-on-soft) 80%, var(--vl-soft));
-      --vl-muted: color-mix(in srgb, var(--vl-on-soft) 78%, var(--vl-soft));
-
-      background: var(--vl-soft);
-      color: var(--vl-on-soft);
-    }
-
-    &[data-tone='ink'] {
-      --vl-label: var(--vl-accent-on-ink);
-      --vl-line: color-mix(in srgb, var(--vl-bg) 28%, transparent);
-
-      background: var(--vl-ink);
-      color: var(--vl-bg);
-
-      .vl-mono {
-        color: var(--vl-bg);
-      }
-      .vl-a-line {
-        stroke: var(--vl-bg);
-      }
-      :focus-visible {
-        outline-color: var(--vl-bg);
-      }
-    }
+    padding: clamp(2.5rem, 8vw, 6rem) max(var(--vl-gutter), calc((100% - 70rem) / 2))
+      clamp(4.5rem, 13vw, 9.5rem);
   }
 
-  /* Canto despeinado de las secciones pintadas. */
-  .vl-edge {
-    position: absolute;
-    bottom: calc(100% - 1px);
-    left: 0;
-    display: block;
-    width: 100%;
-    height: clamp(16px, 3.6vw, 44px);
-    fill: var(--vl-soft);
+  /* ── El papel y el velo (capas fijas detrás del contenido) ────────────── */
+
+  .vl-paperfix {
+    position: sticky;
+    top: 0;
+    z-index: -1;
+    height: 0;
     pointer-events: none;
+
+    > div {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 100lvh;
+    }
   }
 
-  .vl-edge--flip {
-    top: calc(100% - 1px);
-    bottom: auto;
-    transform: scaleY(-1);
+  /* La franja de seda: larga como la diagonal de la pantalla. */
+  .vl-ribbon {
+    display: block;
+    width: 150vmax;
+    height: clamp(8rem, 38vmin, 17rem);
   }
 
-  [data-tone='ink'] > .vl-edge {
-    fill: var(--vl-ink);
+  .vl-silk-light {
+    stop-color: #fff;
+  }
+
+  .vl-silk-shade {
+    stop-color: color-mix(in srgb, var(--vl-accent2) 58%, var(--vl-c-soft));
+  }
+
+  .vl-silk-hem {
+    fill: none;
+    stroke: color-mix(in srgb, var(--vl-accent-raw) 80%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* En `cine` la seda respira (fuera de pantalla la biblioteca la detiene). */
+  &[data-level='cine'] .vl-ribbon {
+    animation: vl-billow 9s var(--vl-seda) infinite alternate;
+  }
+
+  /* ── El brochazo: cambio de capítulo (`Cut`) ──────────────────────────── */
+
+  .vl-cut .mk-st__panel {
+    display: block;
+    /* La biblioteca centra el contenido del panel; aquí la pintura ocupa todo el ancho. */
+    place-items: normal;
+    background: none;
+  }
+
+  /* El título dentro del brochazo es más grande que en cualquier otro sitio. */
+  .vl-cut-paint .vl-h2 {
+    font-size: calc(clamp(3rem, 13.5vw, 7.5rem) * var(--vl-display-scale));
+    line-height: 0.96;
+  }
+
+  .vl-cut-wash {
+    display: none;
+  }
+
+  /* En flujo normal (sin movimiento) el brochazo es el título del capítulo, y nada si no trae. */
+  .vl-cut-paint {
+    display: grid;
+    padding: clamp(4rem, 12vw, 8rem) max(var(--vl-gutter), calc((100% - 70rem) / 2))
+      clamp(0.5rem, 2vw, 1.5rem);
+
+    &:not(:has(.vl-cut-body)) {
+      display: none;
+    }
+
+    .mk-texture {
+      z-index: 0;
+    }
+  }
+
+  .vl-cut-body {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  /* Detrás del título: un brochazo ancho y, si el capítulo va numerado, su cifra enorme en línea fina. */
+  .vl-cut-body:has(.vl-mono) .vl-cut-swash {
+    display: none;
+  }
+
+  .vl-cut-body .vl-cut-swash {
+    inset: auto -8% -0.4em;
+    z-index: -1;
+    width: 116%;
+    height: clamp(3.4rem, 15vw, 7rem);
+    color: color-mix(in srgb, var(--vl-accent-raw) 58%, var(--vl-bg));
+    fill: color-mix(in srgb, var(--vl-accent-raw) 58%, var(--vl-bg));
+    transform: rotate(-3deg);
+  }
+
+  .vl-cut-num {
+    display: block;
+    margin-bottom: 0.08em;
+    color: transparent;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(6rem, 34vw, 15rem) * var(--vl-display-scale));
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.78;
+    -webkit-text-stroke: 1px var(--vl-ink);
+  }
+
+  .vl-cut-paint[data-align='right'] .vl-cut-body {
+    justify-self: end;
+    text-align: right;
+
+    .vl-head {
+      justify-items: end;
+    }
+
+    .vl-cut-swash {
+      transform: scaleX(-1) rotate(-3deg) !important;
+    }
+  }
+
+  .vl-cut-paint[data-align='center'] .vl-cut-body {
+    justify-self: center;
+    text-align: center;
+
+    .vl-head {
+      justify-items: center;
+    }
   }
 
   .vl-head {
     display: grid;
     gap: 1.1rem;
-    margin-bottom: clamp(2.25rem, 6vw, 4rem);
   }
 
-  /* Número del capítulo sobre su pincelada. */
-  .vl-mark {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: min(11.5rem, 62%);
-    height: 3.1rem;
-    padding-left: 1.5rem;
-  }
-
+  /* Pincelada: se pinta de izquierda a derecha (`--vl-brush` 0 → 1). */
   .vl-stroke {
     position: absolute;
     inset: 0;
@@ -560,79 +719,55 @@
     clip-path: inset(-20% calc((1 - var(--vl-brush)) * 100%) -20% 0);
   }
 
-  .vl-mark-n {
-    position: relative;
-    color: var(--vl-ink);
-    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: 1.45rem;
-    font-style: italic;
-    line-height: 1;
-  }
+  /* ── La fecha gigante ─────────────────────────────────────────────────── */
 
-  [data-tone='soft'] .vl-mark-n {
-    color: var(--vl-on-soft);
-  }
-
-  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
-
-  .vl-count {
+  .vl-bigdate {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 44rem;
-    border-block: 1px solid var(--vl-line);
-
-    > div {
-      display: grid;
-      gap: 0.4rem;
-      padding: clamp(1rem, 4vw, 1.75rem) 0.25rem;
-      text-align: center;
-
-      & + div {
-        border-left: 1px solid var(--vl-line);
-      }
-    }
-
-    dd {
-      font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-      font-size: calc(clamp(2.1rem, 9.5vw, 4.6rem) * var(--vl-display-scale));
-      font-variant-numeric: tabular-nums lining-nums;
-      line-height: 1;
-    }
-
-    dt {
-      color: var(--vl-muted);
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(min(27svh, 58vw) * var(--vl-display-scale));
+    font-style: var(--vl-display-style);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
   }
 
-  .vl-count-done {
-    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: clamp(1.8rem, 6vw, 3rem);
+  .vl-bigdate-n {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* La cifra de en medio, en el color de firma y en cursiva: el remate. */
+  .vl-bigdate-n:nth-of-type(2) {
+    color: var(--vl-accent);
     font-style: italic;
   }
 
-  /* ── Sedes ────────────────────────────────────────────────────────────── */
+  /* ── La cuenta regresiva: hojas de calendario ─────────────────────────── */
 
-  .vl-venues {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: clamp(2.5rem, 6vw, 4.5rem);
+  .vl-dial {
+    --mk-cd-font: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    --mk-cd-card: var(--vl-paper);
+    --mk-cd-card-ink: var(--vl-c-ink);
+    --mk-cd-accent: var(--vl-accent-raw);
+    --mk-cd-size: min(30svh, 34cqi);
 
-    li {
-      display: grid;
-      align-content: start;
-      gap: 0.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid currentColor;
+    width: 100%;
+
+    .mk-countdown__scene {
+      min-height: 0;
+      padding-block: 0;
+      overflow: visible;
     }
-  }
 
-  .vl-venue-time {
-    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(2.2rem, 8vw, 3.4rem) * var(--vl-display-scale));
-    line-height: 1;
+    .mk-countdown__label {
+      font-family: var(--vl-font-text), system-ui, sans-serif;
+      letter-spacing: 0.2em;
+      opacity: 0.85;
+    }
+
+    .mk-countdown__line {
+      font-style: italic;
+    }
   }
 
   .vl-venue-note {
@@ -655,7 +790,6 @@
     justify-items: center;
     gap: 0.75rem;
     padding: 2.5rem var(--vl-gutter) max(2.5rem, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--vl-line);
     text-align: center;
   }
 
@@ -673,8 +807,8 @@
     opacity: 0;
     transform: translate3d(0, 2.1rem, 0);
     transition:
-      opacity 1.1s var(--vl-ease),
-      transform 1.1s var(--vl-ease);
+      opacity 1.1s var(--vl-seda),
+      transform 1.1s var(--vl-seda);
   }
 
   &[data-vl-armed] [data-vl-rise][data-vl-in] {
@@ -685,7 +819,7 @@
   &[data-vl-armed] .vl-stroke {
     --vl-brush: 0;
 
-    transition: --vl-brush 1.3s var(--vl-ease-quint);
+    transition: --vl-brush 1.3s var(--vl-brocha);
   }
 
   &[data-vl-armed] .vl-stroke[data-vl-in] {
@@ -720,12 +854,62 @@
     .vl-ch-o {
       display: none;
     }
+    /* Sin escalonado: con el nombre retenido por letra, la portada tardaba segundos en leerse. */
     .vl-ch-f {
       position: static;
-      animation: none;
+      animation: none !important;
     }
     .vl-stroke {
       clip-path: none;
+    }
+  }
+}
+
+/*
+ * El brochazo fijado: la biblioteca pone el tramo y avisa del avance; la
+ * máscara es de Velo (`brushPath`), en dos capas: la aguada clara se adelanta
+ * y la pintura del capítulo que entra la sigue, con su título ya dentro.
+ */
+@media (scripting: enabled) {
+  .cl-velo .mk-st.vl-cut[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    /* El panel no recorta ni recibe toques: eso lo hace la pintura (su recorte también recorta los toques). */
+    .mk-st__panel {
+      clip-path: none !important;
+      pointer-events: none !important;
+    }
+
+    .mk-st__fx {
+      display: none;
+    }
+
+    .vl-cut-wash,
+    .vl-cut-paint {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+
+    .vl-cut-paint {
+      pointer-events: auto;
+    }
+
+    .vl-cut-wash {
+      display: block;
+      background: color-mix(in srgb, var(--vl-accent-raw) 46%, var(--mk-st-to));
+    }
+
+    .vl-cut-paint,
+    .vl-cut-paint:not(:has(.vl-cut-body)) {
+      display: grid;
+      align-content: center;
+      padding-block: 0;
+      background: var(--vl-bg);
+    }
+
+    /* A pantalla completa la cifra del capítulo es casi tan alta como la pantalla. */
+    .vl-cut-num {
+      font-size: calc(min(62vw, 44svh) * var(--vl-display-scale));
     }
   }
 }
@@ -747,6 +931,15 @@
   }
 }
 
+@keyframes vl-billow {
+  from {
+    transform: skewX(-1.5deg) scaleY(0.96);
+  }
+  to {
+    transform: skewX(2deg) scaleY(1.05);
+  }
+}
+
 @keyframes vl-fade {
   from {
     opacity: 0;
@@ -765,7 +958,7 @@
 
   .vl-ch-f {
     position: static;
-    animation: none;
+    animation: none !important;
   }
 
   .vl-stroke {
