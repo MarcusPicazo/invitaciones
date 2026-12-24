@@ -91,16 +91,16 @@ export const sample: CollectionSample = {
     },
     site: {
       intro: {
-        es: 'Aquí está todo lo que necesitas para acompañarnos: horarios, lugares y algunos consejos.',
-        en: 'Here is everything you need to join us: times, places and a few tips.',
+        es: 'Todo lo que hace falta para llegar. Lo demás es quedarse.',
+        en: 'Everything you need to get here. The rest is staying.',
       },
     },
     sections: {
       countdown: { enabled: true },
       venues: {
         note: {
-          es: 'Entre la capilla y la casa hay diez minutos en coche. Habrá transporte de ida y vuelta.',
-          en: 'The chapel and the house are ten minutes apart by car. A shuttle will run both ways.',
+          es: 'Diez minutos de camino entre la capilla y la casa. El transporte va por nuestra cuenta.',
+          en: 'Ten minutes of road between the chapel and the house. The shuttle is on us.',
         },
       },
       story: {
@@ -188,8 +188,8 @@ export const sample: CollectionSample = {
       lodging: {
         enabled: true,
         intro: {
-          es: 'Apartamos habitaciones con tarifa especial hasta un mes antes.',
-          en: 'We are holding rooms at a special rate until one month before.',
+          es: 'Hay habitaciones apartadas a nuestro nombre. Hasta un mes antes.',
+          en: 'Rooms are held under our names. Until one month before.',
         },
         items: [
           {

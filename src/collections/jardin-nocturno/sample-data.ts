@@ -4,7 +4,7 @@ import type { CollectionSample } from '../_contract/types';
  * Datos de ejemplo de Jardín Nocturno: una boda de noche en un jardín. Todo es
  * ficticio (personas, lugares y direcciones) y va en español e inglés. Los
  * espacios de fotos quedan vacíos a propósito: son opcionales y la colección
- * pinta sus propias láminas.
+ * pinta sus propias láminas. Los textos tienen voz: frases cortas, alguna sola.
  */
 export const sample: CollectionSample = {
   data: {
@@ -52,22 +52,22 @@ export const sample: CollectionSample = {
         time: '19:30',
         mapUrl: 'https://maps.example.com/jardin-de-los-faroles',
         note: {
-          es: 'A diez minutos a pie de la capilla, por un sendero iluminado.',
-          en: 'A ten-minute walk from the chapel, along a lantern-lit path.',
+          es: 'Diez minutos a pie desde la capilla. Solo sigue la luz.',
+          en: 'Ten minutes on foot from the chapel. Just follow the light.',
         },
       },
     ],
     invitation: {
       tagline: { es: 'Nos casamos', en: "We're getting married" },
       message: {
-        es: 'Queremos que esta noche, la más importante de nuestra vida, la pases con nosotros entre árboles, faroles y buena música.',
-        en: 'We want you with us on the most important night of our lives, among trees, lanterns and good music.',
+        es: 'Una sola noche. Árboles, faroles y la gente que queremos. Sin ti no estaría completa.',
+        en: 'One night only. Trees, lanterns and the people we love. It would not be complete without you.',
       },
     },
     site: {
       intro: {
-        es: 'Una ceremonia al atardecer y una cena bajo los árboles. Aquí está todo lo que necesitas para acompañarnos.',
-        en: 'A ceremony at sunset and dinner under the trees. Here is everything you need to join us.',
+        es: 'Nos casamos al caer el sol. Después, cena bajo los árboles. Lo demás está aquí abajo.',
+        en: 'We marry as the sun goes down. Then, dinner under the trees. The rest is right below.',
       },
     },
     sections: {
@@ -83,32 +83,32 @@ export const sample: CollectionSample = {
             label: '2019',
             title: { es: 'Una terraza y una tormenta', en: 'A terrace and a storm' },
             text: {
-              es: 'Nos conocimos esperando a que dejara de llover. No dejó, y nos quedamos platicando hasta que cerraron.',
-              en: 'We met waiting for the rain to stop. It did not, and we talked until closing time.',
+              es: 'Esperábamos a que dejara de llover. No dejó. Nos corrieron al cerrar.',
+              en: 'We were waiting for the rain to stop. It never did. They closed the place around us.',
             },
           },
           {
             label: '2021',
             title: { es: 'El primer jardín', en: 'The first garden' },
             text: {
-              es: 'Un departamento con un balcón diminuto y más macetas de las que cabían.',
-              en: 'An apartment with a tiny balcony and more pots than it could hold.',
+              es: 'Un balcón diminuto. Demasiadas macetas. Ninguna se murió.',
+              en: 'A tiny balcony. Too many pots. Not one of them died.',
             },
           },
           {
             label: '2025',
             title: { es: 'La pregunta', en: 'The question' },
             text: {
-              es: 'Fue de noche, en un bosque, con una linterna que casi no alumbraba. Dijo que sí antes de que terminara la frase.',
-              en: 'It was at night, in a forest, with a flashlight that barely worked. She said yes before the sentence was over.',
+              es: 'De noche, en un bosque, con una linterna casi sin pila. Dijo que sí a media frase.',
+              en: 'At night, in a forest, with a flashlight on its last battery. She said yes mid-sentence.',
             },
           },
           {
             label: '2027',
             title: { es: 'Esta noche', en: 'Tonight' },
             text: {
-              es: 'Y ahora queremos celebrarlo contigo.',
-              en: 'And now we want to celebrate it with you.',
+              es: 'Falta alguien. Tú.',
+              en: 'Someone is missing. You.',
             },
           },
         ],
@@ -142,8 +142,8 @@ export const sample: CollectionSample = {
         enabled: true,
         code: { es: 'Formal de noche', en: 'Evening formal' },
         detail: {
-          es: 'La recepción es en jardín y de noche refresca: trae algo para cubrirte y zapato cómodo para el pasto.',
-          en: 'The reception is outdoors and it gets cool at night: bring a wrap and shoes that work on grass.',
+          es: 'Es jardín y de noche refresca. Algo para cubrirte, y zapatos que aguanten el pasto.',
+          en: 'It is a garden and nights get cool. Bring a wrap, and shoes that can take the grass.',
         },
         suggestions: [
           { es: 'Telas con caída', en: 'Flowing fabrics' },
@@ -160,14 +160,17 @@ export const sample: CollectionSample = {
       gifts: {
         enabled: true,
         intro: {
-          es: 'Tu compañía es el mejor regalo. Si quieres tener un detalle, aquí hay dos opciones.',
-          en: 'Having you there is the best gift. If you would like to give something, here are two options.',
+          es: 'Con que vengas, basta. Si insistes, hay dos caminos.',
+          en: 'Showing up is plenty. If you insist, there are two ways.',
         },
         items: [
           {
             kind: 'registry',
             title: { es: 'Mesa de regalos', en: 'Gift registry' },
-            detail: { es: 'Evento 0000000', en: 'Event 0000000' },
+            detail: {
+              es: 'Búscanos como «Renata y Julián». Evento 50318274.',
+              en: 'Look us up as “Renata & Julián”. Event 50318274.',
+            },
             url: 'https://regalos.example.com/renata-y-julian',
           },
           {
@@ -183,8 +186,8 @@ export const sample: CollectionSample = {
       lodging: {
         enabled: true,
         intro: {
-          es: 'Dos lugares cerca del jardín con tarifa especial para la boda.',
-          en: 'Two places near the garden with a special rate for the wedding.',
+          es: 'Dos casas cerca del jardín. Di que vas a la boda.',
+          en: 'Two houses near the garden. Tell them you are with the wedding.',
         },
         items: [
           {
@@ -226,8 +229,8 @@ export const sample: CollectionSample = {
       closing: {
         enabled: true,
         message: {
-          es: 'Gracias por ser parte de nuestra historia. Te esperamos cuando se enciendan los faroles.',
-          en: 'Thank you for being part of our story. We will be waiting when the lanterns come on.',
+          es: 'Llega cuando se enciendan los faroles. Nosotros ponemos la noche.',
+          en: 'Come when the lanterns light up. We will bring the night.',
         },
         signature: { es: 'Renata y Julián', en: 'Renata and Julián' },
       },

@@ -12,6 +12,15 @@ import es from './messages/es.json';
  */
 export const messages: Record<Locale, CollectionMessages> = { es, en };
 
+/**
+ * El nombre del invitado como se escribe en el saludo. En inglés "Dear The
+ * Harlows," suena mal: el artículo inicial se quita ("Dear Harlows,").
+ */
+export function greetingName(name: string, locale: Locale): string {
+  const clean = name.trim();
+  return locale === 'en' ? clean.replace(/^the\s+(?=\S)/i, '') : clean;
+}
+
 const translators = new Map<Locale, Translator>();
 
 export function getTranslator(locale: Locale): Translator {

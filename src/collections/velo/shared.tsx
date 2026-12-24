@@ -14,13 +14,11 @@ import { locales, localeNames } from '@/i18n/locales';
 import type { EventView } from '../_contract/event-view';
 import type { EventData } from '../_contract/schema';
 import type { Translator } from '../_contract/text';
-import { pad, splitGraphemes, useCountdown, useMotion } from '../_runtime';
+import { splitGraphemes } from '../_runtime';
 import type { MotionLevel } from '../_runtime/motion-kit/levels';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionToggle } from '../_runtime/motion-kit/MotionLevel';
 import { SplitReveal, type SplitRevealProps } from '../_runtime/motion-kit/SplitReveal';
-
-import { Stroke } from './art';
 
 import '../_runtime/motion-kit/kit.css';
 
@@ -136,6 +134,27 @@ export function Names({
   );
 }
 
+/**
+ * Un párrafo partido en palabras (`--i` cada una, `--n` el total): la carta se
+ * entinta palabra por palabra con el avance de su escena. El texto sigue siendo
+ * un párrafo normal para quien lo lee o lo escucha.
+ */
+export function Words({ text, className }: { text: string; className?: string }) {
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <p className={className} style={{ '--n': words.length } as CSSProperties}>
+      {words.map((word, index) => (
+        <Fragment key={index}>
+          {index > 0 ? ' ' : null}
+          <span className="vl-w" style={{ '--i': index } as CSSProperties}>
+            {word}
+          </span>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 /** Fecha en cifras, en el orden del idioma: "05 · 22 · 27" / "22 · 05 · 27". */
 export function numericDate(view: EventView): string {
   return view
@@ -145,24 +164,10 @@ export function numericDate(view: EventView): string {
     .join(' · ');
 }
 
-/** Cabecera de capítulo: número sobre una pincelada y título con máscara de línea. */
-export function ChapterHead({
-  number,
-  title,
-  intro,
-}: {
-  number?: string;
-  title: string;
-  intro?: string;
-}) {
+/** Cabecera de capítulo: título con máscara de línea y, si hay, una frase de entrada. */
+export function ChapterHead({ title, intro }: { title: string; intro?: string }) {
   return (
     <header className="vl-head">
-      {number ? (
-        <p className="vl-mark" aria-hidden="true">
-          <Stroke />
-          <span className="vl-mark-n">{number}</span>
-        </p>
-      ) : null}
       <Lines as="h2" className="vl-h2" text={title} />
       {intro ? (
         <p className="vl-lede" data-vl-rise="">
@@ -170,53 +175,6 @@ export function ChapterHead({
         </p>
       ) : null}
     </header>
-  );
-}
-
-export function Countdown({ view, t }: { view: EventView; t: Translator }) {
-  const left = useCountdown(view.startsAtMs);
-  if (left?.done) {
-    return <p className="vl-count-done">{t('countdown.done')}</p>;
-  }
-  const units = [
-    ['days', left ? String(left.days) : '--'],
-    ['hours', left ? pad(left.hours) : '--'],
-    ['minutes', left ? pad(left.minutes) : '--'],
-    ['seconds', left ? pad(left.seconds) : '--'],
-  ] as const;
-  return (
-    // El contador cambia cada segundo: no se anuncia a lectores de pantalla en cada tic.
-    <dl className="vl-count" aria-label={t('countdown.title')}>
-      {units.map(([unit, value]) => (
-        <div key={unit}>
-          <dd>{value}</dd>
-          <dt>{t(`countdown.${unit}`)}</dt>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** Sedes del evento: una columna por lugar, con su hora y su mapa. */
-export function VenueList({ data, view, t }: { data: EventData; view: EventView; t: Translator }) {
-  return (
-    <ul className="vl-venues">
-      {data.venues.map((venue) => (
-        <li key={venue.id} data-vl-rise="">
-          <p className="vl-label">{t(`venues.${venue.kind}`)}</p>
-          {venue.time ? <p className="vl-venue-time">{view.time(venue.time)}</p> : null}
-          <h3 className="vl-h3">{venue.name}</h3>
-          {venue.address ? <p className="vl-muted">{venue.address}</p> : null}
-          {view.text(venue.note) ? <p className="vl-venue-note">{view.text(venue.note)}</p> : null}
-          {venue.mapUrl ? (
-            <a className="vl-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
-              {t('venues.map')}
-              <span className="mk-sr"> · {venue.name}</span>
-            </a>
-          ) : null}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -291,16 +249,13 @@ export function Lines(props: Omit<SplitRevealProps, 'by' | 'mask' | 'level'>) {
 }
 
 /**
- * Movimiento con scroll de Velo. Nunca corre en `minimo`.
+ * Entradas de Velo al asomarse a la pantalla. Nunca corre en `minimo`.
  *
- * - `[data-vl-rise]` (bloques que suben), `.vl-stroke` (pinceladas que se pintan)
- *   y `.vl-cover` (la portada bajo su velo) entran con CSS: un solo observador
- *   les pone `data-vl-in` al asomarse.
- *   Lo que ya está en pantalla al armar no se esconde.
- * - Solo en `cine`, con GSAP (llega después del primer pintado):
- *   `[data-vl-depth]` capas de un cuadro con parallax, `[data-vl-window]` la
- *   ventana de la portada que se abre al bajar y `[data-vl-drift]` los nombres
- *   que se van despacio.
+ * `[data-vl-rise]` (bloques que se posan), `.vl-stroke` (pinceladas que se
+ * pintan) y `.vl-cover` (la portada bajo su velo) entran con CSS: un solo
+ * observador les pone `data-vl-in` al asomarse. Lo que ya está en pantalla al
+ * armar no se esconde. Lo que depende del scroll lo llevan las escenas
+ * (`Pinned`, `Scrub`, `Cut`).
  */
 export function useVeloMotion(
   rootRef: RefObject<HTMLElement | null>,
@@ -339,60 +294,4 @@ export function useVeloMotion(
     // Las dependencias las decide quien llama (idioma, apertura terminada).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rootRef, level, ...deps]);
-
-  useMotion(
-    rootRef,
-    level === 'cine',
-    ({ gsap, root }) => {
-      const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, root);
-
-      all('[data-vl-depth]').forEach((element) => {
-        const depth = Number(element.dataset.vlDepth) || 0;
-        gsap.fromTo(
-          element,
-          { yPercent: -depth },
-          {
-            yPercent: depth,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: element.closest<HTMLElement>('[data-vl-frame]') ?? element,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          },
-        );
-      });
-
-      // La ventana de la portada se abre desde el inicio de la página hasta que
-      // la portada toca el borde de arriba (ahí empieza a encogerse a miniatura).
-      all('[data-vl-window]').forEach((element) => {
-        gsap.fromTo(
-          element,
-          { '--vl-win': 1 },
-          {
-            '--vl-win': 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: root,
-              start: 'top top',
-              endTrigger: element,
-              end: 'top top',
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-
-      all('[data-vl-drift]').forEach((element) => {
-        gsap.to(element, {
-          yPercent: -18,
-          ease: 'none',
-          scrollTrigger: { trigger: element, start: 'top 20%', end: 'bottom top', scrub: true },
-        });
-      });
-    },
-    [level, ...deps],
-  );
 }

@@ -214,7 +214,7 @@ una con su rama `etapa25/tanda-7-<n>` y su PR:
 | Sub-tanda | Qué entrega                                               | Estado    |
 | --------- | --------------------------------------------------------- | --------- |
 | 7.1       | Herramientas: transiciones, escenas fijadas, tira, jurado | Terminada |
-| 7.2       | Velo, Jardín Nocturno, Carta, Marea                       | Sigue     |
+| 7.2       | Velo, Jardín Nocturno, Carta, Marea                       | En curso  |
 | 7.3       | Constelación, Pétalos, Piedra                             | Pendiente |
 | 7.4       | Corona de Luz, Neón Dulce, Promoción                      | Pendiente |
 | 7.5       | Contraluz y Quince Vueltas (su versión en la plataforma)  | Pendiente |

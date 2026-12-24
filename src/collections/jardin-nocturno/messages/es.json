@@ -17,7 +17,8 @@
   },
   "hero": {
     "scroll": "Entra al jardín",
-    "at": "{date} · {time}"
+    "at": "{date} · {time}",
+    "dayAt": "{weekday}, {time}"
   },
   "invitation": {
     "greeting": "{name}:",
@@ -27,15 +28,17 @@
     },
     "siteLink": "Ver todos los detalles",
     "albumLink": "Asómate al álbum",
-    "linksTitle": "Hay más por el camino"
+    "linksTitle": "Hay más por el camino.",
+    "letter": "Tu invitación"
   },
   "countdown": {
-    "title": "Para que se enciendan las luces",
+    "title": "para que se enciendan las luces",
     "days": "días",
     "hours": "horas",
     "minutes": "minutos",
     "seconds": "segundos",
-    "done": "Hoy es la noche"
+    "done": "Hoy es la noche",
+    "touch": "Toca la noche. Se apartan y vuelven."
   },
   "venues": {
     "title": "El camino",
@@ -82,7 +85,10 @@
     "title": "Para tomar en cuenta"
   },
   "closing": {
-    "title": "Nos vemos en el jardín"
+    "title": "Nos vemos en el jardín",
+    "word": "Nos vemos",
+    "tail": "en el jardín",
+    "card": "El claro"
   },
   "rsvp": {
     "title": "¿Nos acompañas?",
@@ -104,7 +110,9 @@
       "other": "¡Gracias! {count} lugares los esperan."
     },
     "doneNo": "Gracias por avisarnos. Te vamos a extrañar.",
-    "edit": "Cambiar mi respuesta"
+    "edit": "Cambiar mi respuesta",
+    "word": "¿Vienes?",
+    "tail": "te guardamos lugar"
   },
   "site": {
     "invitationLink": "Volver a mi invitación",
@@ -114,7 +122,7 @@
   "album": {
     "label": "Álbum",
     "title": "La noche, en imágenes",
-    "intro": "El álbum se abre la noche de la boda y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+    "intro": "El álbum se abre la noche de la boda. Cada invitado suma sus fotos. Mientras tanto, estas son de muestra.",
     "sample": "Imagen de muestra",
     "photo": "Imagen de muestra {number} de {total}",
     "count": {
@@ -122,6 +130,11 @@
       "other": "{count} imágenes de muestra"
     },
     "siteLink": "Ver la celebración",
-    "invitationLink": "Volver a mi invitación"
+    "invitationLink": "Volver a mi invitación",
+    "word": "La noche",
+    "tail": "en imágenes",
+    "scroll": "Pasa a verlas",
+    "ribbon": "Una por una",
+    "last": "Trae tu luz."
   }
 }

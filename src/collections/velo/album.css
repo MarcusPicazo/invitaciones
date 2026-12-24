@@ -3,23 +3,41 @@
  * monograma y paredes de galería horizontales.
  */
 .cl-velo[data-piece='album'] {
-  .vl-album-hero {
+  /* ── Portada: nombres, anillo y la palabra gigante ───────────────────── */
+
+  .vl-album-hero > .mk-pinned__stage {
+    display: grid;
+    gap: clamp(1rem, 3svh, 2rem);
+    padding: 5.5rem 0 clamp(3rem, 9vw, 5rem);
+  }
+
+  .vl-album-top {
     display: grid;
     justify-items: center;
-    gap: 1.25rem;
-    padding: 6.5rem var(--vl-gutter) 1rem;
+    gap: 1rem;
+    padding-inline: var(--vl-gutter);
     text-align: center;
   }
 
-  .vl-album-hero .vl-names-box {
-    max-width: 36rem;
+  .vl-album-top .vl-names-box {
+    max-width: 30rem;
   }
 
   .vl-sample-note {
-    padding: 0.5rem 1.1rem;
-    border: 1px solid var(--vl-line);
-    border-radius: 999px;
-    font-size: 0.82rem;
+    max-width: 22em;
+    color: var(--vl-muted);
+    font-size: 0.86rem;
+    font-style: italic;
+  }
+
+  .vl-album-word {
+    --mk-bw-max: 30svh;
+    --mk-bw-gap: var(--vl-gutter);
+
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    text-align: center;
   }
 
   /* ── El anillo ────────────────────────────────────────────────────────── */
@@ -46,6 +64,7 @@
   }
 
   .vl-ring-stage,
+  .vl-ring-scroll,
   .vl-ring-auto,
   .vl-ring-spin {
     position: absolute;
@@ -61,7 +80,7 @@
 
   .vl-ring-spin {
     transform: rotateY(var(--vl-turn));
-    transition: transform 0.7s var(--vl-ease);
+    transition: transform 0.7s var(--vl-seda);
   }
 
   .vl-ring-card {
@@ -99,18 +118,52 @@
     margin-top: 1.5rem;
   }
 
+  .vl-ring-hint {
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
   /* ── Paredes de galería ───────────────────────────────────────────────── */
 
   .vl-wall {
-    padding-block: clamp(3rem, 9vw, 6rem);
+    padding: clamp(1.5rem, 5vw, 3rem) max(var(--vl-gutter), calc((100% - 70rem) / 2))
+      clamp(4rem, 12vw, 8rem);
+  }
 
-    .vl-head {
-      margin-bottom: 0.75rem;
-    }
+  /* El título de cada pared, gigante, dentro de su brochazo. */
+  .vl-wall-head {
+    display: grid;
+    gap: 0.9rem;
+    width: min(100%, 70rem);
+  }
+
+  .vl-wall-title {
+    --mk-bw-max: 30svh;
+
+    width: 100%;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-style: var(--vl-display-style);
+    font-weight: 400;
   }
 
   .vl-wall-count {
-    margin-bottom: 1.5rem;
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  .vl-cut-paint[data-align='right'] .vl-wall-head {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .vl-cut-paint[data-align='center'] .vl-wall-head {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .vl-cut-body:has(.vl-wall-head) {
+    width: 100%;
   }
 
   /* La tira se desliza de lado; el riel de arriba es el de una galería. */
@@ -161,6 +214,236 @@
     border: 1px solid var(--vl-line);
     background: var(--vl-paper);
     box-shadow: 0 22px 40px -28px color-mix(in srgb, var(--vl-ink) 60%, transparent);
+  }
+
+  /* ── La última foto (en flujo: un cuadro y su texto) ──────────────────── */
+
+  .vl-last > .mk-pinned__stage {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding: clamp(3rem, 10vw, 6rem) var(--vl-gutter) clamp(4rem, 12vw, 8rem);
+  }
+
+  .vl-last-art {
+    position: relative;
+    width: min(100%, 26rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .vl-last-mat {
+    display: none;
+  }
+
+  .vl-last-pic {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .vl-last-layer {
+    position: absolute;
+    inset: -4%;
+  }
+
+  .vl-last-text {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    max-width: 30rem;
+    text-align: center;
+  }
+
+  .vl-last-line {
+    font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
+    font-size: calc(clamp(1.5rem, 6vw, 2.4rem) * var(--vl-display-scale));
+    font-style: italic;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+}
+
+/* Escenas fijadas del álbum: `--p` va de 0 a 1 con el scroll. */
+@media (scripting: enabled) and (min-height: 500px) {
+  .cl-velo[data-piece='album']
+    .mk-pinned[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    /* El anillo gira con el scroll y crece hasta salirse de la pantalla. */
+    &.vl-album-hero {
+      --g: clamp(0, calc(var(--p) * 1.7), 1);
+
+      > .mk-pinned__stage {
+        grid-template-rows: auto 1fr auto;
+        padding-bottom: max(2.5rem, 6svh);
+      }
+
+      .vl-album-top {
+        opacity: calc(1 - var(--g) * 1.6);
+        transform: translate3d(0, calc(var(--g) * -6svh), 0);
+      }
+
+      .vl-ring-wrap {
+        align-self: center;
+      }
+
+      .vl-ring-scroll {
+        transform: rotateY(calc(var(--g) * -210deg))
+          scale3d(calc(1 + var(--g) * 0.55), calc(1 + var(--g) * 0.55), calc(1 + var(--g) * 0.55));
+      }
+
+      .vl-ring-controls {
+        opacity: calc(1 - var(--g) * 3);
+      }
+    }
+
+    /*
+     * La última foto crece desde su marco hasta ocupar toda la pantalla. `--s`
+     * son las pantallas ya recorridas: primero crece (`--o`) y al final, ya a
+     * sangre, llega el papel con el texto y el botón (`--w`).
+     */
+    &.vl-last {
+      --s: calc(var(--p) * var(--mk-pinned-length));
+      --o: clamp(0, calc((var(--s) - 0.05) * 1.3), 1);
+      --w: clamp(0, calc((var(--s) - 0.9) * 4.5), 1);
+
+      /*
+       * Empieza bajo el brochazo que la abre, que trae pintado el mismo cuadro
+       * en el mismo sitio: al terminar la pintura, la escena lo toma (pasa por
+       * encima del brochazo) y nunca hay un tramo en blanco.
+       */
+      z-index: 30;
+      margin-top: -100lvh;
+
+      &::before {
+        display: none;
+      }
+
+      > .mk-pinned__stage {
+        display: block;
+        padding: 0;
+        background: var(--vl-bg);
+        opacity: clamp(0, calc(var(--p) * 90), 1);
+      }
+
+      .vl-last-layer[data-depth='subject'] {
+        transform: scale(calc(1.1 - var(--o) * 0.08));
+      }
+
+      /* El papel con el texto: llega al final, encima de la foto, ladeado. */
+      .vl-last-text {
+        position: absolute;
+        right: var(--vl-gutter);
+        bottom: max(2.25rem, 5svh);
+        left: var(--vl-gutter);
+        justify-items: start;
+        gap: 1.1rem;
+        max-width: 27rem;
+        padding: 1.3rem 1.4rem 1.5rem;
+        background: var(--vl-paper);
+        box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--vl-c-ink) 70%, transparent);
+        opacity: var(--w);
+        text-align: left;
+        transform: translate3d(0, calc((1 - var(--w)) * 3.5rem), 0) rotate(-1.5deg);
+
+        /* Con el foco dentro (teclado) siempre se ve. */
+        &:focus-within {
+          opacity: 1;
+          transform: rotate(-1.5deg);
+        }
+      }
+    }
+  }
+
+  /*
+   * El cuadro de la última foto, igual en el brochazo (quieto: `--o` vale 0) y
+   * en la escena. Medidas desde arriba y en `svh`: las dos copias coinciden.
+   */
+  .cl-velo[data-piece='album']
+    :is(
+      .mk-st.vl-cut[data-pinned]:not([data-pin='flow']) .vl-cut-paint,
+      .mk-pinned.vl-last[data-pinned]:not([data-pin='flow']) > .mk-pinned__stage
+    ):not(:root[data-motion='reduced'] *)
+    > .vl-last-art {
+    --k: calc(1 - var(--o, 0));
+
+    position: absolute;
+    inset: 0 0 auto;
+    width: auto;
+    height: 100svh;
+    aspect-ratio: auto;
+
+    /* El marco: paspartú de papel con sombra de pared. Se abre con la foto y se va. */
+    .vl-last-mat {
+      position: absolute;
+      inset: calc(19svh - 0.7rem) calc(15vw - 0.7rem) calc(25svh - 0.7rem);
+      display: block;
+      background: var(--vl-paper);
+      box-shadow: 0 34px 60px -32px color-mix(in srgb, var(--vl-c-ink) 75%, transparent);
+      opacity: clamp(0, calc(var(--k) * 5), 1);
+      transform: rotate(calc(var(--k) * -1.5deg))
+        scale(calc(1 + var(--o, 0) * 0.5), calc(1 + var(--o, 0) * 0.95));
+    }
+
+    .vl-last-pic {
+      overflow: visible;
+      clip-path: inset(
+        calc(var(--k) * 19svh) calc(var(--k) * 15vw) calc(var(--k) * 25svh) calc(var(--k) * 15vw)
+      );
+      transform: rotate(calc(var(--k) * -1.5deg));
+    }
+
+    .vl-last-move {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  /*
+   * En pantallas angostas la foto a sangre se recorta por los lados: se
+   * encuadra un poco a la izquierda para que el árbol entre completo, y en su
+   * marco empieza centrada en la casa.
+   */
+  @media (max-aspect-ratio: 3 / 4) {
+    .cl-velo[data-piece='album']
+      :is(
+        .mk-st.vl-cut[data-pinned]:not([data-pin='flow']) .vl-cut-paint,
+        .mk-pinned.vl-last[data-pinned]:not([data-pin='flow']) > .mk-pinned__stage
+      ):not(:root[data-motion='reduced'] *)
+      > .vl-last-art {
+      .vl-last-layer {
+        inset: -4% -4% -4% -40%;
+      }
+
+      .vl-last-move {
+        transform: translate3d(calc(var(--k) * 15vw), 0, 0);
+      }
+    }
+  }
+
+  /* Parallax del velo de la foto: solo en `cine`. */
+  .cl-velo[data-piece='album'][data-level='cine']
+    .mk-pinned.vl-last[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *)
+    .vl-last-layer[data-depth='fg'] {
+    transform: translate3d(calc((0.5 - var(--p)) * 8%), 0, 0);
+  }
+
+  /*
+   * Las paredes: suben hasta quedar bajo su título (sin media pantalla vacía) y
+   * la tira se desliza de lado mientras la pared cruza la pantalla: así se
+   * entiende, sin decirlo, que se recorre de lado.
+   */
+  .cl-velo[data-piece='album']
+    .mk-st.vl-cut[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *)
+    + .vl-wall {
+    margin-top: -27lvh;
+
+    /* En ancho el título es mucho más alto: la pared sube menos para no pisarlo. */
+    @media (min-width: 60rem) {
+      margin-top: -6lvh;
+    }
+  }
+
+  .cl-velo[data-piece='album'] .vl-wall[data-vl-live] .vl-wall-strip li {
+    transform: translate3d(calc((0.62 - var(--v, 0.5)) * 46vw), 0, 0);
   }
 }
 

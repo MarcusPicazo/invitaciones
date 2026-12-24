@@ -2,7 +2,18 @@ import { describe, expect, it } from 'vitest';
 
 import { polygonInradius } from '../_runtime/motion-kit/curtain.logic';
 
-import { boxOutline, branch, leafClip, leafOutline, seeded } from './foliage';
+import { transitionFrame } from '../_runtime/motion-kit/sceneTransition.logic';
+
+import {
+  boxOutline,
+  branch,
+  coverPoint,
+  insidePolygon,
+  leafClip,
+  leafOutline,
+  polygonPoints,
+  seeded,
+} from './foliage';
 
 describe('follaje de Jardín Nocturno', () => {
   it('dibuja siempre la misma rama con la misma semilla', () => {
@@ -57,5 +68,38 @@ describe('follaje de Jardín Nocturno', () => {
       expect(Math.abs(y)).toBeLessThan(0.6);
     }
     expect(leafClip(2, outline, box)).toBe(leafClip(1, outline, box));
+  });
+
+  it('sabe cuándo la hoja entre capítulos ya cubre la pantalla', () => {
+    const square = polygonPoints('polygon(0px 0px, 10px 0px, 10px 10px, 0px 10px)');
+    expect(square).toHaveLength(4);
+    expect(insidePolygon(square, [5, 5])).toBe(true);
+    expect(insidePolygon(square, [15, 5])).toBe(false);
+
+    const size = { width: 390, height: 844 };
+    for (const origin of [
+      [0.18, 0.82],
+      [0.84, 0.3],
+      [0.5, 0.12],
+    ] as const) {
+      const clipAt = (progress: number) =>
+        transitionFrame('leaf', progress, size, [origin[0], origin[1]]).panel.clip ?? '';
+      const at = coverPoint(clipAt, size);
+      // Cubre antes de terminar, y de ahí en adelante ya no deja esquinas fuera.
+      expect(at).toBeGreaterThan(0.4);
+      expect(at).toBeLessThan(1);
+      const corners = [
+        [1, 1],
+        [389, 1],
+        [1, 843],
+        [389, 843],
+      ] as const;
+      for (const progress of [at, (at + 1) / 2, 0.999]) {
+        const points = polygonPoints(clipAt(progress));
+        expect(corners.every((corner) => insidePolygon(points, corner))).toBe(true);
+      }
+    }
+    // Una máscara que nunca crece no cubre nunca.
+    expect(coverPoint(() => 'polygon(0px 0px, 1px 0px, 1px 1px)', size)).toBe(1);
   });
 });
