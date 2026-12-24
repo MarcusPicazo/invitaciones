@@ -337,24 +337,66 @@ interface ChapterProps {
   label?: string;
   /** Matas en las esquinas (decorativas). */
   edges?: readonly EdgeSpec[];
+  /**
+   * Capítulo de una pantalla en flujo: su contenido va en `.jn-hold`, que el CSS
+   * deja quieto un momento antes de la hoja siguiente.
+   */
+  hold?: boolean;
   children: ReactNode;
 }
 
 /** Un capítulo: su tono de noche y sus matas en los bordes. */
-export function Chapter({ id, tone, className, labelledBy, label, edges, children }: ChapterProps) {
+export function Chapter({
+  id,
+  tone,
+  className,
+  labelledBy,
+  label,
+  edges,
+  hold = false,
+  children,
+}: ChapterProps) {
+  const holdRef = useRef<HTMLDivElement>(null);
+
+  // Si el contenido no cabe en una pantalla, no se puede dejar quieto (quedaría
+  // cortado): se marca `data-tall` y el CSS lo deja en flujo normal.
+  useEffect(() => {
+    const box = holdRef.current;
+    const section = box?.parentElement;
+    if (!box || !section) return;
+    const watcher = new ResizeObserver(() => {
+      const tall = box.offsetHeight > window.innerHeight + 1;
+      if (tall === 'tall' in section.dataset) return;
+      if (tall) section.dataset.tall = '';
+      else delete section.dataset.tall;
+    });
+    watcher.observe(box);
+    return () => {
+      watcher.disconnect();
+      delete section.dataset.tall;
+    };
+  }, [hold]);
+
   return (
     <section
       className={className ? `jn-ch ${className}` : 'jn-ch'}
       data-chapter={id}
       data-section={id}
       data-tone={tone}
+      data-hold={hold ? '' : undefined}
       aria-labelledby={labelledBy}
       aria-label={label}
     >
       {edges?.map((edge) => (
         <Edge key={`${edge.art}-${edge.corner}`} {...edge} />
       ))}
-      {children}
+      {hold ? (
+        <div ref={holdRef} className="jn-hold">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </section>
   );
 }
@@ -633,15 +675,16 @@ export function bigDate(view: EventView, data: EventData, t: Translator, dateLin
 
 // ── Escena: la cuenta regresiva entre luciérnagas ───────────────────────────
 
-/** Radio (px) alrededor del dedo del que huyen las luciérnagas del enjambre. */
-const SCATTER_RADIUS = 230;
+/** Radio (px) del hueco que dejan las luciérnagas alrededor del dedo (se ajusta al ancho). */
+const SCATTER_RADIUS = 200;
 /** Cuánto tardan en empezar a volver después del último toque (ms). */
 const SCATTER_HOLD_MS = 850;
 
 /**
  * El enjambre huye del dedo: cada luciérnaga a menos de `SCATTER_RADIUS` se
- * aparta en línea recta y deja un hueco alrededor del toque; al soltar, vuelven
- * planeando (el CSS pone las dos curvas). No pide cuadros: se mueve con cada
+ * aparta en línea recta hasta el borde de ese radio y deja un hueco alrededor
+ * del toque; del susto se encienden todas. Al soltar, vuelven planeando (el CSS
+ * pone las dos curvas). No pide cuadros: se mueve con cada
  * evento del puntero y solo mientras la escena está en pantalla.
  */
 function useScatter(sceneRef: RefObject<HTMLDivElement | null>, enabled: boolean) {
@@ -672,22 +715,30 @@ function useScatter(sceneRef: RefObject<HTMLDivElement | null>, enabled: boolean
       }
       const matrix = svg.getScreenCTM();
       if (!matrix || matrix.a === 0 || matrix.d === 0) return;
+      const radius = Math.min(SCATTER_RADIUS, window.innerWidth * 0.48);
+      // No salen de la escena por arriba ni por abajo: la línea de la cuenta queda libre.
+      const box = scene.getBoundingClientRect();
       let any = false;
       flies.forEach((fly, index) => {
         const spot = spots[index];
         if (!spot) return;
-        const dx = matrix.a * spot.x + matrix.e - event.clientX;
-        const dy = matrix.d * spot.y + matrix.f - event.clientY;
+        const x = matrix.a * spot.x + matrix.e;
+        const y = matrix.d * spot.y + matrix.f;
+        const dx = x - event.clientX;
+        const dy = y - event.clientY;
         const distance = Math.hypot(dx, dy);
-        if (distance >= SCATTER_RADIUS) {
+        // Todas las que estaban dentro del radio salen hasta su borde (o un poco
+        // más allá): alrededor del dedo queda un hueco limpio.
+        const rim = radius * (0.96 + ((index * 7) % 5) * 0.06);
+        if (distance >= rim) {
           if (fly.style.translate) fly.style.translate = '';
           return;
         }
-        // Las más cercanas son las que más se apartan; ninguna se queda bajo el dedo.
-        const away = (SCATTER_RADIUS - distance) * (0.62 + ((index * 7) % 5) * 0.08);
+        const away = rim - distance;
         const angle = distance < 1 ? index : Math.atan2(dy, dx);
+        const toY = Math.min(box.bottom - 8, Math.max(box.top + 8, y + Math.sin(angle) * away));
         fly.style.translate = `${((Math.cos(angle) * away) / matrix.a).toFixed(1)}px ${(
-          (Math.sin(angle) * away) /
+          (toY - y) /
           matrix.d
         ).toFixed(1)}px`;
         any = true;
@@ -751,32 +802,31 @@ export function CountScene({ view, t, tone }: { view: EventView; t: Translator; 
       className="jn-count"
       label={t('countdown.title')}
       edges={COUNT_EDGES}
+      hold
     >
-      <div className="jn-count__hold">
-        <div
-          ref={ref}
-          className="jn-count__scene"
-          data-still={still ? '' : undefined}
-          style={{ '--jn-lit': left && !left.done ? left.seconds : 60 } as CSSProperties}
-        >
-          <Swarm />
-          {still && !left?.done ? (
-            <p className="jn-count__days" aria-hidden="true">
-              <span>{left ? view.number(left.days) : '–'}</span>
-              <small>{labels.days}</small>
-            </p>
-          ) : null}
-          <KitCountdown target={target} skin="constellation" labels={labels} />
-        </div>
-        <p className="jn-count__lead" data-rise="">
-          {t('countdown.title')}
-        </p>
-        {still ? null : (
-          <p className="jn-count__touch" data-rise="">
-            {t('countdown.touch')}
+      <div
+        ref={ref}
+        className="jn-count__scene"
+        data-still={still ? '' : undefined}
+        style={{ '--jn-lit': left && !left.done ? left.seconds : 60 } as CSSProperties}
+      >
+        <Swarm />
+        {still && !left?.done ? (
+          <p className="jn-count__days" aria-hidden="true">
+            <span>{left ? view.number(left.days) : '–'}</span>
+            <small>{labels.days}</small>
           </p>
-        )}
+        ) : null}
+        <KitCountdown target={target} skin="constellation" labels={labels} />
       </div>
+      <p className="jn-count__lead" data-rise="">
+        {t('countdown.title')}
+      </p>
+      {still ? null : (
+        <p className="jn-count__touch" data-rise="">
+          {t('countdown.touch')}
+        </p>
+      )}
     </Chapter>
   );
 }

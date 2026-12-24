@@ -37,7 +37,7 @@ export function coverPoint(
   clipAt: (progress: number) => string,
   size: { width: number; height: number },
   from = 0.4,
-  step = 0.02,
+  step = 0.01,
 ): number {
   const corners: Point[] = [
     [0, 0],

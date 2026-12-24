@@ -524,6 +524,24 @@
     }
   }
 
+  /*
+   * Capítulos de una pantalla en flujo (bienvenida, cuenta, vestimenta, regalos,
+   * hospedaje, notas): su contenido va en `.jn-hold`, centrado en una pantalla.
+   * Con movimiento, esa pantalla se queda quieta un momento antes de que la hoja
+   * siguiente la cubra (ver "La pausa de los capítulos en flujo").
+   */
+  .jn-ch[data-hold] {
+    padding-block: 0;
+  }
+
+  .jn-hold {
+    display: grid;
+    gap: 24px;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: clamp(84px, 13svh, 140px) clamp(56px, 9svh, 110px);
+  }
+
   /* Capítulos que son una escena entera (fijada): sin márgenes propios. */
   :is(.jn-letter, .jn-path, .jn-story, .jn-night, .jn-gallery, .jn-rsvp) {
     padding: 0;
@@ -1087,17 +1105,14 @@
   /* ── Cuenta regresiva: el enjambre ─────────────────────────────────────── */
 
   .jn-count {
-    display: grid;
-    min-height: 100svh;
     padding-inline: 16px;
     text-align: center;
-  }
 
-  .jn-count__hold {
-    display: grid;
-    gap: 6px;
-    align-content: center;
-    justify-items: center;
+    > .jn-hold {
+      gap: 6px;
+      justify-items: center;
+      padding-block: 0;
+    }
   }
 
   .jn-count__scene {
@@ -1154,6 +1169,17 @@
     transition: translate 0.32s var(--jn-ease-glow);
   }
 
+  /* Del susto se encienden todas: el hueco se ve aunque al minuto le queden pocas luces. */
+  .jn-swarm[data-scatter] .jn-swarm__fly {
+    opacity: 1;
+    transition-duration: 0.2s;
+  }
+
+  .jn-swarm[data-scatter] .jn-swarm__halo {
+    opacity: 0.16;
+    transition-duration: 0.2s;
+  }
+
   .jn-swarm__fly,
   .jn-swarm__halo {
     fill: var(--jn-glow);
@@ -1177,6 +1203,10 @@
     gap: 3svh;
     justify-items: center;
     padding-block: clamp(96px, 30vw, 190px) clamp(72px, 22vw, 150px);
+
+    .mk-countdown {
+      width: 100%;
+    }
 
     .mk-countdown__line {
       color: var(--jn-muted);
@@ -1216,7 +1246,9 @@
   }
 
   .jn-count__touch {
+    max-width: 22rem;
     margin-top: 5svh;
+    text-wrap: balance;
     color: var(--jn-muted);
     font-size: 0.74rem;
     letter-spacing: 0.16em;
@@ -2051,13 +2083,13 @@
   /* ── Vestimenta: la palabra gigante y los colores como luces ───────────── */
 
   .jn-dress {
-    display: grid;
-    gap: clamp(16px, 3svh, 28px);
-    align-content: center;
-    justify-items: center;
-    min-height: 100svh;
     padding-inline: 16px;
     text-align: center;
+
+    > .jn-hold {
+      gap: clamp(16px, 3svh, 28px);
+      justify-items: center;
+    }
   }
 
   .jn-dress__detail {
@@ -2184,16 +2216,6 @@
 
   /* ── Regalos, hospedaje y notas: tres pausas, tres composiciones ───────── */
 
-  .jn-gifts,
-  .jn-lodging,
-  .jn-welcome,
-  .jn-promise {
-    display: grid;
-    gap: 24px;
-    align-content: center;
-    min-height: 100svh;
-  }
-
   .jn-rows {
     display: grid;
     gap: 30px;
@@ -2274,12 +2296,12 @@
   }
 
   .jn-memo {
-    display: grid;
-    gap: 4svh;
-    align-content: center;
-    justify-items: end;
-    min-height: 100svh;
     text-align: right;
+
+    > .jn-hold {
+      gap: 4svh;
+      justify-items: end;
+    }
   }
 
   .jn-notes {
@@ -2765,13 +2787,8 @@
       --jn-lap: 1;
     }
 
-    /* La hoja rápida corre sola: el capítulo llega más arriba y con su título por delante. */
     &.jn-leaf--quick + .jn-ch {
       --jn-lap: 1;
-
-      align-content: start;
-      min-height: 125svh;
-      padding-top: clamp(72px, 13svh, 130px);
     }
 
     /*
@@ -2803,21 +2820,44 @@
 }
 
 /*
- * La cuenta regresiva se queda quieta algo más de media pantalla (`sticky` de
- * CSS, sin JavaScript): es una pausa y hay que poder tocarla antes de que la
- * hoja siguiente la cubra.
+ * ── La pausa de los capítulos en flujo ──────────────────────────────────────
+ *
+ * Su pantalla (`.jn-hold`) se queda quieta casi media pantalla de scroll
+ * (`sticky` de CSS) y entonces la hoja siguiente la cubre: hay tiempo de leer y
+ * no queda aire vacío. La cuenta regresiva espera un poco más: hay que poder
+ * tocarla. Si el contenido no cabe en una pantalla (`data-tall`, lo marca
+ * `Chapter`), va en flujo normal con el aire de siempre al final.
  */
 @media (scripting: enabled) and (min-height: 500px) {
-  .cl-jardin-nocturno:not([data-level='minimo']):not(:root[data-motion='reduced'] *) .jn-count {
-    display: block;
-    min-height: 0;
-    height: 165svh;
-    padding-block: 0;
+  .cl-jardin-nocturno:not([data-level='minimo']):not(:root[data-motion='reduced'] *)
+    .jn-ch[data-hold] {
+    /*
+     * El aire del final es un bloque (`::after`), no relleno: lo fijado solo
+     * puede moverse dentro de la caja de contenido de su capítulo.
+     */
+    &::after {
+      display: block;
+      height: 42svh;
+      content: '';
+    }
 
-    .jn-count__hold {
+    &.jn-count::after {
+      height: 62svh;
+    }
+
+    > .jn-hold {
       position: sticky;
       top: 0;
-      height: 100svh;
+    }
+
+    &[data-tall] {
+      &::after {
+        height: clamp(60px, 16svh, 160px);
+      }
+
+      > .jn-hold {
+        position: static;
+      }
     }
   }
 }

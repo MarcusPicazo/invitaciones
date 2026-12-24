@@ -119,6 +119,7 @@ const AlbumBody = memo(function AlbumBody(
                 className="jn-promise"
                 labelledBy="jn-album-title"
                 edges={[{ art: 'fern', corner: 'tr', layer: 2 }]}
+                hold
               >
                 <h2 id="jn-album-title" className="jn-label">
                   {t('album.title')}

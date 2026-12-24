@@ -310,6 +310,7 @@ const SiteBody = memo(function SiteBody(
                 className="jn-welcome"
                 label={t('site.label')}
                 edges={[{ art: 'olive', corner: 'tr', layer: 4 }]}
+                hold
               >
                 {intro ? (
                   <p className="jn-quote" data-rise="">
@@ -460,7 +461,7 @@ const SiteBody = memo(function SiteBody(
       return {
         id: 'dressCode',
         render: (tone) => (
-          <Chapter id="dressCode" tone={tone} className="jn-dress" labelledBy="jn-dress-title">
+          <Chapter id="dressCode" tone={tone} className="jn-dress" labelledBy="jn-dress-title" hold>
             <h2 id="jn-dress-title" className="jn-label">
               {view.text(dressCode.heading) || t('dressCode.title')}
             </h2>
@@ -544,7 +545,7 @@ const SiteBody = memo(function SiteBody(
             id: 'gifts',
             play: true,
             render: (tone) => (
-              <Chapter id="gifts" tone={tone} className="jn-gifts" labelledBy="jn-gifts-title">
+              <Chapter id="gifts" tone={tone} className="jn-gifts" labelledBy="jn-gifts-title" hold>
                 <h2 id="jn-gifts-title" className="jn-title">
                   {view.text(gifts.heading) || t('gifts.title')}
                 </h2>
@@ -589,6 +590,7 @@ const SiteBody = memo(function SiteBody(
                 className="jn-lodging"
                 labelledBy="jn-lodging-title"
                 edges={[{ art: 'far', corner: 'br', layer: 1 }]}
+                hold
               >
                 <h2 id="jn-lodging-title" className="jn-title">
                   {view.text(lodging.heading) || t('lodging.title')}
@@ -631,7 +633,7 @@ const SiteBody = memo(function SiteBody(
             id: 'notes',
             play: true,
             render: (tone) => (
-              <Chapter id="notes" tone={tone} className="jn-memo" labelledBy="jn-notes-title">
+              <Chapter id="notes" tone={tone} className="jn-memo" labelledBy="jn-notes-title" hold>
                 <h2 id="jn-notes-title" className="jn-title">
                   {view.text(notes.heading) || t('notes.title')}
                 </h2>
