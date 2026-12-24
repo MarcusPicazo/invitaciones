@@ -39,6 +39,7 @@ import {
   Names,
   numericDate,
   useVeloMotion,
+  Words,
 } from './shared';
 
 import './theme.css';
@@ -57,7 +58,7 @@ const VEIL = {
   cover: { x: 10, y: 46, rotate: 86, opacity: 0.9 },
   date: { x: 50, y: 92, scale: 1.2, rotate: -5, opacity: 0.75 },
   countdown: { x: 50, y: 50, scale: 1.5, rotate: -22, opacity: 0.3 },
-  venues: { x: 90, y: 50, rotate: 98, opacity: 0.85 },
+  venues: { x: 50, y: 50, scale: 1.5, rotate: -58, opacity: 0.45 },
   story: { x: 50, y: 8, scale: 1.3, rotate: 3, opacity: 0.32 },
   schedule: { x: 98, y: 55, scale: 0.9, rotate: 84, opacity: 0.8 },
   dressCode: { x: 50, y: 52, scale: 1.7, rotate: -14, opacity: 0.55 },
@@ -68,16 +69,25 @@ const VEIL = {
   more: { x: 50, y: 94, scale: 1.1, rotate: -2, opacity: 0.7 },
 } as const;
 
-/** Color y composición del título de cada capítulo. */
-const LOOK: Record<string, { tone: Tone; align: 'left' | 'right' | 'center' }> = {
+/**
+ * Color y composición del título de cada capítulo. `look` cambia la apertura
+ * para que no abran todos igual (ver "El brochazo" en `theme.css`): `top` y
+ * `low` suben el título y el contenido entra con él (la cifra, enorme, queda
+ * cortada por un margen, detrás); `side` la saca por la izquierda; `behind` la
+ * pone detrás del título.
+ */
+const LOOK: Record<
+  string,
+  { tone: Tone; align: 'left' | 'right' | 'center'; look?: 'top' | 'low' | 'side' | 'behind' }
+> = {
   countdown: { tone: 'ink', align: 'center' },
   venues: { tone: 'soft', align: 'left' },
   story: { tone: 'ink', align: 'center' },
-  schedule: { tone: 'bg', align: 'left' },
+  schedule: { tone: 'bg', align: 'left', look: 'top' },
   dressCode: { tone: 'paint', align: 'center' },
-  lodging: { tone: 'bg', align: 'right' },
-  gifts: { tone: 'soft', align: 'center' },
-  notes: { tone: 'bg', align: 'left' },
+  lodging: { tone: 'bg', align: 'right', look: 'side' },
+  gifts: { tone: 'soft', align: 'center', look: 'behind' },
+  notes: { tone: 'bg', align: 'left', look: 'low' },
   closing: { tone: 'ink', align: 'center' },
 };
 /** Si dos capítulos vecinos quedaran del mismo color, el segundo toma este otro. */
@@ -87,6 +97,9 @@ interface ChapterStep {
   id: string;
   tone: Tone;
   align: 'left' | 'right' | 'center';
+  look: string | undefined;
+  /** Lugar del capítulo en la página (1, 2, 3…): ordena las capas. */
+  order: number;
   /** Color del capítulo anterior. */
   from: Tone;
   /** El capítulo anterior termina en una escena fijada. */
@@ -97,14 +110,22 @@ interface ChapterStep {
  * El plan de capítulos después de la portada: de qué color llega cada uno y
  * cómo termina el anterior (para su brochazo). `end` es cómo termina el último.
  */
-function planChapters(ids: readonly string[], storyPinned: boolean) {
+function planChapters(ids: readonly string[], pinned: Readonly<Record<string, boolean>>) {
   const plan: ChapterStep[] = [];
   let end: { tone: Tone; pinned: boolean } = { tone: 'bg', pinned: true };
   for (const id of ids) {
     const look = LOOK[id] ?? { tone: 'bg' as const, align: 'left' as const };
     const tone = look.tone === end.tone ? OTHER[look.tone] : look.tone;
-    plan.push({ id, tone, align: look.align, from: end.tone, hold: end.pinned });
-    end = { tone, pinned: id === 'story' && storyPinned };
+    plan.push({
+      id,
+      tone,
+      align: look.align,
+      look: look.look,
+      order: plan.length + 1,
+      from: end.tone,
+      hold: end.pinned,
+    });
+    end = { tone, pinned: Boolean(pinned[id]) };
   }
   return { plan, end };
 }
@@ -113,6 +134,10 @@ function planChapters(ids: readonly string[], storyPinned: boolean) {
 const VARIABLE_PAIRS = new Set(['editorial', 'romantica']);
 /** Con más cuadros que estos, la historia no se fija. */
 const STORY_PIN_MAX = 6;
+/** Con más ideas de regalo que estas (o sin frase de entrada), los regalos no se fijan. */
+const GIFTS_PIN_MAX = 2;
+/** Pantallas de la escena de los regalos: la cita, los papeles y el brochazo que la cubre. */
+const GIFTS_LENGTH = 2.5;
 
 /** Tramos de la portada, en pantallas: lo que tarda en crecer y en encogerse. */
 const GROW = { from: 0.14, to: 1.1 };
@@ -211,9 +236,15 @@ export default function EventSite(props: PieceProps) {
   const rest = countInDate ? afterHero.slice(1) : afterHero;
   const dateLength = countInDate ? 3.1 : 2;
   const storyPinned = story.milestones.length <= STORY_PIN_MAX;
-  const storyLength = 1.1 * (story.milestones.length - 0.5) + 1.15;
+  // El último cuadro crece un poco mientras espera y enseguida lo cubre el brochazo.
+  const storyLength = 1.1 * (story.milestones.length - 0.5) + 0.7;
+  const giftsIntro = view.text(gifts.intro);
+  const giftsPinned = Boolean(giftsIntro) && gifts.items.length <= GIFTS_PIN_MAX;
 
-  const { plan, end } = planChapters(rest, storyPinned);
+  const { plan, end } = planChapters(rest, { story: storyPinned, gifts: giftsPinned });
+  const orderOf = (id: string) => plan.find((step) => step.id === id)?.order ?? 0;
+  // La portada de muestra es arte de la colección: se pinta con la paleta del evento.
+  const sampleCover = isSample(cover);
   const endTone: Tone = end.tone === 'bg' ? 'soft' : 'bg';
 
   // ── La portada: ventana → a sangre → miniatura ──
@@ -325,7 +356,7 @@ export default function EventSite(props: PieceProps) {
           {data.venues.map((venue, index) => (
             <Scrub as="li" key={venue.id} className="vl-plate">
               <div className="vl-plate-arch" aria-hidden="true">
-                {placeLayers(index)}
+                <div className="vl-plate-scene">{placeLayers(index)}</div>
               </div>
               <div className="vl-plate-text">
                 <p className="vl-place-kind">{t(`venues.${venue.kind}`)}</p>
@@ -437,12 +468,12 @@ export default function EventSite(props: PieceProps) {
         as="section"
         key="schedule"
         id="vl-schedule"
-        className={`vl-section vl-sched vl-t-${tone}`}
+        className={`vl-section vl-sched vl-t-${tone} vl-o${orderOf('schedule')}`}
         data-chapter="schedule"
         aria-label={titles.schedule}
         tabIndex={-1}
       >
-        <ol className="vl-schedule" style={{ '--n': schedule.items.length } as CSSProperties}>
+        <ol className="vl-schedule vl-up" style={{ '--n': schedule.items.length } as CSSProperties}>
           {schedule.items.map((item, index) => {
             const venue = view.venueById(item.venueId);
             return (
@@ -540,28 +571,32 @@ export default function EventSite(props: PieceProps) {
       <section
         key="lodging"
         id="vl-lodging"
-        className={`vl-section vl-lodging vl-t-${tone}`}
+        className={`vl-section vl-lodging vl-t-${tone} vl-o${orderOf('lodging')}`}
         data-chapter="lodging"
         aria-label={titles.lodging}
         tabIndex={-1}
       >
-        <ul className="vl-rows">
+        <ul className="vl-rows vl-up">
           {lodging.items.map((item, index) => (
-            <li key={index} data-vl-rise="">
+            <Scrub as="li" key={index}>
               <h3 className="vl-row-name">{item.name}</h3>
-              {view.text(item.detail) ? <p className="vl-muted">{view.text(item.detail)}</p> : null}
-              {item.code ? (
-                <p className="vl-code">
-                  <span>{t('lodging.code')}</span> {item.code}
-                </p>
-              ) : null}
-              {item.url ? (
-                <a className="vl-link" href={item.url} target="_blank" rel="noopener noreferrer">
-                  {t('lodging.book')}
-                  <span className="mk-sr"> · {item.name}</span>
-                </a>
-              ) : null}
-            </li>
+              <div className="vl-row-body">
+                {view.text(item.detail) ? (
+                  <p className="vl-muted">{view.text(item.detail)}</p>
+                ) : null}
+                {item.code ? (
+                  <p className="vl-code">
+                    <span>{t('lodging.code')}</span> {item.code}
+                  </p>
+                ) : null}
+                {item.url ? (
+                  <a className="vl-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                    {t('lodging.book')}
+                    <span className="mk-sr"> · {item.name}</span>
+                  </a>
+                ) : null}
+              </div>
+            </Scrub>
           ))}
         </ul>
       </section>
@@ -571,28 +606,33 @@ export default function EventSite(props: PieceProps) {
       <section
         key="gifts"
         id="vl-gifts"
-        className={`vl-section vl-gifts vl-t-${tone}`}
+        className={`vl-gifts-wrap vl-t-${tone} vl-o${orderOf('gifts')}`}
         data-chapter="gifts"
         aria-label={titles.gifts}
         tabIndex={-1}
       >
-        {view.text(gifts.intro) ? (
-          <Lines as="p" className="vl-quote" text={view.text(gifts.intro)} />
-        ) : null}
-        <ul className="vl-rows">
-          {gifts.items.map((gift, index) => (
-            <li key={index} data-vl-rise="">
-              <h3 className="vl-row-name">{view.text(gift.title)}</h3>
-              {view.text(gift.detail) ? <p className="vl-muted">{view.text(gift.detail)}</p> : null}
-              {gift.url ? (
-                <a className="vl-link" href={gift.url} target="_blank" rel="noopener noreferrer">
-                  {t('gifts.open')}
-                  <span className="mk-sr"> · {view.text(gift.title)}</span>
-                </a>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <Pinned
+          as="div"
+          className="vl-gifts"
+          length={GIFTS_LENGTH}
+          level={giftsPinned ? undefined : 'minimo'}
+        >
+          {giftsIntro ? <Words className="vl-quote" text={giftsIntro} /> : null}
+          <ul className="vl-papers">
+            {gifts.items.map((gift, index) => (
+              <li key={index} style={{ '--i': index } as CSSProperties}>
+                <h3 className="vl-row-name">{view.text(gift.title)}</h3>
+                {view.text(gift.detail) ? <p>{view.text(gift.detail)}</p> : null}
+                {gift.url ? (
+                  <a className="vl-link" href={gift.url} target="_blank" rel="noopener noreferrer">
+                    {t('gifts.open')}
+                    <span className="mk-sr"> · {view.text(gift.title)}</span>
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Pinned>
       </section>
     ),
 
@@ -600,12 +640,12 @@ export default function EventSite(props: PieceProps) {
       <section
         key="notes"
         id="vl-notes"
-        className={`vl-section vl-notes-wrap vl-t-${tone}`}
+        className={`vl-section vl-notes-wrap vl-t-${tone} vl-o${orderOf('notes')}`}
         data-chapter="notes"
         aria-label={titles.notes}
         tabIndex={-1}
       >
-        <div className="vl-notes" data-vl-rise="">
+        <div className="vl-notes vl-up">
           {notes.items.map((note, index) => (
             <details key={index}>
               <summary>{view.text(note.title)}</summary>
@@ -626,7 +666,7 @@ export default function EventSite(props: PieceProps) {
         aria-label={titles.closing}
         tabIndex={-1}
       >
-        <Monogram initials={initials} />
+        <Monogram initials={initials} className="vl-closing-mono" />
         {view.text(closing.message) ? (
           <Lines as="p" className="vl-closing-text" text={view.text(closing.message)} />
         ) : null}
@@ -658,21 +698,30 @@ export default function EventSite(props: PieceProps) {
 
         <main>
           <div ref={zoneRef} id="vl-hero" className="vl-zone" tabIndex={-1}>
-            <div className="vl-coverfix">
-              <div
-                ref={coverRef}
-                className="vl-cover"
-                style={{ '--fx': focal.x, '--fy': focal.y } as CSSProperties}
-              >
+            <div
+              className="vl-coverfix"
+              style={{ '--fx': focal.x, '--fy': focal.y } as CSSProperties}
+            >
+              <span className="vl-cover-mat" aria-hidden="true" />
+              <div ref={coverRef} className="vl-cover">
                 <MediaFrame
-                  media={frameMedia(cover, t('site.coverAlt', { title: view.title }))}
-                  fallback={<CoverArt />}
+                  media={
+                    sampleCover
+                      ? undefined
+                      : frameMedia(cover, t('site.coverAlt', { title: view.title }))
+                  }
+                  fallback={
+                    <div className="vl-cover-art">
+                      <CoverArt />
+                      {sampleCover ? (
+                        <span className="mk-media__sample">{kit('media.sample')}</span>
+                      ) : null}
+                    </div>
+                  }
                   aspect="4:5"
                   priority
                   lite={lite}
                   labels={mediaLabels}
-                  sample={isSample(cover)}
-                  sampleLabel={kit('media.sample')}
                 />
                 <span className="vl-cover-veil" aria-hidden="true" />
               </div>
@@ -739,6 +788,8 @@ export default function EventSite(props: PieceProps) {
                 to={step.tone}
                 hold={step.hold}
                 align={step.align}
+                look={step.look}
+                order={step.order}
                 mark={step.id === 'countdown' ? undefined : numberOf(step.id)}
               >
                 <ChapterHead title={titles[step.id] ?? ''} intro={intros[step.id]} />
@@ -749,7 +800,13 @@ export default function EventSite(props: PieceProps) {
 
           {links.invitation || links.album ? (
             <>
-              <Cut from={end.tone} to={endTone} hold={end.pinned} align="center">
+              <Cut
+                from={end.tone}
+                to={endTone}
+                hold={end.pinned}
+                order={plan.length + 1}
+                align="center"
+              >
                 <p className="vl-end-names" aria-hidden="true">
                   {view.title}
                 </p>

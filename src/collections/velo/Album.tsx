@@ -14,7 +14,7 @@ import { Monogram, SampleArt, StoryArt } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
-import { Cut, Paper, Veil, type Tone } from './scenes';
+import { Cut, Paper, Scrub, Veil, type Tone } from './scenes';
 import { initialsOf, LanguageButton, MotionSwitch, Names, useVeloMotion } from './shared';
 
 import './theme.css';
@@ -42,6 +42,28 @@ const VEIL = {
   portraits: { x: 50, y: 93, rotate: 4, opacity: 0.8 },
   last: { x: 50, y: 50, scale: 1.8, rotate: -18, opacity: 0 },
 } as const;
+
+/**
+ * La última foto, en su marco. Va dos veces: pintada dentro del brochazo que
+ * abre la escena (quieta) y en la escena misma, que la toma en el mismo sitio y
+ * la hace crecer. Es un adorno: quien escucha la pieza lee el texto de la escena.
+ */
+function LastArt() {
+  return (
+    <div className="vl-last-art" aria-hidden="true">
+      <span className="vl-last-mat" />
+      <div className="vl-last-pic">
+        <div className="vl-last-move">
+          {(['bg', 'subject', 'fg'] as const).map((layer) => (
+            <div key={layer} className="vl-last-layer" data-depth={layer}>
+              <StoryArt index={1} layer={layer} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** Pares tipográficos cuya familia de títulos tiene eje de peso. */
 const VARIABLE_PAIRS = new Set(['editorial', 'romantica']);
@@ -188,6 +210,7 @@ export default function Album(props: PieceProps) {
                 from={wallIndex === 0 ? 'bg' : (WALLS[wallIndex - 1]?.tone ?? 'bg')}
                 to={wall.tone}
                 hold={wallIndex === 0}
+                order={wallIndex + 1}
                 align={wall.align}
                 mark={view.number(wallIndex + 1, { minimumIntegerDigits: 2 })}
               >
@@ -201,13 +224,14 @@ export default function Album(props: PieceProps) {
                   <p className="vl-wall-count">{t.plural('album.count', wall.frames.length)}</p>
                 </div>
               </Cut>
-              <section
-                className={`vl-wall vl-t-${wall.tone}`}
+              <Scrub
+                as="section"
+                className={`vl-wall vl-t-${wall.tone} vl-o${wallIndex + 1}`}
                 data-chapter={wall.id}
                 aria-label={t(`album.wallTitles.${wall.id}`)}
               >
                 <ul
-                  className="vl-wall-strip"
+                  className="vl-wall-strip vl-up"
                   tabIndex={0}
                   aria-label={`${t('album.wall', { number: view.number(wallIndex + 1) })} · ${t(`album.wallTitles.${wall.id}`)}`}
                 >
@@ -232,19 +256,15 @@ export default function Album(props: PieceProps) {
                     );
                   })}
                 </ul>
-              </section>
+              </Scrub>
             </Fragment>
           ))}
 
-          <Cut from="paint" to="bg" />
-          <Pinned className="vl-last vl-t-bg" length={1.3} chapter="last" label={t('album.kicker')}>
-            <div className="vl-last-art" aria-hidden="true">
-              {(['bg', 'subject', 'fg'] as const).map((layer) => (
-                <div key={layer} className="vl-last-layer" data-depth={layer}>
-                  <StoryArt index={1} layer={layer} />
-                </div>
-              ))}
-            </div>
+          <Cut from="paint" to="bg" order={WALLS.length + 1} bare>
+            <LastArt />
+          </Cut>
+          <Pinned className="vl-last vl-t-bg" length={1.6} chapter="last" label={t('album.kicker')}>
+            <LastArt />
             <div className="vl-last-text">
               <p className="vl-last-line">{t('album.intro')}</p>
               {links.site ? (

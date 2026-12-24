@@ -577,7 +577,7 @@
   .vl-paperfix {
     position: sticky;
     top: 0;
-    z-index: 6;
+    z-index: 34;
     height: 0;
     pointer-events: none;
 
@@ -616,6 +616,57 @@
   }
 
   /* ── El brochazo: cambio de capítulo (`Cut`) ──────────────────────────── */
+
+  /*
+   * Capas: cada brochazo (`vl-oN`, en orden) va por encima del anterior, y lo
+   * que un capítulo sube hasta su título (`vl-up`) va justo encima de su propio
+   * brochazo y por debajo del siguiente.
+   */
+  .vl-o1 {
+    --vl-z: 2;
+  }
+  .vl-o2 {
+    --vl-z: 4;
+  }
+  .vl-o3 {
+    --vl-z: 6;
+  }
+  .vl-o4 {
+    --vl-z: 8;
+  }
+  .vl-o5 {
+    --vl-z: 10;
+  }
+  .vl-o6 {
+    --vl-z: 12;
+  }
+  .vl-o7 {
+    --vl-z: 14;
+  }
+  .vl-o8 {
+    --vl-z: 16;
+  }
+  .vl-o9 {
+    --vl-z: 18;
+  }
+  .vl-o10 {
+    --vl-z: 20;
+  }
+  .vl-o11 {
+    --vl-z: 22;
+  }
+  .vl-o12 {
+    --vl-z: 24;
+  }
+
+  .vl-cut {
+    --mk-st-z: calc(var(--vl-z, 0) + 2);
+  }
+
+  .vl-up {
+    position: relative;
+    z-index: calc(var(--vl-z, 0) + 3);
+  }
 
   .vl-cut .mk-st__panel {
     display: block;
@@ -906,6 +957,53 @@
     /* A pantalla completa la cifra del capítulo es casi tan alta como la pantalla. */
     .vl-cut-num {
       font-size: calc(min(62vw, 44svh) * var(--vl-display-scale));
+    }
+
+    /*
+     * Variantes de apertura (`data-look`): no todos los capítulos abren igual.
+     * En todas la cifra sale del renglón y queda detrás, enorme, cortada por un
+     * margen de la pantalla.
+     */
+    .vl-cut-paint[data-look] .vl-cut-num {
+      position: absolute;
+      z-index: -1;
+      margin: 0;
+      font-size: calc(min(128vw, 74svh) * var(--vl-display-scale));
+      -webkit-text-stroke-color: color-mix(in srgb, var(--vl-ink) 46%, transparent);
+    }
+
+    /* `top`, `low` y `behind`: el título arriba, porque su contenido entra debajo de él. */
+    .vl-cut-paint:is([data-look='top'], [data-look='low'], [data-look='behind']) {
+      align-content: start;
+      padding-top: max(5.4rem, 11svh);
+    }
+
+    /* `top`: media cifra saliéndose por la derecha. */
+    .vl-cut-paint[data-look='top'] .vl-cut-num {
+      top: 22svh;
+      left: calc(100vw - var(--vl-gutter) - 0.34em);
+      -webkit-text-stroke-color: color-mix(in srgb, var(--vl-ink) 34%, transparent);
+    }
+
+    /* `low`: la cifra al pie, cortada por abajo y por la izquierda. */
+    .vl-cut-paint[data-look='low'] .vl-cut-num {
+      top: 46svh;
+      left: -0.2em;
+    }
+
+    /* `side`: el título a la derecha y la cifra saliéndose por la izquierda. */
+    .vl-cut-paint[data-look='side'] .vl-cut-num {
+      top: 50%;
+      right: calc(100vw - var(--vl-gutter) - 0.6em);
+      transform: translate3d(0, -62%, 0);
+    }
+
+    /* `behind`: la cifra centrada en la pantalla, detrás de lo que venga. */
+    .vl-cut-paint[data-look='behind'] .vl-cut-num {
+      top: calc(50svh - max(5.4rem, 11svh));
+      left: 50%;
+      font-size: calc(min(104vw, 62svh) * var(--vl-display-scale));
+      transform: translate3d(-50%, -50%, 0);
     }
   }
 }

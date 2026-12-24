@@ -75,8 +75,22 @@
     overflow: hidden;
   }
 
-  .vl-cover-tag {
+  .vl-cover-tag,
+  .vl-cover-mat {
     display: none;
+  }
+
+  .vl-cover-art {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* En pantallas apaisadas el arte de muestra se encuadra más abajo: caben el sol y las figuras. */
+  @media (min-aspect-ratio: 1 / 1) {
+    .vl-cover-art .vl-art {
+      height: 130%;
+      transform: translate3d(0, -19%, 0);
+    }
   }
 
   /* El velo de la portada: la foto ya está pintada debajo y la seda se levanta. */
@@ -84,16 +98,22 @@
     position: absolute;
     inset: -1px;
     z-index: 32;
+    /* Seda fina: deja entrever lo que cubre (el sol, las siluetas). */
     background:
       repeating-linear-gradient(
         98deg,
         transparent 0 3rem,
-        rgb(255 255 255 / 0.85) 4.4rem,
+        rgb(255 255 255 / 0.8) 4.4rem,
         transparent 6rem,
-        color-mix(in srgb, var(--vl-accent2) 26%, transparent) 8rem,
+        color-mix(in srgb, var(--vl-accent2) 30%, transparent) 8rem,
         transparent 10rem
       ),
-      linear-gradient(165deg, var(--vl-paper), var(--vl-c-soft) 55%, var(--vl-paper));
+      linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--vl-paper) 86%, transparent),
+        color-mix(in srgb, var(--vl-c-soft) 70%, transparent) 55%,
+        color-mix(in srgb, var(--vl-paper) 80%, transparent)
+      );
     pointer-events: none;
     /* Sin JavaScript, el velo se levanta solo a los cuatro segundos. */
     animation: vl-unveil 1.7s var(--vl-caida) 4s both;
@@ -180,64 +200,72 @@
 
   .vl-plates {
     display: grid;
-    gap: clamp(4.5rem, 14vw, 9rem);
+    gap: clamp(5rem, 16vw, 9rem);
   }
 
+  /*
+   * Cada sede: un arco grande que se sale por un margen, y debajo su texto, que
+   * lo pisa (la hora gigante cruza el pie del arco).
+   */
   .vl-plate {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: end;
-    gap: 0 clamp(1rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .vl-plate-arch {
     position: relative;
-    grid-area: 1 / 2;
+    justify-self: end;
+    width: min(74vw, 27rem);
     aspect-ratio: 3 / 4;
+    margin-right: calc(-1 * var(--vl-gutter) - 5vw);
     overflow: hidden;
     border-radius: 999px 999px 0 0;
     transform: rotate(2deg);
   }
 
-  .vl-place-layer {
+  .vl-plate-scene {
     position: absolute;
-    inset: -5%;
+    inset: 0;
   }
 
-  /* El texto pisa el arco: la hora gigante cruza las dos columnas. */
+  /* La capa sobra por abajo: la colina clara del arte (pensada para llevar texto) queda fuera. */
+  .vl-place-layer {
+    position: absolute;
+    inset: -6% -6% -40%;
+  }
+
   .vl-plate-text {
     position: relative;
     display: grid;
-    grid-area: 1 / 1 / 2 / 3;
     justify-items: start;
     gap: 0.4rem;
-    padding-bottom: 0.5rem;
+    margin-top: calc(-1 * clamp(4.6rem, 25vw, 9.5rem));
   }
 
   .vl-plate-text :is(.vl-h3, .vl-muted, .vl-venue-note) {
-    max-width: min(15em, 58%);
+    max-width: min(19em, 86%);
   }
 
-  /* La segunda plancha va al revés y con el arco más chico. */
+  /* La segunda sede va al revés: el arco sale por la izquierda, más chico, y el texto a la derecha. */
   .vl-plate:nth-child(even) {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-
     .vl-plate-arch {
-      grid-area: 1 / 1;
+      justify-self: start;
+      width: min(66vw, 24rem);
+      margin-right: 0;
+      margin-left: calc(-1 * var(--vl-gutter) - 5vw);
       transform: rotate(-3deg);
     }
 
     .vl-plate-text {
       justify-items: end;
-      justify-self: end;
       text-align: right;
     }
   }
 
   .vl-place-kind {
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-style: italic;
     line-height: 1.1;
   }
@@ -245,31 +273,49 @@
   .vl-place-time {
     margin-left: -0.04em;
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(3.4rem, 19vw, 8.5rem) * var(--vl-display-scale));
+    font-size: calc(clamp(4.2rem, 23.5vw, 9.5rem) * var(--vl-display-scale));
     font-variant-numeric: lining-nums;
     letter-spacing: -0.03em;
-    line-height: 0.86;
+    line-height: 0.9;
     white-space: nowrap;
   }
 
-  /* Con movimiento, el arco se abre al acercarse (el velo sube por dentro). */
-  .vl-plate[data-vl-live] .vl-plate-arch {
-    --o: clamp(0, calc((var(--v, 1) - 0.1) * 3.4), 1);
+  .vl-plate .vl-h3 {
+    font-size: calc(clamp(1.8rem, 7.4vw, 2.6rem) * var(--vl-display-scale));
+  }
 
-    clip-path: inset(calc((1 - var(--o)) * 70%) 0 0 0 round 999px 999px 0 0);
+  /*
+   * Con movimiento, el arco se abre con el scroll: empieza como una ventana
+   * pequeña al pie y crece hacia arriba y a los lados mientras el paisaje de
+   * adentro se aleja.
+   */
+  .vl-plate[data-vl-live] {
+    --o: clamp(0, calc((var(--v, 1) - 0.1) * 3.1), 1);
+
+    .vl-plate-arch {
+      clip-path: inset(
+        calc((1 - var(--o)) * 56%) calc((1 - var(--o)) * 21%) 0 calc((1 - var(--o)) * 21%) round
+          999px 999px 0 0
+      );
+    }
+
+    .vl-plate-scene {
+      transform: scale(calc(1.24 - var(--o) * 0.24));
+      transform-origin: 50% 70%;
+    }
   }
 
   &[data-level='cine'] .vl-plate[data-vl-live] .vl-place-layer {
     &[data-depth='bg'] {
-      transform: translate3d(0, calc((var(--v) - 0.5) * 5%), 0);
+      transform: translate3d(0, calc((var(--v) - 0.5) * 12%), 0);
     }
 
     &[data-depth='subject'] {
-      transform: translate3d(0, calc((0.5 - var(--v)) * 4%), 0);
+      transform: translate3d(0, calc((0.5 - var(--v)) * 7%), 0);
     }
 
     &[data-depth='fg'] {
-      transform: translate3d(0, calc((0.5 - var(--v)) * 9%), 0);
+      transform: translate3d(calc((var(--v) - 0.5) * 10%), calc((0.5 - var(--v)) * 16%), 0);
     }
   }
 
@@ -545,15 +591,15 @@
     );
   }
 
-  /* ── Hospedaje (a la derecha) y regalos (al centro) ───────────────────── */
+  /* ── Hospedaje: nombres gigantes, a la derecha ────────────────────────── */
 
   .vl-rows {
     display: grid;
-    gap: clamp(2.25rem, 7vw, 3.5rem);
+    gap: clamp(2.75rem, 9vw, 4.5rem);
 
     li {
       display: grid;
-      gap: 0.35rem;
+      gap: 0.6rem;
     }
   }
 
@@ -567,15 +613,55 @@
     overflow-wrap: anywhere;
   }
 
-  .vl-lodging .vl-rows {
-    justify-items: end;
-    text-align: right;
+  .vl-lodging {
+    overflow-x: clip;
+
+    .vl-rows {
+      justify-items: end;
+      text-align: right;
+    }
 
     li {
       justify-items: end;
-      max-width: 34rem;
+      max-width: 40rem;
+    }
+
+    .vl-row-name {
+      font-size: calc(clamp(3rem, 14.5vw, 6.4rem) * var(--vl-display-scale));
+      line-height: 0.92;
+      text-wrap: balance;
+    }
+
+    /* El segundo nombre va en cursiva y en el color de firma: no son dos renglones iguales. */
+    li:nth-child(even) .vl-row-name {
+      color: var(--vl-accent);
+      font-style: italic;
+    }
+
+    .vl-row-body {
+      display: grid;
+      justify-items: end;
+      gap: 0.3rem;
       padding-right: 1.1rem;
       border-right: 1px solid var(--vl-ink);
+    }
+
+    /* Con movimiento, cada nombre entra de lado con el scroll (uno por la derecha, otro por la izquierda). */
+    li[data-vl-live] {
+      --e: clamp(0, calc((var(--v, 1) - 0.07) * 3.4), 1);
+
+      .vl-row-name {
+        opacity: clamp(0.15, calc(var(--e) * 1.6), 1);
+        transform: translate3d(calc((1 - var(--e)) * 78vw), 0, 0);
+      }
+
+      .vl-row-body {
+        opacity: clamp(0, calc((var(--e) - 0.55) * 3), 1);
+      }
+    }
+
+    li[data-vl-live]:nth-child(even) .vl-row-name {
+      transform: translate3d(calc((1 - var(--e)) * -78vw), 0, 0);
     }
   }
 
@@ -590,31 +676,73 @@
     }
   }
 
-  .vl-gifts {
-    display: grid;
-    justify-items: center;
-    gap: clamp(2.5rem, 8vw, 4rem);
-    text-align: center;
+  /* ── Regalos: la cita sola y las ideas en papeles ladeados que se pisan ── */
 
-    .vl-rows li {
-      justify-items: center;
-    }
+  .vl-gifts-wrap:focus {
+    outline: none;
+  }
+
+  .vl-gifts > .mk-pinned__stage {
+    display: grid;
+    gap: clamp(2.5rem, 8vw, 4rem);
+    padding: clamp(2.5rem, 8vw, 6rem) max(var(--vl-gutter), calc((100% - 58rem) / 2))
+      max(clamp(4.5rem, 13vw, 9.5rem), 24svh);
   }
 
   /* La frase de entrada de los regalos, sola, como cita. */
   .vl-quote {
-    max-width: 17em;
+    max-width: 13em;
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(1.6rem, 6.2vw, 2.8rem) * var(--vl-display-scale));
+    font-size: calc(clamp(2.3rem, 10vw, 4.4rem) * var(--vl-display-scale));
     font-style: italic;
-    line-height: 1.14;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
-  /* ── Notas: columna angosta ───────────────────────────────────────────── */
+  .vl-papers {
+    display: grid;
+    justify-items: start;
+
+    li {
+      position: relative;
+      display: grid;
+      justify-items: start;
+      gap: 0.35rem;
+      width: min(82%, 25rem);
+      padding: clamp(1.3rem, 5vw, 2rem) clamp(1.3rem, 5vw, 2rem) clamp(1rem, 4vw, 1.5rem);
+      background: var(--vl-paper);
+      box-shadow: 0 28px 50px -30px color-mix(in srgb, var(--vl-c-ink) 70%, transparent);
+      color: var(--vl-c-ink);
+      transform: rotate(-3deg);
+    }
+
+    /* El segundo papel: más angosto, del color de la pintura, a la derecha y montado en el primero. */
+    li:nth-child(even) {
+      z-index: 1;
+      justify-self: end;
+      width: min(70%, 21rem);
+      margin-top: -1.6rem;
+      background: color-mix(in srgb, var(--vl-accent-raw) 34%, var(--vl-paper));
+      transform: rotate(2.5deg);
+    }
+
+    li:nth-child(n + 3) {
+      margin-top: -1.2rem;
+    }
+
+    .vl-row-name {
+      font-size: calc(clamp(2rem, 8.4vw, 3.2rem) * var(--vl-display-scale));
+    }
+
+    li:nth-child(even) .vl-row-name {
+      font-style: italic;
+    }
+  }
+
+  /* ── Notas: preguntas grandes, en columna ─────────────────────────────── */
 
   .vl-notes {
-    max-width: 30rem;
+    max-width: 38rem;
 
     details {
       border-top: 1px solid var(--vl-line);
@@ -625,51 +753,68 @@
     }
 
     summary {
-      padding-block: 0.9rem;
+      padding-block: 1.1rem;
       font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-      font-size: calc(1.5rem * var(--vl-display-scale));
-      line-height: 1.15;
+      font-size: calc(clamp(1.9rem, 8.2vw, 3.2rem) * var(--vl-display-scale));
+      font-style: var(--vl-display-style);
+      letter-spacing: var(--vl-display-track);
+      line-height: 1.02;
+    }
+
+    details:nth-child(even) summary {
+      font-style: italic;
     }
 
     p {
-      padding-bottom: 1.25rem;
+      max-width: 30rem;
+      padding-bottom: 1.5rem;
       color: var(--vl-muted);
+      font-size: 1.125rem;
     }
   }
 
-  /* ── Cierre ───────────────────────────────────────────────────────────── */
+  /* ── Cierre: el mensaje a todo el ancho sobre el monograma enorme ─────── */
 
   .vl-closing {
+    position: relative;
     display: grid;
     align-content: center;
     justify-items: center;
     gap: 2rem;
-    min-height: 92svh;
-    overflow-x: clip;
+    min-height: 100svh;
+    overflow: clip;
     text-align: center;
   }
 
+  .vl-closing-mono {
+    width: min(54vw, 17rem);
+
+    .vl-mono-text {
+      font-size: min(16vw, 5.2rem);
+    }
+  }
+
   .vl-closing-text {
-    max-width: 14em;
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(2.3rem, 9.4vw, 5.2rem) * var(--vl-display-scale));
+    font-size: calc(clamp(2.9rem, 12.6vw, 6.4rem) * var(--vl-display-scale));
     font-style: var(--vl-display-style);
-    line-height: 1.02;
+    line-height: 0.98;
     text-wrap: balance;
   }
 
   .vl-signature {
     color: var(--vl-accent);
     font-family: var(--vl-font-display), 'Bodoni MT', Didot, Georgia, serif;
-    font-size: calc(clamp(1.7rem, 7vw, 3rem) * var(--vl-display-scale));
+    font-size: calc(clamp(2rem, 8.4vw, 3.6rem) * var(--vl-display-scale));
     font-style: italic;
     white-space: nowrap;
   }
 
-  /* Con movimiento: el monograma crece y la firma se desliza con el scroll. */
+  /* Con movimiento: el monograma crece de verdad con el scroll y la firma se desliza. */
   .vl-closing[data-vl-live] {
-    .vl-mono {
-      transform: scale(calc(0.7 + var(--v, 0.5) * 1.1));
+    .vl-closing-mono {
+      transform: scale(calc(0.3 + var(--v, 0.5) * 1.8)) rotate(calc((var(--v, 0.5) - 0.5) * -24deg));
+      transform-origin: 50% 100%;
     }
 
     .vl-signature {
@@ -770,10 +915,39 @@
       pointer-events: none;
     }
 
-    .vl-cover {
+    .vl-coverfix {
       --wx: 26%;
       --wy: 17%;
+    }
 
+    /*
+     * El marco de la ventana en reposo: un paspartú de papel con sombra, con la
+     * misma postura que la portada. Dice "aquí hay una foto"; se va al crecer.
+     */
+    .vl-cover-mat {
+      position: absolute;
+      inset: 0 0 auto;
+      display: block;
+      height: 100lvh;
+      opacity: calc(1 - var(--vl-lift, 0) * 1.5);
+      transform: translate3d(calc((0.63 - var(--fx)) * 100%), calc((0.755 - var(--fy)) * 100%), 0)
+        rotate(3deg);
+
+      &::before {
+        position: absolute;
+        inset: calc(var(--fy) * 100% - var(--wy) - 0.6rem)
+          calc(100% - var(--fx) * 100% - var(--wx) - 0.6rem)
+          calc(100% - var(--fy) * 100% - var(--wy) - 0.6rem)
+          calc(var(--fx) * 100% - var(--wx) - 0.6rem);
+        background: var(--vl-paper);
+        box-shadow:
+          0 1px 0 color-mix(in srgb, var(--vl-c-ink) 14%, transparent),
+          0 30px 54px -26px color-mix(in srgb, var(--vl-c-ink) 62%, transparent);
+        content: '';
+      }
+    }
+
+    .vl-cover {
       position: absolute;
       inset: 0 0 auto;
       max-width: none;
@@ -796,13 +970,12 @@
     }
 
     /*
-     * En reposo la ventana está bajo su velo y la foto todavía no se pinta: lo
-     * primero que se ve al cargar es tipografía (el LCP es texto, no una imagen
-     * que llega después). El velo se levanta con el primer gesto de scroll
-     * (`--vl-lift`, que escribe la pieza) y entonces la foto ya está ahí.
+     * En reposo el velo ya está a medio levantar: por abajo asoma un borde de la
+     * foto y el resto se adivina a través de la seda. Con el primer gesto de
+     * scroll termina de levantarse (`--vl-lift`, que escribe la pieza).
      */
     .vl-cover-veil {
-      --u: var(--vl-lift, 0);
+      --u: calc(0.2 + var(--vl-lift, 0) * 0.8);
 
       inset: calc(var(--fy) * 100% - var(--wy) - 1px)
         calc(100% - var(--fx) * 100% - var(--wx) - 1px)
@@ -818,18 +991,15 @@
       );
     }
 
-    &[data-cover='rest'] .vl-cover .mk-media {
-      visibility: hidden;
-    }
-
     /* Si JavaScript no llega a tomar la portada en 6 s, se descubre sola. */
-    &:not([data-cover]) .vl-cover .mk-media {
-      animation: vl-cover-late 0.01s linear 6s both;
-    }
-
     &:not([data-cover]) .vl-cover-veil {
       animation: vl-unveil 1.7s var(--vl-caida) 6s both !important;
       clip-path: none;
+    }
+
+    /* El rótulo de muestra solo se lee con la foto ya descubierta. */
+    .vl-cover .mk-media__sample {
+      opacity: var(--vl-lift, 0);
     }
 
     /* A sangre, el rótulo de muestra baja para no quedar bajo los controles. */
@@ -871,12 +1041,14 @@
   @media (min-width: 60rem) {
     .cl-velo[data-piece='site']:not([data-level='minimo']):not(:root[data-motion='reduced'] *)
       .vl-zone:not([data-flow])
-      .vl-cover {
+      .vl-coverfix {
       --wx: 13.5%;
       --wy: 30%;
 
-      transform: translate3d(calc((0.74 - var(--fx)) * 100%), calc((0.52 - var(--fy)) * 100%), 0)
-        rotate(2deg);
+      :is(.vl-cover, .vl-cover-mat) {
+        transform: translate3d(calc((0.74 - var(--fx)) * 100%), calc((0.52 - var(--fy)) * 100%), 0)
+          rotate(2deg);
+      }
     }
   }
 
@@ -1012,6 +1184,19 @@
           rotate(calc((0.5 - var(--q)) * 14deg + 2.5deg));
       }
 
+      /* El último cuadro no espera quieto: crece mientras llega el brochazo. */
+      .vl-frame-row:last-child:not(:only-child) .vl-frame {
+        --k: clamp(0, calc((var(--s) / 1.1 - var(--i)) * 1.7), 1);
+
+        transform: translate3d(calc((0.5 - var(--q)) * 118vw), calc(var(--k) * -2svh), 0)
+          rotate(calc((0.5 - var(--q)) * 14deg - 2deg + var(--k) * 2deg))
+          scale(calc(1 + var(--k) * 0.22));
+      }
+
+      .vl-frame-row:last-child:not(:only-child) .vl-frame-text {
+        transform: translate3d(0, calc(var(--d) * 4rem + var(--k, 0) * 3svh), 0);
+      }
+
       /* El año cruza por detrás, en sentido contrario al cuadro. */
       .vl-frame-year {
         grid-row: 1;
@@ -1029,6 +1214,87 @@
         opacity: clamp(0, calc(1.55 - var(--d) * 4), 1);
         transform: translate3d(0, calc(var(--d) * 4rem), 0);
       }
+    }
+  }
+
+  /*
+   * Regalos, fijada: la cita ocupa la pantalla y se entinta palabra por palabra
+   * (`--s` son las pantallas recorridas); luego sube y se achica, y los papeles
+   * entran uno por cada lado y se montan.
+   */
+  .cl-velo[data-piece='site']
+    .mk-pinned.vl-gifts[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    --s: calc(var(--p) * var(--mk-pinned-length));
+    --up: clamp(0, calc((var(--s) - 0.62) * 2.6), 1);
+
+    /*
+     * Empieza bajo su brochazo y pasa por encima de él en cuanto termina de
+     * pintarse: la cita se entinta mientras el título y la cifra se van.
+     */
+    margin-top: -100lvh;
+
+    > .mk-pinned__stage {
+      z-index: calc(var(--vl-z, 0) + 3);
+      display: block;
+      padding: 0;
+      opacity: clamp(0, calc(var(--p) * 90), 1);
+    }
+
+    .vl-quote {
+      position: absolute;
+      top: 50%;
+      right: var(--vl-gutter);
+      left: max(var(--vl-gutter), calc((100% - 58rem) / 2));
+      max-width: 11.5em;
+      transform: translate3d(0, calc(-50% - var(--up) * 22svh), 0) scale(calc(1 - var(--up) * 0.42));
+      transform-origin: 0 0;
+    }
+
+    .vl-w {
+      opacity: clamp(0.16, calc((var(--s) - 0.04) * 1.9 * var(--n) - var(--i)), 1);
+    }
+
+    .vl-papers {
+      position: absolute;
+      inset: auto max(var(--vl-gutter), calc((100% - 58rem) / 2)) max(5.5rem, 11svh);
+    }
+
+    .vl-papers li {
+      --e: clamp(0, calc((var(--s) - 0.72 - var(--i) * 0.2) * 2.8), 1);
+
+      opacity: clamp(0, calc(var(--e) * 3), 1);
+      transform: translate3d(calc((1 - var(--e)) * -70vw), calc((1 - var(--e)) * 16svh), 0)
+        rotate(calc(-3deg - (1 - var(--e)) * 12deg));
+    }
+
+    .vl-papers li:nth-child(even) {
+      transform: translate3d(calc((1 - var(--e)) * 70vw), calc((1 - var(--e)) * 16svh), 0)
+        rotate(calc(2.5deg + (1 - var(--e)) * 12deg));
+    }
+  }
+
+  /*
+   * Capítulos que suben hasta su título: el contenido entra con él, sin pantalla
+   * de espera. Aparece cuando el brochazo ya pasó por ahí (`--vl-cut`, que
+   * escribe `Cut` en el capítulo que sigue).
+   */
+  .cl-velo[data-piece='site']
+    .mk-st.vl-cut[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    & + :is(.vl-sched, .vl-notes-wrap) {
+      margin-top: -70lvh;
+    }
+
+    /* Las notas son cortas: se quedan hasta que el título termina de irse. */
+    & + .vl-notes-wrap {
+      min-height: 84lvh;
+    }
+
+    & + .vl-lodging {
+      margin-top: -22lvh;
+    }
+
+    & + :is(.vl-sched, .vl-notes-wrap, .vl-lodging) .vl-up {
+      opacity: clamp(0, calc((var(--vl-cut, 1) - 0.74) * 6), 1);
     }
   }
 
@@ -1062,28 +1328,44 @@
     }
 
     .vl-plates {
-      max-width: 62rem;
+      max-width: 66rem;
       margin-inline: auto;
     }
 
+    /* En ancho, el arco y su texto van lado a lado; la hora cruza el pie del arco. */
+    .vl-plate {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
     .vl-plate-arch {
-      width: min(100%, 56svh);
-      justify-self: end;
+      grid-area: 1 / 2;
+      width: min(100%, 64svh);
+      margin-right: 0;
     }
 
-    .vl-plate:nth-child(even) .vl-plate-arch {
-      justify-self: start;
+    .vl-plate-text {
+      grid-area: 1 / 1 / 2 / 3;
+      margin-top: 0;
+      padding-bottom: 1rem;
     }
-  }
-}
 
-@keyframes vl-cover-late {
-  from {
-    visibility: hidden;
-  }
+    .vl-plate:nth-child(even) {
+      .vl-plate-arch {
+        grid-area: 1 / 1;
+        width: min(88%, 56svh);
+        margin-left: 0;
+      }
+    }
 
-  to {
-    visibility: visible;
+    .vl-papers li {
+      width: min(58%, 27rem);
+    }
+
+    .vl-papers li:nth-child(even) {
+      width: min(48%, 23rem);
+      margin-top: -3rem;
+    }
   }
 }
 

@@ -92,6 +92,18 @@ interface CutProps {
   align?: 'left' | 'right' | 'center';
   /** Número del capítulo: una cifra enorme en línea fina, detrás del título. */
   mark?: string;
+  /**
+   * Variante de composición del título (`data-look`): dónde va la cifra y si el
+   * contenido del capítulo entra con él. Los estilos viven en cada pieza.
+   */
+  look?: string;
+  /** Los hijos van sueltos sobre la pintura (sin caja de título ni pincelada). */
+  bare?: boolean;
+  /**
+   * Lugar del capítulo en la pieza (1, 2, 3…). Cada brochazo pasa por encima de
+   * lo que el capítulo anterior subió hasta su título (`data-vl-order`, ver `theme.css`).
+   */
+  order?: number;
   /** El título del capítulo que entra: llega ya pintado. */
   children?: ReactNode;
 }
@@ -103,7 +115,18 @@ interface CutProps {
  * cinco brochazos curvos que van y vienen (`brushPath`), con una aguada más
  * clara que se adelanta a la pintura.
  */
-export function Cut({ to, from, hold = false, id, align = 'left', mark, children }: CutProps) {
+export function Cut({
+  to,
+  from,
+  hold = false,
+  id,
+  align = 'left',
+  mark,
+  look,
+  bare = false,
+  order,
+  children,
+}: CutProps) {
   const level = useMotionLevel();
   // En pantallas muy bajas las escenas no se fijan (`Pinned`): tampoco hay nada que sostener.
   const tall = useSyncExternalStore(watchTall, readTall, () => true);
@@ -115,6 +138,10 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
     const wash = washRef.current;
     const stage = layer?.parentElement;
     if (!layer || !wash || !stage) return;
+    // El capítulo que sigue sabe cuánto falta de pintura: lo que sube hasta su
+    // título (`vl-up`) aparece cuando el brochazo ya pasó por ahí.
+    const next = stage.parentElement?.parentElement?.nextElementSibling;
+    if (next instanceof HTMLElement) next.style.setProperty('--vl-cut', progress.toFixed(3));
     if (progress >= 1) {
       layer.style.clipPath = 'none';
       wash.style.clipPath = 'none';
@@ -131,12 +158,14 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
     if (level !== 'minimo') return;
     paintRef.current?.style.removeProperty('clip-path');
     washRef.current?.style.removeProperty('clip-path');
+    const next = paintRef.current?.closest('.vl-cut')?.nextElementSibling;
+    if (next instanceof HTMLElement) next.style.removeProperty('--vl-cut');
   }, [level]);
 
   return (
     <SceneTransition
       id={id}
-      className="vl-cut"
+      className={order ? `vl-cut vl-o${order}` : 'vl-cut'}
       preset="brush"
       travel={0.75}
       hold={hold && tall}
@@ -146,8 +175,10 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
       onProgress={paint}
     >
       <span ref={washRef} className="vl-cut-wash" aria-hidden="true" />
-      <div ref={paintRef} className={`vl-cut-paint vl-t-${to}`} data-align={align}>
-        {children ? (
+      <div ref={paintRef} className={`vl-cut-paint vl-t-${to}`} data-align={align} data-look={look}>
+        {bare ? (
+          children
+        ) : children ? (
           <div className="vl-cut-body">
             {mark ? (
               <span className="vl-cut-num" aria-hidden="true">
