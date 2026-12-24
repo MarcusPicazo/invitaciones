@@ -144,3 +144,12 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **"Guíame" del Estudio ahora recomienda Corona de Luz** a quien elige XV años con estilo romántico (antes solo existía Quince Vueltas); se ajustó esa prueba.
 - **Los espacios de medios vacíos pintan el arte de la colección directo**, sin montar `MediaFrame` (Piedra y Corona de Luz): menos trabajo al cargar.
 - **`scripts/collection-captures.mjs`** toma las capturas estándar de una colección (llegada, apertura, invitación, página, álbum, paleta alterna).
+
+## Etapa 2.5 — Tanda 5: Neón Dulce y Promoción
+
+- **Neón Dulce:** tono oscuro; Sweet 16 es su tipo principal y XV el segundo (`/demo/<idioma>/neon-dulce/<pieza>/quince`). El brillo del neón son sombras fijas y trazos en capas: solo se anima la opacidad, sin lienzo. Los stickers viven en la invitación y el muro de fotos en la página y el álbum. En celular el muro no roba el scroll: se toca para explorarlo y se sale con "Volver al scroll". Hay dos láminas secretas (bajo los stickers y en el muro) y un botón "Dame una pista".
+- **Promoción:** tono oscuro. Lo gigante es el año en contorno; el nombre ocupa todo el ancho (la tipografía es muy ancha para ponerlo más grande). En inglés el título va después del nombre ("Valentina, B.Arch."). La cuenta de años va del año de ingreso al de graduación (o 4 años si no hay dato, nunca más de 12). La línea de tiempo reutiliza los momentos de "historia". Las voces de muestra van solo en texto; la pieza ya pinta audio con transcripción si el cliente lo sube.
+- **Esquema:** bloques nuevos y opcionales `graduation` (`school`, `degree`, `honorific`, `classYear`, `startYear`) y `sections.voices`. Falta darles campos en el Estudio.
+- **La demo acepta `?intro=<id>`** para ver una apertura que no es la de por defecto (historias en Neón Dulce y Promoción, cúpula en Corona de Luz). Un id desconocido deja la de siempre.
+- **"Guíame" del Estudio** ya ofrece graduación (recomienda Promoción) y, con tres colecciones de Sweet 16, dejó de mostrar "vienen más diseños" para ese tipo; se ajustaron esas pruebas.
+- **Catálogo y portada no se tocaron:** muestran las 12 colecciones con el diseño de la etapa 2 hasta el rediseño de la tanda 6.

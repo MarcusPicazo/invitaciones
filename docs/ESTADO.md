@@ -17,8 +17,8 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Terminada |
-| 5     | Neón Dulce y Promoción                                             | En curso  |
-| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | Pendiente |
+| 5     | Neón Dulce y Promoción                                             | Terminada |
+| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | Sigue     |
 | 7     | Cierre: documentación e informe final                              | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
@@ -134,17 +134,48 @@ Pendientes conocidos (no bloquean; van a la revisión final de la tanda 7):
 - Las cuatro: sin probar en iPhone real (giroscopio, Safari) ni dentro del Estudio paso a
   paso; solo la apertura automática.
 
-### Tanda 5 — qué sigue
+### Tanda 5 — qué quedó
 
-Neón Dulce (Sweet 16 y XV moderno) y Promoción (graduación), igual que las tandas 3 y 4:
-un ayudante por colección en su propio árbol de trabajo, con la ficha de
-`docs/ETAPA-2-5-PROMPT.md` (sección 7) y las reglas de
-`docs/COMO-AGREGAR-UNA-COLECCION.md`. El catálogo y la portada ya no van en esta tanda:
-se rehacen en la 6 (`ETAPA-2-5-SITIO.md`).
+Las dos últimas colecciones. **Ya están las 12** (2 originales + 10 nuevas):
+
+| Colección      | Apertura                                                            | Lo que la distingue                                                                                                         |
+| -------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Neón Dulce** | El nombre se enciende tubo por tubo, con parpadeo                   | Stickers que se arrastran y lanzan; muro de fotos con una lámina secreta; mantener presionado para confirmar; Sweet 16 y XV |
+| **Promoción**  | "Cargando… Arq. Valentina" y los años corren hasta el de graduación | El birrete se lanza con el dedo entre confeti; línea de tiempo de la carrera; voces de la familia                           |
+
+- Las dos traen una segunda apertura en formato de historias (tarjetas que avanzan con un
+  toque). En la demo se ve con `?intro=historias`.
+- Promoción es la primera colección de graduación. El esquema ganó dos bloques opcionales:
+  `graduation` (escuela, título, generación) y `sections.voices` (mensajes de la familia).
+  **El Estudio todavía no tiene campos para capturarlos** (ni para `sections.travel` de
+  Marea): hoy solo llegan con "Rellenar con ejemplo" o al importar un borrador.
+- Lighthouse en celular (invitación / página): Neón Dulce 95 / 97, Promoción 96 / 97;
+  accesibilidad 100; LCP 1.1 s.
+- Capturas en `docs/capturas/etapa-2-5/tanda-5/<colección>/`.
+
+Pendientes conocidos (van a la revisión final de la tanda 7):
+
+- Neón Dulce: el zoom del muro es con botones (sin pellizco de dos dedos); la pantalla
+  completa real no se pudo probar sin ventana; video de portada sin probar con un archivo.
+- Promoción: en celular el año gigante de la portada queda medio tapado por el retrato y
+  la etiqueta del capítulo activo se encima unos píxeles en la línea de tiempo; el
+  reproductor de audio de las voces no se probó con un archivo real.
+- Las dos: sin probar en iPhone real (arrastre con el dedo, Safari).
+
+### Tanda 6 — qué sigue
+
+El rediseño completo del sitio público: portada, catálogo, página de colección, precios,
+navegación y transiciones. El encargo entero está en
+[`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md) (manda sobre la sección 8 del prompt de la
+etapa) y trae su orden de trabajo en 7 pasos; cada paso debe quedar en un commit que
+compile. Antes de tocar nada hay que tomar las capturas "antes" del sitio y de las demos
+(`scripts/visual-compare.mjs`), porque las demos y el Estudio deben quedar idénticos.
 
 Para quien releve: en un árbol de trabajo, `node_modules` debe copiarse con enlaces duros
-(`cp -al`), no con enlace simbólico (Turbopack no lo sigue); y hay que quitar los árboles
-ya unidos antes de compilar en el principal (se queda sin memoria).
+(`cp -al`), no con enlace simbólico (Turbopack no lo sigue); hay que quitar los árboles ya
+unidos antes de compilar en el principal (se queda sin memoria); y al apagar un servidor
+de prueba hay que matar el proceso `next-server`, no solo `next start` (uno viejo sigue
+respondiendo y falsea Lighthouse y las pruebas).
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -161,7 +192,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (4 de 7 tandas terminadas)               |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (5 de 7 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -244,7 +275,8 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
 - Colecciones nuevas: `/demo/en/velo/invitation`, `/demo/en/jardin-nocturno/invitation`,
   `/demo/en/carta/invitation`, `/demo/en/marea/invitation`,
   `/demo/en/constelacion/invitation`, `/demo/en/petalos/invitation`,
-  `/demo/en/piedra/invitation`, `/demo/en/corona-de-luz/invitation` (cambia `invitation`
+  `/demo/en/piedra/invitation`, `/demo/en/corona-de-luz/invitation`,
+  `/demo/en/neon-dulce/invitation`, `/demo/en/promocion/invitation` (cambia `invitation`
   por `site` o `album`; en Piedra y Corona de Luz agrega `?level=cine` si se ven quietas).
 - Estudio: `/en/studio/velo` o `/es/estudio/quince-vueltas`.
 - Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
