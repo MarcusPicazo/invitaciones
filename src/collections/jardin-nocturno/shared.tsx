@@ -226,6 +226,9 @@ export function Guide({ states }: { states: Readonly<Record<string, PersistentSt
  */
 const LEAF_TRAVEL = { card: 0.7, bare: 0.8, quick: 0.45 } as const;
 
+/** Pantallas que el capítulo se monta sobre su hoja: las mismas que `--jn-lap` en `theme.css`. */
+const LEAF_LAP = { card: 0.6, bare: 1, quick: 1 } as const;
+
 const ORIGINS: readonly (readonly [number, number])[] = [
   [0.18, 0.82],
   [0.84, 0.3],
@@ -295,15 +298,21 @@ export function Leaf({
     const chapter = root?.nextElementSibling;
     if (!root || !chapter) return;
     const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      if (root.getBoundingClientRect().bottom <= window.innerHeight + 1) root.dataset.covered = '';
+      const entry = entries[entries.length - 1];
+      if (!entry?.isIntersecting) return;
+      // La hoja acaba donde empieza el capítulo más lo que este se monta sobre
+      // ella: se sabe con las medidas que ya trae el aviso, sin pedir otras.
+      const screen = entry.rootBounds?.height ?? window.innerHeight;
+      if (entry.boundingClientRect.top <= screen * (1 - LEAF_LAP[kind]) + 1) {
+        root.dataset.covered = '';
+      }
     });
     watcher.observe(chapter);
     return () => {
       watcher.disconnect();
       delete root.dataset.covered;
     };
-  }, []);
+  }, [kind]);
 
   return (
     <SceneTransition

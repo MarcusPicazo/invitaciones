@@ -2787,6 +2787,11 @@
       --jn-lap: 0.6;
     }
 
+    /* El cartel se enciende cuando la hoja ya es grande: no se encima con lo que aún se lee debajo. */
+    .jn-card {
+      opacity: clamp(0, calc((var(--p, 1) - 0.45) * 5), 1);
+    }
+
     &.jn-leaf--bare + .jn-ch {
       --jn-lap: 1;
     }
@@ -2796,15 +2801,20 @@
     }
 
     /*
-     * Invisible y sin toques (recortado entero): lo que tiene debajo, el final
-     * del capítulo anterior, sigue usable. Se usa `clip-path` y no `visibility`
-     * o `pointer-events` porque no se hereda: armar las hojas al cargar no obliga
-     * a recalcular el estilo de cada capítulo.
+     * Invisible y sin toques hasta que la hoja cubre: lo que tiene debajo (el
+     * final del capítulo anterior) sigue usable. Vale desde el primer pintado,
+     * sin esperar a JavaScript, para que armar las hojas no cambie el estilo de
+     * ningún capítulo; si JavaScript no llegara a armarlas, a los 6 s aparecen
+     * solos (igual que el panel de la biblioteca).
      */
-    &[data-mk-armed='pin']:not([data-covered]) + .jn-ch {
+    &:not([data-covered]) + .jn-ch {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
+      pointer-events: none;
       transition-duration: 0.12s;
+    }
+
+    &:not([data-mk-armed]) + .jn-ch {
+      animation: jn-failsafe 0.3s linear 6s forwards;
     }
   }
 }
@@ -2870,6 +2880,13 @@
         content-visibility: visible;
       }
     }
+  }
+}
+
+@keyframes jn-failsafe {
+  to {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 

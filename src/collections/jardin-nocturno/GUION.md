@@ -165,6 +165,9 @@ Ningún capítulo incumple. Cómo se evita cada punto:
   desde el primer pintado sin esperar a nadie: las ramas se mecen (CSS, nivel `cine`), la
   luciérnaga guía flota y hay nueve luciérnagas quietas en CSS. El lienzo con las que vuelan
   llega con el primer gesto o a los 9 s.
+- **El lienzo de luciérnagas se descarga bajo demanda** (`import()` al primer gesto) y las
+  láminas de muestra van en su propio archivo: la invitación no las descarga. JavaScript
+  inicial de la invitación: 195 KB (el tope es 200).
 - **Arranque sin bloqueos.** Lo que la plataforma manda después de hidratar (el nivel `suave`
   en un equipo modesto) llega con `useDeferredValue` y el cuerpo de cada pieza va en `memo`:
   ese cambio ya no vuelve a pintar toda la pieza de un tirón. Todo el arte SVG va en `memo`
@@ -172,8 +175,9 @@ Ningún capítulo incumple. Cómo se evita cada punto:
 - **Las escenas lejanas no se calculan.** Los escenarios fijados de los capítulos llevan
   `content-visibility: auto`: miden siempre una pantalla, así que saltárselos no cambia el
   alto de la página.
-- El capítulo que espera detrás de una hoja se esconde con `opacity` y `clip-path` (no se
-  heredan): armar las hojas al cargar no obliga a recalcular el estilo de cada capítulo.
+- El capítulo que espera detrás de una hoja está invisible desde el primer pintado (CSS, sin
+  esperar a JavaScript): armar las hojas al cargar no cambia el estilo de ningún capítulo. Si
+  JavaScript no llegara, a los 6 s aparecen solos.
 - Nada anima dentro de un SVG ni pide cuadros fuera de pantalla: las entradas son
   transiciones CSS que suelta un solo `IntersectionObserver`; el enjambre se mueve con los
   eventos del puntero, sin reloj.
