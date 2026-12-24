@@ -168,6 +168,10 @@ Ningún capítulo incumple. Cómo se evita cada punto:
 - **El lienzo de luciérnagas se descarga bajo demanda** (`import()` al primer gesto) y las
   láminas de muestra van en su propio archivo: la invitación no las descarga. JavaScript
   inicial de la invitación: 195 KB (el tope es 200).
+- **Hidratación por tandas.** Cada capítulo va en su propio límite `Activity` (siempre
+  visible): React hidrata primero la portada y después los capítulos, en tareas cortas, en
+  lugar de toda la pieza de un tirón. No se usa `Suspense`: con él el servidor manda cada
+  capítulo aparte y depende de JavaScript para colocarlo.
 - **Arranque sin bloqueos.** Lo que la plataforma manda después de hidratar (el nivel `suave`
   en un equipo modesto) llega con `useDeferredValue` y el cuerpo de cada pieza va en `memo`:
   ese cambio ya no vuelve a pintar toda la pieza de un tirón. Todo el arte SVG va en `memo`

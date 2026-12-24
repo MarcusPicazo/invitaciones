@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Activity,
   createContext,
   Fragment,
   lazy,
@@ -1037,16 +1038,15 @@ export function sequence(chapters: readonly (ChapterSpec | null)[]): ReactNode[]
   let previous: Tone = 'night';
   list.forEach((chapter, index) => {
     const tone = chapter.tone ?? toneAt(index + 1);
+    // Cada capítulo va en su propio límite `Activity` (siempre visible): React
+    // hidrata la portada primero y los capítulos después, por tandas cortas, en
+    // lugar de toda la pieza en una sola tarea larga. No se usa `Suspense`: con
+    // él el servidor mandaría cada capítulo aparte y sin JavaScript no se leería.
     out.push(
-      <Leaf
-        key={`leaf-${chapter.id}`}
-        from={previous}
-        to={tone}
-        index={index}
-        play={chapter.play}
-        title={chapter.card}
-      />,
-      <Fragment key={chapter.id}>{chapter.render(tone)}</Fragment>,
+      <Activity key={chapter.id}>
+        <Leaf from={previous} to={tone} index={index} play={chapter.play} title={chapter.card} />
+        {chapter.render(tone)}
+      </Activity>,
     );
     previous = tone;
   });
