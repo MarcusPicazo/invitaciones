@@ -1,0 +1,76 @@
+/*
+ * Persistent · un elemento fijo que cambia de estado en cada capítulo.
+ *
+ * Variables que la colección puede fijar en `.mk-persistent`:
+ *   --mk-persistent-z     z-index de la capa (-1 detrás del contenido, 5 delante)
+ *   --mk-persistent-dur   duración del viaje entre estados (1.4s)
+ *   --mk-persistent-ease  curva del viaje (--mk-ease-quint)
+ * Variables que escribe el módulo en el elemento: --mk-ps-x, --mk-ps-y,
+ * --mk-ps-scale, --mk-ps-rotate, --mk-ps-opacity, --mk-ps-color, --mk-ps-clip.
+ *
+ * La capa es un ancla `sticky` de alto cero (se escribe como primer hijo del
+ * contenedor alto de la pieza): acompaña mientras la pieza está en pantalla y
+ * no ocupa sitio. Nunca recibe toques.
+ */
+.mk-persistent {
+  position: relative;
+  z-index: var(--mk-persistent-z, -1);
+  height: 0;
+  pointer-events: none;
+}
+
+.mk-persistent[data-layer='front'] {
+  z-index: var(--mk-persistent-z, 5);
+}
+
+.mk-persistent__view {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: clip;
+  container-type: size;
+}
+
+.mk-persistent__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--mk-ps-color, inherit);
+  opacity: var(--mk-ps-opacity, 1);
+  clip-path: var(--mk-ps-clip, none);
+  /* `translate` centra el elemento en su punto; `transform` lo lleva, gira y escala. */
+  translate: -50% -50%;
+  transform: translate3d(calc(var(--mk-ps-x, 50) * 1cqw), calc(var(--mk-ps-y, 50) * 1cqh), 0)
+    rotate(calc(var(--mk-ps-rotate, 0) * 1deg)) scale(var(--mk-ps-scale, 1));
+}
+
+/* Acompaña el scroll solo cuando hay movimiento; en `minimo` se queda en su sitio, quieto. */
+.mk-persistent[data-follow]:not(:root[data-motion='reduced'] *) {
+  position: sticky;
+  top: 0;
+
+  /* Si un antepasado impide `sticky`, se fija a la ventana. */
+  &[data-pin='fixed'] {
+    position: fixed;
+    inset: 0 0 auto;
+  }
+
+  .mk-persistent__item {
+    transition:
+      transform var(--mk-persistent-dur, 1.4s) var(--mk-persistent-ease, var(--mk-ease-quint, ease)),
+      opacity calc(var(--mk-persistent-dur, 1.4s) * 0.6) linear,
+      color var(--mk-persistent-dur, 1.4s) linear,
+      clip-path var(--mk-persistent-dur, 1.4s) var(--mk-persistent-ease, var(--mk-ease-quint, ease));
+    will-change: transform;
+  }
+}
+
+/* Fuera de pantalla no se pinta y sus animaciones propias se detienen. */
+.mk-persistent[data-paused] {
+  visibility: hidden;
+}
+
+.mk-persistent[data-paused] *,
+.mk-persistent:not([data-follow]) * {
+  animation-play-state: paused !important;
+}
