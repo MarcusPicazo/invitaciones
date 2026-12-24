@@ -1,58 +1,85 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { brand } from '@/config/brand';
-import { toLocale } from '@/i18n/locales';
+import { localeNames, locales, toLocale, type Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 
-import { BrandMark } from './BrandMark';
+import { FooterEgg } from './FooterEgg';
+import { LocaleSwitcher } from './LocaleSwitcher';
+import { SiteMotionToggle } from './SiteMotion';
+import { SiteSoundToggle } from './SiteSoundToggle';
+import { Wordmark } from './Wordmark';
 
 /** Año fijo de arranque: evita leer el reloj al renderizar páginas estáticas. */
 const COPYRIGHT_YEAR = 2026;
 
 const NAV = [
+  { href: '/', key: 'home' },
   { href: '/colecciones', key: 'collections' },
   { href: '/precios', key: 'pricing' },
   { href: '/privacidad', key: 'privacy' },
   { href: '/terminos', key: 'terms' },
 ] as const;
 
+/**
+ * Cierre del sitio (capítulo 7 de la portada y pie de todas las páginas): el
+ * `Wordmark` gigante en line-art, que guarda una sorpresa (`FooterEgg`), los
+ * enlaces, el idioma y los interruptores de animaciones y de sonido.
+ *
+ * Sin JavaScript es además la navegación completa del sitio.
+ */
 export async function SiteFooter() {
   const locale = toLocale(await getLocale());
   const t = await getTranslations('Footer');
   const tNav = await getTranslations('Nav');
+  const tCommon = await getTranslations('Common');
+
+  const switchTo = Object.fromEntries(
+    locales.map((code) => [code, tCommon('switchTo', { language: localeNames[code] })]),
+  ) as Record<Locale, string>;
 
   return (
-    <footer className="border-line border-t">
-      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
-        <div className="flex max-w-sm flex-col gap-3">
-          <BrandMark />
-          <p className="text-muted text-sm">{brand.tagline[locale]}</p>
-        </div>
+    <footer id="cierre" className="st-cierre">
+      <FooterEgg
+        labels={{
+          button: t('egg.button'),
+          hint: t('egg.hint'),
+          holding: t('egg.holding'),
+          phrase: t('egg.phrase'),
+        }}
+      >
+        <Wordmark size="xl" draw="manual" />
+      </FooterEgg>
+
+      <div className="st-cierre__fila">
+        <p className="st-cierre__lema voz-mono">{brand.tagline[locale]}</p>
         <nav aria-label={t('nav')}>
-          <ul className="flex flex-wrap gap-x-8 gap-y-1">
+          <ul className="st-cierre__enlaces">
             {NAV.map((item) => (
               <li key={item.key}>
-                <Link
-                  href={item.href}
-                  className="text-paper-2 hover:text-gold-2 inline-flex min-h-11 items-center text-sm transition-colors"
-                >
-                  {tNav(item.key)}
+                <Link href={item.href} className="st-cierre__enlace">
+                  {item.key === 'home' ? t('home') : tNav(item.key)}
                 </Link>
               </li>
             ))}
             <li>
-              <a
-                href={`mailto:${brand.contactEmail}`}
-                className="text-paper-2 hover:text-gold-2 inline-flex min-h-11 items-center text-sm transition-colors"
-              >
+              <a href={`mailto:${brand.contactEmail}`} className="st-cierre__enlace">
                 {t('contact')}
               </a>
             </li>
           </ul>
         </nav>
       </div>
-      <div className="wrap text-muted pb-8 text-sm">
-        <p>{t('rights', { year: COPYRIGHT_YEAR, brand: brand.name })}</p>
+
+      <div className="st-cierre__base">
+        <p className="voz-mono text-marfil-2/70">
+          {t('rights', { year: COPYRIGHT_YEAR, brand: brand.name })}
+        </p>
+        <div className="st-cierre__controles">
+          <SiteMotionToggle label={tNav('animations')} on={tNav('on')} off={tNav('off')} />
+          <SiteSoundToggle label={t('sound')} on={tNav('on')} off={tNav('off')} />
+          <LocaleSwitcher current={locale} label={tCommon('language')} switchLabels={switchTo} />
+        </div>
       </div>
     </footer>
   );

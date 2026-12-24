@@ -1,17 +1,41 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Suspense } from 'react';
+import type { CSSProperties } from 'react';
 
 import { DEMO_PIECES, demoHref } from '@/collections/_contract/demo';
+import { getFontPair } from '@/collections/_contract/fontPairs';
 import { collectionSlugs, getCollection, isCollectionSlug } from '@/collections/_contract/registry';
 import type { EventType } from '@/collections/_contract/schema';
-import { PiecePreview } from '@/components/site/PiecePreview';
+import {
+  CollectionStage,
+  type StageChapter,
+  type StageSlot,
+  type StageVariant,
+} from '@/components/site/catalog/CollectionStage';
+import { NoScriptStyle } from '@/components/site/catalog/NoScriptStyle';
+import { PillMode } from '@/components/site/PillMode';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/locales';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { sitePalettes } from '@/lib/site/catalog';
+import {
+  CHAPTER_IDS,
+  COLLECTION_TARGETS,
+  ROMAN,
+  type ChapterTarget,
+} from '@/lib/site/collection-chapters';
+import { estimateEm } from '@/lib/site/fit-text';
 
 type Props = PageProps<'/[locale]/colecciones/[slug]'>;
+
+/**
+ * Las 12 colecciones se generan al compilar (`generateStaticParams`), con todo
+ * su contenido en el HTML: se lee sin JavaScript y el teléfono del catálogo
+ * encuentra a su pareja en el mismo pintado (transición de vista). Por eso la
+ * página no se parte con `<Suspense>`: una dirección desconocida espera y da 404.
+ */
+export const instant = false;
 
 export function generateStaticParams() {
   return collectionSlugs.map((slug) => ({ slug }));
@@ -38,105 +62,204 @@ export async function generateMetadata(
   });
 }
 
-export default function CollectionPage({ params }: Props) {
-  return (
-    <Suspense fallback={null}>
-      <Collection params={params} />
-    </Suspense>
-  );
-}
-
-async function Collection({ params }: Pick<Props, 'params'>) {
+/**
+ * Página de una colección: su nombre en grande, el teléfono con la demo en vivo
+ * y sus capítulos (sección 5 de `docs/ETAPA-2-5-SITIO.md`). Aquí se resuelve
+ * todo lo que sale del manifiesto y de `messages`; lo interactivo vive en
+ * `CollectionStage`.
+ */
+export default async function CollectionPage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
   const { locale, slug, manifest } = found;
 
-  const t = await getTranslations('Collections');
+  const t = await getTranslations('CollectionPage');
+  const tCatalog = await getTranslations('Collections');
+  const tOwn = await getTranslations('CollectionChapters');
   const tPieces = await getTranslations('Pieces');
   const tTypes = await getTranslations('EventTypes');
   const name = manifest.name[locale];
+  const pieceIds = DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece));
 
-  // Las piezas de la demo. Con `eventType`, las del otro tipo de evento que la
-  // colección admite: no tienen miniatura, se abren al elegirlas.
-  const demoItems = (eventType?: EventType) =>
-    DEMO_PIECES.filter((piece) => manifest.pieces.includes(piece)).map((piece) => {
-      const thumbnail = eventType ? undefined : manifest.thumbnails[locale][piece];
-      const shownName = eventType ? `${name} (${tTypes(eventType)})` : name;
-      return {
-        id: piece,
-        label: tPieces(piece),
-        src: demoHref(locale, slug, piece, eventType),
-        frameTitle: t('frameTitle', { piece: tPieces(piece), collection: shownName }),
-        poster: thumbnail
-          ? { ...thumbnail, alt: t('thumbnailAlt', { piece: tPieces(piece), collection: name }) }
-          : undefined,
-      };
-    });
-  const items = demoItems();
-  const variants = manifest.eventTypes.map((type, index) => ({
+  // Las piezas de la demo por tipo de evento. Las del tipo principal traen
+  // miniatura; las de los demás se abren sin póster.
+  const variant = (type: EventType, main: boolean): StageVariant => ({
     id: type,
     label: tTypes(type),
-    items: index === 0 ? items : demoItems(type),
+    pieces: Object.fromEntries(
+      pieceIds.map((piece) => {
+        const thumbnail = main ? manifest.thumbnails[locale][piece] : undefined;
+        const shownName = main ? name : `${name} (${tTypes(type)})`;
+        return [
+          piece,
+          {
+            src: demoHref(locale, slug, piece, main ? undefined : type),
+            frameTitle: tCatalog('frameTitle', { piece: tPieces(piece), collection: shownName }),
+            poster: thumbnail
+              ? {
+                  ...thumbnail,
+                  alt: tCatalog('thumbnailAlt', { piece: tPieces(piece), collection: name }),
+                }
+              : undefined,
+          },
+        ];
+      }),
+    ),
+  });
+
+  const palettes = sitePalettes(manifest, locale);
+  const kindKey = {
+    image: 'image',
+    video: 'video',
+    'image|video': 'imageOrVideo',
+    audio: 'audio',
+  } as const;
+  const slots = manifest.mediaSlots.flatMap<StageSlot>((slot) => {
+    if (slot.kind === 'none' || slot.requirement === 'none') return [];
+    return [
+      {
+        id: slot.id,
+        label: slot.label[locale],
+        detail: [
+          t(`chapters.media.kinds.${kindKey[slot.kind]}`),
+          slot.max && slot.max > 1 ? t('chapters.media.upTo', { max: slot.max }) : null,
+          tPieces(slot.piece),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        required: slot.requirement === 'required',
+        tag: t(`chapters.media.${slot.requirement}`),
+      },
+    ];
+  });
+
+  // Qué muestra el teléfono en cada capítulo.
+  const firstSlot = manifest.mediaSlots.find((slot) => slot.requirement !== 'none');
+  const targets: Record<(typeof CHAPTER_IDS)[number], ChapterTarget> = {
+    opening: { piece: 'invitation' },
+    signature: COLLECTION_TARGETS[slug].signature,
+    wow: COLLECTION_TARGETS[slug].wow,
+    includes: { piece: 'site' },
+    media: firstSlot
+      ? firstSlot.piece === 'site'
+        ? { piece: 'site', section: firstSlot.section }
+        : { piece: firstSlot.piece === 'album' ? 'album' : 'invitation' }
+      : { piece: 'site' },
+    palettes: { piece: 'invitation' },
+  };
+  const counts = { includes: pieceIds.length, palettes: palettes.length };
+  const chapters = CHAPTER_IDS.map<StageChapter>((id, index) => ({
+    id,
+    numeral: ROMAN[index] ?? '',
+    label: t(`chapters.${id}.label`),
+    title:
+      id === 'includes' || id === 'palettes'
+        ? t(`chapters.${id}.title`, { count: counts[id] })
+        : t(`chapters.${id}.title`),
+    text:
+      id === 'opening' || id === 'signature' || id === 'wow'
+        ? tOwn(`${slug}.${id}`)
+        : id === 'media' && slots.length === 0
+          ? ''
+          : t(`chapters.${id}.text`),
+    ...targets[id],
   }));
+  const total = chapters.length + 1;
 
   return (
-    <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-start">
-      <div className="flex flex-col gap-8">
-        <Link href="/colecciones" className="label-caps text-muted hover:text-gold-2 self-start">
-          ← {t('back')}
+    <article
+      className="st-col"
+      style={
+        {
+          '--col-bg': palettes[0]?.bg,
+          '--ancho': Number((estimateEm(name, { italic: true }) * 1.08).toFixed(3)),
+        } as CSSProperties
+      }
+    >
+      {/* La píldora ofrece personalizar esta colección. */}
+      <PillMode
+        mode="personalize"
+        href={{ pathname: '/estudio/[collection]', params: { collection: slug } }}
+      />
+      <NoScriptStyle />
+      <div className="st-col__cabeza">
+        <Link href="/colecciones" className="voz-mono st-col__volver">
+          <span aria-hidden="true">←</span>
+          {t('back')}
         </Link>
-        <p className="label-caps text-gold">
-          {t('for')} {manifest.eventTypes.map((type) => tTypes(type)).join(' · ')}
+        <p className="voz-mono st-col__para">
+          <span>
+            {t('forLine', { types: manifest.eventTypes.map((type) => tTypes(type)).join(' · ') })}
+          </span>
+          <span>{t('pieceCount', { count: pieceIds.length })}</span>
         </p>
-        <h1 className="font-display text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-[-0.035em] italic">
-          {name}
+        <h1 className="st-col__nombre">
+          <span className="st-col__sube">{name}</span>
         </h1>
-        <p className="text-paper-2 max-w-xl text-xl leading-snug">{manifest.tagline[locale]}</p>
-        <p className="text-muted max-w-xl">{manifest.description[locale]}</p>
-
-        <dl className="border-line grid gap-6 border-t pt-8 sm:grid-cols-3">
-          <div className="flex flex-col gap-2">
-            <dt className="label-caps text-muted">{t('includes')}</dt>
-            <dd>{items.map((item) => item.label).join(', ')}</dd>
-          </div>
-          <div className="flex flex-col gap-2">
-            <dt className="label-caps text-muted">{t('palettes')}</dt>
-            <dd className="flex flex-col gap-2">
-              {manifest.palettes.map((palette) => (
-                <span key={palette.id} className="flex items-center gap-2">
-                  <span className="flex" aria-hidden="true">
-                    {palette.swatches.map((color) => (
-                      <span
-                        key={color}
-                        className="border-line -ml-1 size-5 rounded-full border first:ml-0"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </span>
-                  {palette.name[locale]}
-                </span>
-              ))}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-2">
-            <dt className="label-caps text-muted">{t('fonts')}</dt>
-            <dd>{manifest.fonts.map((font) => font.family).join(', ')}</dd>
-          </div>
-        </dl>
+        <p className="st-col__linea">{manifest.tagline[locale]}</p>
+        <p className="st-col__descripcion">{manifest.description[locale]}</p>
+        <div className="st-col__acciones">
+          <Link
+            href={{ pathname: '/estudio/[collection]', params: { collection: slug } }}
+            className="st-boton st-boton--vivo"
+          >
+            {t('personalize')}
+          </Link>
+        </div>
       </div>
 
-      <div className="flex flex-col gap-4">
-        <h2 className="label-caps text-gold text-center">{t('demoTitle')}</h2>
-        <p className="text-muted text-center text-sm">{t('demoHint')}</p>
-        <PiecePreview
-          items={items}
-          variants={variants}
-          variantsLabel={t('eventTabs')}
-          tabsLabel={t('pieceTabs')}
-          playLabel={t('play')}
-          openLabel={t('openFullScreen')}
-        />
-      </div>
-    </section>
+      <CollectionStage
+        slug={slug}
+        variants={manifest.eventTypes.map((type, index) => variant(type, index === 0))}
+        pieces={pieceIds.map((piece) => ({
+          id: piece,
+          label: tPieces(piece),
+          text: t(`chapters.includes.pieces.${piece}`),
+        }))}
+        palettes={palettes}
+        fonts={manifest.fontPairs.map((id) => {
+          const pair = getFontPair(id);
+          return { id, label: pair?.display ?? id, hint: pair?.character[locale] ?? '' };
+        })}
+        intros={manifest.intros.map((intro) => ({ id: intro.id, label: intro.name[locale] }))}
+        defaults={{
+          palette: manifest.defaultPalette,
+          font: manifest.defaultFontPair,
+          intro: manifest.defaultIntro,
+        }}
+        chapters={chapters}
+        slots={slots}
+        noMedia={t('chapters.media.none')}
+        customNote={manifest.customAccent ? t('chapters.palettes.custom') : undefined}
+        last={{
+          numeral: ROMAN[chapters.length] ?? '',
+          label: t('chapters.last.label'),
+          title: t('chapters.last.title'),
+          text: t('chapters.last.text'),
+        }}
+        labels={{
+          chapters: t('chaptersLabel', { collection: name }),
+          eventGroup: tCatalog('eventTabs'),
+          paletteGroup: t('paletteGroup'),
+          fontGroup: t('fontGroup'),
+          introGroup: t('introGroup'),
+          pieceGroup: t('pieceGroup'),
+          nowShowing: t('nowShowing'),
+          openDemo: t('openDemo'),
+          playHere: t('playHere'),
+          personalize: t('personalize'),
+          tapHint: t('tapHint'),
+          stories: {
+            next: t('stories.next'),
+            previous: t('stories.previous'),
+            pause: t('stories.pause'),
+            play: t('stories.play'),
+          },
+          progress: Array.from({ length: total }, (_, index) =>
+            t('stories.progress', { current: index + 1, total }),
+          ),
+        }}
+      />
+    </article>
   );
 }

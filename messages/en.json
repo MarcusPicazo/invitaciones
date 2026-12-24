@@ -13,40 +13,104 @@
   },
   "Home": {
     "kicker": "Cinematic digital invitations",
-    "title": "Your celebration deserves <em>opening credits</em>",
-    "lede": "An animated invitation with every guest’s name, a full event website and a shared album. All in the same design, in English and Spanish.",
+    "hero": {
+      "word": "Opening",
+      "flourish": "credits.",
+      "nowShowing": "Now showing",
+      "openDemo": "Open the {collection} live demo",
+      "pickGroup": "Collection on display",
+      "pick": "Show {collection}",
+      "frameTitle": "{collection} invitation, playing with sample data"
+    },
+    "overture": {
+      "title": "Welcome",
+      "withSound": "Enter with sound",
+      "withoutSound": "Enter without sound",
+      "hint": "Tap anywhere to skip"
+    },
+    "lede": "An animated invitation for every guest, an event website and a shared album. One design, English and Spanish.",
     "ctaCollections": "Browse collections",
     "ctaPricing": "See pricing",
     "heroAlt": "{collection} collection invitation on a phone",
     "strip": {
       "weddings": "Weddings",
       "quince": "Quinceañeras",
-      "sweet16": "Sweet 16",
-      "bilingual": "English and Spanish",
-      "personal": "One link per guest",
-      "noApp": "Nothing to download"
+      "sweet16": "Sweet 16"
+    },
+    "chapters": {
+      "label": "Chapters",
+      "portada": "Opening",
+      "reel": "The reel",
+      "como": "How it works",
+      "piezas": "Three pieces",
+      "fiestas": "Our celebrations",
+      "precio": "Pricing",
+      "cierre": "Credits"
+    },
+    "reel": {
+      "kicker": "The reel",
+      "title": "Now <em>showing.</em>",
+      "lede": "{count} collections, each with its own opening. Bring one to the center and watch it play.",
+      "groups": {
+        "weddings": "Weddings",
+        "quince": "Quinceañeras & Sweet 16",
+        "graduation": "Graduations"
+      },
+      "trackLabel": "Collections reel",
+      "previous": "Previous collection",
+      "next": "Next collection",
+      "hint": "Drag sideways",
+      "personalizeName": "Personalize {collection}",
+      "open": "{collection}: open the live demo"
     },
     "how": {
       "kicker": "How it works",
-      "title": "Enter your details <em>just once</em>",
-      "steps": {
-        "choose": {
-          "title": "Pick a collection",
-          "text": "Each collection is a complete design. Open it and watch it move before you decide."
+      "counter": "{kicker} · {step}/3",
+      "write": {
+        "title": "Write it <em>once.</em>",
+        "text": "Names, date, venues, schedule and registry. Enter them one time and they fill every piece.",
+        "summary": "A form fills itself in: the names, the date and the venue appear on the invitation as they are typed.",
+        "form": "Your event",
+        "saved": "Saved",
+        "invited": "You are invited",
+        "fields": {
+          "names": "Names",
+          "date": "Date",
+          "venue": "Venue"
         },
-        "fill": {
-          "title": "Tell us about your event",
-          "text": "Names, date, venues, schedule and registry. Enter them once and they power every piece."
-        },
-        "share": {
-          "title": "Share one link per guest",
-          "text": "Each guest opens an invitation with their name and seats, and RSVPs in two taps."
+        "sample": {
+          "names": "Valeria & Mateo",
+          "venue": "Hacienda Los Olivos"
         }
+      },
+      "pick": {
+        "title": "Pick a collection, <em>make it yours.</em>",
+        "text": "Every collection comes with palettes and type pairings chosen to work together. Tap one and watch the real invitation change.",
+        "palettes": "Palette",
+        "fonts": "Type"
+      },
+      "send": {
+        "title": "Send one link <em>per guest.</em>",
+        "text": "Each guest opens an invitation with their name and their seats, and RSVPs in two taps.",
+        "list": "Sample guests",
+        "dear": "For",
+        "sent": "Links",
+        "seats": "{count, plural, one {# seat} other {# seats}}",
+        "guests": {
+          "a": "The Millers",
+          "b": "Familia Rodríguez",
+          "c": "Tía Carmen",
+          "d": "Ana & Luis",
+          "e": "Grandma Rose",
+          "f": "The Okafors"
+        },
+        "cta": "Try it as a guest"
       }
     },
     "pieces": {
       "kicker": "What you get",
-      "title": "One design, <em>three pieces</em>",
+      "title": "One design, <em>three pieces.</em>",
+      "shown": "Shown: the three pieces of {collection}",
       "invitation": {
         "title": "Personal invitation",
         "text": "Each guest opens a link with their name and seats, and RSVPs in two taps."
@@ -60,50 +124,52 @@
         "text": "Guests upload photos from a QR code. No app, no account."
       }
     },
-    "collections": {
-      "kicker": "Collections",
-      "title": "Designs that <em>move</em>",
-      "lede": "These are not form templates. Each collection has its own opening, its own type and its own way of telling the day.",
-      "all": "See all collections"
-    },
-    "demo": {
-      "kicker": "Live demo",
-      "title": "Try it <em>as a guest</em>",
-      "lede": "This is the real {collection} invitation, with sample data. Tap it, scroll it and RSVP: nothing is sent."
-    },
     "culture": {
       "kicker": "Made for our celebrations",
-      "title": "Padrinos, chambelanes, mass and waltz <em>have their place</em>",
-      "items": {
-        "roles": {
-          "title": "Dedicated fields",
-          "text": "Parents, padrinos, damas and chambelanes don’t go in a free-text box: each has its own space."
+      "title": "Padrinos, chambelanes, mass and waltz <em>have their place.</em>",
+      "cards": {
+        "wedding": {
+          "title": "Weddings",
+          "text": "Parents and padrinos by name, the ceremony and the reception each with its own time and place."
         },
-        "bilingual": {
-          "title": "Two languages, one button",
-          "text": "Family here and family there read the same invitation, each in their own language."
+        "quince": {
+          "title": "Quinceañeras",
+          "text": "The court of honor with its damas and chambelanes, the mass and the waltz, each in its own space."
         },
-        "privacy": {
-          "title": "Data that gets deleted",
-          "text": "Your guests’ contact details are used only for your event and removed 90 days after it."
+        "sweet16": {
+          "title": "Sweet 16",
+          "text": "The court, the schedule of the night and the dress code, with the same care as a quince."
         }
-      }
+      },
+      "bilingual": {
+        "kicker": "Two languages, one button",
+        "title": "English <em>y español.</em>",
+        "text": "Family here and family there read the same invitation, each in their own language. Tap the phone to switch.",
+        "group": "Invitation language",
+        "tap": "Tap",
+        "switchTo": "Show the invitation in {language}",
+        "status": "Showing the invitation in {language}"
+      },
+      "privacy": "Your guests’ contact details are used only for your event and removed 90 days after it."
     },
-    "pricing": {
-      "kicker": "Pricing",
-      "title": "One price, <em>everything included</em>",
-      "lede": "Design and preview for free. Pay once, when you publish.",
-      "details": "See what’s included"
-    },
-    "closing": {
-      "title": "Watch a collection <em>in motion</em>",
-      "text": "Two minutes is all it takes to know if it’s right for your celebration."
+    "price": {
+      "status": "{price} {currency}, one payment per event",
+      "details": "See what’s included",
+      "printNote": "Matching printed invitations are in the works. For now, everything here is digital."
     }
   },
   "Footer": {
     "rights": "© {year} {brand}",
     "contact": "Contact",
-    "nav": "Footer"
+    "nav": "Footer",
+    "home": "Home",
+    "sound": "Sound",
+    "egg": {
+      "button": "Press and hold for a surprise",
+      "hint": "Press and hold",
+      "holding": "Keep holding…",
+      "phrase": "The best part of every party is who shows up."
+    }
   },
   "NotFound": {
     "title": "This page does not exist",
@@ -124,10 +190,10 @@
   },
   "Collections": {
     "metaTitle": "Collections",
-    "metaDescription": "Invitation designs for weddings and quinceañeras. Open them and watch them move with sample data.",
+    "metaDescription": "Twelve invitation designs for weddings, quinceañeras, Sweet 16s and graduations. Watch each one move with sample data.",
     "kicker": "Collections",
     "title": "Pick the design. <em>The details are yours.</em>",
-    "lede": "Every collection includes an invitation and an event page. Open them: these are real demos with sample data.",
+    "lede": "Each one is a small film with your names in it. Stop on a phone to watch it open. Tap a color to dress it differently.",
     "viewDemo": "View demo",
     "for": "For",
     "back": "All collections",
@@ -142,15 +208,180 @@
     "fonts": "Typefaces",
     "filterLabel": "Filter by event type",
     "filterAll": "All",
-    "empty": "There are no collections for this type of event yet.",
+    "empty": "No collection matches that mix yet.",
     "thumbnailAlt": "Preview of the {collection} collection {piece}",
-    "play": "Open the live demo"
+    "play": "Open the live demo",
+    "word": "Collections",
+    "filterEvent": "Event",
+    "filterStyle": "Style",
+    "styleLabel": "Filter by style",
+    "allStyles": "Any style",
+    "styles": {
+      "editorial": "Editorial",
+      "botanica": "Botanical",
+      "clasica": "Classic",
+      "playa": "Beach",
+      "nocturna": "Night",
+      "romantica": "Romantic",
+      "arquitectonica": "Architectural",
+      "fiesta": "Party",
+      "neon": "Neon",
+      "graduacion": "Cap and gown"
+    },
+    "count": "{count} of {total} collections",
+    "clear": "Clear filters",
+    "media": {
+      "video": "With video",
+      "photos": "With your photos",
+      "art": "Pure illustration"
+    },
+    "paletteGroup": "Palettes for {collection}"
+  },
+  "CollectionPage": {
+    "back": "Back to collections",
+    "forLine": "For {types}",
+    "pieceCount": "{count, plural, one {# piece} other {# pieces}}",
+    "openDemo": "Open the live demo",
+    "personalize": "Personalize this collection",
+    "playHere": "Play it in the phone",
+    "nowShowing": "Now showing",
+    "paletteGroup": "Palette",
+    "fontGroup": "Typeface",
+    "introGroup": "Opening",
+    "pieceGroup": "Piece in the phone",
+    "chaptersLabel": "{collection}, chapter by chapter",
+    "tapHint": "Tap to continue",
+    "stories": {
+      "next": "Next chapter",
+      "previous": "Previous chapter",
+      "pause": "Pause",
+      "play": "Play",
+      "progress": "Chapter {current} of {total}"
+    },
+    "chapters": {
+      "opening": {
+        "label": "Opening",
+        "title": "How it opens"
+      },
+      "signature": {
+        "label": "Scroll signature",
+        "title": "How it moves"
+      },
+      "wow": {
+        "label": "The wow moment",
+        "title": "What people film"
+      },
+      "includes": {
+        "label": "What's included",
+        "title": "{count, plural, one {One design, one piece} other {One design, # pieces}}",
+        "text": "Every piece wears the same look. Pick one to see it in the phone.",
+        "pieces": {
+          "invitation": "A personal link for every guest, with their name and seats.",
+          "site": "Venues, schedule, dress code, registry and lodging.",
+          "album": "Photos and video from your guests, from a QR code."
+        }
+      },
+      "media": {
+        "label": "Your photos and videos",
+        "title": "Where your pictures go",
+        "text": "An empty optional space never shows a gap: the collection paints its own art there.",
+        "none": "This collection is pure illustration. You don't need a single photo.",
+        "required": "Required",
+        "optional": "Optional",
+        "kinds": {
+          "image": "Photo",
+          "video": "Video",
+          "imageOrVideo": "Photo or video",
+          "audio": "Audio"
+        },
+        "upTo": "up to {max}"
+      },
+      "palettes": {
+        "label": "Palettes",
+        "title": "{count, plural, one {One way to wear it} other {# ways to wear it}}",
+        "text": "Pick one and the demo changes with it.",
+        "custom": "It also takes a color of your own, in the Studio."
+      },
+      "last": {
+        "label": "Your turn",
+        "title": "Make it yours",
+        "text": "Your names, your date, your colors. Designing and previewing are free."
+      }
+    }
+  },
+  "CollectionChapters": {
+    "contraluz": {
+      "opening": "A sunrise. The sun climbs and cuts your names out against the light.",
+      "signature": "The sun follows your finger down the event page, behind big editorial type.",
+      "wow": "Touch the screen: the sun comes to your finger and the light moves with it."
+    },
+    "quince-vueltas": {
+      "opening": "A counter climbs lap by lap, up to fifteen or sixteen, before her name lands.",
+      "signature": "Rings of light, one for every year, turn as you scroll. You can drag them.",
+      "wow": "It ends with a stamped dance-floor pass and a burst of confetti."
+    },
+    "velo": {
+      "opening": "A silk veil lifts and uncovers your names, letter by letter.",
+      "signature": "Your story reads as framed scenes, and a brushstroke wipes from one chapter to the next.",
+      "wow": "Your cover photo or video shrinks into a small floating frame that stays with you while you read."
+    },
+    "jardin-nocturno": {
+      "opening": "Two branches part, and a firefly writes your names in the dark.",
+      "signature": "Leaves in five layers drift at different speeds, and a warm light grows as you get closer to the reception.",
+      "wow": "Touch the screen: the fireflies scatter from your finger, then come back."
+    },
+    "carta": {
+      "opening": "An envelope, a letter in three folds and a wax seal with your monogram.",
+      "signature": "The event page is a notebook. Its pages turn as you scroll.",
+      "wow": "When a guest says yes, the wax seal melts and stamps itself on the reply."
+    },
+    "marea": {
+      "opening": "The tide goes out and leaves your names written in the sand.",
+      "signature": "A Travel section made for destination weddings, with a panorama that goes from day to night. Cinema Mode scrolls the page for you.",
+      "wow": "Your finger leaves footprints in the sand. The next wave washes them away."
+    },
+    "constelacion": {
+      "opening": "Stardust gathers into your names and joins them with lines, like a constellation.",
+      "signature": "The sky turns as you tilt your phone, and the album opens as a sphere of photos.",
+      "wow": "When a guest says yes, their own star lights up in your sky."
+    },
+    "petalos": {
+      "opening": "Petals gather into your monogram, then scatter.",
+      "signature": "A flower opens as you scroll, and your photos trail behind your finger through the story.",
+      "wow": "Petals move away from your finger, and it rains petals when a guest says yes."
+    },
+    "piedra": {
+      "opening": "Light pours through an arch and carves out your names.",
+      "signature": "Roman capitals, a monogram in relief and a Cinema Mode that walks the page for you.",
+      "wow": "The camera moves through three arches until it reaches the altar."
+    },
+    "corona-de-luz": {
+      "opening": "Sparkles gather into a crown that comes down to her name. There is a second opening: a glass dome that shatters.",
+      "signature": "Her court of honor in cards, and godparents on cards that flip over.",
+      "wow": "The crown turns with your phone."
+    },
+    "neon-dulce": {
+      "opening": "Her name lights up tube by tube, with a flicker. Or open it as stories, card by card.",
+      "signature": "A wall of photos you can drag around, with one secret picture hidden in it.",
+      "wow": "Stickers you drag and toss across the screen, and guests press and hold to say yes."
+    },
+    "promocion": {
+      "opening": "“Loading…” with the graduate's name, while the years run up to graduation year. Or open it as stories.",
+      "signature": "A timeline of the degree, stage by stage, and voices from the family.",
+      "wow": "Toss the cap with your finger. It flies through the confetti."
+    }
   },
   "Nav": {
     "collections": "Collections",
     "pricing": "Pricing",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "personalize": "Personalize",
+    "animations": "Animations",
+    "on": "On",
+    "off": "Off"
   },
   "Pricing": {
     "metaTitle": "Pricing",
@@ -222,11 +453,47 @@
         "album": {
           "q": "What happens to the album after {months} months?",
           "a": "It is deleted. We email you before that happens so you can download everything."
+        },
+        "when": {
+          "q": "When do I pay?",
+          "a": "Only when you publish. Designing and previewing are free, for as long as you need."
+        },
+        "changes": {
+          "q": "Can I change things after I publish?",
+          "a": "Yes. Edit your details as many times as you like before the event."
+        }
+      },
+      "kicker": "Questions"
+    },
+    "cta": "Browse collections",
+    "note": "Publishing is not open yet. This is the price we will launch with.",
+    "get": {
+      "kicker": "What you get",
+      "title": "Everything, <em>once.</em>",
+      "items": {
+        "invitation": {
+          "name": "An invitation per guest",
+          "text": "Each guest opens their own link, with their name and their seats."
+        },
+        "site": {
+          "name": "The event page",
+          "text": "Venues, schedule, dress code, registry and lodging in one place."
+        },
+        "album": {
+          "name": "The shared album",
+          "text": "Guests add photos and video from a QR code. We keep it for {months} months."
+        },
+        "languages": {
+          "name": "English and Spanish",
+          "text": "Both are included. Guests switch with one tap."
+        },
+        "changes": {
+          "name": "Unlimited changes",
+          "text": "Edit anything, as often as you like, before the event."
         }
       }
     },
-    "cta": "Browse collections",
-    "note": "Publishing is not open yet. This is the price we will launch with."
+    "noteTitle": "Not open yet"
   },
   "Legal": {
     "draftNotice": "This text is a draft and has not yet been reviewed by a lawyer.",

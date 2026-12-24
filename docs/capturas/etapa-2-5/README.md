@@ -42,3 +42,8 @@ con la app corriendo en el puerto 3100.
 `tanda-5/<colección>/`: lo mismo que en las tandas 3 y 4, más las capturas propias de cada
 una (stickers, muro y lámina secreta; birrete, confeti, historias, nombres largos, datos
 mínimos, movimiento reducido).
+
+## Tanda 6 — el sitio
+
+`tanda-6/antes/` y `tanda-6/despues/` con su `COMPARACION.md` (qué se mueve en cada
+capítulo) y `DEMOS.md` (las demos no cambiaron).

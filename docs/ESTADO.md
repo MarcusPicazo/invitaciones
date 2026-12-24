@@ -18,8 +18,8 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                  | Terminada |
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                         | Terminada |
 | 5     | Neón Dulce y Promoción                                               | Terminada |
-| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)           | Sigue     |
-| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | Pendiente |
+| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)           | Terminada |
+| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | Sigue     |
 | 8     | Cierre: documentación e informe final                                | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
@@ -163,20 +163,62 @@ Pendientes conocidos (van a la revisión final de la tanda 8):
   reproductor de audio de las voces no se probó con un archivo real.
 - Las dos: sin probar en iPhone real (arrastre con el dedo, Safari).
 
-### Tanda 6 — qué sigue
+### Tanda 6 — qué quedó
 
-El rediseño completo del sitio público: portada, catálogo, página de colección, precios,
-navegación y transiciones. El encargo entero está en
-[`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md) (manda sobre la sección 8 del prompt de la
-etapa) y trae su orden de trabajo en 7 pasos; cada paso debe quedar en un commit que
-compile. Antes de tocar nada hay que tomar las capturas "antes" del sitio y de las demos
-(`scripts/visual-compare.mjs`), porque las demos y el Estudio deben quedar idénticos.
+El sitio público se rehízo entero según [`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md): ahora
+la portada se abre, se mueve y cambia de color como una invitación.
+
+- **Portada** (`/en`, `/es`): obertura corta y saltable ("entrar con / sin sonido"), titular
+  gigante "Opening credits." / "Créditos iniciales.", teléfono que rota entre colecciones y
+  tiñe la página; el **reel** con las 12 colecciones en vivo; "Cómo funciona" en tres
+  escenas que avanzan con el scroll (el formulario se escribe solo, las paletas re-tiñen la
+  pieza real, los invitados caen en cascada); la tarjeta de tres piezas que se despliega;
+  el capítulo de papel con pincelada, nuestras fiestas e inglés/español; el precio que
+  llega girando; y el cierre con el nombre gigante y una sorpresa al mantenerlo presionado.
+- **Catálogo** (`/en/collections`): las 12 en tarjetas con arco, filtros por evento y por
+  estilo que reordenan las tarjetas, teléfono vivo al acercarse, puntos de paleta que
+  re-tiñen y etiqueta de medios ("con tus fotos", "con video", "pura ilustración").
+- **Página de colección**: teléfono con la demo, selector de paleta y tipografía, capítulos
+  que cambian lo que muestra el teléfono (en celular, historias que avanzan con un toque) y
+  "Personalizar esta colección", que abre el Estudio con ella.
+- **Precios**: la misma escena del precio, "qué te llevas" y preguntas en acordeón.
+- **Navegación**: una sola píldora flotante (abajo en celular, arriba en escritorio) que
+  cambia de función, y cortina del color en foco al pasar de una página a otra.
+- El color del sitio lo pone la colección que está en foco ("acento vivo"). Interruptor de
+  animaciones y de sonido en la píldora y en el pie; con movimiento reducido todo son
+  fundidos y el reel es una lista.
+- Lighthouse en celular: portada 98, catálogo 98, colección 94–96, precios 98;
+  accesibilidad 100 en las cuatro; LCP ≤ 1.6 s.
+- Las demos y el Estudio no cambiaron: ver
+  `docs/capturas/etapa-2-5/tanda-6/COMPARACION.md` y `DEMOS.md`.
+- Guía de los componentes del sitio: `src/components/site/README.md`.
+
+Pendientes conocidos (van a la revisión final de la tanda 8):
+
+- Sin probar en iPhone ni Safari reales (escenas fijadas, giroscopio del teléfono del hero,
+  mantener presionado, transición entre páginas). Todo se probó en Chromium.
+- En un equipo modesto el sitio baja solo a nivel "suave": sin inclinación del teléfono ni
+  botón magnético.
+- El teléfono solo "viaja" del catálogo a la colección en escritorio y de ida; en celular
+  y al volver entra la cortina.
+- Página de colección en celular: en la historia "Paletas", con cinco paletas los botones
+  tapan parte del teléfono; en "Qué incluye" se avanza tocando sobre el teléfono.
+- El sonido del sitio es un solo toque corto; el filtro al pasar sobre botones no se hizo.
+- Quedaron textos sin uso en `messages` (`Pricing.how.*`).
+
+### Tanda 7 — qué sigue
+
+El pulido cinematográfico de las 12 colecciones, según
+[`ETAPA-2-5-PULIDO.md`](ETAPA-2-5-PULIDO.md) (léelo entero: es el encargo de la tanda y se
+divide en sub-tandas 7.1 a 7.6). Incluye, por pedido de Marcus, a Contraluz y Quince
+Vueltas dentro de la plataforma.
 
 Para quien releve: en un árbol de trabajo, `node_modules` debe copiarse con enlaces duros
 (`cp -al`), no con enlace simbólico (Turbopack no lo sigue); hay que quitar los árboles ya
-unidos antes de compilar en el principal (se queda sin memoria); y al apagar un servidor
-de prueba hay que matar el proceso `next-server`, no solo `next start` (uno viejo sigue
-respondiendo y falsea Lighthouse y las pruebas).
+unidos antes de compilar en el principal (se queda sin memoria); al apagar un servidor de
+prueba hay que matar el proceso `next-server`, no solo `next start` (uno viejo sigue
+respondiendo y falsea Lighthouse y las pruebas); y Playwright se corre con
+`ENABLE_DEV_PAGES=1 npm run build:offline` primero y luego `PLAYWRIGHT_SKIP_BUILD=1`.
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -193,7 +235,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (5 de 8 tandas terminadas)               |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (6 de 8 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -281,7 +323,8 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
   por `site` o `album`; en Piedra y Corona de Luz agrega `?level=cine` si se ven quietas).
 - Estudio: `/en/studio/velo` o `/es/estudio/quince-vueltas`.
 - Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
-- Páginas: `/en`, `/en/collections`, `/en/pricing` y sus versiones en `/es`.
+- Sitio nuevo: `/en`, `/en/collections`, `/en/collections/velo`, `/en/pricing` y sus
+  versiones en `/es` (`/es/colecciones`, `/es/precios`).
 - Demos a pantalla completa: `/demo/en/contraluz/invitation`,
   `/demo/en/quince-vueltas/invitation` y `/demo/en/quince-vueltas/invitation/sweet16`.
 - Desde la etapa 3 habrá una dirección pública en Vercel.

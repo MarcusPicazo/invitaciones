@@ -13,7 +13,13 @@ const PAGES = [
 
 /** Así se ve un texto sin traducir: "Home.title", "Pricing.features.album.title". */
 const RAW_KEY =
-  /\b(Meta|Common|Nav|Home|Footer|NotFound|Pieces|EventTypes|Collections|Pricing|Legal)\.[a-z][A-Za-z]+/;
+  /\b(Meta|Common|Nav|Home|Footer|NotFound|Pieces|EventTypes|Collections|CollectionPage|CollectionChapters|Pricing|Legal)\.[a-z][A-Za-z]+/;
+
+// La obertura de la portada solo sale en la primera visita de la sesión; sus
+// pruebas están en `sitio-cimientos.spec.ts`. Aquí se da por vista.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.sessionStorage.setItem('sitio:obertura', '1'));
+});
 
 test.describe('páginas de la plataforma', () => {
   for (const pair of PAGES) {
@@ -56,11 +62,17 @@ test.describe('páginas de la plataforma', () => {
 });
 
 test.describe('navegación', () => {
-  test('el encabezado lleva a colecciones y precios', async ({ page }) => {
+  test('la píldora lleva a colecciones y precios', async ({ page }) => {
     await page.goto('/es');
-    const nav = page.getByRole('navigation', { name: 'Principal' });
-    await nav.getByRole('link', { name: 'Colecciones' }).click();
+    await page.getByRole('button', { name: 'Abrir menú' }).click();
+    await page
+      .getByRole('navigation', { name: 'Principal' })
+      .getByRole('link', { name: 'Colecciones' })
+      .click();
     await expect(page).toHaveURL(/\/es\/colecciones$/);
+    // El menú se cierra solo al cambiar de página.
+    await expect(page.getByRole('navigation', { name: 'Principal' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Abrir menú' }).click();
     await page
       .getByRole('navigation', { name: 'Principal' })
       .getByRole('link', { name: 'Precio' })
@@ -125,12 +137,19 @@ test.describe('catálogo', () => {
     await page.goto('/en/collections');
     await page.getByRole('link', { name: /Quince Vueltas/ }).click();
     await expect(page).toHaveURL(/\/en\/collections\/quince-vueltas$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Quince Vueltas' })).toBeVisible();
 
-    // La demo no se descarga hasta que la persona la pide.
-    await expect(page.locator('iframe')).toHaveCount(0);
-    await page.getByRole('button', { name: /Open the live demo/ }).click();
-    const frame = page.frameLocator('iframe');
+    // La demo vive en el teléfono de la página; se monta tras el primer gesto.
+    await page.mouse.move(40, 40);
+    await page.mouse.down();
+    await page.mouse.up();
+    const frame = page.frameLocator('.st-col__phone iframe');
     await expect(frame.locator('.cl-quince-vueltas')).toBeVisible();
+    // Y se abre a pantalla completa en otra pestaña.
+    await expect(page.getByRole('link', { name: /Open the live demo/ })).toHaveAttribute(
+      'href',
+      '/demo/en/quince-vueltas/invitation',
+    );
   });
 
   test('Quince Vueltas deja ver su demo como Sweet 16', async ({ page }) => {
@@ -141,13 +160,15 @@ test.describe('catálogo', () => {
       'true',
     );
 
-    // Elegir el otro tipo de evento ya es pedir la demo: se abre de una vez.
+    // Elegir el otro tipo de evento ya es pedir la demo: se monta de una vez.
     await types.getByRole('button', { name: 'Sweet 16' }).click();
-    await expect(page.locator('iframe')).toHaveAttribute(
+    await expect(page.locator('.st-col__phone iframe')).toHaveAttribute(
       'src',
       '/demo/en/quince-vueltas/invitation/sweet16',
     );
-    await expect(page.frameLocator('iframe').locator('.cl-quince-vueltas')).toBeVisible();
+    await expect(
+      page.frameLocator('.st-col__phone iframe').locator('.cl-quince-vueltas'),
+    ).toBeVisible();
 
     // Una colección con un solo tipo de evento no muestra ese selector.
     await page.goto('/en/collections/contraluz');
