@@ -1,7 +1,7 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Suspense, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 import { DEMO_PIECES, demoHref } from '@/collections/_contract/demo';
 import { getFontPair } from '@/collections/_contract/fontPairs';
@@ -29,6 +29,14 @@ import { estimateEm } from '@/lib/site/fit-text';
 
 type Props = PageProps<'/[locale]/colecciones/[slug]'>;
 
+/**
+ * Las 12 colecciones se generan al compilar (`generateStaticParams`), con todo
+ * su contenido en el HTML: se lee sin JavaScript y el teléfono del catálogo
+ * encuentra a su pareja en el mismo pintado (transición de vista). Por eso la
+ * página no se parte con `<Suspense>`: una dirección desconocida espera y da 404.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return collectionSlugs.map((slug) => ({ slug }));
 }
@@ -54,21 +62,13 @@ export async function generateMetadata(
   });
 }
 
-export default function CollectionPage({ params }: Props) {
-  return (
-    <Suspense fallback={null}>
-      <Collection params={params} />
-    </Suspense>
-  );
-}
-
 /**
  * Página de una colección: su nombre en grande, el teléfono con la demo en vivo
  * y sus capítulos (sección 5 de `docs/ETAPA-2-5-SITIO.md`). Aquí se resuelve
  * todo lo que sale del manifiesto y de `messages`; lo interactivo vive en
  * `CollectionStage`.
  */
-async function Collection({ params }: Pick<Props, 'params'>) {
+export default async function CollectionPage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
   const { locale, slug, manifest } = found;

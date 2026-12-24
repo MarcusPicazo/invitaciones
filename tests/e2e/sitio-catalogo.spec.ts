@@ -167,6 +167,41 @@ test.describe('catálogo', () => {
     expect(errors).toEqual([]);
   });
 
+  test('el teléfono viaja de la tarjeta a la página de la colección', async ({
+    page,
+    isMobile,
+  }) => {
+    // En celular el teléfono de destino queda en parte fuera de la pantalla y
+    // React no lo empareja: ahí la página cambia con la cortina.
+    test.skip(isMobile, 'El viaje del teléfono es de escritorio.');
+    await page.goto('/en/collections');
+    test.skip(
+      !(await page.evaluate(() => typeof document.startViewTransition === 'function')),
+      'Sin View Transitions se usa la cortina (probada en sitio-cimientos).',
+    );
+    const velo = card(page, 'velo');
+    await velo.scrollIntoViewIfNeeded();
+    // Anota los elementos que viajan mientras dura la transición.
+    await page.evaluate(() => {
+      const seen = new Set<string>();
+      (window as unknown as { __viaje: Set<string> }).__viaje = seen;
+      const until = performance.now() + 4000;
+      const look = () => {
+        for (const animation of document.getAnimations()) {
+          const pseudo = (animation.effect as KeyframeEffect | null)?.pseudoElement;
+          if (pseudo) seen.add(pseudo);
+        }
+        if (performance.now() < until) requestAnimationFrame(look);
+      };
+      look();
+    });
+    await velo.getByRole('link', { name: /Velo/ }).click();
+    await expect(page).toHaveURL(/\/en\/collections\/velo$/);
+    await expect
+      .poll(() => page.evaluate(() => [...(window as unknown as { __viaje: Set<string> }).__viaje]))
+      .toContain('::view-transition-group(telefono-velo)');
+  });
+
   test('"Back to collections" vuelve al catálogo', async ({ page }) => {
     await page.goto('/en/collections/marea');
     await page.getByRole('link', { name: 'Back to collections' }).click();
@@ -307,7 +342,7 @@ test.describe('página de colección', () => {
 
   test('una colección de pura ilustración lo dice en su capítulo de medios', async ({ page }) => {
     await page.goto('/es/colecciones/contraluz');
-    await expect(page.locator('[data-cap="media"]')).toContainText(
+    await expect(page.locator('[data-cap="media"]').first()).toContainText(
       'Esta colección es pura ilustración',
     );
     await expect(page.getByRole('group', { name: 'Tipografía' })).toHaveCount(0);

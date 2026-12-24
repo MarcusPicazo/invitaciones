@@ -533,6 +533,8 @@
 
   .st-col__velo {
     position: absolute;
+    z-index: -1;
+    pointer-events: none;
     top: 22%;
     left: 50%;
     width: 150%;
@@ -579,23 +581,33 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+  }
+
+  /* El texto va sobre un panel opaco que se funde hacia el teléfono. */
+  .st-cap__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
-    padding: 36px 20px 22px;
+    border-radius: 28px 28px 0 0;
+    background: var(--tinta-2);
+    padding: 36px 20px 6px;
+  }
+
+  .st-cap__panel::after {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, var(--tinta-2), transparent);
+    content: '';
+    pointer-events: none;
   }
 
   .st-cap--historia {
     position: absolute;
     inset: 0;
-  }
-
-  /* El texto se lee sobre la parte baja del teléfono. */
-  .st-cap::before {
-    position: absolute;
-    inset: 0 0 50%;
-    z-index: -1;
-    border-radius: 28px 28px 0 0;
-    background: linear-gradient(to top, transparent, var(--tinta-2) 38%);
-    content: '';
   }
 
   .st-cap__rotulo {
@@ -775,7 +787,7 @@
 
   .st-cap .st-boton {
     align-self: flex-start;
-    margin-top: 10px;
+    margin-block: 10px 6px;
   }
 
   .st-col__controles {
@@ -833,8 +845,18 @@
     margin-left: -10px;
   }
 
+  /* En celular las tipografías corren en una fila. */
   .st-col__fuentes {
+    flex-wrap: nowrap;
     gap: 6px;
+    margin-right: calc(-1 * var(--st-margen));
+    overflow-x: auto;
+    padding: 3px var(--st-margen) 3px 3px;
+    scrollbar-width: none;
+  }
+
+  .st-col__fuentes::-webkit-scrollbar {
+    display: none;
   }
 
   .st-col__pie {
@@ -952,6 +974,13 @@
       grid-template-columns: 4.6rem minmax(0, 1fr);
     }
 
+    .st-col__fuentes {
+      flex-wrap: wrap;
+      margin-right: 0;
+      overflow: visible;
+      padding: 3px 0;
+    }
+
     .st-col__telefono {
       width: 100%;
       height: auto;
@@ -1004,13 +1033,19 @@
     .st-cap {
       min-height: 64vh;
       justify-content: center;
-      gap: 14px;
       border-top: 1px solid var(--color-raya);
       padding: 56px 0;
       transition: opacity 400ms linear;
     }
 
-    .st-cap::before {
+    .st-cap__panel {
+      gap: 14px;
+      border-radius: 0;
+      background: none;
+      padding: 0;
+    }
+
+    .st-cap__panel::after {
       content: none;
     }
 

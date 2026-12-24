@@ -58,7 +58,7 @@ export default async function PricingPage() {
         <h1
           className="st-precio__titulo titular-gigante"
           style={
-            { '--ancho': Number((headlineEm(word, flourish) * 1.2).toFixed(3)) } as CSSProperties
+            { '--ancho': Number((headlineEm(word, flourish) * 1.32).toFixed(3)) } as CSSProperties
           }
         >
           <span className="st-precio__sube">

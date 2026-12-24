@@ -104,7 +104,7 @@ export interface CollectionStageProps {
 
 const NARROW_QUERY = '(max-width: 899px)';
 /** Sin ningún gesto, la demo se monta este rato después de cargar. */
-const LIVE_AFTER_MS = 2600;
+const LIVE_AFTER_MS = 4000;
 const WAKE_EVENTS = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
 const SECTION_TRIES = 14;
 const SECTION_EVERY_MS = 450;
@@ -371,7 +371,7 @@ export function CollectionStage({
   ];
 
   const body = (card: (typeof cards)[number], index: number) => (
-    <>
+    <div className="st-cap__panel">
       <p className="voz-mono st-cap__rotulo">
         <span className="st-cap__numeral">{card.numeral}</span>
         {card.label}
@@ -384,7 +384,7 @@ export function CollectionStage({
           {labels.tapHint} →
         </p>
       ) : null}
-    </>
+    </div>
   );
 
   return (
