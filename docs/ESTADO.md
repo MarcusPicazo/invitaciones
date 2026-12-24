@@ -18,7 +18,7 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Terminada |
 | 5     | Neón Dulce y Promoción                                             | Terminada |
-| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | Sigue     |
+| 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | En curso  |
 | 7     | Cierre: documentación e informe final                              | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
