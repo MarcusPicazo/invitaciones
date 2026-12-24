@@ -1,0 +1,141 @@
+{
+  "common": {
+    "and": "&",
+    "titled": "{honorific} {name}",
+    "classOf": "Generación {year}",
+    "controls": "Idioma, animaciones y sonido"
+  },
+  "gate": {
+    "for": "Invitación para",
+    "loading": "Cargando…"
+  },
+  "opening": {
+    "label": "Años de desvelos"
+  },
+  "hero": {
+    "tagline": "¡Me gradúo!",
+    "at": "{date} · {time}"
+  },
+  "toss": {
+    "label": "Lanzar el birrete",
+    "title": "Lanza el birrete",
+    "hint": "Arrastra el birrete y suéltalo. O tócalo.",
+    "hintTap": "Toca el birrete para lanzarlo.",
+    "done": "¡Birrete al aire!"
+  },
+  "marquee": {
+    "cheer": "¡Lo logramos!"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "Te guardo un lugar para celebrarlo.",
+      "other": "Les guardo {count} lugares para celebrarlo."
+    },
+    "parents": "Con el orgullo de mi familia",
+    "linksTitle": "Todo lo demás",
+    "siteLink": "Ver todos los detalles",
+    "albumLink": "Ver el álbum"
+  },
+  "stories": {
+    "label": "La invitación en tarjetas",
+    "hint": "Toca para seguir",
+    "when": "Cuándo",
+    "where": "Dónde",
+    "you": "Y tú",
+    "last": "Te espero ahí",
+    "end": "Toca una vez más para confirmar"
+  },
+  "countdown": {
+    "title": "Falta poco",
+    "today": "¡Es hoy!",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos"
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "religious": "Misa de acción de gracias",
+    "civil": "Ceremonia de graduación",
+    "reception": "Fiesta",
+    "other": "Lugar",
+    "map": "Cómo llegar",
+    "mapOf": "Cómo llegar a {name}"
+  },
+  "rsvp": {
+    "title": "¿Vienes?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos vienen?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Alergias o restricciones de alimentación",
+    "message": "Unas palabras para mí",
+    "send": "Enviar respuesta",
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Inténtalo otra vez.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneTitle": "¡Lugar apartado!",
+    "doneYes": {
+      "one": "¡Gracias! Un lugar te espera.",
+      "other": "¡Gracias! {count} lugares los esperan."
+    },
+    "doneNo": "Gracias por avisarme. Te voy a extrañar.",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "label": "Más de la graduación",
+    "portrait": "Retrato de {name}",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Ver el álbum"
+  },
+  "people": {
+    "parents": "Con el orgullo de mi familia"
+  },
+  "story": {
+    "title": "El camino"
+  },
+  "voices": {
+    "title": "Voces",
+    "listen": "Mensaje de voz de {name}",
+    "transcript": "Transcripción"
+  },
+  "schedule": {
+    "title": "El programa",
+    "surprise": "Sorpresa"
+  },
+  "dressCode": {
+    "title": "Vestimenta",
+    "recommended": "Colores sugeridos",
+    "avoid": "Mejor evita"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir",
+    "openOf": "Abrir {name}"
+  },
+  "lodging": {
+    "title": "Dónde quedarse",
+    "code": "Código: {code}",
+    "book": "Reservar",
+    "bookOf": "Reservar en {name}"
+  },
+  "notes": {
+    "title": "Para tomar en cuenta"
+  },
+  "album": {
+    "label": "Álbum",
+    "title": "El álbum del día",
+    "intro": "Aquí vivirán las fotos de la graduación: las de la familia, las de los amigos y las tuyas. Por ahora, así se verá.",
+    "sample": "Imagen de muestra",
+    "photo": "Imagen de muestra {number} de {total}",
+    "count": {
+      "one": "{count} imagen de muestra",
+      "other": "{count} imágenes de muestra"
+    },
+    "siteLink": "Ver la graduación",
+    "invitationLink": "Volver a mi invitación"
+  }
+}

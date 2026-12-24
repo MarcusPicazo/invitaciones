@@ -36,3 +36,9 @@ cúpula.
 
 Para repetir las estándar: `node scripts/collection-captures.mjs <slug> <carpeta> [paleta]`
 con la app corriendo en el puerto 3100.
+
+## Tanda 5 — Neón Dulce y Promoción
+
+`tanda-5/<colección>/`: lo mismo que en las tandas 3 y 4, más las capturas propias de cada
+una (stickers, muro y lámina secreta; birrete, confeti, historias, nombres largos, datos
+mínimos, movimiento reducido).

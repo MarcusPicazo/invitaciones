@@ -288,3 +288,41 @@ test('las colecciones no comparten su JavaScript de diseño', async ({ browser }
     expect(own.length, `archivos propios de ${slug}`).toBeGreaterThan(0);
   }
 });
+
+test.describe('Promoción', () => {
+  test('la demo abre otra variante de apertura con ?intro= y las historias llevan a confirmar', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await page.goto('/demo/es/promocion/invitation?intro=historias&motion=reduced');
+    const root = page.locator('.cl-promocion');
+    await expect(root).toHaveAttribute('data-opening', 'historias');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toBeVisible();
+
+    await page.locator('[data-intro-enter="silent"]').click();
+    // Un toque por tarjeta; el último lleva a la confirmación.
+    const next = root.locator('[data-stories="next"]');
+    const cards = await root.locator('.mk-stories__card').count();
+    expect(cards).toBeGreaterThanOrEqual(3);
+    for (let card = 0; card < cards; card += 1) await next.click({ position: { x: 20, y: 300 } });
+    await expect(page.locator('#pr-rsvp')).toBeInViewport();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+
+  test('una variante de apertura desconocida deja la de siempre', async ({ page }) => {
+    await page.goto('/demo/es/promocion/invitation?intro=no-existe&motion=reduced');
+    await expect(page.locator('.cl-promocion .pr-hero')).toBeVisible();
+    await expect(page.locator('.cl-promocion .mk-stories')).toHaveCount(0);
+  });
+
+  test('el birrete se lanza con el teclado y lo anuncia', async ({ page }) => {
+    await page.goto('/demo/es/promocion/invitation?motion=reduced');
+    await page.locator('[data-intro-enter="silent"]').click();
+    const cap = page.getByRole('button', { name: 'Lanzar el birrete' });
+    await cap.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.pr-toss__done')).toHaveText('¡Birrete al aire!');
+  });
+});

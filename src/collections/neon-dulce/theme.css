@@ -1,0 +1,944 @@
+/*
+ * Neón Dulce · estilos comunes de las tres piezas.
+ *
+ * 1. Todo vive bajo `.cl-neon-dulce`.
+ * 2. Las paletas son de la biblioteca: llegan como `--pal-*` y se reparten en
+ *    las variables `--nd-*` (bloque `[data-palette-source]`). Fondo oscuro: el
+ *    neón es el que dibuja.
+ * 3. Solo se animan `transform`, `opacity` y `clip-path`. El brillo del neón son
+ *    sombras y trazos fijos: lo que parpadea es la opacidad de la capa encendida.
+ * 4. Niveles: `cine` (todo), `suave` (entradas cortas, sin zumbido ni halo) y
+ *    `minimo` (quieto). El bloque de movimiento reducido está al final.
+ */
+
+/* Fondo del documento: lo que se ve al rebotar el scroll. */
+:root:has(.cl-neon-dulce) {
+  background: #050505;
+  color-scheme: dark;
+}
+:root:has(.cl-neon-dulce[data-palette='menta-lila']) {
+  background: #0c1514;
+}
+:root:has(.cl-neon-dulce[data-palette='sol-violeta']) {
+  background: #0d081a;
+}
+:root:has(.cl-neon-dulce[data-palette='lila-plata']) {
+  background: #100c1a;
+}
+
+.cl-neon-dulce {
+  /* Paleta por defecto (rosa neón y negro), por si no llegaran las variables. */
+  --nd-ink: #0a0a0a;
+  --nd-paper: #fff4fa;
+  --nd-accent: #ff3fa4;
+  --nd-hot: #ff3fa4;
+  --nd-second: #7cf5e6;
+  --nd-on-accent: #0a0a0a;
+  --nd-on-second: #0a0a0a;
+
+  --nd-night: color-mix(in oklab, var(--nd-ink) 55%, black);
+  --nd-surface: color-mix(in oklab, var(--nd-night) 90%, var(--nd-paper));
+  --nd-muted: color-mix(in oklab, var(--nd-paper) 76%, var(--nd-ink));
+  --nd-cool: color-mix(in oklab, var(--nd-second) 64%, white);
+  --nd-line: color-mix(in srgb, var(--nd-hot) 46%, transparent);
+  --nd-hair: color-mix(in srgb, var(--nd-paper) 15%, transparent);
+  --nd-off: color-mix(in oklab, var(--nd-hot) 48%, var(--nd-night));
+  /* El neón encendido: centro casi blanco y resplandor del color del tubo. */
+  --nd-lit: color-mix(in oklab, var(--nd-hot) 26%, white);
+  --nd-lit-glow:
+    0 0 0.06em color-mix(in oklab, var(--nd-hot) 70%, white), 0 0 0.28em var(--nd-hot),
+    0 0 0.8em color-mix(in srgb, var(--nd-hot) 60%, transparent);
+
+  /* Lo mismo con el segundo color (el número del letrero, los destellos). */
+  --nd-lit2: color-mix(in oklab, var(--nd-second) 30%, white);
+  --nd-lit2-glow:
+    0 0 0.06em color-mix(in oklab, var(--nd-second) 70%, white), 0 0 0.28em var(--nd-second),
+    0 0 0.8em color-mix(in srgb, var(--nd-second) 60%, transparent);
+
+  --nd-display: var(--nd-font-grotesca), Unbounded, 'Arial Black', system-ui, sans-serif;
+  --nd-body: var(--nd-font-manrope), Manrope, system-ui, sans-serif;
+  --nd-display-weight: 700;
+  /* Ancho medio de una letra del nombre (en em): con él se calcula el tamaño. */
+  --nd-char: 0.8;
+  --nd-track: 0.02em;
+  --nd-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Colores de los módulos de la biblioteca. */
+  --mk-ink: var(--nd-paper);
+  --mk-base: var(--nd-night);
+  --mk-accent: var(--nd-hot);
+  --mk-accent-2: var(--nd-cool);
+  --mk-intro-bg: var(--nd-night);
+  --mk-intro-ink: var(--nd-paper);
+  --mk-curtain-color: #000;
+  --mk-curtain-ink: var(--nd-paper);
+  --mk-media-bg: var(--nd-surface);
+  --mk-cursor-color: var(--nd-hot);
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--nd-night);
+  color: var(--nd-paper);
+  font-family: var(--nd-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  &[data-palette-source] {
+    --nd-ink: var(--pal-ink);
+    --nd-paper: var(--pal-base);
+    --nd-accent: var(--pal-accent);
+    --nd-hot: var(--pal-accent-on-ink);
+    --nd-second: var(--pal-accent2);
+    --nd-on-accent: var(--pal-on-accent);
+    --nd-on-second: var(--pal-on-accent2);
+  }
+
+  &[data-font-pair='fiesta'] {
+    --nd-display: var(--nd-font-fiesta), Gloock, Georgia, serif;
+    --nd-body: var(--nd-font-figtree), Figtree, system-ui, sans-serif;
+    --nd-display-weight: 400;
+    --nd-char: 0.6;
+    --nd-track: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nd-cool);
+    outline-offset: 3px;
+  }
+
+  /* ── La noche: fondo fijo ──────────────────────────────────────────────── */
+
+  .nd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        70% 42% at 10% 0%,
+        color-mix(in srgb, var(--nd-hot) 24%, transparent) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        60% 40% at 100% 38%,
+        color-mix(in srgb, var(--nd-second) 15%, transparent) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        80% 40% at 30% 100%,
+        color-mix(in srgb, var(--nd-hot) 14%, transparent) 0%,
+        transparent 100%
+      ),
+      var(--nd-night);
+    contain: strict;
+
+    /* Trama de puntos, como una pared perforada. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--nd-hair) 1px, transparent 1.6px);
+      background-size: 26px 26px;
+      opacity: 0.55;
+    }
+  }
+
+  /* El halo que sigue al cursor (solo puntero fino, solo `cine`). */
+  .nd-halo .mk-cursor__ring {
+    border-color: color-mix(in srgb, var(--nd-hot) 70%, transparent);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -130px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--nd-hot) 22%, transparent) 0%,
+        transparent 68%
+      );
+    }
+  }
+
+  .nd-halo .mk-cursor__label {
+    color: var(--nd-paper);
+  }
+
+  /* ── Neón: texto y garabatos ───────────────────────────────────────────── */
+
+  .nd-lit {
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  .nd-neon {
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    --nd-tube: var(--nd-hot);
+
+    &[data-tone='2'] {
+      --nd-tube: var(--nd-second);
+    }
+  }
+
+  .nd-neon__halo {
+    stroke: var(--nd-tube);
+    stroke-width: 13;
+    opacity: 0.16;
+  }
+
+  .nd-neon__tube {
+    stroke: var(--nd-tube);
+    stroke-width: 5.5;
+    opacity: 0.9;
+  }
+
+  .nd-neon__core {
+    stroke: color-mix(in oklab, var(--nd-tube) 22%, white);
+    stroke-width: 2;
+  }
+
+  /* ── El nombre: un tubo por letra ──────────────────────────────────────── */
+
+  .nd-name {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    line-height: 1.04;
+    letter-spacing: var(--nd-track);
+  }
+
+  .nd-name__tubes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.06em 0.36em;
+    max-width: 100%;
+    /* Cabe la palabra más larga en el ancho disponible; con muchos nombres, baja. */
+    font-size: clamp(
+      1.5rem,
+      min(
+        calc((100cqi - 1.5rem) / (var(--nd-len, 6) * var(--nd-char))),
+        calc(8.4rem / (0.7 + var(--nd-words, 1) * 0.3))
+      ),
+      7rem
+    );
+  }
+
+  .nd-name__word {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .nd-tube {
+    position: relative;
+    display: inline-block;
+
+    /* El tubo apagado: solo el contorno de vidrio. */
+    &::before {
+      content: attr(data-c);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--nd-off);
+    }
+  }
+
+  .nd-tube__lit {
+    position: relative;
+    display: inline-block;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  .nd-name__last {
+    font-family: var(--nd-body);
+    font-size: clamp(0.8rem, 3.4cqi, 1rem);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--nd-muted);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Zumbido del neón: de vez en cuando un tubo titubea (solo `cine`). */
+  &[data-level='cine'] {
+    .nd-name__word:first-child .nd-tube:nth-child(2) .nd-tube__lit,
+    .nd-sign__number {
+      animation: nd-buzz 7s linear 2s infinite;
+    }
+  }
+
+  /* ── El letrero grande ─────────────────────────────────────────────────── */
+
+  .nd-sign {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    container-type: inline-size;
+  }
+
+  .nd-sign__ring {
+    position: absolute;
+    inset: 7%;
+    border: 3px solid var(--nd-lit);
+    border-radius: 14cqi;
+    box-shadow:
+      0 0 14px var(--nd-hot),
+      0 0 44px color-mix(in srgb, var(--nd-hot) 45%, transparent),
+      inset 0 0 14px var(--nd-hot);
+  }
+
+  .nd-sign__number {
+    position: relative;
+    font-family: var(--nd-display);
+    font-weight: 800;
+    font-size: 40cqi;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--nd-lit2);
+    text-shadow: var(--nd-lit2-glow);
+  }
+
+  &[data-font-pair='fiesta'] .nd-sign__number {
+    font-weight: 400;
+    font-size: 48cqi;
+  }
+
+  .nd-sign__doodle {
+    position: absolute;
+    width: 20cqi;
+  }
+  .nd-sign__doodle--a {
+    inset: 13% auto auto 13%;
+    rotate: -14deg;
+  }
+  .nd-sign__doodle--b {
+    inset: 14% 13% auto auto;
+    width: 17cqi;
+    rotate: 12deg;
+  }
+  .nd-sign__doodle--c {
+    inset: auto 14% 13% auto;
+    width: 18cqi;
+    rotate: 8deg;
+  }
+  .nd-sign__doodle--d {
+    inset: auto auto 14% 14%;
+    width: 15cqi;
+  }
+
+  /* ── Transición propia: apagón y encendido ─────────────────────────────── */
+
+  .nd-blackout__sign {
+    width: min(34vw, 150px);
+  }
+
+  &:not([data-level='minimo']) {
+    .nd-blackout[data-state='cover'] {
+      transition: none;
+      animation: nd-lights-out 0.3s linear both;
+    }
+
+    .nd-blackout[data-state='uncover'] {
+      transition: none;
+      animation: nd-lights-on 0.3s linear both;
+    }
+
+    .nd-blackout[data-state='cover'] .nd-blackout__sign {
+      animation: nd-flicker 0.5s linear both;
+    }
+  }
+
+  /* ── Controles fijos ───────────────────────────────────────────────────── */
+
+  /* Arriba de la llegada: el idioma y las animaciones se cambian antes de entrar. */
+  .nd-controls {
+    position: absolute;
+    inset: max(0.6rem, env(safe-area-inset-top)) 0.6rem auto auto;
+    z-index: 110;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: calc(100% - 1.2rem);
+    font-family: var(--nd-body);
+  }
+
+  .nd-controls__lang,
+  .nd-controls .mk-toggle,
+  .nd-controls__sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--nd-hair);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nd-night) 84%, transparent);
+    color: var(--nd-paper);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .nd-controls__sound {
+    padding: 0;
+  }
+
+  /* ── Marquesinas ───────────────────────────────────────────────────────── */
+
+  .nd-marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    margin-block: 1rem;
+    padding-block: 0.8rem;
+    border-block: 1px solid var(--nd-line);
+    background: color-mix(in srgb, var(--nd-night) 82%, transparent);
+    transform: rotate(-1.4deg) scale(1.03);
+
+    &[data-reverse] {
+      transform: rotate(1.2deg) scale(1.03);
+    }
+  }
+
+  .nd-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: nd-run 44s linear infinite;
+  }
+
+  .nd-marquee[data-reverse] .nd-marquee__track {
+    animation-direction: reverse;
+  }
+
+  .nd-marquee__group {
+    display: flex;
+    flex: none;
+  }
+
+  .nd-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.3rem;
+    padding-inline-end: 1.3rem;
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(0.9rem, 3.6vw, 1.25rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--nd-paper);
+
+    &::after {
+      content: '✦';
+      color: var(--nd-cool);
+      font-size: 0.8em;
+    }
+
+    &:nth-child(even) {
+      color: var(--nd-hot);
+    }
+  }
+
+  &[data-level='suave'] .nd-marquee__track {
+    animation-duration: 70s;
+  }
+
+  /* ── Estructura ────────────────────────────────────────────────────────── */
+
+  .nd-main {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+  }
+
+  .nd-section {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1.4rem;
+    width: min(100% - 2.5rem, 46rem);
+    margin-inline: auto;
+    padding-block: clamp(3.2rem, 10vw, 5.5rem);
+    text-align: center;
+  }
+
+  .nd-section__head {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+  }
+
+  .nd-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--nd-cool);
+    overflow-wrap: anywhere;
+  }
+
+  .nd-title {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(1.45rem, 6.2vw, 2.3rem);
+    line-height: 1.12;
+    letter-spacing: var(--nd-track);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+
+    /* Subrayado de neón. */
+    &::after {
+      content: '';
+      display: block;
+      width: 3.2rem;
+      height: 3px;
+      margin: 0.9rem auto 0;
+      border-radius: 3px;
+      background: var(--nd-lit);
+      box-shadow:
+        0 0 8px var(--nd-hot),
+        0 0 20px var(--nd-hot);
+    }
+  }
+
+  .nd-title--card::after {
+    display: none;
+  }
+
+  .nd-text {
+    max-width: 34rem;
+    color: var(--nd-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .nd-text--lead {
+    font-size: clamp(1.1rem, 4.4vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--nd-paper);
+    text-wrap: balance;
+  }
+
+  .nd-small {
+    font-size: 0.875rem;
+    color: var(--nd-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .nd-big {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(1.5rem, 7vw, 2.6rem);
+    line-height: 1.1;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .nd-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--nd-line);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--nd-surface) 88%, transparent);
+    box-shadow: 0 0 34px -18px var(--nd-hot);
+
+    h3 {
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: 1.05rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      color: var(--nd-muted);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .nd-cards {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .nd-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0.5rem 1.7rem;
+    border: 2px solid var(--nd-accent);
+    border-radius: 999px;
+    background: var(--nd-accent);
+    color: var(--nd-on-accent);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 22px -6px var(--nd-accent);
+    transition: transform 0.3s var(--nd-ease);
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .nd-button--ghost {
+    border-color: var(--nd-hot);
+    background: transparent;
+    color: var(--nd-paper);
+    box-shadow: none;
+  }
+
+  .nd-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nd-hot);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+
+  /* ── Portada ───────────────────────────────────────────────────────────── */
+
+  .nd-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1.5rem;
+    min-height: 100svh;
+    padding: 5.5rem 1.25rem 4rem;
+    text-align: center;
+  }
+
+  .nd-hero__text {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    width: min(100%, 60rem);
+    container-type: inline-size;
+  }
+
+  .nd-hero__date {
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+    font-weight: 600;
+    color: var(--nd-paper);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .nd-hero__place {
+    font-size: 0.9rem;
+    color: var(--nd-muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Cuenta regresiva ──────────────────────────────────────────────────── */
+
+  .nd-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: min(100%, 30rem);
+  }
+
+  .nd-count__unit {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 0.2rem;
+    border: 1px solid var(--nd-line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--nd-surface) 88%, transparent);
+
+    dd {
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: clamp(1.25rem, 6.4vw, 2rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--nd-lit);
+      text-shadow: var(--nd-lit-glow);
+    }
+
+    dt {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nd-muted);
+    }
+  }
+
+  /* ── Lugares ───────────────────────────────────────────────────────────── */
+
+  .nd-venues {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .nd-venue .nd-venue__name {
+    font-size: 1.2rem;
+  }
+
+  .nd-venue .nd-venue__time {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: 1.3rem;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  /* ── Más por ver y pie ─────────────────────────────────────────────────── */
+
+  .nd-more__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .nd-footer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 2rem 1.25rem 3rem;
+    border-top: 1px solid var(--nd-hair);
+    text-align: center;
+  }
+
+  .nd-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--nd-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* ── Entradas al hacer scroll (se arman desde JavaScript) ──────────────── */
+
+  [data-rise][data-armed] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  [data-rise][data-armed][data-in] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s linear,
+      transform 0.9s var(--nd-ease);
+  }
+
+  &[data-level='suave'] {
+    [data-rise][data-armed] {
+      transform: translate3d(0, 10px, 0);
+    }
+
+    [data-rise][data-armed][data-in] {
+      transition-duration: 0.4s, 0.5s;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .nd-venues,
+    .nd-cards {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+  }
+}
+
+@keyframes nd-run {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nd-buzz {
+  0%,
+  91%,
+  94%,
+  97%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.35;
+  }
+  95.5% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes nd-flicker {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.2;
+  }
+  58%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Apagón: la luz titubea y se va. */
+@keyframes nd-lights-out {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.8;
+  }
+  34% {
+    opacity: 0.25;
+  }
+  52% {
+    opacity: 0.94;
+  }
+  66% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Encendido: vuelve a trompicones, como un tubo frío. */
+@keyframes nd-lights-on {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.35;
+  }
+  36% {
+    opacity: 0.9;
+  }
+  58% {
+    opacity: 0.2;
+  }
+  72% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Movimiento reducido y nivel `minimo`: nada corre, nada parpadea, nada sube.
+ * Quedan solo los fundidos de la biblioteca.
+ */
+:is(
+  [data-motion='reduced'] .cl-neon-dulce,
+  .cl-neon-dulce[data-motion='reduced'],
+  .cl-neon-dulce[data-level='minimo']
+) {
+  .nd-marquee__track,
+  .nd-tube__lit,
+  .nd-sign__number,
+  .nd-blackout,
+  .nd-blackout__sign {
+    animation: none !important;
+  }
+
+  .nd-marquee {
+    transform: none;
+  }
+
+  [data-rise] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nd-button {
+    transition: none;
+  }
+}
+
+/* Modo ligero: sin zumbido ni marquesinas corriendo. */
+.cl-neon-dulce[data-lite='true'] {
+  .nd-marquee__track,
+  .nd-tube__lit,
+  .nd-sign__number {
+    animation: none;
+  }
+}

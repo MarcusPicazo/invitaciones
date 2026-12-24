@@ -1,0 +1,23 @@
+/*
+ * Neón Dulce · álbum (vista estática): el letrero, el nombre y el muro.
+ */
+.cl-neon-dulce[data-piece='album'] {
+  .nd-hero--album {
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+
+  .nd-hero__sign {
+    width: min(52vw, 13rem);
+  }
+
+  .nd-album {
+    padding-top: 2.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .nd-album {
+      width: min(100% - 2.5rem, 68rem);
+    }
+  }
+}

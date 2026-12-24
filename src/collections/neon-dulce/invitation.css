@@ -1,0 +1,571 @@
+/*
+ * Neón Dulce · invitación: llegada, apertura (el letrero se enciende), la
+ * variante en historias, la carta, el tablero de stickers y la confirmación.
+ */
+.cl-neon-dulce[data-piece='invitation'] {
+  /* ── Llegada y apertura ────────────────────────────────────────────────── */
+
+  .nd-intro {
+    font-family: var(--nd-body);
+
+    /* Al entrar, apagón: el fondo de la llegada se va y queda la pieza a oscuras. */
+    &:not([data-phase='gate']) {
+      --mk-intro-backdrop: calc(1 - var(--mk-intro-progress) * 14);
+    }
+
+    .mk-intro__backdrop {
+      background:
+        radial-gradient(
+          80% 50% at 50% 0%,
+          color-mix(in srgb, var(--nd-hot) 26%, transparent) 0%,
+          transparent 100%
+        ),
+        radial-gradient(
+          70% 40% at 50% 100%,
+          color-mix(in srgb, var(--nd-second) 14%, transparent) 0%,
+          transparent 100%
+        ),
+        var(--nd-night);
+    }
+
+    .mk-intro__content {
+      width: 100%;
+      gap: 0.9rem;
+      container-type: inline-size;
+    }
+
+    .mk-intro__button {
+      border-color: var(--nd-line);
+      color: var(--nd-paper);
+      font-weight: 700;
+    }
+
+    .mk-intro__button--primary {
+      border-color: var(--nd-accent);
+      background: var(--nd-accent);
+      color: var(--nd-on-accent);
+      box-shadow: 0 0 24px -6px var(--nd-accent);
+    }
+
+    .mk-intro__skip {
+      border-color: var(--nd-hair);
+      background: color-mix(in srgb, var(--nd-night) 80%, transparent);
+      color: var(--nd-paper);
+    }
+  }
+
+  .nd-gate__guest {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+
+    strong {
+      font-size: clamp(1.15rem, 5vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* Un poco menor: cabe en un renglón con la fuente definitiva y con la de respaldo. */
+  .nd-gate__date {
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .nd-gate__hint {
+    color: var(--nd-muted);
+    letter-spacing: 0.14em;
+  }
+
+  /* ── Portada: el letrero ───────────────────────────────────────────────── */
+
+  .nd-hero__deco {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .nd-hero__number {
+    margin-bottom: 0.6rem;
+    font-family: var(--nd-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 26cqi, 8.5rem);
+    line-height: 1;
+    color: var(--nd-lit2);
+    text-shadow: var(--nd-lit2-glow);
+  }
+
+  .nd-hero__doodle {
+    position: absolute;
+    width: clamp(3.4rem, 17vw, 6.5rem);
+  }
+  .nd-hero__doodle--a {
+    inset: 16% auto auto 6%;
+    rotate: -16deg;
+  }
+  .nd-hero__doodle--b {
+    inset: 20% 6% auto auto;
+    width: clamp(2.8rem, 13vw, 5rem);
+    rotate: 14deg;
+  }
+  .nd-hero__doodle--c {
+    inset: auto 7% 8% auto;
+    rotate: 10deg;
+  }
+
+  .nd-hero__scroll {
+    position: absolute;
+    inset: auto 0 1.4rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--nd-muted);
+  }
+
+  /* Durante la apertura, lo que no es el nombre espera a que el letrero prenda. */
+  .nd-hero[data-opening]
+    :is(.nd-hero__rest, .nd-hero__deco, .nd-name__last, .mk-stories__bars, .mk-stories__pause) {
+    opacity: var(--nd-reveal, 0);
+  }
+
+  /* ── Variante en historias ─────────────────────────────────────────────── */
+
+  .nd-hero--stories {
+    display: block;
+    padding: 0;
+  }
+
+  .nd-stories {
+    --mk-stories-bg: transparent;
+    --mk-stories-ink: var(--nd-paper);
+    --mk-stories-bar: var(--nd-lit);
+    --mk-stories-radius: 0;
+    width: 100%;
+    height: 100svh;
+    aspect-ratio: auto;
+
+    .mk-stories__bars {
+      padding-top: max(4.2rem, env(safe-area-inset-top));
+      padding-inline: 1.25rem;
+    }
+
+    .mk-stories__pause {
+      inset-block-start: auto;
+      inset-block-end: 1rem;
+    }
+  }
+
+  .nd-story {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1.1rem;
+    width: 100%;
+    height: 100%;
+    padding: 6.5rem 1.5rem 4.5rem;
+    text-align: center;
+    container-type: inline-size;
+  }
+
+  .nd-story__big {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(2rem, 12cqi, 4.6rem);
+    line-height: 1.05;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .nd-story__venue {
+    display: grid;
+    gap: 0.2rem;
+    max-width: 100%;
+
+    strong {
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: clamp(1.1rem, 6cqi, 1.9rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      color: var(--nd-lit);
+      text-shadow: var(--nd-lit-glow);
+      font-weight: 700;
+    }
+  }
+
+  .nd-story__sign {
+    width: min(46cqi, 26svh);
+  }
+
+  /* ── La carta ──────────────────────────────────────────────────────────── */
+
+  .nd-letter__to {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(1.3rem, 6vw, 2rem);
+    line-height: 1.15;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+    overflow-wrap: anywhere;
+  }
+
+  .nd-letter__passes {
+    font-weight: 700;
+    color: var(--nd-cool);
+  }
+
+  .nd-letter__note {
+    padding: 0.7rem 1.1rem;
+    border: 1px dashed var(--nd-line);
+    border-radius: 14px;
+    font-size: 0.92rem;
+    color: var(--nd-muted);
+  }
+
+  .nd-letter__parents {
+    display: grid;
+    gap: 0.4rem;
+
+    li {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Tablero de stickers ───────────────────────────────────────────────── */
+
+  .nd-board-wrap {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .nd-board {
+    --nd-stk-size: clamp(72px, 24cqi, 128px);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px dashed var(--nd-line);
+    border-radius: 26px;
+    background:
+      radial-gradient(circle, var(--nd-hair) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      color-mix(in srgb, var(--nd-surface) 86%, transparent);
+    container-type: inline-size;
+  }
+
+  .nd-sticker {
+    position: absolute;
+    inset: calc(var(--y) * 1%) auto auto calc(var(--x) * 1%);
+    width: calc(var(--nd-stk-size) * var(--s));
+    aspect-ratio: 1;
+    margin: calc(var(--nd-stk-size) * var(--s) / -2) 0 0 calc(var(--nd-stk-size) * var(--s) / -2);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    rotate: var(--r);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-held] {
+      cursor: grabbing;
+    }
+  }
+
+  .nd-stk {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    --nd-stk: var(--nd-accent);
+
+    &[data-tone='1'] {
+      --nd-stk: var(--nd-second);
+    }
+    &[data-tone='2'] {
+      --nd-stk: color-mix(in oklab, var(--nd-accent) 45%, white);
+    }
+    &[data-tone='3'] {
+      --nd-stk: color-mix(in oklab, var(--nd-second) 50%, var(--nd-accent));
+    }
+  }
+
+  .nd-stk__cut {
+    fill: var(--nd-stk);
+    stroke: #fff;
+    stroke-width: 8;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .nd-stk__ink,
+  .nd-stk__shine {
+    fill: none;
+    stroke: #16101c;
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nd-stk__shine {
+    stroke: #fff;
+    stroke-width: 4;
+    opacity: 0.75;
+  }
+
+  /* La lámina secreta, debajo de la pila del centro. */
+  .nd-secret {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.25rem;
+    width: 34cqi;
+    aspect-ratio: 4 / 5;
+    margin: -21.25cqi 0 0 -17cqi;
+    padding: 0.5rem;
+    border: 1px solid var(--nd-line);
+    border-radius: 16px;
+    background: var(--nd-night);
+    opacity: 0.55;
+
+    .nd-label {
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+    }
+
+    /* El título espera a que la descubran. */
+    .nd-secret__title {
+      opacity: 0;
+    }
+
+    &[data-found] {
+      opacity: 1;
+      border-color: var(--nd-lit);
+
+      .nd-secret__title {
+        opacity: 1;
+      }
+
+      box-shadow:
+        0 0 12px var(--nd-hot),
+        0 0 40px color-mix(in srgb, var(--nd-hot) 50%, transparent);
+    }
+  }
+
+  .nd-secret__art {
+    width: 46%;
+  }
+
+  .nd-secret__title {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(0.62rem, 3.3cqi, 1rem);
+    line-height: 1.15;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  &:not([data-level='minimo']) .nd-secret[data-found] {
+    animation: nd-flicker 0.7s linear both;
+  }
+
+  .nd-board__hint {
+    max-width: 30rem;
+
+    /* Con el secreto descubierto, aquí va su explicación. */
+    &[data-found] {
+      color: var(--nd-paper);
+      font-weight: 600;
+    }
+  }
+
+  /* ── Confirmación ──────────────────────────────────────────────────────── */
+
+  .nd-rsvp__card {
+    gap: 1rem;
+    padding: 2rem 1.25rem;
+  }
+
+  .nd-form {
+    display: grid;
+    gap: 1.1rem;
+    width: 100%;
+  }
+
+  .nd-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+
+    button {
+      min-height: 52px;
+      padding: 0.4rem 0.6rem;
+      border: 2px solid var(--nd-line);
+      border-radius: 16px;
+      background: transparent;
+      color: var(--nd-paper);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+
+      &[aria-pressed='true'] {
+        border-color: var(--nd-accent);
+        background: var(--nd-accent);
+        color: var(--nd-on-accent);
+        box-shadow: 0 0 22px -6px var(--nd-accent);
+      }
+    }
+  }
+
+  .nd-stepper {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .nd-stepper__row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    button {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--nd-line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--nd-paper);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    output {
+      min-width: 2ch;
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: 1.8rem;
+      color: var(--nd-lit);
+      text-shadow: var(--nd-lit-glow);
+    }
+  }
+
+  .nd-field {
+    display: grid;
+    gap: 0.4rem;
+    text-align: start;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--nd-muted);
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--nd-line);
+      border-radius: 14px;
+      background: var(--nd-night);
+      color: var(--nd-paper);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+      resize: vertical;
+    }
+  }
+
+  .nd-hold {
+    --mk-confirm-size: 128px;
+    margin-top: 0.4rem;
+    color: var(--nd-paper);
+
+    &:not([data-state='done']) .mk-confirm__core {
+      background: var(--nd-night);
+    }
+
+    .mk-confirm__caption {
+      font-weight: 700;
+    }
+  }
+
+  .nd-hold__heart {
+    width: 62px;
+  }
+
+  .nd-done {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .nd-done__title {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+    line-height: 1.15;
+    color: var(--nd-lit) !important;
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  &:not([data-level='minimo']) .nd-rsvp__card[data-done] .nd-done__title {
+    animation: nd-flicker 0.8s linear both;
+  }
+
+  .nd-form__error {
+    color: var(--nd-paper) !important;
+    font-weight: 700;
+  }
+
+  @media (min-width: 720px) {
+    .nd-board {
+      aspect-ratio: 16 / 10;
+    }
+
+    .nd-secret {
+      width: 24cqi;
+      margin: -15cqi 0 0 -12cqi;
+    }
+
+    .nd-hero__doodle--a {
+      inset: 22% auto auto 14%;
+    }
+    .nd-hero__doodle--b {
+      inset: 24% 14% auto auto;
+    }
+    .nd-hero__doodle--c {
+      inset: auto 18% 18% auto;
+    }
+  }
+}
+
+:is(
+  [data-motion='reduced'] .cl-neon-dulce,
+  .cl-neon-dulce[data-motion='reduced'],
+  .cl-neon-dulce[data-level='minimo']
+) {
+  .nd-secret,
+  .nd-done__title {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,367 @@
+/*
+ * Promoción · página del evento: portada con retrato, línea de tiempo con su
+ * barra de capítulos, voces, programa y lo demás. Todo bajo `[data-piece='site']`.
+ */
+.cl-promocion[data-piece='site'] {
+  /* ── Portada con retrato ───────────────────────────────────────────────── */
+
+  .pr-hero--site {
+    justify-content: flex-start;
+    gap: 1.8rem;
+    min-height: 0;
+    padding-top: 5rem;
+  }
+
+  .pr-portrait {
+    position: relative;
+    z-index: 1;
+    width: min(74%, 330px);
+    margin-top: 2.4rem;
+    margin-left: auto;
+    border: 2px solid var(--pr-paper);
+    box-shadow: -12px 12px 0 var(--pr-fill);
+  }
+
+  .pr-hero__intro {
+    margin-top: 0.4rem;
+  }
+
+  .pr-parents {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+  }
+
+  .pr-parents li {
+    font-weight: 700;
+  }
+
+  /* ── Línea de tiempo ───────────────────────────────────────────────────── */
+
+  .pr-rail {
+    --mk-rail-z: 40;
+    color: var(--pr-paper);
+  }
+
+  /* La barra de capítulos va al borde: el contenido le deja su carril. */
+  .pr-story-section {
+    padding-right: 3.4rem;
+  }
+
+  .pr-timeline {
+    display: grid;
+    gap: 3.4rem;
+    width: 100%;
+  }
+
+  .pr-stage {
+    display: grid;
+    gap: 0.8rem;
+    scroll-margin-top: 5rem;
+    outline: none;
+  }
+
+  /* El año de cada etapa, gigante y en contorno. */
+  .pr-stage__label {
+    color: transparent;
+    font-family: var(--pr-display);
+    font-size: clamp(3.2rem, 21vw, 9rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 0.86;
+    -webkit-text-stroke: 1.5px var(--pr-accent);
+    overflow-wrap: anywhere;
+  }
+
+  .pr-stage__body {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .pr-stage__art {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 2px solid var(--pr-paper);
+    background: var(--pr-surface);
+  }
+
+  .pr-stage__title {
+    font-size: clamp(1.2rem, 5.4vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* ── Voces ─────────────────────────────────────────────────────────────── */
+
+  .pr-voices {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .pr-voice {
+    padding: 1.5rem 1.2rem;
+    border: 1px solid var(--pr-hair);
+    background: var(--pr-surface);
+  }
+
+  .pr-voice:nth-child(3n + 2) {
+    border-color: var(--pr-fill);
+    background: var(--pr-fill);
+    color: var(--pr-on-fill);
+
+    .pr-label,
+    .pr-voice__who span {
+      color: var(--pr-on-fill);
+    }
+
+    .pr-voice__text::before {
+      color: var(--pr-on-fill);
+    }
+  }
+
+  .pr-voice figure {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .pr-voice__audio {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .pr-voice__text {
+    display: grid;
+    gap: 0.5rem;
+    font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-voice__text::before {
+    content: '“';
+    height: 0.5em;
+    color: var(--pr-accent);
+    font-family: var(--pr-display);
+    font-size: 3.4em;
+    font-weight: 800;
+    line-height: 0.9;
+  }
+
+  .pr-voice__who {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .pr-voice__who strong {
+    font-weight: 800;
+  }
+
+  .pr-voice__who span {
+    color: var(--pr-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ── Programa ──────────────────────────────────────────────────────────── */
+
+  .pr-schedule {
+    display: grid;
+    width: 100%;
+    border-top: 2px solid var(--pr-paper);
+  }
+
+  .pr-schedule li {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--pr-hair);
+    overflow-wrap: anywhere;
+  }
+
+  .pr-schedule time {
+    color: var(--pr-accent);
+    font-family: var(--pr-display);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .pr-schedule h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .pr-schedule p {
+    color: var(--pr-muted);
+  }
+
+  .pr-schedule li[data-highlight] h3 {
+    font-family: var(--pr-display);
+    font-size: clamp(1.25rem, 5.6vw, 2rem);
+    font-weight: var(--pr-weight);
+    letter-spacing: var(--pr-track);
+    line-height: 1.02;
+    text-transform: var(--pr-case);
+  }
+
+  /* ── Vestimenta ────────────────────────────────────────────────────────── */
+
+  .pr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pr-chips li {
+    padding: 0.5em 0.9em;
+    border: 2px solid var(--pr-paper);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .pr-swatches {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .pr-swatches ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+  }
+
+  .pr-swatches li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .pr-swatches__dot {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--pr-paper);
+    background: var(--pr-swatch);
+  }
+
+  /* ── Notas ─────────────────────────────────────────────────────────────── */
+
+  .pr-notes {
+    display: grid;
+    width: 100%;
+    border-top: 2px solid var(--pr-paper);
+  }
+
+  .pr-note {
+    border-bottom: 1px solid var(--pr-hair);
+  }
+
+  .pr-note summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.8rem 0;
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .pr-note summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pr-note summary::after {
+    content: '+';
+    flex: none;
+    color: var(--pr-accent);
+    font-family: var(--pr-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .pr-note[open] summary::after {
+    content: '−';
+  }
+
+  .pr-note p {
+    max-width: 34em;
+    padding-bottom: 1.1rem;
+    color: var(--pr-muted);
+  }
+
+  /* ── Cierre ────────────────────────────────────────────────────────────── */
+
+  .pr-closing__signature {
+    color: var(--pr-accent);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 760px) {
+    .pr-hero--site {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 3rem;
+      min-height: 100svh;
+    }
+
+    .pr-hero--site .pr-hero__text {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .pr-portrait {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 400px;
+      margin-top: 0;
+    }
+
+    .pr-hero--site .pr-name__first {
+      font-size: clamp(
+        1.9rem,
+        calc(min(58vw - 5rem, 44rem) / (var(--pr-len, 9) * var(--pr-char))),
+        10rem
+      );
+    }
+
+    .pr-story-section {
+      padding-right: 6rem;
+    }
+
+    .pr-stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .pr-stage__label {
+      font-size: clamp(3.2rem, 11vw, 9rem);
+    }
+
+    .pr-voices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .pr-schedule li {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+}
