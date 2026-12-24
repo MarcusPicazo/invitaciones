@@ -1,0 +1,918 @@
+/*
+ * Piedra · estilos comunes de las tres piezas (prefijo `pd-`).
+ *
+ * 1. Todo vive bajo `.cl-piedra`.
+ * 2. Piedra no tiene paletas propias: los colores llegan como `--pal-*` (paletas
+ *    de la biblioteca y "Mi color") y aquí se reparten. Es una colección clara:
+ *    `base` es la cantera y `ink` el texto; de mezclarlos salen las cuatro
+ *    piedras de los muros. `accent` es el metal (cobre, oro) de las etiquetas.
+ * 3. La luz "volumétrica" son gradientes recortados (`.pd-beams`); el relieve
+ *    son capas iguales desplazadas (`.pd-mono`). Ningún filtro.
+ * 4. Lo primero que se ve entra con CSS; lo que depende del scroll, con
+ *    `usePiedraMotion` y `Nave`. Solo se animan `transform`, `opacity` y `clip-path`.
+ * 5. El bloque de movimiento reducido del final es obligatorio.
+ */
+
+/* Fondo del documento: es lo que se ve al rebotar el scroll. */
+:root:has(.cl-piedra) {
+  background: #ede9e3;
+  color-scheme: light;
+}
+:root:has(.cl-piedra[data-palette='esmoquin']) {
+  background: #fff;
+}
+:root:has(.cl-piedra[data-palette='medianoche-oro']) {
+  background: #f2eee6;
+}
+:root:has(.cl-piedra[data-palette='arena-coral']) {
+  background: #f8f2e8;
+}
+
+.cl-piedra {
+  --pd-base: #ede9e3;
+  --pd-ink: #1f1d1b;
+  --pd-soft: #ddd7ce;
+  --pd-on-soft: #1f1d1b;
+  --pd-accent: #8a5233;
+  --pd-accent-on-ink: #cf9069;
+  --pd-accent-raw: #b5704a;
+
+  /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
+  &[data-palette-source] {
+    --pd-base: var(--pal-base);
+    --pd-ink: var(--pal-ink);
+    --pd-soft: var(--pal-soft);
+    --pd-on-soft: var(--pal-on-soft);
+    --pd-accent: var(--pal-accent-on-base);
+    --pd-accent-on-ink: var(--pal-accent-on-ink);
+    --pd-accent-raw: var(--pal-accent);
+  }
+
+  /* Las cuatro piedras: de la más clara (al fondo, con bruma) a la más cercana. */
+  --pd-stone-1: color-mix(in srgb, var(--pd-ink) 7%, var(--pd-base));
+  --pd-stone-2: color-mix(in srgb, var(--pd-ink) 15%, var(--pd-base));
+  --pd-stone-3: color-mix(in srgb, var(--pd-ink) 27%, var(--pd-base));
+  --pd-stone-4: color-mix(in srgb, var(--pd-ink) 44%, var(--pd-base));
+  --pd-dark: color-mix(in srgb, var(--pd-ink) 90%, var(--pd-base));
+  /* La luz: casi blanca, con un punto del metal de la paleta. */
+  --pd-lit: color-mix(in srgb, var(--pd-base) 40%, #fff);
+  --pd-ray: color-mix(in srgb, var(--pd-accent-raw) 14%, #fff);
+  --pd-shade: color-mix(in srgb, var(--pd-ink) 58%, var(--pd-base));
+  --pd-gutter: clamp(1.25rem, 5vw, 4rem);
+  --pd-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pd-names-delay: 4.5s;
+  /* Grano de cantera: ruido fijo, se pinta una sola vez por baldosa. */
+  --pd-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Color del texto, del fondo y de las etiquetas en la franja donde se está. */
+  --pd-fg: var(--pd-ink);
+  --pd-here: var(--pd-base);
+  --pd-tag: var(--pd-accent);
+
+  [data-tone='soft'] {
+    --pd-fg: var(--pd-on-soft);
+    --pd-here: var(--pd-soft);
+    --pd-tag: var(--pd-on-soft);
+  }
+
+  [data-tone='ink'] {
+    --pd-fg: var(--pd-base);
+    --pd-here: var(--pd-ink);
+    --pd-tag: var(--pd-accent-on-ink);
+  }
+
+  &,
+  [data-tone] {
+    --pd-muted: color-mix(in srgb, var(--pd-fg) 78%, var(--pd-here));
+    --pd-line: color-mix(in srgb, var(--pd-fg) 26%, transparent);
+    --pd-tint: color-mix(in srgb, var(--pd-fg) 6%, var(--pd-here));
+    --pd-carve: color-mix(in srgb, var(--pd-fg) 20%, var(--pd-here));
+  }
+
+  /* Sobre una lápida teñida el acento ya no alcanza el contraste: las etiquetas van en tinta. */
+  .pd-venues li,
+  .pd-card {
+    --pd-tag: var(--pd-fg);
+  }
+
+  /* Biblioteca de movimiento: sus controles toman los colores de Piedra. */
+  --mk-ink: var(--pd-ink);
+  --mk-base: var(--pd-base);
+  --mk-accent: var(--pd-ink);
+  --mk-curtain-color: var(--pd-shade);
+  --mk-curtain-ink: var(--pd-base);
+
+  /* Pares tipográficos. */
+  --pd-font-display: var(--pd-font-romana-display);
+  --pd-font-text: var(--pd-font-romana-text);
+  --pd-display-scale: 1;
+  --pd-display-track: 0.06em;
+  --pd-display-weight: 500;
+
+  &[data-font-pair='editorial'] {
+    --pd-font-display: var(--pd-font-editorial-display);
+    --pd-font-text: var(--pd-font-editorial-text);
+    --pd-display-scale: 1.04;
+    --pd-display-track: 0.03em;
+    --pd-display-weight: 400;
+  }
+
+  &[data-level='suave'] {
+    --pd-names-delay: 2.9s;
+  }
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--pd-base) var(--pd-grain);
+  color: var(--pd-ink);
+  font-family: var(--pd-font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  /* Sin peso propio (`:where`): no pisan los controles de la biblioteca de movimiento. */
+  :where(button, input, textarea) {
+    color: inherit;
+    font: inherit;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pd-fg);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  /* ── Arte ─────────────────────────────────────────────────────────────── */
+
+  .pd-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pd-a-air {
+    fill: var(--pd-lit);
+  }
+  [data-tint='1'] > .pd-a-air {
+    fill: color-mix(in srgb, var(--pd-accent-raw) 16%, var(--pd-lit));
+  }
+  [data-tint='2'] > .pd-a-air {
+    fill: color-mix(in srgb, var(--pd-soft) 30%, var(--pd-lit));
+  }
+  .pd-a-wall {
+    fill: var(--pd-stone-3);
+  }
+  .pd-a-wall[data-tone='1'] {
+    fill: var(--pd-stone-1);
+  }
+  .pd-a-wall[data-tone='2'] {
+    fill: var(--pd-stone-2);
+  }
+  .pd-a-floor {
+    fill: var(--pd-stone-1);
+  }
+  .pd-a-glow {
+    fill: var(--pd-lit);
+  }
+  .pd-a-ray {
+    fill: var(--pd-ray);
+    fill-opacity: 0.42;
+  }
+  .pd-a-joint,
+  .pd-a-rim-dark,
+  .pd-a-rim-light,
+  .pd-a-base {
+    fill: none;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .pd-a-joint,
+  .pd-a-base {
+    stroke: color-mix(in srgb, var(--pd-ink) 22%, transparent);
+  }
+  .pd-a-rim-dark {
+    stroke: color-mix(in srgb, var(--pd-ink) 42%, transparent);
+    stroke-width: 2;
+  }
+  .pd-a-rim-light {
+    stroke: color-mix(in srgb, var(--pd-lit) 80%, transparent);
+  }
+
+  /* Un muro con su arco calado. El paño sigue más allá del lienzo. */
+  .pd-arch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    &[data-arch='1'] .pd-a-wall {
+      fill: var(--pd-stone-4);
+    }
+    &[data-arch='2'] .pd-a-wall {
+      fill: var(--pd-stone-3);
+    }
+    &[data-arch='3'] .pd-a-wall {
+      fill: var(--pd-stone-2);
+    }
+  }
+
+  /*
+   * Haces de luz: tres franjas en diagonal, cada una un gradiente que se apaga
+   * hacia abajo. Respiran despacio (solo opacidad).
+   */
+  .pd-beams {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      top: -12%;
+      left: 4%;
+      width: 34%;
+      height: 130%;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--pd-ray) 78%, transparent),
+        color-mix(in srgb, var(--pd-ray) 26%, transparent) 55%,
+        transparent 92%
+      );
+      clip-path: polygon(0 0, 46% 0, 100% 100%, 30% 100%);
+      transform-origin: 0 0;
+      animation: pd-breathe 7s ease-in-out infinite alternate;
+    }
+    span:nth-child(2) {
+      left: 30%;
+      width: 26%;
+      opacity: 0.7;
+      animation-duration: 9s;
+      animation-direction: alternate-reverse;
+    }
+    span:nth-child(3) {
+      left: 54%;
+      width: 20%;
+      opacity: 0.45;
+      animation-duration: 11s;
+    }
+  }
+
+  &:is([data-level='minimo'], [data-lite='true']) .pd-beams span {
+    animation: none;
+  }
+
+  /* ── El monograma en bajorrelieve ─────────────────────────────────────── */
+
+  .pd-mono {
+    /* Hacia dónde cae la luz: la esquina elegida a toques menos lo que diga `Tilt`. */
+    --pd-lx: calc(var(--pd-bx, 1) * 0.9 - var(--mk-tilt-x, 0) * 1.6);
+    --pd-ly: calc(var(--pd-by, 1) * 0.9 - var(--mk-tilt-y, 0) * 1.6);
+
+    position: relative;
+    display: block;
+    width: 7.5rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--pd-stone-1),
+      var(--pd-stone-2) 72%,
+      var(--pd-stone-3)
+    );
+    box-shadow:
+      0 0.7rem 1.4rem -0.9rem var(--pd-shade),
+      inset 0 0 0 1px color-mix(in srgb, var(--pd-ink) 14%, transparent);
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    circle {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+    .pd-m-thin {
+      stroke-width: 0.8;
+    }
+    text {
+      fill: currentColor;
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    g,
+    .pd-mono-sheen {
+      transition: transform 0.3s ease-out;
+    }
+    .pd-m-light {
+      color: var(--pd-lit);
+      transform: translate(calc(var(--pd-lx) * -1px), calc(var(--pd-ly) * -1px));
+    }
+    .pd-m-shadow {
+      color: var(--pd-shade);
+      transform: translate(calc(var(--pd-lx) * 1px), calc(var(--pd-ly) * 1px));
+    }
+    .pd-m-face {
+      color: var(--pd-stone-2);
+    }
+  }
+
+  .pd-mono-sheen {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--pd-lit) 80%, transparent),
+      transparent
+    );
+    transform: translate(calc(var(--pd-lx) * -16%), calc(var(--pd-ly) * -16%));
+  }
+
+  .pd-relief {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  .pd-relief-button {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    &[data-light='1'] {
+      --pd-bx: -1;
+    }
+    &[data-light='2'] {
+      --pd-bx: -1;
+      --pd-by: -1;
+    }
+    &[data-light='3'] {
+      --pd-by: -1;
+    }
+  }
+
+  .pd-hint {
+    color: var(--pd-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Texto ────────────────────────────────────────────────────────────── */
+
+  .pd-label {
+    color: var(--pd-tag);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .pd-muted {
+    color: var(--pd-muted);
+  }
+
+  .pd-h2,
+  .pd-h3,
+  .pd-big {
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-weight: var(--pd-display-weight);
+    letter-spacing: var(--pd-display-track);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-h2 {
+    font-size: calc(clamp(1.7rem, 5.6vw, 3.1rem) * var(--pd-display-scale));
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .pd-h3 {
+    font-size: calc(clamp(1.1rem, 3.4vw, 1.4rem) * var(--pd-display-scale));
+    line-height: 1.25;
+  }
+
+  .pd-big {
+    font-size: calc(clamp(1.8rem, 6vw, 3.2rem) * var(--pd-display-scale));
+    line-height: 1.1;
+  }
+
+  .pd-lede {
+    max-width: 36rem;
+    font-size: 1.125rem;
+    text-wrap: pretty;
+  }
+
+  /* Numeral romano tallado: el color de la piedra, con su canto de luz y de sombra. */
+  .pd-numeral {
+    color: var(--pd-carve);
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: clamp(3.2rem, 13vw, 5.6rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-shadow:
+      -1px -1px 0 color-mix(in srgb, var(--pd-here) 30%, #fff),
+      1px 1px 0 color-mix(in srgb, var(--pd-fg) 46%, var(--pd-here));
+  }
+
+  [data-tone='ink'] .pd-numeral {
+    text-shadow:
+      -1px -1px 0 color-mix(in srgb, var(--pd-fg) 34%, var(--pd-here)),
+      1px 1px 0 #000;
+  }
+
+  /* ── Controles ────────────────────────────────────────────────────────── */
+
+  .pd-top {
+    position: absolute;
+    z-index: 5;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: var(--pd-gutter);
+    left: var(--pd-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pd-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1.1em;
+    border: 1px solid var(--pd-line);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--pd-base) 86%, transparent);
+    color: var(--pd-ink);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pd-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pd-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 2.2em;
+    border: 1px solid var(--pd-fg);
+    border-radius: 2px;
+    background: var(--pd-fg);
+    color: var(--pd-here);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (hover: hover) {
+    .pd-button:not(:disabled):hover {
+      background: transparent;
+      color: var(--pd-fg);
+    }
+  }
+
+  /* ── Los nombres, en mayúsculas romanas ───────────────────────────────── */
+
+  .pd-names-box {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .pd-names {
+    --pd-names-size: clamp(1.5rem, 7cqi, 2.6rem);
+
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: calc(var(--pd-names-size) * var(--pd-display-scale));
+    font-weight: var(--pd-display-weight);
+    letter-spacing: var(--pd-display-track);
+    line-height: 1.04;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+
+    &[data-size='xl'] {
+      --pd-names-size: clamp(2.6rem, min(19cqi, 13svh), 7.4rem);
+    }
+    &[data-size='l'] {
+      --pd-names-size: clamp(2.1rem, min(12.6cqi, 11svh), 5.4rem);
+    }
+    &[data-size='m'] {
+      --pd-names-size: clamp(1.7rem, min(8.6cqi, 9svh), 3.8rem);
+    }
+  }
+
+  .pd-names-visual,
+  .pd-name {
+    display: block;
+  }
+
+  .pd-amp {
+    display: block;
+    margin: 0.22em 0 0.16em;
+    color: var(--pd-tag);
+    font-size: 0.42em;
+    letter-spacing: 0.3em;
+    line-height: 1;
+  }
+
+  /* Al terminar la apertura, la luz recorre los nombres de izquierda a derecha. */
+  .pd-names[data-run] :is(.pd-name, .pd-amp) {
+    animation: pd-sweep 1.5s var(--pd-ease) both;
+    animation-delay: calc(var(--pd-names-delay) + var(--i, 0.5) * 0.28s);
+  }
+
+  /* ── Secciones ────────────────────────────────────────────────────────── */
+
+  .pd-section {
+    position: relative;
+    padding: clamp(4rem, 13vw, 8rem) var(--pd-gutter);
+    background: var(--pd-here);
+    color: var(--pd-fg);
+    text-align: center;
+
+    > * {
+      max-width: 62rem;
+      margin-inline: auto;
+    }
+  }
+
+  /*
+   * Lo que queda bajo el primer pliegue no se maqueta ni se pinta hasta que se
+   * acerca: el arranque (y la llegada, que lo tapa todo) pesa menos.
+   */
+  .pd-section,
+  .pd-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 36rem;
+  }
+
+  .pd-section[data-tone='soft'] {
+    background-image: var(--pd-grain);
+  }
+
+  /* Franjas de piedra: un filete arriba, como la junta entre dos sillares. */
+  .pd-section[data-tone]::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    max-width: none;
+    background: var(--pd-line);
+    content: '';
+  }
+
+  .pd-head {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    margin-bottom: clamp(2.2rem, 6vw, 3.6rem);
+
+    /* La regla bajo el numeral. */
+    .pd-numeral::after {
+      display: block;
+      width: 2.6rem;
+      height: 1px;
+      margin: 0.9rem auto 0.4rem;
+      background: var(--pd-tag);
+      content: '';
+    }
+
+    .pd-lede {
+      color: var(--pd-muted);
+    }
+  }
+
+  /* Bloques que se asientan al asomarse. */
+  [data-pd-rise] {
+    transition:
+      opacity 0.9s linear,
+      transform 1.2s var(--pd-ease);
+  }
+
+  &[data-pd-armed] [data-pd-rise]:not([data-pd-in]) {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+  }
+
+  [data-pd-in='now'] {
+    transition: none;
+  }
+
+  &[data-level='suave'] {
+    [data-pd-rise] {
+      transition-duration: 0.6s, 0.7s;
+    }
+    &[data-pd-armed] [data-pd-rise]:not([data-pd-in]) {
+      transform: translate3d(0, 0.7rem, 0);
+    }
+  }
+
+  /* ── Cuenta regresiva ─────────────────────────────────────────────────── */
+
+  .pd-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 32rem;
+    margin-inline: auto;
+    border: 1px solid var(--pd-line);
+
+    div {
+      display: grid;
+      gap: 0.3rem;
+      padding: 1rem 0.2rem 0.9rem;
+    }
+    div + div {
+      border-left: 1px solid var(--pd-line);
+    }
+    dd {
+      font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+      font-size: clamp(1.6rem, 7vw, 2.6rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: var(--pd-display-weight);
+      line-height: 1;
+    }
+    dt {
+      color: var(--pd-muted);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .pd-count-done {
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 1.6rem;
+    letter-spacing: var(--pd-display-track);
+    text-transform: uppercase;
+  }
+
+  /* ── Sedes: una lápida por lugar ──────────────────────────────────────── */
+
+  .pd-venues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1rem, 3vw, 1.6rem);
+
+    li {
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 0.5rem;
+      padding: clamp(3rem, 9vw, 4.2rem) clamp(1.2rem, 4vw, 2rem) clamp(1.6rem, 5vw, 2.4rem);
+      border: 1px solid var(--pd-line);
+      border-radius: 50% 50% 2px 2px / 4.5rem 4.5rem 2px 2px;
+      background: var(--pd-tint);
+    }
+  }
+
+  .pd-venue-time {
+    font-family: var(--pd-font-display), 'Iowan Old Style', Georgia, serif;
+    font-size: 1.9rem;
+    font-variant-numeric: lining-nums;
+    line-height: 1.1;
+  }
+
+  .pd-venue-note {
+    max-width: 24rem;
+    font-size: 0.98rem;
+  }
+
+  /* ── Filas (hospedaje, regalos) ───────────────────────────────────────── */
+
+  .pd-rows {
+    display: grid;
+    max-width: 44rem;
+    text-align: left;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1.5rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--pd-line);
+    }
+    li:last-child {
+      border-bottom: 1px solid var(--pd-line);
+    }
+    li > div {
+      display: grid;
+      flex: 1 1 14rem;
+      gap: 0.3rem;
+    }
+  }
+
+  .pd-code {
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Cierre de pieza ──────────────────────────────────────────────────── */
+
+  .pd-more {
+    display: grid;
+    justify-items: center;
+    gap: 1.4rem;
+
+    .pd-head {
+      margin-bottom: 0;
+    }
+  }
+
+  .pd-footer {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(3rem, 9vw, 5rem) var(--pd-gutter) max(2.5rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--pd-line);
+    text-align: center;
+  }
+
+  .pd-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--pd-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pd-scroll {
+    display: inline-grid;
+    justify-items: center;
+    gap: 0.5rem;
+    color: var(--pd-muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+
+    &::after {
+      width: 1px;
+      height: 2.2rem;
+      background: currentColor;
+      transform-origin: 50% 0;
+      animation: pd-plumb 2.4s var(--pd-ease) infinite;
+      content: '';
+    }
+  }
+
+  /* La cortina de piedra: tres bandas, cada una un sillar de otro tono. */
+  .mk-curtain__band:nth-child(3n + 2) {
+    background: color-mix(in srgb, var(--pd-ink) 66%, var(--pd-base));
+  }
+  .mk-curtain__band:nth-child(3n) {
+    background: color-mix(in srgb, var(--pd-ink) 50%, var(--pd-base));
+  }
+}
+
+@keyframes pd-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pd-sweep {
+  from {
+    opacity: 0.3;
+    clip-path: inset(-12% 100% -12% -4%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-12% -4% -12% -4%);
+  }
+}
+
+@keyframes pd-plumb {
+  0% {
+    transform: scaleY(0);
+  }
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio): nada se desplaza, respira ni se barre.
+ * Queda todo a la vista y los cambios son fundidos cortos.
+ */
+:is([data-motion='reduced'] .cl-piedra, .cl-piedra[data-motion='reduced']) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-pd-rise] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pd-names :is(.pd-name, .pd-amp) {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+
+  .pd-beams span,
+  .pd-scroll::after {
+    animation: none;
+  }
+
+  .pd-mono :is(g, .pd-mono-sheen) {
+    transition: none;
+  }
+}

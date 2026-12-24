@@ -132,3 +132,15 @@ Marcus reemplazó todo lo de planes y precios. El detalle está en `PLAN-MAESTRO
 - **El Modo Cine se detiene de verdad al tocar.** Lenis ignoraba la orden de parar en el punto actual y la página seguía hasta la siguiente parada; se corrigió en `Anchors` (con prueba).
 - **Pruebas del Estudio más firmes:** escribir un nombre se reintenta hasta que la pieza lo muestra (el paso "Datos" se descarga aparte y, con la máquina cargada, el campo se veía antes de estar conectado).
 - **Lighthouse se queda con el umbral de 85 en la revisión automática.** Las colecciones nuevas miden 90 o más en la mayoría de las corridas, pero en máquinas de 2 núcleos la misma página varía ±6 puntos; exigir 90 ahí haría fallar la revisión por azar.
+
+## Etapa 2.5 — Tanda 4: Constelación, Pétalos, Piedra y Corona de Luz
+
+- **Dos sesiones coincidieron otra vez.** La de la tanda 3 seguía viva sin haber subido nada en dos horas y el relevo la dio por apagada; ambas abrieron PR de la tanda 4. Se cerró el duplicado (#5) y quedó el #6, con Constelación y Pétalos de una sesión y Piedra y Corona de Luz de la otra. Lección: subir al menos un commit cada 30 minutos.
+- **La etapa pasó de 6 a 7 tandas** (Marcus, 23 de diciembre): la 5 son solo las dos colecciones que faltan, la 6 es el rediseño del sitio público (`ETAPA-2-5-SITIO.md`) y la 7 el cierre.
+- **Constelación:** tono oscuro. El cielo es un lienzo 2D propio que gira con el giroscopio o el puntero; los nombres se forman con polvo de estrellas y se unen con líneas; el álbum abre con una esfera de láminas en CSS 3D que se arrastra o se mueve con flechas.
+- **Pétalos:** nada decorativo arranca hasta el primer gesto o 3 segundos después de cargar, para que la página se lea de inmediato. La flor es un SVG que se abre con CSS (no una secuencia de imágenes). El monograma de la apertura se calcula solo al tocar "Entrar".
+- **Piedra:** el sello del monograma se transforma en el arco que enmarca los nombres (no en las letras: haría falta una librería nueva). La nave de tres arcos va pegada a la portada y no se puede ocultar ni mover en el Estudio; en niveles "suave" y "mínimo" se ve quieta. El monograma en relieve es además un botón que mueve la luz, como alternativa a inclinar el teléfono.
+- **Corona de Luz:** tono oscuro. La corona es una tiara de líneas en 3D dibujada en un lienzo propio (con una versión quieta en SVG desde el primer pintado); un toque le da una vuelta completa. Trae dos aperturas: "destellos" (por defecto) y "cúpula de vidrio". El retrato de muestra es un archivo SVG, no una imagen incrustada (así carga igual que cargará una foto real). No pinta historia ni viaje: sus secciones propias son corte de honor y padrinos.
+- **"Guíame" del Estudio ahora recomienda Corona de Luz** a quien elige XV años con estilo romántico (antes solo existía Quince Vueltas); se ajustó esa prueba.
+- **Los espacios de medios vacíos pintan el arte de la colección directo**, sin montar `MediaFrame` (Piedra y Corona de Luz): menos trabajo al cargar.
+- **`scripts/collection-captures.mjs`** toma las capturas estándar de una colección (llegada, apertura, invitación, página, álbum, paleta alterna).

@@ -1,0 +1,142 @@
+{
+  "types": {
+    "wedding": "Our wedding",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "common": {
+    "and": "&",
+    "scroll": "Scroll",
+    "index": "Index",
+    "indexLabel": "Sections of this page",
+    "closeIndex": "Close the index",
+    "top": "Cover",
+    "moveLight": "Move the light on the monogram",
+    "lightHint": "Tap the relief to move the light"
+  },
+  "gate": {
+    "for": "An invitation for"
+  },
+  "invitation": {
+    "greeting": "{name},",
+    "invite": {
+      "one": "There is a seat with your name on it beneath the arches.",
+      "other": "There are {count} seats with your names on them beneath the arches."
+    },
+    "note": "A note for you",
+    "parents": "With the blessing of their families",
+    "when": "The day",
+    "siteTitle": "Everything else is on our page",
+    "siteText": "The walk to the altar, the schedule, where to stay and the registry.",
+    "siteLink": "See all the details",
+    "replay": "Watch the light come in again"
+  },
+  "countdown": {
+    "title": "Counting down",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Today is the day."
+  },
+  "venues": {
+    "title": "Where and when",
+    "religious": "Ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open the map"
+  },
+  "nave": {
+    "label": "The walk to the altar",
+    "kicker": "The walk to the altar",
+    "date": "The day",
+    "time": "The hour",
+    "place": "The place",
+    "altar": "We will be waiting at the altar"
+  },
+  "story": {
+    "title": "Our story"
+  },
+  "schedule": {
+    "title": "Order of the day",
+    "surprise": "A surprise",
+    "highlight": "Main moment"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors we love",
+    "avoid": "Please avoid"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code",
+    "book": "Book"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "photo": "Photo {number}",
+    "art": "Collection artwork {number}",
+    "strip": "Photo gallery, swipe sideways"
+  },
+  "gifts": {
+    "title": "Registry",
+    "open": "Open"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "closing": {
+    "title": "See you soon"
+  },
+  "rsvp": {
+    "title": "Will you join us?",
+    "deadline": "Please reply by {date}",
+    "yes": "I’ll be there",
+    "no": "I can’t make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "A few words for us (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneYes": {
+      "one": "Thank you. Your seat is carved in stone.",
+      "other": "Thank you. Your {count} seats are carved in stone."
+    },
+    "doneNo": "Thank you for letting us know. We’ll miss you.",
+    "doneLabel": "Reply received",
+    "edit": "Change my reply"
+  },
+  "site": {
+    "kicker": "The celebration",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "Open the album",
+    "coverAlt": "The venue of {title}",
+    "coverArt": "Stone arches, collection artwork",
+    "dock": "Page controls"
+  },
+  "album": {
+    "kicker": "The album",
+    "intro": "After the wedding, every photo our guests take will hang here, uncropped.",
+    "sampleNotice": "These are sample images. The real album opens with the event.",
+    "niches": "Niches: tap one to bring it closer",
+    "wall": "Room {number}",
+    "photo": "Sample image {number}",
+    "wallTitles": {
+      "arrival": "The arrival",
+      "ceremony": "The ceremony",
+      "party": "The party"
+    },
+    "count": {
+      "one": "{count} photo",
+      "other": "{count} photos"
+    },
+    "siteLink": "Back to the celebration"
+  }
+}

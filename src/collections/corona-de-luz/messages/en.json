@@ -1,0 +1,148 @@
+{
+  "common": {
+    "and": "&",
+    "controls": "Page controls"
+  },
+  "occasion": {
+    "quince": {
+      "tagline": "My quinceañera",
+      "countdown": "Counting down to my quinceañera",
+      "today": "Today is my quinceañera",
+      "rsvpMessage": "A few words for the quinceañera (optional)",
+      "closing": "See you at my quinceañera",
+      "albumIntro": "The album opens on the night of the quinceañera and every guest will be able to add photos. For now, these are sample images.",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    },
+    "sweet16": {
+      "tagline": "My Sweet 16",
+      "countdown": "Counting down to my Sweet 16",
+      "today": "Today is my Sweet 16",
+      "rsvpMessage": "A few words for the birthday girl (optional)",
+      "closing": "See you at my Sweet 16",
+      "albumIntro": "The album opens on the night of the Sweet 16 and every guest will be able to add photos. For now, these are sample images.",
+      "escort": "Escort",
+      "lady": "Court of honor"
+    }
+  },
+  "gate": {
+    "for": "An invitation for",
+    "hint": "The crown lights up when you enter"
+  },
+  "crown": {
+    "spin": "Spin the crown",
+    "hint": "Tilt your phone or tap the crown",
+    "hintPointer": "Move your cursor or click the crown"
+  },
+  "hero": {
+    "scroll": "Scroll",
+    "at": "{date} · {time}"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "I am saving you a seat on my night.",
+      "other": "I am saving you {count} seats on my night."
+    },
+    "parents": "With my parents’ blessing",
+    "siteLink": "See all the details",
+    "albumLink": "See the album",
+    "linksTitle": "There is more to discover"
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
+  },
+  "venues": {
+    "title": "Where and when",
+    "lead": "The places",
+    "religious": "Mass",
+    "civil": "Ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open map",
+    "mapOf": "Open map: {name}"
+  },
+  "people": {
+    "parents": "My parents"
+  },
+  "court": {
+    "title": "My court of honor",
+    "lead": "The ones dancing with me",
+    "number": "{number} of {total}",
+    "photo": "Photo of {name}"
+  },
+  "godparents": {
+    "title": "My godparents",
+    "lead": "Tap a card to flip it",
+    "card": "Godparents"
+  },
+  "schedule": {
+    "title": "The evening",
+    "surprise": "Surprise"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors I love",
+    "avoid": "Please avoid"
+  },
+  "gallery": {
+    "title": "Moments",
+    "photo": "Photo {number}"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open",
+    "openOf": "Open: {name}"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code: {code}",
+    "book": "Book",
+    "bookOf": "Book: {name}"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "rsvp": {
+    "title": "Will you join me?",
+    "deadline": "Please reply by {date}",
+    "yes": "I’ll be there",
+    "no": "I can’t make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneTitle": "Your seat is glowing",
+    "doneYes": {
+      "one": "Thank you! One seat is waiting for you.",
+      "other": "Thank you! {count} seats are waiting for you."
+    },
+    "doneNo": "Thank you for letting me know. I will miss you.",
+    "edit": "Change my reply"
+  },
+  "site": {
+    "label": "The celebration",
+    "portrait": "Portrait of {name}",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "See the album"
+  },
+  "album": {
+    "label": "Album",
+    "title": "The night, in pictures",
+    "sample": "Sample image",
+    "photo": "Sample image {number} of {total}",
+    "count": {
+      "one": "{count} sample image",
+      "other": "{count} sample images"
+    },
+    "siteLink": "See the celebration",
+    "invitationLink": "Back to my invitation"
+  }
+}

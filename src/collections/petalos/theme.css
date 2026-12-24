@@ -1,0 +1,998 @@
+/*
+ * Pétalos · estilos comunes de las tres piezas (prefijo `pt-`).
+ *
+ * 1. Todo vive bajo `.cl-petalos`.
+ * 2. Pétalos no tiene paletas propias: los colores llegan como `--pal-*`
+ *    (paletas de la biblioteca y "Mi color") y aquí se reparten. Es una
+ *    colección clara: `base` es el fondo y `ink` el texto. Los tonos de los
+ *    pétalos salen del color de firma, del más claro al más vivo.
+ * 3. La flor se abre con `--pt-bloom` (0 = botón, 1 = abierta): la mueve una
+ *    transición o animación CSS, o el scroll (GSAP, `usePetalosMotion`).
+ *    Solo se animan `transform`, `opacity` y `clip-path`.
+ * 4. El bloque de movimiento reducido del final es obligatorio.
+ */
+
+/* Cuánto está abierta una flor. Registrada para poder animarla. */
+@property --pt-bloom {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Tonos de los pétalos, registrados como color: el lienzo los lee ya resueltos. */
+@property --pt-petal-0 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f3dcd2;
+}
+@property --pt-petal-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ecc3b6;
+}
+@property --pt-petal-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dfa08d;
+}
+@property --pt-petal-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #cf7b62;
+}
+@property --pt-paper {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fdf9f6;
+}
+
+/* Fondo del documento: es lo que se ve al rebotar el scroll. */
+:root:has(.cl-petalos) {
+  background: #fbf3ee;
+  color-scheme: light;
+}
+:root:has(.cl-petalos[data-palette='vino-rosa-viejo']) {
+  background: #f7eef0;
+}
+:root:has(.cl-petalos[data-palette='lavanda-perla']) {
+  background: #f6f4f9;
+}
+:root:has(.cl-petalos[data-palette='durazno-oliva']) {
+  background: #fbf4ec;
+}
+:root:has(.cl-petalos[data-palette='marfil-champana']) {
+  background: #f6f1e7;
+}
+
+.cl-petalos {
+  --pt-bg: #fbf3ee;
+  --pt-ink: #2b1a17;
+  --pt-accent: #a9523a;
+  --pt-accent-raw: #c96a4f;
+  --pt-accent2: #e8b4a6;
+
+  /* Paletas de la biblioteca y "Mi color". Para texto, siempre las variantes ajustadas. */
+  &[data-palette-source] {
+    --pt-bg: var(--pal-base);
+    --pt-ink: var(--pal-ink);
+    --pt-accent: var(--pal-accent-on-base);
+    --pt-accent-raw: var(--pal-accent);
+    --pt-accent2: var(--pal-accent2);
+  }
+
+  --pt-petal-0: color-mix(in srgb, var(--pt-accent-raw) 26%, var(--pt-bg));
+  --pt-petal-1: color-mix(in srgb, var(--pt-accent-raw) 44%, var(--pt-bg));
+  --pt-petal-2: color-mix(in srgb, var(--pt-accent-raw) 66%, var(--pt-bg));
+  --pt-petal-3: color-mix(in srgb, var(--pt-accent-raw) 88%, var(--pt-bg));
+  --pt-paper: color-mix(in srgb, var(--pt-bg) 50%, #fff);
+  --pt-blush: color-mix(in srgb, var(--pt-accent-raw) 13%, var(--pt-bg));
+  --pt-mist: color-mix(in srgb, var(--pt-accent2) 30%, var(--pt-bg));
+  --pt-leaf: color-mix(in srgb, var(--pt-accent2) 45%, #93a383);
+  --pt-pollen: color-mix(in srgb, var(--pt-accent2) 35%, #f0c778);
+  --pt-muted: color-mix(in srgb, var(--pt-ink) 76%, var(--pt-bg));
+  --pt-line: color-mix(in srgb, var(--pt-ink) 18%, transparent);
+  /* Los rótulos se leen sobre el fondo y también sobre el rubor de las secciones. */
+  --pt-label: color-mix(in srgb, var(--pt-accent) 58%, var(--pt-ink));
+  --pt-gutter: clamp(1.25rem, 5vw, 4rem);
+  --pt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pt-shadow: 0 1.2rem 2.6rem -1.4rem color-mix(in srgb, var(--pt-accent-raw) 55%, transparent);
+
+  /* Biblioteca de movimiento: sus controles toman los colores de Pétalos. */
+  --mk-ink: var(--pt-ink);
+  --mk-base: var(--pt-bg);
+  --mk-accent: var(--pt-ink);
+  --mk-curtain-color: var(--pt-petal-1);
+  --mk-curtain-ink: var(--pt-ink);
+
+  /* Pares tipográficos. `romantica`: nombres en itálica serif. */
+  --pt-font-display: var(--pt-font-serif), 'Cormorant Garamond', Georgia, serif;
+  --pt-font-names: var(--pt-font-serif), 'Cormorant Garamond', Georgia, serif;
+  --pt-font-text: var(--pt-font-romantica-text), system-ui, sans-serif;
+  --pt-names-style: italic;
+  --pt-names-scale: 1;
+  --pt-names-lead: 0.92;
+
+  /* `caligrafica`: los nombres van en caligrafía; lo demás, en serif. */
+  &[data-font-pair='caligrafica'] {
+    --pt-font-names: var(--pt-font-script), 'Pinyon Script', 'Snell Roundhand', cursive;
+    --pt-font-text: var(--pt-font-caligrafica-text), system-ui, sans-serif;
+    --pt-names-style: normal;
+    --pt-names-scale: 1.06;
+    --pt-names-lead: 1.08;
+  }
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: linear-gradient(180deg, var(--pt-mist) 0, var(--pt-blush) 16rem, var(--pt-bg) 40rem)
+    var(--pt-bg);
+  color: var(--pt-ink);
+  font-family: var(--pt-font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  /* Sin peso propio (`:where`): no pisan los controles de la biblioteca de movimiento. */
+  :where(button, input, textarea) {
+    color: inherit;
+    font: inherit;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pt-ink);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── La flor ──────────────────────────────────────────────────────────── */
+
+  .pt-bloom {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  }
+
+  /* Cada anillo se abre en su turno: `--d` es cuándo empieza (de afuera hacia adentro). */
+  .pt-ring {
+    --d: 0;
+    --o: clamp(0, calc((var(--pt-bloom) - var(--d)) / 0.52), 1);
+
+    &[data-ring='0'] .pt-petal-out {
+      fill: var(--pt-petal-0);
+    }
+    &[data-ring='1'] {
+      --d: 0.14;
+
+      .pt-petal-out {
+        fill: var(--pt-petal-1);
+      }
+    }
+    &[data-ring='2'] {
+      --d: 0.3;
+
+      .pt-petal-out {
+        fill: var(--pt-petal-2);
+      }
+    }
+    &[data-ring='3'] {
+      --d: 0.46;
+
+      .pt-petal-out {
+        fill: var(--pt-petal-3);
+      }
+    }
+  }
+
+  /* La flor pequeña (dos anillos) se abre completa en el mismo recorrido. */
+  .pt-bloom[data-small] .pt-ring {
+    &[data-ring='2'] {
+      --d: 0;
+    }
+    &[data-ring='3'] {
+      --d: 0.3;
+    }
+  }
+
+  /* Cerrado, el pétalo es pequeño y está girado sobre sí mismo; al abrir, se despliega. */
+  .pt-petal {
+    transform: rotate(calc(var(--a) - (1 - var(--o)) * 72deg)) scale(calc(0.16 + 0.84 * var(--o)));
+    transform-origin: 0 0;
+  }
+
+  .pt-petal-out {
+    stroke: color-mix(in srgb, var(--pt-accent-raw) 60%, var(--pt-ink));
+    stroke-opacity: 0.22;
+    stroke-width: 0.6;
+  }
+
+  .pt-petal-in {
+    fill: #fff;
+    fill-opacity: 0.26;
+  }
+
+  .pt-pollen {
+    fill: var(--pt-pollen);
+
+    circle + circle {
+      fill: color-mix(in srgb, var(--pt-pollen) 55%, var(--pt-ink));
+      fill-opacity: 0.55;
+    }
+  }
+
+  /* La foto del anfitrión, en el corazón de la flor. */
+  .pt-bloom-heart {
+    --mk-media-radius: 50%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 0.3rem solid var(--pt-paper);
+    border-radius: 50%;
+    background: var(--pt-pollen);
+    box-shadow: var(--pt-shadow);
+    transform: translate(-50%, -50%);
+  }
+
+  /* ── Arte ─────────────────────────────────────────────────────────────── */
+
+  .pt-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pt-a-bg {
+    fill: var(--pt-blush);
+  }
+  .pt-art[data-tone='1'] .pt-a-bg {
+    fill: var(--pt-mist);
+  }
+  .pt-art[data-tone='2'] .pt-a-bg {
+    fill: var(--pt-paper);
+  }
+  .pt-a-glow {
+    fill: #fff;
+    fill-opacity: 0.5;
+  }
+  .pt-a-p1 {
+    fill: var(--pt-petal-1);
+  }
+  .pt-a-p2 {
+    fill: var(--pt-petal-2);
+  }
+  .pt-a-p3 {
+    fill: var(--pt-petal-3);
+  }
+  .pt-a-heart {
+    fill: var(--pt-pollen);
+  }
+  .pt-a-pot {
+    fill: color-mix(in srgb, var(--pt-accent-raw) 70%, var(--pt-ink));
+    fill-opacity: 0.75;
+  }
+  .pt-a-leaf {
+    fill: var(--pt-leaf);
+  }
+  .pt-a-stem {
+    fill: none;
+    stroke: var(--pt-leaf);
+    stroke-linecap: round;
+    stroke-width: 2.4;
+  }
+  .pt-a-line {
+    fill: none;
+    stroke: var(--pt-ink);
+    stroke-opacity: 0.28;
+  }
+
+  /* Ramito de los títulos: flor pequeña entre dos hojas. */
+  .pt-sprig {
+    --pt-bloom: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: --pt-bloom 1.5s var(--pt-ease);
+
+    .pt-bloom {
+      flex: none;
+      width: 2.9rem;
+    }
+  }
+
+  .pt-sprig-leaf {
+    flex: none;
+    width: 3.6rem;
+    height: 0.7rem;
+    overflow: visible;
+    transition: transform 1.2s var(--pt-ease);
+
+    &[data-flip] {
+      transform: scaleX(-1);
+    }
+  }
+
+  .pt-mono {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 6.25rem;
+    aspect-ratio: 1;
+    color: var(--pt-ink);
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .pt-mono-text {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.18em;
+    font-family: var(--pt-font-display);
+    font-size: 2rem;
+    font-style: italic;
+    line-height: 1;
+
+    [data-second]::before {
+      content: '·';
+      margin-right: 0.18em;
+      color: var(--pt-accent);
+      font-style: normal;
+    }
+  }
+
+  /* ── Texto ────────────────────────────────────────────────────────────── */
+
+  .pt-label {
+    color: var(--pt-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .pt-muted {
+    color: var(--pt-muted);
+  }
+
+  .pt-h2,
+  .pt-h3,
+  .pt-big {
+    font-family: var(--pt-font-display);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-h2 {
+    font-size: clamp(2.3rem, 7.6vw, 4rem);
+    font-style: italic;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .pt-h3 {
+    font-size: clamp(1.5rem, 4.6vw, 1.95rem);
+    line-height: 1.15;
+  }
+
+  .pt-big {
+    font-size: clamp(2.1rem, 7.4vw, 3.6rem);
+    font-style: italic;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .pt-lede {
+    max-width: 34rem;
+    margin-inline: auto;
+    color: var(--pt-muted);
+    font-size: 1.125rem;
+    text-wrap: pretty;
+  }
+
+  /* Los nombres: grandes, centrados, uno sobre otro. */
+  .pt-names {
+    font-family: var(--pt-font-names);
+    font-size: calc(var(--pt-names-size) * var(--pt-names-scale));
+    font-style: var(--pt-names-style);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: var(--pt-names-lead);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    --pt-names-size: clamp(4.2rem, min(22vw, 15svh), 9rem);
+
+    &[data-size='l'] {
+      --pt-names-size: clamp(3.3rem, min(16vw, 14svh), 7.4rem);
+    }
+    &[data-size='m'] {
+      --pt-names-size: clamp(2.5rem, 11vw, 5.2rem);
+    }
+    &[data-size='s'] {
+      --pt-names-size: clamp(1.9rem, 8.4vw, 3.4rem);
+      line-height: 1.04;
+    }
+  }
+
+  .pt-name {
+    display: block;
+  }
+
+  .pt-amp {
+    display: block;
+    margin-block: 0.06em 0.02em;
+    color: var(--pt-accent);
+    font-family: var(--pt-font-display);
+    font-size: max(0.42em, 1.7rem);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  /* ── Controles ────────────────────────────────────────────────────────── */
+
+  .pt-top {
+    position: absolute;
+    z-index: 5;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: var(--pt-gutter);
+    left: var(--pt-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pt-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1.15em;
+    border: 1px solid var(--pt-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pt-paper) 82%, transparent);
+    color: var(--pt-ink);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-decoration: underline;
+    text-decoration-color: var(--pt-accent-raw);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.45em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pt-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.6rem 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pt-ink);
+    color: var(--pt-bg);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.5s var(--pt-ease);
+
+    &:disabled {
+      background: color-mix(in srgb, var(--pt-ink) 12%, var(--pt-bg));
+      color: var(--pt-muted);
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+  }
+
+  /* ── Portada ──────────────────────────────────────────────────────────── */
+
+  .pt-hero {
+    position: relative;
+  }
+
+  .pt-hero:not(.pt-hero-site),
+  .pt-hero-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100svh;
+    padding: 5.25rem var(--pt-gutter) 0;
+    overflow: clip;
+    text-align: center;
+  }
+
+  /* El "polvo": motas del color de firma, quietas, sobre el degradado. */
+  .pt-hero:not(.pt-hero-site)::before,
+  .pt-hero-stage::before,
+  .pt-album-hero::before {
+    position: absolute;
+    inset: 0;
+    /* Dos tramas grandes de distinto tamaño: juntas no dejan ver la repetición. */
+    background-image:
+      radial-gradient(circle at 14% 22%, var(--pt-petal-2) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 81% 64%, var(--pt-petal-1) 0 2px, transparent 2.8px),
+      radial-gradient(circle at 47% 86%, #fff 0 1.6px, transparent 2.4px),
+      radial-gradient(circle at 62% 37%, var(--pt-petal-3) 0 0.9px, transparent 1.5px),
+      radial-gradient(circle at 31% 55%, #fff 0 1.2px, transparent 1.9px),
+      radial-gradient(circle at 23% 71%, var(--pt-petal-3) 0 0.9px, transparent 1.5px),
+      radial-gradient(circle at 66% 12%, #fff 0 1.1px, transparent 1.8px),
+      radial-gradient(circle at 92% 41%, var(--pt-petal-2) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 8% 93%, var(--pt-petal-1) 0 1.7px, transparent 2.4px),
+      radial-gradient(circle at 44% 28%, var(--pt-petal-2) 0 1px, transparent 1.6px);
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem,
+      5rem 7rem;
+    background-size:
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      29rem 31rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem,
+      37rem 23rem;
+    content: '';
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* La flor se pierde en el fondo en lugar de cortarse en el borde de la portada. */
+  .pt-hero:not(.pt-hero-site)::after,
+  .pt-hero-stage::after {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 6.5rem;
+    background: linear-gradient(180deg, transparent, var(--pt-bg));
+    content: '';
+    pointer-events: none;
+  }
+
+  .pt-hero-text {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    width: 100%;
+    max-width: 62rem;
+  }
+
+  .pt-hero-date {
+    margin-top: 0.4rem;
+    font-family: var(--pt-font-display);
+    font-size: clamp(1.2rem, 4.2vw, 1.6rem);
+    font-style: italic;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .pt-hero-place {
+    color: var(--pt-muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-hero-intro {
+    max-width: 30rem;
+    color: var(--pt-muted);
+    text-wrap: pretty;
+  }
+
+  /* La flor asoma desde abajo, más ancha que la pantalla del celular. */
+  .pt-hero-bloom {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    width: 100%;
+    min-height: 46svh;
+    margin-top: 1.25rem;
+    pointer-events: none;
+
+    > .pt-bloom {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(118vw, 74svh, 46rem);
+      margin-left: calc(min(118vw, 74svh, 46rem) / -2);
+    }
+  }
+
+  /* En pantallas anchas: los nombres a la izquierda y la flor entera a la derecha. */
+  @media (min-width: 60rem) {
+    .pt-hero:not(.pt-hero-site),
+    .pt-hero-stage {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: 5rem 3rem;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    .pt-hero-text {
+      flex: 0 1 34rem;
+      min-width: 0;
+    }
+
+    .pt-hero-bloom {
+      flex: 0 0 min(42vw, 76svh, 40rem);
+      width: auto;
+      min-height: 0;
+      margin-top: 0;
+
+      > .pt-bloom {
+        position: relative;
+        left: auto;
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  }
+
+  .pt-scroll {
+    position: absolute;
+    z-index: 3;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    max-width: calc(100% - 2 * var(--pt-gutter));
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pt-paper) 86%, transparent);
+    color: var(--pt-ink);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+  }
+
+  /* ── Secciones ────────────────────────────────────────────────────────── */
+
+  .pt-section {
+    position: relative;
+    display: grid;
+    gap: clamp(1.75rem, 5vw, 2.75rem);
+    justify-items: center;
+    padding: clamp(4rem, 12vw, 7rem) var(--pt-gutter);
+    text-align: center;
+
+    > * {
+      width: 100%;
+      max-width: 62rem;
+    }
+
+    /* Rubor: un degradado que entra y sale sin cantos. */
+    &[data-tone='blush'] {
+      background: linear-gradient(
+        180deg,
+        transparent,
+        var(--pt-blush) 7rem,
+        var(--pt-blush) calc(100% - 7rem),
+        transparent
+      );
+    }
+  }
+
+  .pt-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+
+  /* Cuenta regresiva: cuatro pétalos. */
+  .pt-count {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.5rem, 2.4vw, 1.25rem);
+
+    > div {
+      display: grid;
+      align-content: center;
+      gap: 0.15rem;
+      width: clamp(4.5rem, 20vw, 7.2rem);
+      aspect-ratio: 0.86;
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+      background: linear-gradient(165deg, var(--pt-paper) 10%, var(--pt-petal-0));
+      box-shadow: var(--pt-shadow);
+    }
+
+    dd {
+      font-family: var(--pt-font-display);
+      font-size: clamp(1.7rem, 7vw, 2.7rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+
+    dt {
+      color: var(--pt-ink);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  }
+
+  .pt-count-done {
+    font-family: var(--pt-font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+  }
+
+  /* Sedes: ventanas de arco. */
+  .pt-venues {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 46rem;
+
+    @media (min-width: 46rem) {
+      &:not([data-count='1']) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    &[data-count='1'] {
+      max-width: 24rem;
+    }
+  }
+
+  .pt-arch {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    justify-items: center;
+    padding: clamp(3.5rem, 17vw, 4.5rem) 1.5rem 1.75rem;
+    border: 1px solid var(--pt-line);
+    border-radius: 14rem 14rem 1.75rem 1.75rem;
+    background: var(--pt-paper);
+    box-shadow: var(--pt-shadow);
+  }
+
+  .pt-venue-time {
+    font-family: var(--pt-font-display);
+    font-size: 2.3rem;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .pt-venue-note {
+    padding-top: 0.5rem;
+    font-size: 0.98rem;
+  }
+
+  .pt-more {
+    gap: 1.25rem;
+    padding-block: clamp(3rem, 9vw, 5rem);
+  }
+
+  .pt-more > * {
+    width: auto;
+  }
+
+  .pt-footer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: 2.5rem var(--pt-gutter) calc(5rem + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .pt-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--pt-muted);
+    font-size: 0.8rem;
+    text-underline-offset: 0.3em;
+  }
+
+  /* ── Pétalos en el aire ───────────────────────────────────────────────── */
+
+  .pt-air {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* ── Entradas con el scroll (las arma `usePetalosMotion`) ─────────────── */
+
+  &[data-pt-armed] [data-pt-rise] {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+    transition:
+      opacity 0.9s ease,
+      transform 1.2s var(--pt-ease);
+  }
+
+  &[data-pt-armed] [data-pt-rise][data-pt-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  &[data-pt-armed] .pt-sprig:not([data-pt-in]) {
+    --pt-bloom: 0.12;
+
+    .pt-sprig-leaf {
+      transform: scaleX(0.2);
+    }
+    .pt-sprig-leaf[data-flip] {
+      transform: scaleX(-0.2);
+    }
+  }
+
+  &[data-pt-armed] [data-pt-in='now'] {
+    transition: none;
+  }
+
+  /* ── Niveles ──────────────────────────────────────────────────────────── */
+
+  &[data-level='suave'][data-pt-armed] [data-pt-rise] {
+    transform: translate3d(0, 0.8rem, 0);
+    transition-duration: 0.6s;
+  }
+
+  &[data-level='suave'][data-pt-armed] [data-pt-rise][data-pt-in] {
+    transform: none;
+  }
+
+  &[data-level='suave'] .pt-sprig {
+    transition-duration: 0.8s;
+  }
+
+  /* `minimo`: todas las flores están abiertas y nada se traslada. */
+  &[data-level='minimo'] {
+    --pt-bloom: 1;
+
+    .pt-sprig,
+    .pt-sprig-leaf,
+    .pt-button {
+      transition: none;
+    }
+  }
+}
+
+@keyframes pt-open {
+  from {
+    --pt-bloom: 0.1;
+  }
+}
+
+@keyframes pt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Movimiento reducido (obligatorio). El atributo puede venir de la raíz de la
+ * pieza (prop `reducedMotion`) o de <html> (lo pone un script antes del primer
+ * pintado cuando el sistema del invitado lo pide). Solo quedan fundidos.
+ */
+:is([data-motion='reduced'] .cl-petalos, .cl-petalos[data-motion='reduced']) {
+  --pt-bloom: 1;
+
+  .pt-bloom,
+  .pt-hero-bloom,
+  .pt-sprig {
+    --pt-bloom: 1 !important;
+
+    animation: none !important;
+  }
+
+  .pt-sprig-leaf {
+    transform: none;
+  }
+  .pt-sprig-leaf[data-flip] {
+    transform: scaleX(-1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

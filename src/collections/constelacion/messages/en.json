@@ -1,0 +1,144 @@
+{
+  "types": {
+    "wedding": "We're getting married",
+    "quince": "My quinceañera",
+    "sweet16": "My sweet sixteen",
+    "graduation": "My graduation",
+    "other": "Our celebration"
+  },
+  "common": {
+    "and": "&",
+    "controls": "Page controls",
+    "art": "Collection artwork: night sky plate {number}"
+  },
+  "gate": {
+    "for": "An invitation for",
+    "hint": "Look up. The sky is about to open."
+  },
+  "hero": {
+    "at": "{date} · {time}",
+    "scroll": "Scroll to come down to earth",
+    "tiltTouch": "Tilt your phone and the sky turns",
+    "tiltMouse": "Move your cursor and the sky turns"
+  },
+  "invitation": {
+    "greeting": "Dear {name},",
+    "invite": {
+      "one": "There is one seat for you under this sky.",
+      "other": "There are {count} seats for you under this sky."
+    },
+    "siteLink": "See all the details",
+    "albumLink": "Peek at the album",
+    "linksTitle": "There is more below"
+  },
+  "people": {
+    "parents": "With the love of our parents",
+    "godparents": "And our godparents"
+  },
+  "countdown": {
+    "title": "Until the stars come out",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "done": "Tonight is the night"
+  },
+  "venues": {
+    "title": "Where the night lands",
+    "religious": "Ceremony",
+    "civil": "Civil ceremony",
+    "reception": "Reception",
+    "other": "Venue",
+    "map": "Open map",
+    "mapOf": "Open map: {name}"
+  },
+  "story": {
+    "title": "Our story, star by star"
+  },
+  "schedule": {
+    "title": "The night, hour by hour",
+    "highlight": "Highlight of the night",
+    "surprise": "A surprise: tap to reveal"
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "recommended": "Colors we love",
+    "avoid": "Please avoid"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open",
+    "openOf": "Open: {name}"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code: {code}",
+    "book": "Book",
+    "bookOf": "Book: {name}"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "closing": {
+    "title": "See you under the stars",
+    "horizon": "Illustration: the venue at night, lit up on the horizon"
+  },
+  "rsvp": {
+    "title": "Will you be a star in our sky?",
+    "deadline": "Please reply by {date}",
+    "yes": "I'll be there",
+    "no": "I can't make it",
+    "passes": "How many will attend?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "message": "A note for the couple (optional)",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "error": "We couldn't send it. Please try again.",
+    "closed": "The date to reply has passed.",
+    "doneTitle": "Your star is lit",
+    "doneYes": {
+      "one": "Thank you! Your star is now part of our sky, and one seat is waiting for you.",
+      "other": "Thank you! Your star is now part of our sky, and {count} seats are waiting for you."
+    },
+    "doneNo": "Thank you for letting us know. We'll miss you.",
+    "edit": "Change my answer"
+  },
+  "sky": {
+    "lede": "Every guest who says yes lights a star. Together they draw the constellation of our wedding.",
+    "yours": "your star is lit",
+    "waiting": "your place in the sky",
+    "sample": "Sample stars, with made-up names.",
+    "sampleNames": "Aunt Maru|The Ibarra family|Nico & Pau|Grandma Tere|Santi|The Okafors|Camila R.|Uncle Beto"
+  },
+  "site": {
+    "label": "The celebration",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "Peek at the album",
+    "linksTitle": "More from this night"
+  },
+  "album": {
+    "label": "Album",
+    "title": "The night, in pictures",
+    "intro": "The album opens on the night of the wedding, and every guest will be able to add their photos. Until then, these are sample images.",
+    "sample": "Sample image",
+    "photo": "Sample image {number}",
+    "sphere": "Sphere of photos",
+    "sphereHint": "Drag the sphere, or use the arrows",
+    "previous": "Turn left",
+    "next": "Turn right",
+    "wall": "Photo strip {number}",
+    "walls": {
+      "ceremony": "The ceremony",
+      "dinner": "Dinner under the sky",
+      "dance": "Until dawn"
+    },
+    "count": {
+      "one": "{count} sample image",
+      "other": "{count} sample images"
+    },
+    "siteLink": "See the celebration",
+    "invitationLink": "Back to my invitation"
+  }
+}

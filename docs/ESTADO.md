@@ -16,8 +16,8 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 1     | Cimientos: biblioteca de movimiento, paletas, tipografías, esquema | Terminada |
 | 2     | Estudio (menú de personalización) con las dos colecciones          | Terminada |
 | 3     | Velo, Jardín Nocturno, Carta, Marea                                | Terminada |
-| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Sigue     |
-| 5     | Neón Dulce y Promoción                                             | Pendiente |
+| 4     | Constelación, Pétalos, Piedra, Corona de Luz                       | Terminada |
+| 5     | Neón Dulce y Promoción                                             | Sigue     |
 | 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)         | Pendiente |
 | 7     | Cierre: documentación e informe final                              | Pendiente |
 
@@ -100,12 +100,51 @@ Pendientes conocidos (no bloquean; van a la revisión final de la tanda 7):
 - Marea: al bajar con el dedo casi no se forman huellas (sí al deslizar de lado).
 - Jardín Nocturno: sin gesto, el jardín tarda 10 s en animarse.
 
-### Tanda 4 — qué sigue
+### Tanda 4 — qué quedó
 
-Constelación, Pétalos, Piedra (bodas) y Corona de Luz (XV), igual que la tanda 3: un
-ayudante por colección en su propio árbol de trabajo, dos a la vez, con el encargo de
-`docs/ETAPA-2-5-PROMPT.md` (sección 7) y esta lista de reglas:
-`docs/COMO-AGREGAR-UNA-COLECCION.md`.
+Tres colecciones de boda y una de XV años y Sweet 16, con lo mismo que las de la tanda 3
+(invitación con confirmación, página del evento, álbum de muestra, inglés y español,
+paletas, "Mi color", tipografías, tres niveles de movimiento, interruptor "Animaciones" y
+"Entrar con / sin sonido"):
+
+| Colección         | Apertura                                                  | Lo que la distingue                                                                     |
+| ----------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Constelación**  | Polvo de estrellas forma los nombres y los une con líneas | Cielo que gira con el teléfono; al confirmar se enciende tu estrella; esfera de fotos   |
+| **Pétalos**       | Los pétalos se juntan en el monograma y se dispersan      | Pétalos que se apartan del dedo; flor que se abre; estela de fotos; lluvia al confirmar |
+| **Piedra**        | La luz entra por un arco y recorta los nombres            | La cámara avanza por tres arcos hasta el altar; monograma en relieve; Modo Cine         |
+| **Corona de Luz** | Destellos arman una corona que baja hasta el nombre       | La corona gira con el teléfono; corte de honor; padrinos que se voltean; XV y Sweet 16  |
+
+- Corona de Luz tiene una segunda apertura, "cúpula de vidrio" (se elige en el Estudio), y
+  su demo de Sweet 16 en `/demo/en/corona-de-luz/invitation/sweet16`.
+- Lighthouse en celular (invitación / página): Constelación 92 / 96, Pétalos 91 / 92,
+  Piedra 97 / 96, Corona de Luz 95 / 98; accesibilidad 100 en todas; LCP ≤ 1.3 s.
+- Capturas en `docs/capturas/etapa-2-5/tanda-4/<colección>/`
+  (`node scripts/collection-captures.mjs <slug> <carpeta> [paleta]` las repite).
+
+Pendientes conocidos (no bloquean; van a la revisión final de la tanda 7):
+
+- En equipos modestos (2 núcleos) las piezas bajan solas a nivel "suave": la nave de Piedra
+  no se fija y la corona pierde su reflejo. Para verlas completas: `?level=cine`.
+- Piedra: en celular vertical el cruce del arco en la apertura es breve; al cruzar los
+  arcos el muro se ve algo borroso un instante. Su portada admite video, sin probar con un
+  archivo real.
+- Corona de Luz: la pista dice "Inclina tu teléfono" en cualquier pantalla táctil, tenga
+  o no giroscopio. La apertura de cúpula no tiene dirección de demo propia.
+- Pétalos: el botón flotante "Menú" tapa a ratos el borde de lo que pasa por debajo.
+- Las cuatro: sin probar en iPhone real (giroscopio, Safari) ni dentro del Estudio paso a
+  paso; solo la apertura automática.
+
+### Tanda 5 — qué sigue
+
+Neón Dulce (Sweet 16 y XV moderno) y Promoción (graduación), igual que las tandas 3 y 4:
+un ayudante por colección en su propio árbol de trabajo, con la ficha de
+`docs/ETAPA-2-5-PROMPT.md` (sección 7) y las reglas de
+`docs/COMO-AGREGAR-UNA-COLECCION.md`. El catálogo y la portada ya no van en esta tanda:
+se rehacen en la 6 (`ETAPA-2-5-SITIO.md`).
+
+Para quien releve: en un árbol de trabajo, `node_modules` debe copiarse con enlaces duros
+(`cp -al`), no con enlace simbólico (Turbopack no lo sigue); y hay que quitar los árboles
+ya unidos antes de compilar en el principal (se queda sin memoria).
 
 ## Cambio de modelo de negocio (22 de diciembre de 2026)
 
@@ -122,7 +161,7 @@ en las páginas. Detalle en la sección 2 de `PLAN-MAESTRO.md`.
 | 0     | Cimientos                           | Terminada                                         |
 | 1     | Contrato y dos primeras colecciones | Terminada                                         |
 | 2     | Página de inicio, catálogo y precio | Terminada                                         |
-| 2.5   | Movimiento, colecciones y Estudio   | En curso (3 de 7 tandas terminadas)               |
+| 2.5   | Movimiento, colecciones y Estudio   | En curso (4 de 7 tandas terminadas)               |
 | 3     | Supabase, cuentas y despliegue      | Pendiente (necesita cuentas de Supabase y Vercel) |
 | 4     | Editor por pasos con vista previa   | Pendiente                                         |
 | 5     | Pagos al publicar                   | Pendiente (necesita cuenta de Stripe)             |
@@ -203,8 +242,10 @@ Ver la sección 14 de `PLAN-MAESTRO.md`. Al arrancar hay que:
   `/demo/en/quince-vueltas/invitation?palette=oro-rosa-perla` (también `lila-plata`,
   `rojo-oro`, `esmeralda-oro`). "Mi color": `?accent=0057B8`.
 - Colecciones nuevas: `/demo/en/velo/invitation`, `/demo/en/jardin-nocturno/invitation`,
-  `/demo/en/carta/invitation`, `/demo/en/marea/invitation` (cambia `invitation` por `site`
-  o `album`).
+  `/demo/en/carta/invitation`, `/demo/en/marea/invitation`,
+  `/demo/en/constelacion/invitation`, `/demo/en/petalos/invitation`,
+  `/demo/en/piedra/invitation`, `/demo/en/corona-de-luz/invitation` (cambia `invitation`
+  por `site` o `album`; en Piedra y Corona de Luz agrega `?level=cine` si se ven quietas).
 - Estudio: `/en/studio/velo` o `/es/estudio/quince-vueltas`.
 - Biblioteca de movimiento: `/dev/motion-kit` (solo al desarrollar).
 - Páginas: `/en`, `/en/collections`, `/en/pricing` y sus versiones en `/es`.
