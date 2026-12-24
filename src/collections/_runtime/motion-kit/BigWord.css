@@ -1,0 +1,146 @@
+/*
+ * BigWord · una palabra o cifra a pantalla completa.
+ *
+ * Variables que la colección puede fijar en `.mk-bigword`:
+ *   --mk-bw-max       tamaño máximo de letra (46svh)
+ *   --mk-bw-leading   interlineado (0.88)
+ *   --mk-bw-tracking  espaciado entre letras (-0.03em)
+ *   --mk-bw-gap       aire lateral dentro del ancho disponible (0px)
+ *   --mk-bw-dur       duración del revelado (0.95s) y --mk-bw-weight-dur del peso (1.5s)
+ * Variables que escribe el módulo: --mk-bw-em (ancho en em), --mk-bw-from y
+ * --mk-bw-to (pesos), --mk-bw-each (escalonado), --i (posición) y --mk-bw-out (salida).
+ *
+ * El tamaño sale del ancho del contenedor (`cqi`), sin medir en el navegador.
+ */
+.mk-bigword {
+  position: relative;
+  container-type: inline-size;
+  margin: 0;
+  /* Una palabra gigante nunca ensancha la página. */
+  overflow-x: clip;
+}
+
+/* El texto completo, solo para lectores de pantalla. */
+.mk-bigword__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mk-bigword__visual {
+  display: block;
+  font-size: min(
+    var(--mk-bw-max, 46svh),
+    calc((100cqi - 2 * var(--mk-bw-gap, 0px)) / var(--mk-bw-em, 4))
+  );
+  line-height: var(--mk-bw-leading, 0.88);
+  letter-spacing: var(--mk-bw-tracking, -0.03em);
+  white-space: nowrap;
+}
+
+.mk-bigword__line {
+  display: block;
+}
+
+.mk-bigword[data-inline] .mk-bigword__line {
+  display: inline;
+}
+
+.mk-bigword__flourish {
+  font-size: calc(var(--mk-bw-flourish-size, 0.42) * 1em);
+  font-style: italic;
+}
+
+/* Cada pieza es su propia máscara; el relleno evita cortar acentos, colas y cursivas. */
+.mk-bigword__piece {
+  position: relative;
+  display: inline-block;
+  margin: -0.16em -0.07em;
+  padding: 0.16em 0.07em;
+  overflow: clip;
+  vertical-align: bottom;
+}
+
+.mk-bigword__glyph {
+  display: inline-block;
+  font-weight: var(--mk-bw-to, inherit);
+}
+
+.mk-bigword__space {
+  white-space: pre;
+}
+
+/*
+ * Respaldo de dos capas (familias sin eje de peso): la capa pesada ocupa el
+ * sitio (así el espaciado final es el correcto) y la ligera va centrada encima.
+ */
+.mk-bigword__glyph--ghost {
+  position: absolute;
+  top: 0.16em;
+  left: 50%;
+  font-weight: var(--mk-bw-from, inherit);
+  opacity: 0;
+  translate: -50% 0;
+}
+
+@media (scripting: enabled) {
+  /*
+   * Peso animado: mientras no se ha mostrado, la palabra está en su peso de
+   * salida (visible: nunca opacidad 0); al mostrarse viaja al peso final.
+   */
+  .mk-bigword[data-weight]:not([data-level='minimo'], :root[data-motion='reduced'] *) {
+    &[data-axis='variable'] .mk-bigword__glyph {
+      font-weight: var(--mk-bw-from);
+    }
+
+    &[data-axis='variable'][data-mk-shown] .mk-bigword__glyph {
+      font-weight: var(--mk-bw-to);
+    }
+
+    &[data-axis='layers'] .mk-bigword__glyph--solid {
+      opacity: 0;
+    }
+
+    &[data-axis='layers'] .mk-bigword__glyph--ghost {
+      opacity: 1;
+    }
+
+    &[data-axis='layers'][data-mk-shown] .mk-bigword__glyph--solid {
+      opacity: 1;
+    }
+
+    &[data-axis='layers'][data-mk-shown] .mk-bigword__glyph--ghost {
+      opacity: 0;
+    }
+  }
+
+  /* Revelado por máscara: lo arma JavaScript (`data-mk-armed`) solo si la palabra aún no se ve. */
+  .mk-bigword:not([data-level='minimo'], :root[data-motion='reduced'] *) {
+    .mk-bigword__glyph {
+      transition:
+        transform var(--mk-bw-dur, 0.95s) var(--mk-ease, ease)
+          calc(var(--i, 0) * var(--mk-bw-each, 0ms)),
+        font-weight var(--mk-bw-weight-dur, 1.5s) var(--mk-ease, ease)
+          calc(var(--i, 0) * var(--mk-bw-each, 0ms)),
+        opacity var(--mk-bw-weight-dur, 1.5s) linear calc(var(--i, 0) * var(--mk-bw-each, 0ms));
+    }
+
+    &[data-mk-armed]:not([data-mk-shown]) .mk-bigword__glyph {
+      transform: translate3d(0, 112%, 0);
+      /* Oculta sin esperar: el escalonado es solo para entrar. */
+      transition: none;
+    }
+
+    /* Salida por máscara: el scroll recorta la palabra de abajo arriba y la sube un poco. */
+    &[data-exit] .mk-bigword__visual {
+      clip-path: inset(-0.2em -1em calc(var(--mk-bw-out, 0) * 100%) -1em);
+      transform: translate3d(0, calc(var(--mk-bw-out, 0) * -0.22em), 0);
+    }
+  }
+}
