@@ -15,7 +15,7 @@ import { SoundProvider, SoundToggle, useSound } from '../_runtime/motion-kit/Sou
 import { Monogram, PlaceArt, Stroke } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
-import { getTranslator } from './messages';
+import { getTranslator, greetingName } from './messages';
 import { Rsvp } from './Rsvp';
 import { BigDate, Cut, Dial, Paper, Scrub, Veil, type Tone } from './scenes';
 import {
@@ -239,11 +239,15 @@ function InvitationBody(props: PieceProps) {
 
         {hasLetter ? (
           <>
-            <Cut from={beforeLetter.tone} to="soft" hold={beforeLetter.pinned}>
+            <Cut from={beforeLetter.tone} to="soft" hold={beforeLetter.pinned} order={1}>
               <Lines
                 as="h2"
                 className="vl-greeting"
-                text={guest ? t('invitation.greeting', { name: guest.name }) : view.title}
+                text={
+                  guest
+                    ? t('invitation.greeting', { name: greetingName(guest.name, locale) })
+                    : view.title
+                }
               />
             </Cut>
             <section className="vl-letter vl-t-soft" data-chapter="letter">
@@ -288,12 +292,19 @@ function InvitationBody(props: PieceProps) {
 
         {data.sections.countdown.enabled ? (
           <>
-            <Cut from={beforeDay.tone} to="ink" hold={beforeDay.pinned} align="center">
+            <Cut
+              from={beforeDay.tone}
+              to="ink"
+              hold={beforeDay.pinned}
+              align="center"
+              look="giant"
+              order={2}
+            >
               <ChapterHead title={t('invitation.when')} />
             </Cut>
             <Scrub
               as="section"
-              className="vl-day vl-t-ink"
+              className="vl-day vl-t-ink vl-o2"
               data-chapter="day"
               aria-label={t('countdown.title')}
             >
@@ -308,7 +319,13 @@ function InvitationBody(props: PieceProps) {
 
         {data.venues.length > 0 ? (
           <>
-            <Cut from={beforePlace.tone} to="paint" hold={beforePlace.pinned} align="right">
+            <Cut
+              from={beforePlace.tone}
+              to="paint"
+              hold={beforePlace.pinned}
+              align="right"
+              order={3}
+            >
               <ChapterHead title={view.text(data.sections.venues.heading) || t('venues.title')} />
             </Cut>
             <Pinned
@@ -368,14 +385,14 @@ function InvitationBody(props: PieceProps) {
 
         {data.rsvp.enabled && rsvp ? (
           <>
-            <Cut from={beforeRsvp.tone} to="bg" hold={beforeRsvp.pinned} align="center">
+            <Cut from={beforeRsvp.tone} to="bg" hold={beforeRsvp.pinned} align="center" order={4}>
               <ChapterHead title={t('rsvp.title')} />
             </Cut>
             <Rsvp data={data} view={view} t={t} guest={guest} rsvp={rsvp} initials={initials} />
           </>
         ) : null}
 
-        <Cut from={beforeMore.tone} to="ink" hold={beforeMore.pinned} align="center">
+        <Cut from={beforeMore.tone} to="ink" hold={beforeMore.pinned} align="center" order={5}>
           {links.site ? <ChapterHead title={t('invitation.siteTitle')} /> : null}
         </Cut>
         <div className="vl-end vl-t-ink" data-chapter="more">

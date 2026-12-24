@@ -515,6 +515,12 @@
     display: none !important;
   }
 
+  /* Al enviar, la tarjeta conserva su alto y el agradecimiento queda al centro. */
+  .vl-card[data-done] {
+    display: grid;
+    align-content: center;
+  }
+
   .vl-form {
     display: grid;
     gap: 1.75rem;
@@ -811,6 +817,33 @@
         transform: none;
         transition-delay: 0.15s, 0.15s, 0s;
       }
+    }
+  }
+
+  /*
+   * "El día" y la confirmación suben hasta su título: la fecha y la tarjeta
+   * llegan antes. Aparecen cuando el brochazo ya pasó por ahí (`--vl-cut`).
+   */
+  .cl-velo[data-piece='invitation']
+    .mk-st.vl-cut[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    /* El título de "El día", gigante: llena el tramo oscuro. */
+    .vl-cut-paint[data-look='giant'] .vl-h2 {
+      font-size: calc(min(27vw, 26svh) * var(--vl-display-scale));
+      line-height: 0.86;
+    }
+
+    & + .vl-day {
+      margin-top: -34lvh;
+    }
+
+    & + .vl-rsvp {
+      margin-top: -31lvh;
+    }
+
+    & + :is(.vl-day, .vl-rsvp) > * {
+      position: relative;
+      z-index: calc(var(--vl-z, 0) + 3);
+      opacity: clamp(0, calc((var(--vl-cut, 1) - 0.74) * 6), 1);
     }
   }
 

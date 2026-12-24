@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 import { brushEdge, brushMask } from './brush';
+import { greetingName } from './messages';
 
 const xs = (progress: number) => brushEdge(progress).map((point) => Number.parseFloat(point));
+
+describe('saludo de la carta', () => {
+  it('quita el artículo inicial en inglés y respeta el nombre en español', () => {
+    expect(greetingName('The Harlows', 'en')).toBe('Harlows');
+    expect(greetingName(' Olivia ', 'en')).toBe('Olivia');
+    expect(greetingName('Theo', 'en')).toBe('Theo');
+    expect(greetingName('The Harlows', 'es')).toBe('The Harlows');
+  });
+});
 
 describe('pincelada de Velo', () => {
   it('no pinta nada al empezar y lo tapa todo al terminar', () => {

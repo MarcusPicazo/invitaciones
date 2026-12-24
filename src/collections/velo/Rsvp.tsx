@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import type { EventView } from '../_contract/event-view';
 import type { EventData } from '../_contract/schema';
@@ -37,6 +37,9 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
   const ids = useId();
   const settled = useSettled();
   const wasSending = useRef(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Alto de la tarjeta al enviar: el agradecimiento la conserva (no se encoge).
+  const [held, setHeld] = useState<number>();
 
   // El cue suena solo si el invitado entró con sonido.
   useEffect(() => {
@@ -49,7 +52,7 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
   return (
     <Scrub
       as="section"
-      className="vl-rsvp vl-t-bg"
+      className="vl-rsvp vl-t-bg vl-o4"
       data-chapter="rsvp"
       aria-label={t('rsvp.title')}
     >
@@ -61,7 +64,12 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
         </p>
       ) : null}
 
-      <div className="vl-card" data-done={done ? '' : undefined}>
+      <div
+        ref={cardRef}
+        className="vl-card"
+        data-done={done ? '' : undefined}
+        style={done && held ? { minHeight: held } : undefined}
+      >
         {/* La seda que cubre la tarjeta: se levanta con el scroll (solo con movimiento). */}
         <span className="vl-card-veil" aria-hidden="true" />
         {settled ? (
@@ -91,7 +99,9 @@ export function Rsvp({ data, view, t, guest, rsvp, initials }: RsvpProps) {
             className="vl-form"
             onSubmit={(event) => {
               event.preventDefault();
-              if (form.canSubmit) void playCurtain(() => form.submit());
+              if (!form.canSubmit) return;
+              setHeld(cardRef.current?.offsetHeight);
+              void playCurtain(() => form.submit());
             }}
           >
             <div className="vl-choice" role="group" aria-label={t('rsvp.title')}>

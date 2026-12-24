@@ -816,6 +816,57 @@
     .mk-countdown__line {
       font-style: italic;
     }
+
+    /*
+     * Horas, minutos y segundos: un solo renglón en cursiva ("11 hours · 05
+     * minutes · 16 seconds"), sin hojas ni cajitas. Las hojas son solo de los días.
+     */
+    .mk-countdown__groups {
+      gap: 3cqi 0;
+    }
+
+    .mk-countdown__group:not([data-lead]) {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3em;
+      font-size: clamp(1.05rem, 4.9cqi, 1.9rem);
+      font-style: italic;
+
+      & + &::before {
+        margin-inline: 0.45em;
+        content: '·';
+      }
+
+      .mk-countdown__digits {
+        gap: 0;
+      }
+
+      .mk-countdown__digit {
+        min-width: 0.52em;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+        color: inherit;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      .mk-countdown__leaf {
+        padding: 0;
+        background: none;
+        color: inherit;
+      }
+
+      .mk-countdown__label {
+        font-family: inherit;
+        font-size: 1em;
+        letter-spacing: 0;
+        text-transform: none;
+        opacity: 1;
+      }
+    }
   }
 
   .vl-venue-note {
