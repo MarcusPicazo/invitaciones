@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { memo, type CSSProperties } from 'react';
 
 import { branch, leafPath, seeded, thicket, type BranchPaths, type BranchSpec } from './foliage';
 
@@ -129,16 +129,16 @@ interface ClusterPlacement {
 
 /** Dónde va cada mata. El orden es el de pintado: de lejos a cerca. */
 const PLACEMENTS: readonly ClusterPlacement[] = [
-  { art: 'far', corner: 'tl', layer: 1, depth: 0.12 },
-  { art: 'far', corner: 'br', layer: 1, depth: 0.12 },
-  { art: 'fern', corner: 'tr', layer: 2, depth: 0.28 },
-  { art: 'fern', corner: 'bl', layer: 2, depth: 0.28 },
-  { art: 'line', corner: 'tl', layer: 3, depth: 0.46 },
-  { art: 'line', corner: 'br', layer: 3, depth: 0.46 },
-  { art: 'olive', corner: 'tr', layer: 4, depth: 0.7 },
-  { art: 'olive', corner: 'bl', layer: 4, depth: 0.7 },
-  { art: 'near', corner: 'tl', layer: 5, depth: 1 },
-  { art: 'near', corner: 'br', layer: 5, depth: 1 },
+  { art: 'far', corner: 'tl', layer: 1, depth: 0.2 },
+  { art: 'far', corner: 'br', layer: 1, depth: 0.2 },
+  { art: 'fern', corner: 'tr', layer: 2, depth: 0.42 },
+  { art: 'fern', corner: 'bl', layer: 2, depth: 0.42 },
+  { art: 'line', corner: 'tl', layer: 3, depth: 0.62 },
+  { art: 'line', corner: 'br', layer: 3, depth: 0.62 },
+  { art: 'olive', corner: 'tr', layer: 4, depth: 0.82 },
+  { art: 'olive', corner: 'bl', layer: 4, depth: 0.82 },
+  { art: 'near', corner: 'tl', layer: 5, depth: 1.1 },
+  { art: 'near', corner: 'br', layer: 5, depth: 1.1 },
 ];
 
 /** Hacia dónde se aparta cada mata: hacia su propia esquina. */
@@ -154,7 +154,7 @@ const AWAY: Record<Corner, readonly [number, number]> = {
  * Las matas del fondo y los bordes de cada capítulo los citan con `<use>`, que
  * es quien lleva el color: el HTML no repite los trazos.
  */
-export function FoliageDefs() {
+function FoliageDefsArt() {
   return (
     <svg className="jn-defs" width="0" height="0" focusable="false" aria-hidden="true">
       <defs>
@@ -176,7 +176,7 @@ export function FoliageDefs() {
  * Cada mata lleva su profundidad (`--jn-d`) y su rumbo (`--jn-sx`, `--jn-sy`):
  * con eso el CSS las aparta siguiendo el avance `--p` de la portada.
  */
-export function Foliage() {
+function FoliageArt() {
   return (
     <>
       {PLACEMENTS.map((placement) => {
@@ -205,16 +205,14 @@ export function Foliage() {
   );
 }
 
-/** Una mata en la esquina de un capítulo: la misma botánica, quieta y en sombra. */
-export function Edge({
-  art,
-  corner,
-  layer = 2,
-}: {
-  art: keyof typeof CLUSTERS;
+export interface EdgeProps {
+  art: 'far' | 'fern' | 'line' | 'olive' | 'near';
   corner: Corner;
   layer?: 1 | 2 | 3 | 4 | 5;
-}) {
+}
+
+/** Una mata en la esquina de un capítulo: la misma botánica, quieta y en sombra. */
+function EdgeArt({ art, corner, layer = 2 }: EdgeProps) {
   return (
     <svg
       className="jn-edge"
@@ -231,7 +229,7 @@ export function Edge({
 }
 
 /** La luciérnaga guía: un punto de luz con halo y una estela corta. */
-export function Firefly() {
+function FireflyArt() {
   return (
     <span className="jn-fly">
       <span className="jn-fly__halo" />
@@ -242,7 +240,7 @@ export function Firefly() {
 }
 
 /** Luna menguante con halo. */
-export function Moon() {
+function MoonArt() {
   return (
     <svg className="jn-moon" viewBox="0 0 120 120" focusable="false" aria-hidden="true">
       <circle className="jn-moon__halo" cx="60" cy="60" r="58" />
@@ -290,7 +288,7 @@ function VeilPanel({ side, part }: { side: 'left' | 'right'; part: 'mass' | 'lea
  * dibujo en espejo). Primero van las dos masas y encima las hojas de ambos, para
  * que cerradas se entrelacen. Se apartan con `--jn-open` (0 → 1).
  */
-export function Veil() {
+function VeilArt() {
   return (
     <>
       <VeilPanel side="left" part="mass" />
@@ -327,7 +325,7 @@ const SPRIG = thicket([
 ]);
 
 /** Ramita doble que separa secciones. */
-export function Sprig({ className }: { className?: string }) {
+function SprigArt({ className }: { className?: string }) {
   return (
     <svg
       className={className ? `jn-sprig ${className}` : 'jn-sprig'}
@@ -343,7 +341,7 @@ export function Sprig({ className }: { className?: string }) {
 }
 
 /** Farol encendido: marca cada lugar del recorrido. */
-export function Lantern({ className }: { className?: string }) {
+function LanternArt({ className }: { className?: string }) {
   return (
     <svg
       className={className ? `jn-lantern ${className}` : 'jn-lantern'}
@@ -365,13 +363,7 @@ export function Lantern({ className }: { className?: string }) {
  * Guirnalda de focos del claro. Cada foco lleva su turno (`--jn-bulb`) y el
  * total (`--jn-bulbs`): el CSS los enciende uno por uno con el avance `--p`.
  */
-export function StringLights({
-  className,
-  bulbs: count = 11,
-}: {
-  className?: string;
-  bulbs?: number;
-}) {
+function StringLightsArt({ className, bulbs: count = 11 }: { className?: string; bulbs?: number }) {
   const last = count - 1;
   const bulbs = Array.from({ length: count }, (_, index) => {
     const t = index / last;
@@ -418,13 +410,13 @@ const SWARM = (() => {
 
 /**
  * Adorno de la cuenta regresiva: se encienden tantas luciérnagas como segundos
- * le quedan al minuto (`--jn-lit`, que escribe la escena).
+ * le quedan al minuto (la escena apaga las demás con la clase `jn-off`).
  */
-export function Swarm() {
+function SwarmArt() {
   return (
     <svg className="jn-swarm" viewBox="0 0 400 500" focusable="false" aria-hidden="true">
       {SWARM.map((fly, index) => (
-        <g key={index} style={{ '--i': index } as CSSProperties}>
+        <g key={index}>
           <circle className="jn-swarm__halo" cx={fly.x} cy={fly.y} r={fly.r * 3.4} />
           <circle className="jn-swarm__fly" cx={fly.x} cy={fly.y} r={fly.r} />
         </g>
@@ -474,7 +466,7 @@ export function lanternSpot(index: number, count: number): { x: number; y: numbe
  * El sendero: el resplandor de la recepción al fondo, el camino que sube en
  * zigzag y las matas de los lados. Los faroles los pone la escena encima.
  */
-export function PathArt() {
+function TrailArt() {
   return (
     <svg
       className="jn-trail"
@@ -497,246 +489,6 @@ export function PathArt() {
   );
 }
 
-// ── Láminas de muestra (historia, galería, álbum) ───────────────────────────
-
-type PlateMotif = 'moon' | 'lanterns' | 'arch' | 'stars' | 'table' | 'path';
-
-interface PlateDesign {
-  motif: PlateMotif;
-  plants: readonly BranchSpec[];
-  /** Tono de la lámina: cambia el cielo entre frío y cálido. */
-  warmth: number;
-}
-
-const PLATES: readonly PlateDesign[] = [
-  {
-    motif: 'moon',
-    warmth: 0.1,
-    plants: [
-      { from: [30, 520], to: [150, 250], bend: 40, leaves: 9, size: 70, girth: 0.3, seed: 101 },
-      { from: [380, 520], to: [290, 300], bend: -34, leaves: 8, size: 64, girth: 0.3, seed: 102 },
-    ],
-  },
-  {
-    motif: 'lanterns',
-    warmth: 0.7,
-    plants: [
-      {
-        from: [-10, 60],
-        to: [230, 110],
-        bend: -30,
-        leaves: 9,
-        size: 60,
-        girth: 0.2,
-        spread: 0.6,
-        seed: 111,
-      },
-      {
-        from: [410, 40],
-        to: [200, 150],
-        bend: 30,
-        leaves: 9,
-        size: 60,
-        girth: 0.2,
-        spread: 0.6,
-        seed: 112,
-      },
-    ],
-  },
-  {
-    motif: 'arch',
-    warmth: 0.5,
-    plants: [
-      {
-        from: [70, 500],
-        to: [110, 170],
-        bend: 30,
-        leaves: 11,
-        size: 52,
-        girth: 0.5,
-        spread: 0.95,
-        seed: 121,
-      },
-      {
-        from: [330, 500],
-        to: [290, 170],
-        bend: -30,
-        leaves: 11,
-        size: 52,
-        girth: 0.5,
-        spread: 0.95,
-        seed: 122,
-      },
-    ],
-  },
-  {
-    motif: 'stars',
-    warmth: 0,
-    plants: [
-      {
-        from: [200, 520],
-        to: [180, 230],
-        bend: 26,
-        leaves: 13,
-        size: 66,
-        girth: 0.17,
-        spread: 1.05,
-        seed: 131,
-      },
-      {
-        from: [200, 520],
-        to: [300, 300],
-        bend: -30,
-        leaves: 10,
-        size: 58,
-        girth: 0.17,
-        spread: 1.05,
-        seed: 132,
-      },
-      {
-        from: [200, 520],
-        to: [90, 320],
-        bend: 28,
-        leaves: 10,
-        size: 58,
-        girth: 0.17,
-        spread: 1.05,
-        seed: 133,
-      },
-    ],
-  },
-  {
-    motif: 'table',
-    warmth: 0.85,
-    plants: [
-      { from: [-10, 100], to: [200, 60], bend: 30, leaves: 8, size: 64, girth: 0.3, seed: 141 },
-      { from: [410, 130], to: [230, 70], bend: -26, leaves: 8, size: 60, girth: 0.3, seed: 142 },
-    ],
-  },
-  {
-    motif: 'path',
-    warmth: 0.35,
-    plants: [
-      { from: [-10, 380], to: [150, 200], bend: -36, leaves: 8, size: 84, girth: 0.34, seed: 151 },
-      { from: [410, 400], to: [260, 230], bend: 36, leaves: 8, size: 80, girth: 0.34, seed: 152 },
-    ],
-  },
-];
-
-const PLATE_ART = PLATES.map((plate) => thicket(plate.plants));
-
-/** Estrellas de una lámina en un solo trazo: cada una es un punto con la punta redonda. */
-function plateStars(seed: number, count: number): ReactNode {
-  const random = seeded(seed);
-  const d = Array.from(
-    { length: count },
-    () => `M${Math.round(20 + random() * 360)} ${Math.round(20 + random() * 240)}h.01`,
-  ).join('');
-  return <path className="jn-plate__star" d={d} />;
-}
-
-function PlateMotifArt({ motif, index }: { motif: PlateMotif; index: number }) {
-  switch (motif) {
-    case 'moon':
-      return (
-        <>
-          {plateStars(900 + index, 18)}
-          <circle className="jn-plate__halo" cx="250" cy="150" r="96" />
-          <path className="jn-plate__light" d="M276 96a60 60 0 1 0 0 108a46 46 0 0 1 0-108Z" />
-        </>
-      );
-    case 'lanterns':
-      return (
-        <>
-          {[90, 200, 310].map((x, lantern) => (
-            <g key={x}>
-              <path className="jn-plate__wire" d={`M${x} 0V${190 + lantern * 26}`} />
-              <circle className="jn-plate__halo" cx={x} cy={228 + lantern * 26} r="70" />
-              <path
-                className="jn-plate__light"
-                d={`M${x - 16} ${200 + lantern * 26}h32l6 12v36l-6 12h-32l-6-12v-36z`}
-              />
-            </g>
-          ))}
-        </>
-      );
-    case 'arch':
-      return (
-        <>
-          {plateStars(900 + index, 12)}
-          <circle className="jn-plate__halo" cx="200" cy="330" r="130" />
-          <path className="jn-plate__frame" d="M110 500V250a90 90 0 0 1 180 0v250" />
-          <path className="jn-plate__frame" d="M134 500V256a66 66 0 0 1 132 0v244" />
-        </>
-      );
-    case 'stars':
-      return (
-        <>
-          {plateStars(900 + index, 34)}
-          <path className="jn-plate__wire" d="M70 90L150 60L230 120L320 70M150 60L170 160" />
-        </>
-      );
-    case 'table':
-      return (
-        <>
-          <path className="jn-plate__wire" d="M0 150Q100 215 200 150Q300 215 400 150" />
-          {[50, 110, 200, 290, 350].map((x, bulb) => (
-            <g key={x}>
-              <circle className="jn-plate__halo" cx={x} cy={bulb % 2 ? 190 : 172} r="34" />
-              <circle className="jn-plate__light" cx={x} cy={bulb % 2 ? 190 : 172} r="6" />
-            </g>
-          ))}
-          <circle className="jn-plate__halo" cx="200" cy="420" r="150" />
-          <path className="jn-plate__frame" d="M60 400h280M90 400v100M310 400v100" />
-          <path
-            className="jn-plate__light"
-            d="M150 400v-44h8v44zM196 400v-64h8v64zM242 400v-44h8v44z"
-          />
-        </>
-      );
-    case 'path':
-      return (
-        <>
-          {plateStars(900 + index, 14)}
-          <circle className="jn-plate__halo" cx="200" cy="300" r="110" />
-          <path className="jn-plate__frame" d="M150 500Q190 400 196 300M250 500Q212 400 204 300" />
-          <circle className="jn-plate__light" cx="200" cy="292" r="9" />
-        </>
-      );
-  }
-}
-
-export const PLATE_COUNT = PLATES.length;
-
-/**
- * Lámina botánica de muestra: una escena del jardín en formato 4:5. Se usa
- * donde iría una foto del anfitrión y todavía no hay ninguna.
- */
-export function Plate({ index, title }: { index: number; title?: string }) {
-  const slot = ((index % PLATES.length) + PLATES.length) % PLATES.length;
-  const plate = PLATES[slot];
-  const art = PLATE_ART[slot];
-  if (!plate || !art) return null;
-  return (
-    <svg
-      className="jn-plate"
-      viewBox="0 0 400 500"
-      preserveAspectRatio="xMidYMid slice"
-      focusable="false"
-      role={title ? 'img' : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
-      style={{ '--jn-warmth': plate.warmth } as CSSProperties}
-    >
-      <rect className="jn-plate__sky" width="400" height="500" />
-      <rect className="jn-plate__warm" width="400" height="500" />
-      <PlateMotifArt motif={plate.motif} index={slot} />
-      <path className="jn-plate__stem" d={art.stem} />
-      <path className="jn-plate__leaves" d={art.leaves} />
-    </svg>
-  );
-}
-
 /** Hoja suelta para viñetas y botones. */
 export const LEAF_ICON = leafPath(4, 20, -0.7, 24, 7);
 
@@ -750,3 +502,21 @@ export const CONFIRM_BRANCH = branch({
   girth: 0.32,
   seed: 81,
 });
+
+/*
+ * Todo el arte es estático para unas mismas props: con `memo`, cuando la pieza
+ * vuelve a pintarse (cambia el nivel de movimiento, corre la cuenta regresiva
+ * cada segundo, se confirma la asistencia) React no recorre de nuevo cientos de
+ * nodos SVG.
+ */
+export const FoliageDefs = memo(FoliageDefsArt);
+export const Foliage = memo(FoliageArt);
+export const Edge = memo(EdgeArt);
+export const Firefly = memo(FireflyArt);
+export const Moon = memo(MoonArt);
+export const Veil = memo(VeilArt);
+export const Sprig = memo(SprigArt);
+export const Lantern = memo(LanternArt);
+export const StringLights = memo(StringLightsArt);
+export const Swarm = memo(SwarmArt);
+export const PathArt = memo(TrailArt);

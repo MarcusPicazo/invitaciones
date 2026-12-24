@@ -1,8 +1,11 @@
 'use client';
 
 import {
+  Activity,
   createContext,
   Fragment,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -13,6 +16,7 @@ import {
   type MouseEvent,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from 'react';
 
 import type { Locale } from '@/i18n/locales';
@@ -27,10 +31,11 @@ import { Countdown as KitCountdown } from '../_runtime/motion-kit/Countdown';
 import { Curtain, type CurtainHandle, type CurtainMask } from '../_runtime/motion-kit/Curtain';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionToggle, useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
-import { Particles, type ParticlesHandle } from '../_runtime/motion-kit/Particles';
+import type { ParticlesHandle } from '../_runtime/motion-kit/Particles';
 import { Persistent, type PersistentState } from '../_runtime/motion-kit/Persistent';
 import { Pinned } from '../_runtime/motion-kit/Pinned';
 import { SceneTransition } from '../_runtime/motion-kit/SceneTransition';
+import { transitionFrame } from '../_runtime/motion-kit/sceneTransition.logic';
 import { Texture } from '../_runtime/motion-kit/Texture';
 import { useTilt } from '../_runtime/motion-kit/Tilt';
 
@@ -46,8 +51,9 @@ import {
   Sprig,
   StringLights,
   Swarm,
+  type EdgeProps,
 } from './art';
-import { leafOutline } from './foliage';
+import { coverPoint, leafOutline } from './foliage';
 import { useAwake } from './motion';
 
 import '../_runtime/motion-kit/kit.css';
@@ -91,6 +97,14 @@ const FliesContext = createContext<FliesHandle>({ burst: () => {} });
 export const useFlies = () => useContext(FliesContext);
 
 const FIREFLY_COLORS = ['var(--jn-glow)', 'var(--jn-gold)'] as const;
+
+/**
+ * El lienzo de partículas se descarga cuando hace falta (al primer gesto o a
+ * los pocos segundos; nunca con movimiento reducido): no pesa en el arranque.
+ */
+const Particles = lazy(() =>
+  import('../_runtime/motion-kit/Particles').then((module) => ({ default: module.Particles })),
+);
 
 /**
  * Las luciérnagas de toda la pieza: un lienzo fijo por delante del contenido
@@ -146,13 +160,15 @@ export function Fireflies({
       <Texture kind="grain" color="var(--jn-glow)" opacity={0.1} className="jn-grain" />
       {awake ? (
         <div className="jn-flies" aria-hidden="true">
-          <Particles
-            ref={particles}
-            kind="fireflies"
-            count={38}
-            colors={FIREFLY_COLORS}
-            interactive
-          />
+          <Suspense fallback={null}>
+            <Particles
+              ref={particles}
+              kind="fireflies"
+              count={38}
+              colors={FIREFLY_COLORS}
+              interactive
+            />
+          </Suspense>
           <div ref={bloomRef} className="jn-flies__bloom" />
         </div>
       ) : null}
@@ -204,6 +220,16 @@ export function Guide({ states }: { states: Readonly<Record<string, PersistentSt
 
 // ── Transición propia: la hoja ──────────────────────────────────────────────
 
+/**
+ * Pantallas de scroll de cada hoja. El capítulo que entra se monta sobre ella
+ * (`--jn-lap` en el CSS): con cartel, poco más de media pantalla (el cartel
+ * ocupa la de arriba); sin cartel, casi entero.
+ */
+const LEAF_TRAVEL = { card: 0.7, bare: 0.8, quick: 0.45 } as const;
+
+/** Pantallas que el capítulo se monta sobre su hoja: las mismas que `--jn-lap` en `theme.css`. */
+const LEAF_LAP = { card: 0.6, bare: 1, quick: 1 } as const;
+
 const ORIGINS: readonly (readonly [number, number])[] = [
   [0.18, 0.82],
   [0.84, 0.3],
@@ -215,8 +241,12 @@ const ORIGINS: readonly (readonly [number, number])[] = [
 /**
  * Entre dos capítulos: una hoja crece girando hasta cubrir la pantalla con el
  * tono del capítulo que entra. `index` reparte el origen para que no nazca
- * siempre del mismo sitio; `play` la hace correr sola (capítulos cortos). Dentro
- * lleva el rótulo del capítulo, como el cartel de un acto.
+ * siempre del mismo sitio; `play` la hace correr sola (capítulos cortos).
+ *
+ * Solo los actos grandes traen cartel (`title`): va en la mitad de arriba de la
+ * hoja y sale con ella, porque el capítulo que entra ya asoma por debajo (el
+ * CSS lo monta sobre la hoja: ver "La hoja y el capítulo que entra"). Sin
+ * cartel, la hoja es solo el color y el capítulo llega casi entero con ella.
  */
 export function Leaf({
   to,
@@ -232,19 +262,73 @@ export function Leaf({
   /** Rótulo del capítulo que entra: se descubre dentro de la hoja (decorativo). */
   title?: string;
 }) {
-  const origin = ORIGINS[index % ORIGINS.length] ?? ORIGINS[0];
+  const [originX, originY] = ORIGINS[index % ORIGINS.length] ?? [0.5, 0.5];
+  const kind = title ? 'card' : play ? 'quick' : 'bare';
+  const mark = useRef<HTMLSpanElement>(null);
+  const cover = useRef({ width: 0, height: 0, at: 1 });
+
+  // En cuanto la hoja cubre la pantalla, el capítulo que entra puede verse
+  // (`data-covered`): no espera al final del tramo.
+  const onProgress = useCallback(
+    (progress: number) => {
+      const stage = mark.current?.closest<HTMLElement>('.mk-st__stage');
+      const root = stage?.parentElement;
+      if (!stage || !root) return;
+      let covered = progress >= 1;
+      if (!covered && progress > 0.4) {
+        const size = { width: stage.clientWidth, height: stage.clientHeight };
+        if (cover.current.width !== size.width || cover.current.height !== size.height) {
+          const clipAt = (at: number) =>
+            transitionFrame('leaf', at, size, [originX, originY]).panel.clip ?? '';
+          cover.current = { ...size, at: coverPoint(clipAt, size) };
+        }
+        covered = progress >= cover.current.at;
+      }
+      if (covered === 'covered' in root.dataset) return;
+      if (covered) root.dataset.covered = '';
+      else delete root.dataset.covered;
+    },
+    [originX, originY],
+  );
+
+  // Si se llega de un salto (un enlace, la barra de scroll), la hoja queda
+  // arriba sin haber avanzado nunca: cuando el capítulo asoma y la hoja ya
+  // terminó su tramo, cuenta como cubierta.
+  useEffect(() => {
+    const root = mark.current?.closest<HTMLElement>('.mk-st__stage')?.parentElement;
+    const chapter = root?.nextElementSibling;
+    if (!root || !chapter) return;
+    const watcher = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry?.isIntersecting) return;
+      // La hoja acaba donde empieza el capítulo más lo que este se monta sobre
+      // ella: se sabe con las medidas que ya trae el aviso, sin pedir otras.
+      const screen = entry.rootBounds?.height ?? window.innerHeight;
+      if (entry.boundingClientRect.top <= screen * (1 - LEAF_LAP[kind]) + 1) {
+        root.dataset.covered = '';
+      }
+    });
+    watcher.observe(chapter);
+    return () => {
+      watcher.disconnect();
+      delete root.dataset.covered;
+    };
+  }, [kind]);
+
   return (
     <SceneTransition
       preset="leaf"
       mode={play ? 'play' : 'scrub'}
-      travel={play ? 0.45 : 0.7}
+      travel={LEAF_TRAVEL[kind]}
       duration={0.75}
       to={toneColor(to)}
       from={toneColor(from)}
       accent="var(--jn-leaf)"
-      origin={origin as [number, number]}
-      className="jn-leaf"
+      origin={[originX, originY]}
+      onProgress={onProgress}
+      className={`jn-leaf jn-leaf--${kind}`}
     >
+      <span ref={mark} hidden />
       {title ? (
         <div
           className="jn-card"
@@ -263,7 +347,7 @@ export function Leaf({
 
 // ── Capítulos ──────────────────────────────────────────────────────────────
 
-type EdgeSpec = Parameters<typeof Edge>[0];
+type EdgeSpec = EdgeProps;
 
 interface ChapterProps {
   /** Nombre del capítulo: `data-chapter` (lo lee la guía) y `data-section`. */
@@ -275,24 +359,66 @@ interface ChapterProps {
   label?: string;
   /** Matas en las esquinas (decorativas). */
   edges?: readonly EdgeSpec[];
+  /**
+   * Capítulo de una pantalla en flujo: su contenido va en `.jn-hold`, que el CSS
+   * deja quieto un momento antes de la hoja siguiente.
+   */
+  hold?: boolean;
   children: ReactNode;
 }
 
 /** Un capítulo: su tono de noche y sus matas en los bordes. */
-export function Chapter({ id, tone, className, labelledBy, label, edges, children }: ChapterProps) {
+export function Chapter({
+  id,
+  tone,
+  className,
+  labelledBy,
+  label,
+  edges,
+  hold = false,
+  children,
+}: ChapterProps) {
+  const holdRef = useRef<HTMLDivElement>(null);
+
+  // Si el contenido no cabe en una pantalla, no se puede dejar quieto (quedaría
+  // cortado): se marca `data-tall` y el CSS lo deja en flujo normal.
+  useEffect(() => {
+    const box = holdRef.current;
+    const section = box?.parentElement;
+    if (!box || !section) return;
+    const watcher = new ResizeObserver(() => {
+      const tall = box.offsetHeight > window.innerHeight + 1;
+      if (tall === 'tall' in section.dataset) return;
+      if (tall) section.dataset.tall = '';
+      else delete section.dataset.tall;
+    });
+    watcher.observe(box);
+    return () => {
+      watcher.disconnect();
+      delete section.dataset.tall;
+    };
+  }, [hold]);
+
   return (
     <section
       className={className ? `jn-ch ${className}` : 'jn-ch'}
       data-chapter={id}
       data-section={id}
       data-tone={tone}
+      data-hold={hold ? '' : undefined}
       aria-labelledby={labelledBy}
       aria-label={label}
     >
       {edges?.map((edge) => (
         <Edge key={`${edge.art}-${edge.corner}`} {...edge} />
       ))}
-      {children}
+      {hold ? (
+        <div ref={holdRef} className="jn-hold">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </section>
   );
 }
@@ -451,18 +577,20 @@ export function Written({ children }: { children: string }) {
 }
 
 /**
- * Texto que la luz va encendiendo palabra por palabra. El texto está entero y
- * con su color desde el primer pintado: lo que cambia es un velo sobre cada
- * palabra (`--i` de `--n`), que el CSS retira con el avance de la escena.
+ * Texto que la luz va encendiendo palabra por palabra, en orden. El texto está
+ * entero y con su color desde el primer pintado: lo que cambia es un velo sobre
+ * cada palabra (`--i` de `--n`), que el CSS retira con el avance de la escena.
+ * Cada palabra es una caja entera (el espacio va fuera): así el velo no se
+ * descoloca cuando la palabra cae al final del renglón.
  */
 export function Lit({ text }: { text: string }) {
   const words = text.split(/\s+/).filter(Boolean);
   return (
     <span className="jn-lit" style={{ '--n': words.length } as CSSProperties}>
       {words.map((word, index) => (
-        <span key={index} style={{ '--i': index } as CSSProperties}>
-          {word}{' '}
-        </span>
+        <Fragment key={index}>
+          <span style={{ '--i': index } as CSSProperties}>{word}</span>{' '}
+        </Fragment>
       ))}
     </span>
   );
@@ -492,6 +620,8 @@ interface HeroSceneProps {
   namesRef?: Ref<HTMLHeadingElement>;
   /** Invita a bajar (solo donde hay más abajo). */
   hint?: string;
+  /** La fecha ya redactada (`eventDateLine`), si la pieza la calculó antes. */
+  dateLine?: string;
 }
 
 /**
@@ -509,6 +639,7 @@ export function HeroScene({
   length = 1.5,
   namesRef,
   hint,
+  dateLine,
 }: HeroSceneProps) {
   const [open, setOpen] = useState(false);
   const place = view.text(data.place);
@@ -527,7 +658,7 @@ export function HeroScene({
         <Moon />
         <p className="jn-label jn-hero__tagline">{tagline}</p>
         <Names ref={namesRef} view={view} and={t('common.and')} />
-        <p className="jn-hero__date">{eventDateLine(view, data, t)}</p>
+        <p className="jn-hero__date">{dateLine ?? eventDateLine(view, data, t)}</p>
         {place ? <p className="jn-hero__place">{place}</p> : null}
         {hint ? (
           <p className="jn-hero__scroll" aria-hidden="true">
@@ -551,14 +682,14 @@ export function HeroScene({
 }
 
 /** La fecha en cifras para el claro ("13/11/27") y el día con la hora como remate. */
-export function bigDate(view: EventView, data: EventData, t: Translator) {
+export function bigDate(view: EventView, data: EventData, t: Translator, dateLine?: string) {
   return {
     text: view.date({ day: '2-digit', month: '2-digit', year: '2-digit' }).replace(/\//g, '.'),
     flourish: t('hero.dayAt', {
       weekday: view.date({ weekday: 'long' }),
       time: view.time(data.time),
     }),
-    label: eventDateLine(view, data, t),
+    label: dateLine ?? eventDateLine(view, data, t),
     // Las cifras de la familia son angostas: la fecha puede ir más grande.
     ratio: 0.84,
   };
@@ -566,32 +697,139 @@ export function bigDate(view: EventView, data: EventData, t: Translator) {
 
 // ── Escena: la cuenta regresiva entre luciérnagas ───────────────────────────
 
+/** Radio (px) del hueco que dejan las luciérnagas alrededor del dedo (se ajusta al ancho). */
+const SCATTER_RADIUS = 200;
+/** Cuánto tardan en empezar a volver después del último toque (ms). */
+const SCATTER_HOLD_MS = 850;
+
+/**
+ * El enjambre huye del dedo: cada luciérnaga a menos de `SCATTER_RADIUS` se
+ * aparta en línea recta hasta el borde de ese radio y deja un hueco alrededor
+ * del toque; del susto se encienden todas. Al soltar, vuelven planeando (el CSS
+ * pone las dos curvas). No pide cuadros: se mueve con cada
+ * evento del puntero y solo mientras la escena está en pantalla.
+ */
+function useScatter(sceneRef: RefObject<HTMLDivElement | null>, enabled: boolean) {
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const svg = scene?.querySelector<SVGSVGElement>('.jn-swarm');
+    if (!scene || !svg || !enabled) return;
+    const flies = Array.from(svg.querySelectorAll<SVGGElement>('g'));
+    const spots = flies.map((fly) => {
+      const dot = fly.querySelector('circle');
+      return { x: Number(dot?.getAttribute('cx')), y: Number(dot?.getAttribute('cy')) };
+    });
+    let visible = false;
+    let timer = 0;
+    let moved = false;
+
+    const settle = () => {
+      delete svg.dataset.scatter;
+      for (const fly of flies) fly.style.translate = '';
+      moved = false;
+    };
+
+    const push = (event: PointerEvent) => {
+      if (!visible) return;
+      // Con el mouse solo cuenta el clic; con el dedo, también el arrastre.
+      if (event.type === 'pointermove' && event.pointerType === 'mouse' && event.buttons === 0) {
+        return;
+      }
+      const matrix = svg.getScreenCTM();
+      if (!matrix || matrix.a === 0 || matrix.d === 0) return;
+      const radius = Math.min(SCATTER_RADIUS, window.innerWidth * 0.48);
+      // No salen de la escena por arriba ni por abajo: la línea de la cuenta queda libre.
+      const box = scene.getBoundingClientRect();
+      let any = false;
+      flies.forEach((fly, index) => {
+        const spot = spots[index];
+        if (!spot) return;
+        const x = matrix.a * spot.x + matrix.e;
+        const y = matrix.d * spot.y + matrix.f;
+        const dx = x - event.clientX;
+        const dy = y - event.clientY;
+        const distance = Math.hypot(dx, dy);
+        // Todas las que estaban dentro del radio salen hasta su borde (o un poco
+        // más allá): alrededor del dedo queda un hueco limpio.
+        const rim = radius * (0.96 + ((index * 7) % 5) * 0.06);
+        if (distance >= rim) {
+          if (fly.style.translate) fly.style.translate = '';
+          return;
+        }
+        const away = rim - distance;
+        const angle = distance < 1 ? index : Math.atan2(dy, dx);
+        // El tope no es una raya: cada una se queda a su altura cerca del borde.
+        const margin = 8 + ((index * 13) % 6) * 9;
+        const toY = Math.min(
+          box.bottom - margin,
+          Math.max(box.top + margin, y + Math.sin(angle) * away),
+        );
+        fly.style.translate = `${((Math.cos(angle) * away) / matrix.a).toFixed(1)}px ${(
+          (toY - y) /
+          matrix.d
+        ).toFixed(1)}px`;
+        any = true;
+      });
+      if (!any && !moved) return;
+      moved = true;
+      svg.dataset.scatter = '';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, SCATTER_HOLD_MS);
+    };
+
+    const watcher = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1]?.isIntersecting ?? false;
+    });
+    watcher.observe(scene);
+    const options = { passive: true } as const;
+    window.addEventListener('pointerdown', push, options);
+    window.addEventListener('pointermove', push, options);
+    return () => {
+      watcher.disconnect();
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', push);
+      window.removeEventListener('pointermove', push);
+      settle();
+    };
+  }, [sceneRef, enabled]);
+}
+
 /**
  * Piel propia sobre `Countdown`: la cifra de días, gigante, dentro de un
  * enjambre de sesenta luciérnagas. Cada segundo se apaga una; al minuto vuelven.
- * Al llegar a la escena, las del lienzo se arremolinan (y huyen del dedo).
+ * El enjambre huye del dedo y vuelve. Las luciérnagas del lienzo no se llaman
+ * aquí: amontonadas tapaban la línea de la cuenta.
+ *
+ * Sin movimiento (`minimo`), la biblioteca deja la cuenta en una línea: aquí se
+ * conserva la cifra gigante de días, quieta, con el enjambre alrededor, y no se
+ * invita a tocar.
  */
 export function CountScene({ view, t, tone }: { view: EventView; t: Translator; tone: Tone }) {
-  const left = useCountdown(view.startsAtMs);
-  const flies = useFlies();
+  const target = view.startsAtMs;
+  const left = useCountdown(target);
+  const still = useMotionLevel() === 'minimo';
   const ref = useRef<HTMLDivElement>(null);
+  useScatter(ref, !still);
 
+  // Luces encendidas: tantas como segundos le quedan al minuto. Se apaga o se
+  // enciende solo la que cambia (una clase en su `<g>`), sin tocar las demás.
+  const lit = left && !left.done ? left.seconds : 60;
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        const box = element.getBoundingClientRect();
-        // Debajo de la cifra: no la tapan.
-        flies.burst(box.left + box.width / 2, box.bottom + 40);
-        observer.disconnect();
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [flies]);
+    ref.current?.querySelectorAll('.jn-swarm g').forEach((fly, index) => {
+      fly.classList.toggle('jn-off', index >= lit);
+    });
+  }, [lit]);
+
+  const labels = useMemo(
+    () => ({
+      days: t('countdown.days'),
+      hours: t('countdown.hours'),
+      minutes: t('countdown.minutes'),
+      seconds: t('countdown.seconds'),
+      done: t('countdown.done'),
+    }),
+    [t],
+  );
 
   return (
     <Chapter
@@ -599,35 +837,32 @@ export function CountScene({ view, t, tone }: { view: EventView; t: Translator; 
       tone={tone}
       className="jn-count"
       label={t('countdown.title')}
-      edges={[{ art: 'fern', corner: 'bl', layer: 2 }]}
+      edges={COUNT_EDGES}
+      hold
     >
-      <div
-        ref={ref}
-        className="jn-count__scene"
-        style={{ '--jn-lit': left && !left.done ? left.seconds : 60 } as CSSProperties}
-      >
+      <div ref={ref} className="jn-count__scene" data-still={still ? '' : undefined}>
         <Swarm />
-        <KitCountdown
-          target={view.startsAtMs}
-          skin="constellation"
-          labels={{
-            days: t('countdown.days'),
-            hours: t('countdown.hours'),
-            minutes: t('countdown.minutes'),
-            seconds: t('countdown.seconds'),
-            done: t('countdown.done'),
-          }}
-        />
+        {still && !left?.done ? (
+          <p className="jn-count__days" aria-hidden="true">
+            <span>{left ? view.number(left.days) : '–'}</span>
+            <small>{labels.days}</small>
+          </p>
+        ) : null}
+        <KitCountdown target={target} skin="constellation" labels={labels} />
       </div>
       <p className="jn-count__lead" data-rise="">
         {t('countdown.title')}
       </p>
-      <p className="jn-count__touch" data-rise="">
-        {t('countdown.touch')}
-      </p>
+      {still ? null : (
+        <p className="jn-count__touch" data-rise="">
+          {t('countdown.touch')}
+        </p>
+      )}
     </Chapter>
   );
 }
+
+const COUNT_EDGES = [{ art: 'fern', corner: 'bl', layer: 2 }] as const;
 
 // ── Escena: el camino hacia la luz ──────────────────────────────────────────
 
@@ -695,7 +930,8 @@ export function PathScene({
           </div>
           <header className="jn-path__head">
             <p className="jn-label">{t('venues.lead')}</p>
-            <h2 id="jn-venues-title" className="jn-path__title">
+            {/* El cartel de la hoja acaba de decir el título: aquí queda para lectores de pantalla. */}
+            <h2 id="jn-venues-title" className="mk-sr">
               {title}
             </h2>
           </header>
@@ -802,16 +1038,15 @@ export function sequence(chapters: readonly (ChapterSpec | null)[]): ReactNode[]
   let previous: Tone = 'night';
   list.forEach((chapter, index) => {
     const tone = chapter.tone ?? toneAt(index + 1);
+    // Cada capítulo va en su propio límite `Activity` (siempre visible): React
+    // hidrata la portada primero y los capítulos después, por tandas cortas, en
+    // lugar de toda la pieza en una sola tarea larga. No se usa `Suspense`: con
+    // él el servidor mandaría cada capítulo aparte y sin JavaScript no se leería.
     out.push(
-      <Leaf
-        key={`leaf-${chapter.id}`}
-        from={previous}
-        to={tone}
-        index={index}
-        play={chapter.play}
-        title={chapter.card}
-      />,
-      <Fragment key={chapter.id}>{chapter.render(tone)}</Fragment>,
+      <Activity key={chapter.id}>
+        <Leaf from={previous} to={tone} index={index} play={chapter.play} title={chapter.card} />
+        {chapter.render(tone)}
+      </Activity>,
     );
     previous = tone;
   });
