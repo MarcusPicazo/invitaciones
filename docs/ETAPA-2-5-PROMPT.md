@@ -297,7 +297,10 @@ _Terminado cuando:_ cada una pasa `collections:check`, Lighthouse y sus capturas
 **Tanda 6 — El sitio también es una invitación.** Rediseño completo del sitio público según [`ETAPA-2-5-SITIO.md`](ETAPA-2-5-SITIO.md) (portada, catálogo, página de colección, precios, navegación y transiciones), con la inspiración de las fichas de Best Home Page y las técnicas de su sección 2.
 _Terminado cuando:_ se cumple la sección 9 de ese documento (capturas antes/después, Playwright en móvil y escritorio, Lighthouse móvil ≥ 90 / ≥ 95, demos y Estudio idénticos a antes).
 
-**Tanda 7 — Cierre.** Documentación al día, informe final para Marcus en español sencillo: qué colección hace qué, qué decidiste por tu cuenta, qué quedó pendiente y qué revisar en el celular. Entonces, y solo entonces, se retoma la etapa 3 (Supabase) con el plan maestro.
+**Tanda 7 — Pulido cinematográfico de las 12 colecciones.** Según [`ETAPA-2-5-PULIDO.md`](ETAPA-2-5-PULIDO.md): cada sección es una escena con scroll propio, transición de la colección entre todos los capítulos, dos momentos a pantalla completa por pieza, un elemento persistente, ritmo con picos y pausas y la lista anti-IA; guion de escenas por colección, tiras de capturas (`filmstrip`) y un jurado independiente que califica con la rúbrica. Incluye, por pedido de Marcus, las versiones de Contraluz y Quince Vueltas dentro de la plataforma (las demos de `/referencias` siguen intactas). Se divide en sub-tandas 7.1 a 7.6.
+_Terminado cuando:_ se cumple la sección 9 de ese documento.
+
+**Tanda 8 — Cierre.** Documentación al día, informe final para Marcus en español sencillo: qué colección hace qué, qué decidiste por tu cuenta, qué quedó pendiente y qué revisar en el celular. Entonces, y solo entonces, se retoma la etapa 3 (Supabase) con el plan maestro.
 
 ## 10. Qué queda fuera de esta etapa
 
@@ -307,5 +310,5 @@ Supabase, cuentas, pagos, envío por correo o WhatsApp, impresos, dominio propio
 
 0. Trae lo último de `main`: `git fetch origin && git merge origin/main` (o parte de `main` si abres rama nueva). Ahí ya están `docs/inspiracion/webby/` (las fichas del barrido) y `docs/ETAPA-2-5-PROMPT.md` (una copia de este mensaje, por si la sesión se corta).
 1. Lee este mensaje completo, `docs/ESTADO.md`, `docs/PLAN-MAESTRO.md`, `docs/COMO-AGREGAR-UNA-COLECCION.md` y las fichas de `docs/inspiracion/webby/` (las tres: `01-features-design.md`, `02-generales-a-f.md`, `03-generales-g-z.md`, con sus secciones "Patrones que se repiten" y "Top para invitaciones").
-2. Muéstrale a Marcus, en español sencillo y en menos de 25 líneas, el plan de las 7 tandas con lo que vas a decidir tú solo.
+2. Muéstrale a Marcus, en español sencillo y en menos de 25 líneas, el plan de las 8 tandas con lo que vas a decidir tú solo.
 3. Arranca la tanda 1 sin esperar respuesta.
