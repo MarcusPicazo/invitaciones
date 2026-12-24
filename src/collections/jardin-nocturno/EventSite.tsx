@@ -1,6 +1,14 @@
 'use client';
 
-import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import {
+  memo,
+  useDeferredValue,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 
 import { mediaForSlot, resolveSections } from '../_contract/appearance';
 import { createEventView } from '../_contract/event-view';
@@ -51,9 +59,18 @@ import './theme.css';
  *
  * El mismo jardín, recorrido entero y por escenas (ver `GUION.md`). Cada
  * sección que el anfitrión apagó o dejó sin contenido desaparece sin dejar
- * hueco, y entre las que quedan siempre va la hoja.
+ * hueco, y entre las que quedan siempre va la hoja. Solo cuatro actos llegan
+ * con cartel (historia, camino, la noche y el claro); los demás entran cada uno
+ * a su manera: la frase, la cifra, la palabra gigante, la cinta o su título.
  */
-export default function EventSite(props: PieceProps) {
+export default function EventSite(incoming: PieceProps) {
+  /*
+   * Lo que manda la plataforma después de hidratar (el nivel `suave` en un equipo
+   * modesto, el modo ligero) llega aquí como props nuevas. Con `useDeferredValue`
+   * ese cambio se pinta por tandas y sin bloquear: mientras tanto, el cuerpo
+   * (`memo`) se queda como estaba y la página responde.
+   */
+  const props = useDeferredValue(incoming);
   const motion = motionFromProps(props);
   const rootRef = useRef<HTMLDivElement>(null);
   return (
@@ -168,7 +185,8 @@ function StoryScene({
         onStep={(step, { pinned }) => setActive(pinned ? Math.min(step, count - 1) : -1)}
       >
         <header className="jn-story__head">
-          <h2 id="jn-story-title" className="jn-label">
+          {/* El cartel de la hoja acaba de decirlo: aquí queda para lectores de pantalla. */}
+          <h2 id="jn-story-title" className="mk-sr">
             {title}
           </h2>
           {intro ? <p className="jn-story__intro">{intro}</p> : null}
@@ -204,7 +222,9 @@ function StoryScene({
   );
 }
 
-function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null> }) {
+const SiteBody = memo(function SiteBody(
+  props: PieceProps & { rootRef: RefObject<HTMLDivElement | null> },
+) {
   const { data, locale, links, branding, lite, mode, onLocaleChange, rootRef } = props;
   const t = getTranslator(locale);
   const kit = getKitTranslator(locale);
@@ -283,7 +303,6 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
       intro || people.length > 0
         ? {
             id: 'people',
-            card: t('site.label'),
             render: (tone) => (
               <Chapter
                 id="people"
@@ -325,7 +344,6 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
       countdown.enabled
         ? {
             id: 'countdown',
-            card: t('countdown.card'),
             render: (tone) => <CountScene view={view} t={t} tone={tone} />,
           }
         : null,
@@ -395,7 +413,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
                       <Moon />
                     </div>
                   </div>
-                  <h2 id="jn-schedule-title" className="jn-label jn-night__title">
+                  <h2 id="jn-schedule-title" className="mk-sr">
                     {view.text(schedule.heading) || t('schedule.title')}
                   </h2>
                   <ol
@@ -441,7 +459,6 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
       const cut = code.indexOf(' ');
       return {
         id: 'dressCode',
-        card: view.text(dressCode.heading) || t('dressCode.title'),
         render: (tone) => (
           <Chapter id="dressCode" tone={tone} className="jn-dress" labelledBy="jn-dress-title">
             <h2 id="jn-dress-title" className="jn-label">
@@ -494,7 +511,6 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
       gallery.enabled
         ? {
             id: 'gallery',
-            card: view.text(gallery.heading) || t('gallery.title'),
             render: (tone) => {
               const title = view.text(gallery.heading) || t('gallery.title');
               const items =
@@ -527,10 +543,9 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
         ? {
             id: 'gifts',
             play: true,
-            card: view.text(gifts.heading) || t('gifts.title'),
             render: (tone) => (
               <Chapter id="gifts" tone={tone} className="jn-gifts" labelledBy="jn-gifts-title">
-                <h2 id="jn-gifts-title" className="jn-label">
+                <h2 id="jn-gifts-title" className="jn-title">
                   {view.text(gifts.heading) || t('gifts.title')}
                 </h2>
                 {view.text(gifts.intro) ? (
@@ -567,7 +582,6 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
         ? {
             id: 'lodging',
             play: true,
-            card: view.text(lodging.heading) || t('lodging.title'),
             render: (tone) => (
               <Chapter
                 id="lodging"
@@ -576,7 +590,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
                 labelledBy="jn-lodging-title"
                 edges={[{ art: 'far', corner: 'br', layer: 1 }]}
               >
-                <h2 id="jn-lodging-title" className="jn-label">
+                <h2 id="jn-lodging-title" className="jn-title">
                   {view.text(lodging.heading) || t('lodging.title')}
                 </h2>
                 {view.text(lodging.intro) ? (
@@ -616,10 +630,9 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
         ? {
             id: 'notes',
             play: true,
-            card: view.text(notes.heading) || t('notes.title'),
             render: (tone) => (
               <Chapter id="notes" tone={tone} className="jn-memo" labelledBy="jn-notes-title">
-                <h2 id="jn-notes-title" className="jn-label">
+                <h2 id="jn-notes-title" className="jn-title">
                   {view.text(notes.heading) || t('notes.title')}
                 </h2>
                 <div className="jn-notes">
@@ -717,4 +730,4 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
       </main>
     </>
   );
-}
+});

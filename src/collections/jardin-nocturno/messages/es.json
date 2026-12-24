@@ -29,8 +29,7 @@
     "siteLink": "Ver todos los detalles",
     "albumLink": "Asómate al álbum",
     "linksTitle": "Hay más por el camino.",
-    "letter": "Tu invitación",
-    "card": "Para ti"
+    "letter": "Tu invitación"
   },
   "countdown": {
     "title": "para que se enciendan las luces",
@@ -39,8 +38,7 @@
     "minutes": "minutos",
     "seconds": "segundos",
     "done": "Hoy es la noche",
-    "touch": "Toca la noche. Se apartan y vuelven.",
-    "card": "La espera"
+    "touch": "Toca la noche. Se apartan y vuelven."
   },
   "venues": {
     "title": "El camino",

@@ -167,7 +167,10 @@ export const sample: CollectionSample = {
           {
             kind: 'registry',
             title: { es: 'Mesa de regalos', en: 'Gift registry' },
-            detail: { es: 'Evento 0000000', en: 'Event 0000000' },
+            detail: {
+              es: 'Búscanos como «Renata y Julián». Evento 50318274.',
+              en: 'Look us up as “Renata & Julián”. Event 50318274.',
+            },
             url: 'https://regalos.example.com/renata-y-julian',
           },
           {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type RefObject } from 'react';
+import { memo, useDeferredValue, useRef, type RefObject } from 'react';
 
 import { createEventView } from '../_contract/event-view';
 import type { PieceProps } from '../_contract/types';
@@ -37,7 +37,9 @@ import './theme.css';
  * ahora muestra cómo se verá, con láminas de la colección marcadas como
  * "Imagen de muestra": nunca fotos reales. Cuatro escenas (ver `GUION.md`).
  */
-export default function Album(props: PieceProps) {
+export default function Album(incoming: PieceProps) {
+  // Ver `useDeferredValue` en `EventSite.tsx`.
+  const props = useDeferredValue(incoming);
   const motion = motionFromProps(props);
   const rootRef = useRef<HTMLDivElement>(null);
   return (
@@ -71,7 +73,9 @@ const GUIDE = {
 /** La lámina que cierra el álbum a sangre: la mesa bajo la guirnalda. */
 const LAST_PLATE = 4;
 
-function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null> }) {
+const AlbumBody = memo(function AlbumBody(
+  props: PieceProps & { rootRef: RefObject<HTMLDivElement | null> },
+) {
   const { data, locale, links, lite, onLocaleChange, rootRef } = props;
   const t = getTranslator(locale);
   const level = useMotionLevel();
@@ -108,7 +112,6 @@ function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | nul
         {sequence([
           {
             id: 'intro',
-            card: t('album.label'),
             render: (tone) => (
               <Chapter
                 id="intro"
@@ -157,7 +160,6 @@ function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | nul
           {
             id: 'last',
             tone: 'ember',
-            card: t('closing.card'),
             render: (tone) => (
               <Chapter id="last" tone={tone} className="jn-last" label={t('album.last')}>
                 <div className="jn-last__art" aria-hidden="true">
@@ -193,4 +195,4 @@ function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | nul
       </main>
     </>
   );
-}
+});

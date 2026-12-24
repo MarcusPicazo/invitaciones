@@ -21,7 +21,7 @@
     "dayAt": "{weekday}, {time}"
   },
   "invitation": {
-    "greeting": "Dear {name},",
+    "greeting": "To {name},",
     "invite": {
       "one": "We saved one seat for you under the lights.",
       "other": "We saved {count} seats for you under the lights."
@@ -29,8 +29,7 @@
     "siteLink": "See all the details",
     "albumLink": "Peek at the album",
     "linksTitle": "There is more along the path.",
-    "letter": "Your invitation",
-    "card": "For you"
+    "letter": "Your invitation"
   },
   "countdown": {
     "title": "until the lights come on",
@@ -39,8 +38,7 @@
     "minutes": "minutes",
     "seconds": "seconds",
     "done": "Tonight is the night",
-    "touch": "Touch the night. They scatter, then drift back.",
-    "card": "The wait"
+    "touch": "Touch the night. They scatter, then drift back."
   },
   "venues": {
     "title": "The path",

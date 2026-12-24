@@ -1,7 +1,9 @@
 'use client';
 
 import {
+  memo,
   useCallback,
+  useDeferredValue,
   useEffect,
   useId,
   useRef,
@@ -68,6 +70,13 @@ const GUIDE = {
 /** Un mensaje más largo que esto no cabe en una pantalla fijada: va en flujo normal. */
 const LETTER_PIN_LIMIT = 300;
 
+/**
+ * El nombre como va dentro del saludo. En inglés, un nombre que empieza con
+ * artículo ("The Bennetts") lo lleva en minúscula a media frase: "To the Bennetts,".
+ */
+const greetingName = (name: string, locale: string) =>
+  locale === 'en' ? name.replace(/^The(?=\s)/, 'the') : name;
+
 /** Arranque y final suaves para la apertura (las ramas pesan; la luciérnaga no corre). */
 const glide = (t: number) => t * t * (3 - 2 * t);
 
@@ -77,13 +86,18 @@ const glide = (t: number) => t * t * (3 - 2 * t);
  * Apertura: dos ramas cierran el paso; al entrar se apartan y una luciérnaga
  * escribe los nombres. Después, cinco escenas (ver `GUION.md`): las ramas se
  * abren hasta la fecha, la luciérnaga escribe la carta, la cuenta regresiva, el
- * camino hacia la luz y el claro donde se confirma.
+ * camino hacia la luz y el claro donde se confirma. Solo el camino y el claro
+ * llegan con cartel; la carta y la cuenta entran directo.
  */
-export default function Invitation(props: PieceProps) {
+export default function Invitation(incoming: PieceProps) {
+  // Ver `useDeferredValue` en `EventSite.tsx`: los cambios que manda la plataforma
+  // (el nivel de movimiento del dispositivo) se pintan por tandas, sin bloquear.
+  const props = useDeferredValue(incoming);
   const motion = motionFromProps(props);
   const rootRef = useRef<HTMLDivElement>(null);
   // Detrás de la llegada nada se mueve: el jardín despierta al entrar.
   const [entered, setEntered] = useState(false);
+  const onEntered = useCallback(() => setEntered(true), []);
   return (
     <PieceRoot
       ref={rootRef}
@@ -98,12 +112,7 @@ export default function Invitation(props: PieceProps) {
       <MotionLevelProvider value={motion}>
         <SoundProvider music={props.data.appearance.music}>
           <Fireflies lite={props.lite} hold={!entered}>
-            <InvitationBody
-              {...props}
-              rootRef={rootRef}
-              entered={entered}
-              onEntered={() => setEntered(true)}
-            />
+            <InvitationBody {...props} rootRef={rootRef} entered={entered} onEntered={onEntered} />
           </Fireflies>
         </SoundProvider>
       </MotionLevelProvider>
@@ -117,7 +126,7 @@ interface BodyProps extends PieceProps {
   onEntered: () => void;
 }
 
-function InvitationBody(props: BodyProps) {
+const InvitationBody = memo(function InvitationBody(props: BodyProps) {
   const { data, locale, guest, rsvp, links, branding, lite, onLocaleChange, rootRef } = props;
   const { entered, onEntered } = props;
   const t = getTranslator(locale);
@@ -205,7 +214,9 @@ function InvitationBody(props: BodyProps) {
           {guest ? (
             <>
               <h2 className="jn-letter__to">
-                <Written>{t('invitation.greeting', { name: guest.name })}</Written>
+                <Written>
+                  {t('invitation.greeting', { name: greetingName(guest.name, locale) })}
+                </Written>
               </h2>
               <p className="jn-letter__passes">{t.plural('invitation.invite', guest.passes)}</p>
             </>
@@ -458,16 +469,17 @@ function InvitationBody(props: BodyProps) {
           t={t}
           lite={lite}
           tagline={tagline}
-          big={bigDate(view, data, t)}
+          big={bigDate(view, data, t, dateLine)}
+          dateLine={dateLine}
           namesRef={namesRef}
           hint={t('hero.scroll')}
         />
         {sequence([
-          guest || message ? { id: 'letter', render: letter, card: t('invitation.card') } : null,
+          // La carta y la cuenta entran sin cartel: el saludo y la cifra son su entrada.
+          guest || message ? { id: 'letter', render: letter } : null,
           data.sections.countdown.enabled
             ? {
                 id: 'countdown',
-                card: t('countdown.card'),
                 render: (tone) => <CountScene view={view} t={t} tone={tone} />,
               }
             : null,
@@ -483,4 +495,4 @@ function InvitationBody(props: BodyProps) {
       </main>
     </>
   );
-}
+});

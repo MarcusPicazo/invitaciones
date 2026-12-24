@@ -8,6 +8,55 @@
 
 export type Point = readonly [number, number];
 
+/** Polígono de un `clip-path: polygon(…px …px, …)` como lista de puntos. */
+export function polygonPoints(clip: string): Point[] {
+  return Array.from(clip.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px/g), (match): Point => [
+    Number(match[1]),
+    Number(match[2]),
+  ]);
+}
+
+/** `true` si el punto cae dentro del polígono (regla par-impar). */
+export function insidePolygon(points: readonly Point[], [x, y]: Point): boolean {
+  let inside = false;
+  for (let a = 0, b = points.length - 1; a < points.length; b = a, a += 1) {
+    const [xa, ya] = points[a] ?? [0, 0];
+    const [xb, yb] = points[b] ?? [0, 0];
+    if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Avance (0–1) a partir del cual una máscara que crece ya cubre la pantalla
+ * entera: `clipAt(avance)` da su `clip-path` en píxeles. Se busca de menor a
+ * mayor y se pide que el paso siguiente también cubra (la hoja gira mientras
+ * crece). Si nunca cubre, devuelve 1.
+ */
+export function coverPoint(
+  clipAt: (progress: number) => string,
+  size: { width: number; height: number },
+  from = 0.4,
+  step = 0.02,
+): number {
+  const corners: Point[] = [
+    [0, 0],
+    [size.width, 0],
+    [0, size.height],
+    [size.width, size.height],
+  ];
+  const covers = (progress: number) => {
+    const points = polygonPoints(clipAt(progress));
+    return points.length >= 3 && corners.every((corner) => insidePolygon(points, corner));
+  };
+  for (let progress = from; progress < 1; progress += step) {
+    if (covers(progress) && covers(Math.min(1, progress + step))) {
+      return Math.min(1, Number((progress + step).toFixed(3)));
+    }
+  }
+  return 1;
+}
+
 const round = (value: number) => Math.round(value * 10) / 10;
 
 /** Generador pseudoaleatorio con semilla (mulberry32). */
