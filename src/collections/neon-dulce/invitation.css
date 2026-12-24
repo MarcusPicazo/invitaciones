@@ -67,7 +67,9 @@
     }
   }
 
+  /* Un poco menor: cabe en un renglón con la fuente definitiva y con la de respaldo. */
   .nd-gate__date {
+    font-size: 0.94rem;
     font-weight: 600;
     text-wrap: balance;
     overflow-wrap: anywhere;

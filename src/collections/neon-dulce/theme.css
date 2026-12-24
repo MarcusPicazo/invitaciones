@@ -392,14 +392,15 @@
 
   /* ── Controles fijos ───────────────────────────────────────────────────── */
 
+  /* Arriba de la llegada: el idioma y las animaciones se cambian antes de entrar. */
   .nd-controls {
-    position: fixed;
+    position: absolute;
     inset: max(0.6rem, env(safe-area-inset-top)) 0.6rem auto auto;
-    z-index: 50;
+    z-index: 110;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.4rem;
+    gap: 0.5rem;
     max-width: calc(100% - 1.2rem);
     font-family: var(--nd-body);
   }
@@ -409,6 +410,8 @@
   .nd-controls__sound {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding: 0 0.9rem;
     border: 1px solid var(--nd-hair);
@@ -421,6 +424,10 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
+  }
+
+  .nd-controls__sound {
+    padding: 0;
   }
 
   /* ── Marquesinas ───────────────────────────────────────────────────────── */
