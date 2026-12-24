@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { brand } from '@/config/brand';
 import { localeNames, locales, toLocale, type Locale } from '@/i18n/locales';
 
 import { NavPill } from './NavPill';
@@ -29,7 +28,6 @@ export async function SitePill() {
         { href: '/estudio', label: t('createYours') },
       ]}
       labels={{
-        home: tNav('home', { brand: brand.name }),
         menu: tNav('menu'),
         close: tNav('closeMenu'),
         mainNav: t('mainNav'),

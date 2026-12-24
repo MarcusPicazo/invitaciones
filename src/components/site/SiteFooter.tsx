@@ -39,7 +39,7 @@ export async function SiteFooter() {
     <footer className="border-raya border-t pb-24 md:pb-0">
       <div className="wrap flex flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between">
         <div className="flex max-w-sm flex-col gap-3">
-          <Link href="/" aria-label={tNav('home', { brand: brand.name })} className="self-start">
+          <Link href="/" className="self-start">
             <Wordmark draw="none" className="text-[2rem]!" />
           </Link>
           <p className="voz-mono text-marfil-2/80">{brand.tagline[locale]}</p>

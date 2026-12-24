@@ -37,7 +37,6 @@ import { SiteMotionToggle } from './SiteMotion';
  * Los textos llegan traducidos desde `SitePill` (servidor).
  */
 export interface NavPillLabels {
-  home: string;
   menu: string;
   close: string;
   mainNav: string;
@@ -174,7 +173,8 @@ export function NavPill({ locale, links, labels, brand }: NavPillProps) {
 
       <div ref={barRef} className="st-pill__bar">
         <span ref={backRef} className="st-pill__back" aria-hidden="true" />
-        <Link href="/" aria-label={labels.home} className="st-pill__brand">
+        {/* Su nombre accesible es el de la marca (texto del Wordmark). */}
+        <Link href="/" className="st-pill__brand">
           {brand}
         </Link>
         {action ? (
