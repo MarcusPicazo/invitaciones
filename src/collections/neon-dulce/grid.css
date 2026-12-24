@@ -298,7 +298,7 @@
 
   @media (min-width: 720px) {
     .nd-grid__view {
-      aspect-ratio: 24 / 10;
+      aspect-ratio: 2 / 1;
     }
 
     .nd-grid__wall {

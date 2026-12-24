@@ -8,6 +8,7 @@ import {
   TILE_LIMIT,
   tileContent,
   tileCount,
+  tilePlate,
   tilePosition,
   tileVisible,
   wrap,
@@ -88,6 +89,13 @@ describe('Neón Dulce · muro de fotos', () => {
         expect(tileContent(index, layout, 12)).not.toBe(tileContent(index + 1, layout, 12));
       }
       expect(tileContent(index, layout, 12)).toBeLessThan(12);
+      // Las láminas de muestra vecinas (al lado y abajo) llevan dibujos distintos.
+      if (sameRow) {
+        expect(tilePlate(index, layout) % 8).not.toBe(tilePlate(index + 1, layout) % 8);
+      }
+      if (index + layout.cols < tileCount(layout)) {
+        expect(tilePlate(index, layout) % 8).not.toBe(tilePlate(index + layout.cols, layout) % 8);
+      }
     }
   });
 });

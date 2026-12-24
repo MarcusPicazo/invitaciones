@@ -46,7 +46,7 @@
 
     li {
       display: grid;
-      grid-template-columns: 5.6rem minmax(0, 1fr);
+      grid-template-columns: 6.4rem minmax(0, 1fr);
       gap: 1rem;
       align-items: start;
       padding: 1rem 1.1rem;
@@ -59,8 +59,9 @@
     time {
       font-family: var(--nd-display);
       font-weight: var(--nd-display-weight);
-      font-size: 0.95rem;
-      line-height: 1.4;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      white-space: nowrap;
       color: var(--nd-cool);
     }
 

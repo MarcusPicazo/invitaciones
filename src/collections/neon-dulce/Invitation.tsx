@@ -264,12 +264,14 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
         ) : (
           <header ref={heroRef} className="nd-hero" data-section="hero">
             <div className="nd-hero__deco" aria-hidden="true">
-              <span className="nd-hero__number nd-lit">{o('number')}</span>
               <Neon name="heart" tone={2} className="nd-hero__doodle nd-hero__doodle--a" />
               <Neon name="star" tone={1} className="nd-hero__doodle nd-hero__doodle--b" />
               <Neon name="bolt" tone={2} className="nd-hero__doodle nd-hero__doodle--c" />
             </div>
             <div className="nd-hero__text">
+              <span className="nd-hero__number nd-hero__rest" aria-hidden="true">
+                {o('number')}
+              </span>
               <p className="nd-label nd-hero__rest">{tagline}</p>
               {name}
               <div className="nd-hero__rest">

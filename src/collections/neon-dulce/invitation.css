@@ -69,6 +69,7 @@
 
   .nd-gate__date {
     font-weight: 600;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
@@ -87,12 +88,10 @@
   }
 
   .nd-hero__number {
-    position: absolute;
-    inset: 12% auto auto 50%;
-    translate: -50% 0;
+    margin-bottom: 0.6rem;
     font-family: var(--nd-display);
     font-weight: 800;
-    font-size: clamp(3rem, 17vw, 6rem);
+    font-size: clamp(4rem, 26cqi, 8.5rem);
     line-height: 1;
     color: var(--nd-lit2);
     text-shadow: var(--nd-lit2-glow);
@@ -112,7 +111,7 @@
     rotate: 14deg;
   }
   .nd-hero__doodle--c {
-    inset: auto 9% 15% auto;
+    inset: auto 7% 8% auto;
     rotate: 10deg;
   }
 
@@ -127,7 +126,7 @@
   }
 
   /* Durante la apertura, lo que no es el nombre espera a que el letrero prenda. */
-  .nd-hero[data-opening] :is(.nd-hero__rest, .nd-hero__deco, .mk-stories__bars) {
+  .nd-hero[data-opening] :is(.nd-hero__rest, .nd-hero__deco, .nd-name__last, .mk-stories__bars) {
     opacity: var(--nd-reveal, 0);
   }
 
@@ -248,7 +247,7 @@
   }
 
   .nd-board {
-    --nd-stk-size: clamp(64px, 21cqi, 122px);
+    --nd-stk-size: clamp(72px, 24cqi, 128px);
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -347,9 +346,19 @@
       letter-spacing: 0.14em;
     }
 
+    /* El título espera a que la descubran. */
+    .nd-secret__title {
+      opacity: 0;
+    }
+
     &[data-found] {
       opacity: 1;
       border-color: var(--nd-lit);
+
+      .nd-secret__title {
+        opacity: 1;
+      }
+
       box-shadow:
         0 0 12px var(--nd-hot),
         0 0 40px color-mix(in srgb, var(--nd-hot) 50%, transparent);
@@ -489,7 +498,7 @@
     margin-top: 0.4rem;
     color: var(--nd-paper);
 
-    .mk-confirm__core {
+    &:not([data-state='done']) .mk-confirm__core {
       background: var(--nd-night);
     }
 

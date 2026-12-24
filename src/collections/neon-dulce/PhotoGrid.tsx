@@ -16,7 +16,7 @@ import { lockScroll } from '../_runtime/motion-kit/internal';
 import { useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
 import { useSound } from '../_runtime/motion-kit/Sound';
 
-import { Plate, PLATE_COUNT, SecretArt } from './art';
+import { Plate, SecretArt } from './art';
 import './grid.css';
 
 import {
@@ -26,6 +26,7 @@ import {
   secretIndex,
   tileContent,
   tileCount,
+  tilePlate,
   tilePosition,
   type GridLayout,
   type Point,
@@ -291,7 +292,8 @@ export function PhotoGrid({ photos, t, lite, plateLabel, sampleLabel }: PhotoGri
 
   const wall = Array.from({ length: WALL }, (_, index) => photos[index]);
   const allSample = photos.length === 0;
-  const content = (slot: number, labelled: boolean) => {
+  /** Foto del espacio `slot` o, si no hay, la lámina de muestra `plate`. */
+  const content = (slot: number, labelled: boolean, plate = slot) => {
     const photo = wall[slot];
     return photo ? (
       // eslint-disable-next-line @next/next/no-img-element -- las piezas no dependen de Next
@@ -303,10 +305,7 @@ export function PhotoGrid({ photos, t, lite, plateLabel, sampleLabel }: PhotoGri
         draggable={false}
       />
     ) : (
-      <Plate
-        index={slot % PLATE_COUNT}
-        title={labelled && plateLabel ? plateLabel(slot + 1) : undefined}
-      />
+      <Plate index={plate} title={labelled && plateLabel ? plateLabel(slot + 1) : undefined} />
     );
   };
   const secret = live ? secretIndex(live) : -1;
@@ -360,7 +359,7 @@ export function PhotoGrid({ photos, t, lite, plateLabel, sampleLabel }: PhotoGri
                     className="nd-tile"
                     data-tile={index}
                   >
-                    {content(tileContent(index, live, WALL), false)}
+                    {content(tileContent(index, live, WALL), false, tilePlate(index, live))}
                   </button>
                 ),
               )}

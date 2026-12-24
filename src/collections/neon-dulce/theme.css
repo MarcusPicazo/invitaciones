@@ -42,7 +42,7 @@
   --nd-cool: color-mix(in oklab, var(--nd-second) 64%, white);
   --nd-line: color-mix(in srgb, var(--nd-hot) 46%, transparent);
   --nd-hair: color-mix(in srgb, var(--nd-paper) 15%, transparent);
-  --nd-off: color-mix(in oklab, var(--nd-hot) 36%, var(--nd-night));
+  --nd-off: color-mix(in oklab, var(--nd-hot) 48%, var(--nd-night));
   /* El neón encendido: centro casi blanco y resplandor del color del tubo. */
   --nd-lit: color-mix(in oklab, var(--nd-hot) 26%, white);
   --nd-lit-glow:
@@ -291,9 +291,11 @@
     font-family: var(--nd-body);
     font-size: clamp(0.8rem, 3.4cqi, 1rem);
     font-weight: 600;
+    line-height: 1.5;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--nd-muted);
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
@@ -681,6 +683,7 @@
     font-size: clamp(0.95rem, 3.8vw, 1.1rem);
     font-weight: 600;
     color: var(--nd-paper);
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 

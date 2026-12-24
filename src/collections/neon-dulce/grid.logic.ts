@@ -103,10 +103,18 @@ export function panTo(index: number, from: Point, layout: GridLayout): Point {
   };
 }
 
-/** Qué lámina o foto toca en el mosaico `index`: se reparten sin repetir vecinos. */
+/** Qué foto toca en el mosaico `index`: se reparten sin repetir vecinos. */
 export function tileContent(index: number, layout: GridLayout, available: number): number {
   if (available <= 0) return 0;
   const col = index % layout.cols;
   const row = Math.floor(index / layout.cols);
   return wrap(col * 5 + row * 3, available);
+}
+
+/**
+ * Qué lámina de muestra toca en el mosaico `index`. Hay muchas más variantes de
+ * lámina que fotos, así que el muro de muestra casi no se repite.
+ */
+export function tilePlate(index: number, layout: GridLayout): number {
+  return (index % layout.cols) * 3 + Math.floor(index / layout.cols) * 5;
 }
