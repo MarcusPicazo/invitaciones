@@ -531,15 +531,16 @@
    * siguiente la cubra (ver "La pausa de los capítulos en flujo").
    */
   .jn-ch[data-hold] {
-    padding-block: 0;
+    padding: 0;
   }
 
+  /* Los márgenes van en la pantalla, no en el capítulo: nada suyo queda recortado en el borde. */
   .jn-hold {
     display: grid;
     gap: 24px;
     align-content: center;
     min-height: 100svh;
-    padding-block: clamp(84px, 13svh, 140px) clamp(56px, 9svh, 110px);
+    padding: clamp(84px, 13svh, 140px) max(24px, calc(50% - 27rem)) clamp(56px, 9svh, 110px);
   }
 
   /* Capítulos que son una escena entera (fijada): sin márgenes propios. */
@@ -1105,13 +1106,12 @@
   /* ── Cuenta regresiva: el enjambre ─────────────────────────────────────── */
 
   .jn-count {
-    padding-inline: 16px;
     text-align: center;
 
     > .jn-hold {
       gap: 6px;
       justify-items: center;
-      padding-block: 0;
+      padding: 0 16px;
     }
   }
 
@@ -1170,12 +1170,12 @@
   }
 
   /* Del susto se encienden todas: el hueco se ve aunque al minuto le queden pocas luces. */
-  .jn-swarm[data-scatter] .jn-swarm__fly {
+  .jn-swarm[data-scatter] g .jn-swarm__fly {
     opacity: 1;
     transition-duration: 0.2s;
   }
 
-  .jn-swarm[data-scatter] .jn-swarm__halo {
+  .jn-swarm[data-scatter] g .jn-swarm__halo {
     opacity: 0.16;
     transition-duration: 0.2s;
   }
@@ -1186,12 +1186,16 @@
     transition: opacity 0.9s var(--jn-ease-glow);
   }
 
-  .jn-swarm__fly {
-    opacity: clamp(0.3, calc(var(--jn-lit) - var(--i)), 1);
+  .jn-swarm__halo {
+    opacity: 0.16;
   }
 
-  .jn-swarm__halo {
-    opacity: clamp(0, calc((var(--jn-lit) - var(--i)) * 0.16), 0.16);
+  .jn-swarm .jn-off .jn-swarm__fly {
+    opacity: 0.3;
+  }
+
+  .jn-swarm .jn-off .jn-swarm__halo {
+    opacity: 0;
   }
 
   /*
@@ -2083,12 +2087,12 @@
   /* ── Vestimenta: la palabra gigante y los colores como luces ───────────── */
 
   .jn-dress {
-    padding-inline: 16px;
     text-align: center;
 
     > .jn-hold {
       gap: clamp(16px, 3svh, 28px);
       justify-items: center;
+      padding-inline: 16px;
     }
   }
 
@@ -2845,9 +2849,15 @@
       height: 62svh;
     }
 
+    /*
+     * Lejos de la pantalla no se calcula ni se pinta (la cuenta regresiva
+     * cambia cada segundo aunque nadie la vea). Mide una pantalla justa.
+     */
     > .jn-hold {
       position: sticky;
       top: 0;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 100svh;
     }
 
     &[data-tall] {
@@ -2857,6 +2867,7 @@
 
       > .jn-hold {
         position: static;
+        content-visibility: visible;
       }
     }
   }

@@ -11,11 +11,11 @@ import {
   useMotionLevel,
 } from '../_runtime/motion-kit/MotionLevel';
 
-import { Plate, PLATE_COUNT } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
 import { useJardinMotion } from './motion';
+import { Plate, PLATE_COUNT } from './plates';
 import {
   Chapter,
   Controls,

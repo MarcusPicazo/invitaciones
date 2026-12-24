@@ -3,6 +3,8 @@
 import {
   createContext,
   Fragment,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -28,7 +30,7 @@ import { Countdown as KitCountdown } from '../_runtime/motion-kit/Countdown';
 import { Curtain, type CurtainHandle, type CurtainMask } from '../_runtime/motion-kit/Curtain';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionToggle, useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
-import { Particles, type ParticlesHandle } from '../_runtime/motion-kit/Particles';
+import type { ParticlesHandle } from '../_runtime/motion-kit/Particles';
 import { Persistent, type PersistentState } from '../_runtime/motion-kit/Persistent';
 import { Pinned } from '../_runtime/motion-kit/Pinned';
 import { SceneTransition } from '../_runtime/motion-kit/SceneTransition';
@@ -96,6 +98,14 @@ export const useFlies = () => useContext(FliesContext);
 const FIREFLY_COLORS = ['var(--jn-glow)', 'var(--jn-gold)'] as const;
 
 /**
+ * El lienzo de partículas se descarga cuando hace falta (al primer gesto o a
+ * los pocos segundos; nunca con movimiento reducido): no pesa en el arranque.
+ */
+const Particles = lazy(() =>
+  import('../_runtime/motion-kit/Particles').then((module) => ({ default: module.Particles })),
+);
+
+/**
  * Las luciérnagas de toda la pieza: un lienzo fijo por delante del contenido
  * que no recibe toques (escuchan el dedo desde la ventana, huyen y vuelven).
  * El lienzo llega con el primer gesto o a los pocos segundos: mientras tanto,
@@ -149,13 +159,15 @@ export function Fireflies({
       <Texture kind="grain" color="var(--jn-glow)" opacity={0.1} className="jn-grain" />
       {awake ? (
         <div className="jn-flies" aria-hidden="true">
-          <Particles
-            ref={particles}
-            kind="fireflies"
-            count={38}
-            colors={FIREFLY_COLORS}
-            interactive
-          />
+          <Suspense fallback={null}>
+            <Particles
+              ref={particles}
+              kind="fireflies"
+              count={38}
+              colors={FIREFLY_COLORS}
+              interactive
+            />
+          </Suspense>
           <div ref={bloomRef} className="jn-flies__bloom" />
         </div>
       ) : null}
@@ -784,6 +796,15 @@ export function CountScene({ view, t, tone }: { view: EventView; t: Translator; 
   const ref = useRef<HTMLDivElement>(null);
   useScatter(ref, !still);
 
+  // Luces encendidas: tantas como segundos le quedan al minuto. Se apaga o se
+  // enciende solo la que cambia (una clase en su `<g>`), sin tocar las demás.
+  const lit = left && !left.done ? left.seconds : 60;
+  useEffect(() => {
+    ref.current?.querySelectorAll('.jn-swarm g').forEach((fly, index) => {
+      fly.classList.toggle('jn-off', index >= lit);
+    });
+  }, [lit]);
+
   const labels = useMemo(
     () => ({
       days: t('countdown.days'),
@@ -804,12 +825,7 @@ export function CountScene({ view, t, tone }: { view: EventView; t: Translator; 
       edges={COUNT_EDGES}
       hold
     >
-      <div
-        ref={ref}
-        className="jn-count__scene"
-        data-still={still ? '' : undefined}
-        style={{ '--jn-lit': left && !left.done ? left.seconds : 60 } as CSSProperties}
-      >
+      <div ref={ref} className="jn-count__scene" data-still={still ? '' : undefined}>
         <Swarm />
         {still && !left?.done ? (
           <p className="jn-count__days" aria-hidden="true">

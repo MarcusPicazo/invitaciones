@@ -27,11 +27,12 @@ import {
 } from '../_runtime/motion-kit/MotionLevel';
 import { Pinned } from '../_runtime/motion-kit/Pinned';
 
-import { Moon, Plate } from './art';
+import { Moon } from './art';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
 import { leafMask, useJardinMotion } from './motion';
+import { Plate } from './plates';
 import {
   ARMED,
   bigDate,
