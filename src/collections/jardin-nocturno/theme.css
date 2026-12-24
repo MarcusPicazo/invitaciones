@@ -71,7 +71,7 @@
   --mk-persistent-ease: var(--jn-ease-drift);
   --mk-persistent-dur: 1.7s;
   --mk-persistent-z: 7;
-  --mk-bw-max: 34svh;
+  --mk-bw-max: min(26svh, 11.5rem);
 
   position: relative;
   min-height: 100dvh;
@@ -2276,12 +2276,15 @@
       right: 18px;
     }
 
-    .jn-memory__frame {
-      margin-right: 8%;
+    .jn-story__list {
+      width: 100%;
+      max-width: 38rem;
+      margin-inline: auto;
+      padding-inline: 24px;
     }
 
-    .jn-memory:nth-child(even) .jn-memory__frame {
-      margin-left: 8%;
+    .jn-night__list {
+      font-size: 1.2rem;
     }
 
     .jn-path__lantern {
@@ -2567,6 +2570,10 @@
 
         .jn-memory[data-active] :is(.jn-memory__year, .jn-memory__text) {
           transition-delay: 0.18s;
+        }
+
+        .jn-memory[data-active] .jn-memory__text {
+          z-index: 1;
         }
       }
 
