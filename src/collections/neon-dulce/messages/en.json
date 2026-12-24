@@ -1,0 +1,192 @@
+{
+  "common": {
+    "and": "&",
+    "controls": "Page controls"
+  },
+  "occasion": {
+    "sweet16": {
+      "tagline": "My Sweet 16",
+      "number": "16",
+      "marquee": "Sweet 16",
+      "countdown": "Almost time for my Sweet 16",
+      "today": "Today is my Sweet 16",
+      "rsvpMessage": "A few words for the birthday girl (optional)",
+      "closing": "See you at my Sweet 16",
+      "albumIntro": "The album opens on the night of the Sweet 16, and every guest will be able to add photos. Until then, these are sample images.",
+      "court": "My squad",
+      "courtLead": "The ones I share the dance floor with",
+      "escort": "Squad",
+      "lady": "Squad"
+    },
+    "quince": {
+      "tagline": "My quinceañera",
+      "number": "XV",
+      "marquee": "Quinceañera",
+      "countdown": "Almost time for my quinceañera",
+      "today": "Today is my quinceañera",
+      "rsvpMessage": "A few words for the quinceañera (optional)",
+      "closing": "See you at my quince",
+      "albumIntro": "The album opens on the night of the quinceañera, and every guest will be able to add photos. Until then, these are sample images.",
+      "court": "My court of honor",
+      "courtLead": "The ones who dance with me",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    }
+  },
+  "gate": {
+    "for": "An invitation for",
+    "hint": "The sign lights up when you enter"
+  },
+  "hero": {
+    "scroll": "Scroll",
+    "at": "{date} · {time}"
+  },
+  "invitation": {
+    "greeting": "{name},",
+    "invite": {
+      "one": "I’m saving you a spot on the dance floor.",
+      "other": "I’m saving you {count} spots on the dance floor."
+    },
+    "parents": "With love from my parents",
+    "siteLink": "See all the details",
+    "albumLink": "See the album",
+    "linksTitle": "There’s more to discover"
+  },
+  "stories": {
+    "label": "The invitation as stories",
+    "when": "When",
+    "where": "Where",
+    "last": "The rest is below: stickers, places and your RSVP.",
+    "lastAction": "Keep scrolling"
+  },
+  "stickers": {
+    "title": "Stick, move and toss",
+    "lead": "Your invitation, your way",
+    "hint": "Drag a sticker or tap it to toss it. With a keyboard: arrow keys to move it and Enter to toss it.",
+    "drag": "Drag",
+    "reset": "Tidy up again",
+    "board": "Sticker board",
+    "names": {
+      "heart": "Heart sticker",
+      "star": "Star sticker",
+      "bolt": "Lightning sticker",
+      "disco": "Disco ball sticker",
+      "cherry": "Cherry sticker",
+      "smile": "Smiley sticker",
+      "tape": "Cassette sticker",
+      "spark": "Sparkle sticker"
+    }
+  },
+  "secret": {
+    "label": "Secret card",
+    "cover": "?",
+    "open": "Reveal the secret card",
+    "title": "You found it!",
+    "text": "Show this card to the birthday girl at the party: there’s a surprise for whoever found it.",
+    "found": "You found the secret card.",
+    "hint": "Give me a hint"
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
+  },
+  "venues": {
+    "title": "When and where",
+    "lead": "The places",
+    "religious": "Mass",
+    "civil": "Ceremony",
+    "reception": "Party",
+    "other": "Venue",
+    "map": "Open map",
+    "mapOf": "Open map: {name}"
+  },
+  "people": {
+    "parents": "My parents"
+  },
+  "court": {
+    "number": "{number} of {total}"
+  },
+  "schedule": {
+    "title": "The night",
+    "surprise": "Surprise"
+  },
+  "dressCode": {
+    "title": "What to wear",
+    "recommended": "Colors I love",
+    "avoid": "Please avoid"
+  },
+  "gallery": {
+    "title": "Photo wall",
+    "lead": "Drag, zoom and search",
+    "photo": "Photo {number}",
+    "area": "Photo wall: use the arrow keys to move around and plus or minus to zoom",
+    "explore": "Tap to explore",
+    "lock": "Full screen",
+    "unlock": "Back to scroll",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "music": {
+    "title": "The playlist",
+    "open": "Open the playlist"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "open": "Open",
+    "openOf": "Open: {name}"
+  },
+  "lodging": {
+    "title": "Where to stay",
+    "code": "Booking code: {code}",
+    "book": "Book",
+    "bookOf": "Book: {name}"
+  },
+  "notes": {
+    "title": "Good to know"
+  },
+  "rsvp": {
+    "title": "Are you coming?",
+    "deadline": "RSVP by {date}",
+    "yes": "I’ll be there",
+    "no": "I can’t make it",
+    "passes": "How many are coming?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "diet": "Dietary restrictions (optional)",
+    "hold": "Press and hold to confirm",
+    "choose": "Pick an answer, then press and hold",
+    "holding": "Don’t let go…",
+    "tap": "Confirm with one tap",
+    "confirmed": "Confirmed",
+    "sending": "Sending…",
+    "error": "We couldn’t send it. Please try again.",
+    "closed": "The RSVP date has passed.",
+    "doneTitle": "Your spot is lit",
+    "doneYes": {
+      "one": "Thank you! One spot is waiting for you.",
+      "other": "Thank you! {count} spots are waiting for you."
+    },
+    "doneNo": "Thank you for letting me know. I’ll miss you.",
+    "edit": "Change my answer"
+  },
+  "site": {
+    "label": "The party",
+    "cover": "Cover for {name}",
+    "invitationLink": "Back to my invitation",
+    "albumLink": "See the album"
+  },
+  "album": {
+    "label": "Album",
+    "title": "The night, in pictures",
+    "sample": "Sample image",
+    "photo": "Sample image {number}",
+    "count": {
+      "one": "{count} sample image",
+      "other": "{count} sample images"
+    },
+    "siteLink": "See the party",
+    "invitationLink": "Back to my invitation"
+  }
+}

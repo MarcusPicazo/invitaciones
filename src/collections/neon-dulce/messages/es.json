@@ -1,0 +1,192 @@
+{
+  "common": {
+    "and": "&",
+    "controls": "Controles de la página"
+  },
+  "occasion": {
+    "sweet16": {
+      "tagline": "Mi Sweet 16",
+      "number": "16",
+      "marquee": "Sweet 16",
+      "countdown": "Falta poco para mi Sweet 16",
+      "today": "Hoy es mi Sweet 16",
+      "rsvpMessage": "Unas palabras para la festejada (opcional)",
+      "closing": "Nos vemos en mi Sweet 16",
+      "albumIntro": "El álbum se abre la noche del Sweet 16 y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+      "court": "Mi crew",
+      "courtLead": "Con quienes comparto la pista",
+      "escort": "Crew",
+      "lady": "Crew"
+    },
+    "quince": {
+      "tagline": "Mis XV años",
+      "number": "XV",
+      "marquee": "XV años",
+      "countdown": "Falta poco para mis XV años",
+      "today": "Hoy son mis XV años",
+      "rsvpMessage": "Unas palabras para la quinceañera (opcional)",
+      "closing": "Nos vemos en mis XV años",
+      "albumIntro": "El álbum se abre la noche de los XV años y cada invitado podrá sumar sus fotos. Mientras tanto, estas son imágenes de muestra.",
+      "court": "Mi corte de honor",
+      "courtLead": "Quienes bailan conmigo",
+      "escort": "Chambelán",
+      "lady": "Dama"
+    }
+  },
+  "gate": {
+    "for": "Una invitación para",
+    "hint": "El letrero se enciende al entrar"
+  },
+  "hero": {
+    "scroll": "Desliza",
+    "at": "{date} · {time}"
+  },
+  "invitation": {
+    "greeting": "{name}:",
+    "invite": {
+      "one": "Te guardo un lugar en la pista.",
+      "other": "Les guardo {count} lugares en la pista."
+    },
+    "parents": "Con el cariño de mis papás",
+    "siteLink": "Ver todos los detalles",
+    "albumLink": "Ver el álbum",
+    "linksTitle": "Hay más por descubrir"
+  },
+  "stories": {
+    "label": "La invitación en historias",
+    "when": "Cuándo",
+    "where": "Dónde",
+    "last": "Lo demás está abajo: stickers, lugares y tu confirmación.",
+    "lastAction": "Seguir bajando"
+  },
+  "stickers": {
+    "title": "Pega, mueve y lanza",
+    "lead": "Tu invitación, a tu modo",
+    "hint": "Arrastra un sticker o tócalo para lanzarlo. Con teclado: flechas para moverlo y Enter para lanzarlo.",
+    "drag": "Arrastra",
+    "reset": "Acomodar otra vez",
+    "board": "Tablero de stickers",
+    "names": {
+      "heart": "Sticker de corazón",
+      "star": "Sticker de estrella",
+      "bolt": "Sticker de rayo",
+      "disco": "Sticker de bola disco",
+      "cherry": "Sticker de cerezas",
+      "smile": "Sticker de carita feliz",
+      "tape": "Sticker de casete",
+      "spark": "Sticker de destello"
+    }
+  },
+  "secret": {
+    "label": "Lámina secreta",
+    "cover": "?",
+    "open": "Descubrir la lámina secreta",
+    "title": "¡La encontraste!",
+    "text": "Enséñale esta lámina a la festejada en la fiesta: hay sorpresa para quien la descubrió.",
+    "found": "Encontraste la lámina secreta.",
+    "hint": "Dame una pista"
+  },
+  "countdown": {
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos"
+  },
+  "venues": {
+    "title": "Dónde y cuándo",
+    "lead": "Los lugares",
+    "religious": "Misa",
+    "civil": "Ceremonia",
+    "reception": "Fiesta",
+    "other": "Lugar",
+    "map": "Abrir mapa",
+    "mapOf": "Abrir mapa: {name}"
+  },
+  "people": {
+    "parents": "Mis papás"
+  },
+  "court": {
+    "number": "{number} de {total}"
+  },
+  "schedule": {
+    "title": "La noche",
+    "surprise": "Sorpresa"
+  },
+  "dressCode": {
+    "title": "Qué ponerte",
+    "recommended": "Colores que me encantan",
+    "avoid": "Por favor evita"
+  },
+  "gallery": {
+    "title": "Muro de fotos",
+    "lead": "Arrastra, acerca y busca",
+    "photo": "Foto {number}",
+    "area": "Muro de fotos: usa las flechas para moverte y más o menos para acercar",
+    "explore": "Toca para explorar",
+    "lock": "Pantalla completa",
+    "unlock": "Volver al scroll",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
+  },
+  "music": {
+    "title": "La playlist",
+    "open": "Abrir la playlist"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "open": "Abrir",
+    "openOf": "Abrir: {name}"
+  },
+  "lodging": {
+    "title": "Dónde quedarse",
+    "code": "Código de reserva: {code}",
+    "book": "Reservar",
+    "bookOf": "Reservar: {name}"
+  },
+  "notes": {
+    "title": "Para tomar en cuenta"
+  },
+  "rsvp": {
+    "title": "¿Vienes?",
+    "deadline": "Confirma antes del {date}",
+    "yes": "Ahí estaré",
+    "no": "No podré ir",
+    "passes": "¿Cuántos vienen?",
+    "fewer": "Uno menos",
+    "more": "Uno más",
+    "diet": "Restricciones de alimentación (opcional)",
+    "hold": "Mantén presionado para confirmar",
+    "choose": "Elige una respuesta y mantén presionado",
+    "holding": "No sueltes…",
+    "tap": "Confirmar con un toque",
+    "confirmed": "Confirmado",
+    "sending": "Enviando…",
+    "error": "No pudimos enviarla. Inténtalo de nuevo.",
+    "closed": "La fecha para confirmar ya pasó.",
+    "doneTitle": "Tu lugar ya está encendido",
+    "doneYes": {
+      "one": "¡Gracias! Un lugar te espera.",
+      "other": "¡Gracias! {count} lugares los esperan."
+    },
+    "doneNo": "Gracias por avisarme. Te voy a extrañar.",
+    "edit": "Cambiar mi respuesta"
+  },
+  "site": {
+    "label": "La fiesta",
+    "cover": "Portada de {name}",
+    "invitationLink": "Volver a mi invitación",
+    "albumLink": "Ver el álbum"
+  },
+  "album": {
+    "label": "Álbum",
+    "title": "La noche, en imágenes",
+    "sample": "Imagen de muestra",
+    "photo": "Imagen de muestra {number}",
+    "count": {
+      "one": "{count} imagen de muestra",
+      "other": "{count} imágenes de muestra"
+    },
+    "siteLink": "Ver la fiesta",
+    "invitationLink": "Volver a mi invitación"
+  }
+}

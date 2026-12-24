@@ -4,6 +4,7 @@ import { manifest as contraluz } from '../contraluz/manifest';
 import { manifest as coronaDeLuz } from '../corona-de-luz/manifest';
 import { manifest as jardinNocturno } from '../jardin-nocturno/manifest';
 import { manifest as marea } from '../marea/manifest';
+import { manifest as neonDulce } from '../neon-dulce/manifest';
 import { manifest as petalos } from '../petalos/manifest';
 import { manifest as piedra } from '../piedra/manifest';
 import { manifest as quinceVueltas } from '../quince-vueltas/manifest';
@@ -62,6 +63,10 @@ export const registry = {
   'corona-de-luz': {
     manifest: coronaDeLuz,
     loadSample: () => import('../corona-de-luz/sample-data').then((module) => module.sample),
+  },
+  'neon-dulce': {
+    manifest: neonDulce,
+    loadSample: () => import('../neon-dulce/sample-data').then((module) => module.sample),
   },
 } satisfies Record<string, CollectionEntry>;
 

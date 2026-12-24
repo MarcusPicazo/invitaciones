@@ -1,0 +1,327 @@
+/*
+ * Neón Dulce · muro de fotos (página del evento y álbum).
+ *
+ * Quieto es una cuadrícula de 12; vivo es un plano sin fin de mosaicos que se
+ * mueven con `transform`. Bloqueado ocupa toda la ventana.
+ */
+.cl-neon-dulce {
+  .nd-grid {
+    display: grid;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .nd-grid__shell {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--nd-line);
+    border-radius: 24px;
+    background: var(--nd-night);
+  }
+
+  .nd-grid__view {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 5;
+    overflow: hidden;
+    outline-offset: -4px;
+  }
+
+  .nd-grid__wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 6px;
+    height: 100%;
+    padding: 6px;
+  }
+
+  .nd-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--nd-surface);
+    color: inherit;
+
+    > img,
+    > .nd-plate {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  /* Láminas de muestra: carteles de neón sobre fondos de la paleta. */
+  .nd-plate__bg {
+    fill: color-mix(in oklab, var(--nd-night) 86%, var(--nd-hot));
+  }
+  .nd-plate__blob {
+    fill: color-mix(in srgb, var(--nd-hot) 20%, transparent);
+  }
+  .nd-plate__rule {
+    fill: none;
+    stroke: var(--nd-hair);
+    stroke-width: 1.2;
+  }
+  .nd-plate[data-tone='1'] {
+    .nd-plate__bg {
+      fill: color-mix(in oklab, var(--nd-night) 84%, var(--nd-second));
+    }
+    .nd-plate__blob {
+      fill: color-mix(in srgb, var(--nd-second) 18%, transparent);
+    }
+  }
+  .nd-plate[data-tone='2'] .nd-plate__bg {
+    fill: color-mix(in oklab, var(--nd-night) 94%, var(--nd-paper));
+  }
+  .nd-plate[data-tone='3'] {
+    .nd-plate__bg {
+      fill: color-mix(in oklab, var(--nd-night) 70%, var(--nd-hot));
+    }
+    .nd-plate__blob {
+      fill: color-mix(in srgb, var(--nd-second) 22%, transparent);
+    }
+  }
+
+  /* ── El plano vivo ─────────────────────────────────────────────────────── */
+
+  .nd-grid__shell[data-live] .nd-grid__view {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .nd-grid__plane {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0;
+    height: 0;
+    will-change: transform;
+
+    .nd-tile {
+      position: absolute;
+      inset: calc(var(--nd-cell) / -2 + 4px) auto auto calc(var(--nd-cell) / -2 + 4px);
+      width: calc(var(--nd-cell) - 8px);
+      height: calc(var(--nd-cell) - 8px);
+      cursor: inherit;
+      will-change: transform;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* ── La lámina secreta ─────────────────────────────────────────────────── */
+
+  .nd-tile--secret {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--nd-line);
+    background: var(--nd-night);
+
+    > button {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+  }
+
+  .nd-tile__cover {
+    font-family: var(--nd-display);
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--nd-lit2);
+    text-shadow: var(--nd-lit2-glow);
+  }
+
+  .nd-tile__prize {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.3rem;
+    padding: 0.4rem;
+    background: var(--nd-night);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nd-cool);
+    opacity: 0;
+    transition: opacity 0.4s linear;
+
+    .nd-secret__art {
+      width: 52%;
+    }
+  }
+
+  .nd-grid__shell[data-found] .nd-tile--secret {
+    border: 1px solid var(--nd-lit);
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--nd-hot) 60%, transparent);
+
+    .nd-tile__prize {
+      opacity: 1;
+    }
+  }
+
+  &[data-level='cine'] .nd-grid__shell:not([data-found]) .nd-tile__cover {
+    animation: nd-buzz 3.2s linear infinite;
+  }
+
+  /* Quieto, la lámina secreta solo se ofrece con movimiento mínimo o modo ligero. */
+  .nd-grid__still-secret {
+    display: none;
+  }
+
+  /* ── Controles del muro ────────────────────────────────────────────────── */
+
+  .nd-grid__tag {
+    position: absolute;
+    inset: 0.6rem auto auto 0.6rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nd-night) 86%, transparent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nd-paper);
+    pointer-events: none;
+  }
+
+  .nd-grid__explore {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--nd-night) 38%, transparent);
+    color: var(--nd-on-accent);
+    font: inherit;
+    cursor: pointer;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 0 1.5rem;
+      border-radius: 999px;
+      background: var(--nd-accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 0 26px -4px var(--nd-accent);
+    }
+  }
+
+  .nd-grid__bar {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.6rem max(0.7rem, env(safe-area-inset-bottom));
+    pointer-events: none;
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.6rem;
+      border: 1px solid var(--nd-hair);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--nd-night) 88%, transparent);
+      color: var(--nd-paper);
+      font: inherit;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .nd-grid__wide {
+      padding: 0 1rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  }
+
+  .nd-grid__found {
+    display: grid;
+    gap: 0.3rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .nd-grid__found .nd-secret__title {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: 1.2rem;
+    color: var(--nd-lit);
+    text-shadow: var(--nd-lit-glow);
+  }
+
+  /* ── Bloqueado a pantalla completa ─────────────────────────────────────── */
+
+  .nd-grid__shell[data-locked] {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    border: 0;
+    border-radius: 0;
+
+    .nd-grid__view {
+      height: 100dvh;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .nd-grid__view {
+      aspect-ratio: 24 / 10;
+    }
+
+    .nd-grid__wall {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+}
+
+:is(
+  [data-motion='reduced'] .cl-neon-dulce,
+  .cl-neon-dulce[data-motion='reduced'],
+  .cl-neon-dulce[data-level='minimo'],
+  .cl-neon-dulce[data-lite='true']
+) {
+  .nd-grid__wall > .nd-tile:nth-child(12) {
+    display: none;
+  }
+
+  .nd-grid__still-secret {
+    display: block;
+  }
+
+  .nd-tile__cover {
+    animation: none !important;
+  }
+}

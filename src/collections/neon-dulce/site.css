@@ -1,0 +1,285 @@
+/*
+ * Neón Dulce · página del evento: portada con foto, video o letrero, programa,
+ * crew, vestimenta, playlist y lo demás.
+ */
+.cl-neon-dulce[data-piece='site'] {
+  .nd-hero--site {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding-top: 5.5rem;
+  }
+
+  .nd-cover {
+    position: relative;
+    width: min(100%, 21rem);
+
+    .mk-media {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 2px var(--nd-lit),
+        0 0 18px var(--nd-hot),
+        0 0 60px color-mix(in srgb, var(--nd-hot) 40%, transparent);
+    }
+  }
+
+  .nd-hero__intro {
+    max-width: 30rem;
+  }
+
+  .nd-parents {
+    display: grid;
+    gap: 0.4rem;
+
+    li {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── La noche (programa) ───────────────────────────────────────────────── */
+
+  .nd-schedule {
+    display: grid;
+    gap: 0.7rem;
+    width: 100%;
+
+    li {
+      display: grid;
+      grid-template-columns: 5.6rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--nd-hair);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--nd-surface) 82%, transparent);
+      text-align: start;
+    }
+
+    time {
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: var(--nd-cool);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      color: var(--nd-muted);
+      overflow-wrap: anywhere;
+    }
+
+    li[data-highlight] {
+      border-color: var(--nd-lit);
+      box-shadow:
+        0 0 12px -2px var(--nd-hot),
+        inset 0 0 14px -6px var(--nd-hot);
+
+      h3 {
+        color: var(--nd-lit);
+        text-shadow: var(--nd-lit-glow);
+      }
+    }
+  }
+
+  /* ── Crew o corte de honor ─────────────────────────────────────────────── */
+
+  .nd-crew {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    width: 100%;
+  }
+
+  .nd-crew__card {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 1.1rem 0.6rem;
+    border: 1px solid var(--nd-hair);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--nd-surface) 82%, transparent);
+
+    .nd-neon {
+      width: 3.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    h3 {
+      font-family: var(--nd-display);
+      font-weight: var(--nd-display-weight);
+      font-size: 1rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Vestimenta ────────────────────────────────────────────────────────── */
+
+  .nd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--nd-line);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+  }
+
+  .nd-swatches {
+    display: grid;
+    justify-items: center;
+    gap: 0.7rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem 1.2rem;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .nd-swatches__dot {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid var(--nd-paper);
+    border-radius: 50%;
+    background: var(--nd-swatch);
+    box-shadow: 0 0 12px -2px var(--nd-swatch);
+  }
+
+  /* ── Playlist ──────────────────────────────────────────────────────────── */
+
+  .nd-playlist {
+    display: grid;
+    gap: 0.4rem;
+    width: min(100%, 26rem);
+    counter-reset: nd-track;
+
+    li {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.2rem 0.6rem;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--nd-hair);
+      text-align: start;
+      counter-increment: nd-track;
+
+      &::before {
+        content: counter(nd-track, decimal-leading-zero);
+        grid-row: span 2;
+        font-family: var(--nd-display);
+        font-size: 0.8rem;
+        color: var(--nd-cool);
+      }
+    }
+
+    strong {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      grid-column: 2;
+      font-size: 0.85rem;
+      color: var(--nd-muted);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Notas ─────────────────────────────────────────────────────────────── */
+
+  .nd-notes {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    text-align: start;
+  }
+
+  .nd-note {
+    border: 1px solid var(--nd-hair);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--nd-surface) 82%, transparent);
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      padding: 0.6rem 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: '+';
+        font-family: var(--nd-display);
+        font-size: 1.2rem;
+        color: var(--nd-hot);
+      }
+    }
+
+    &[open] summary::after {
+      content: '–';
+    }
+
+    p {
+      padding: 0 1.1rem 1.1rem;
+      color: var(--nd-muted);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ── Cierre ────────────────────────────────────────────────────────────── */
+
+  .nd-closing__signature {
+    font-family: var(--nd-display);
+    font-weight: var(--nd-display-weight);
+    font-size: clamp(1.4rem, 7vw, 2.4rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 720px) {
+    .nd-hero--site {
+      grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+      gap: 3.5rem;
+      width: min(100% - 4rem, 68rem);
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+
+    .nd-gallery {
+      width: min(100% - 2.5rem, 68rem);
+    }
+
+    .nd-crew {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
