@@ -19,7 +19,7 @@ terminarla. El encargo completo está en [`ETAPA-2-5-PROMPT.md`](ETAPA-2-5-PROMP
 | 4     | Constelación, Pétalos, Piedra, Corona de Luz                         | Terminada |
 | 5     | Neón Dulce y Promoción                                               | Terminada |
 | 6     | Rediseño completo del sitio público (`ETAPA-2-5-SITIO.md`)           | Terminada |
-| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | Sigue     |
+| 7     | Pulido cinematográfico de las 12 colecciones (`ETAPA-2-5-PULIDO.md`) | En curso  |
 | 8     | Cierre: documentación e informe final                                | Pendiente |
 
 Una tarea programada («Invitaciones: colecciones y personalización (relevo cada 6 h)»)
