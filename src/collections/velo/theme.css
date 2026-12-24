@@ -572,12 +572,12 @@
       max(clamp(4.5rem, 13vw, 9.5rem), 24svh);
   }
 
-  /* ── El papel y el velo (capas fijas detrás del contenido) ────────────── */
+  /* ── El papel (grano por encima de todo) y el velo (detrás del contenido) ── */
 
   .vl-paperfix {
     position: sticky;
     top: 0;
-    z-index: -1;
+    z-index: 6;
     height: 0;
     pointer-events: none;
 
@@ -642,10 +642,6 @@
 
     &:not(:has(.vl-cut-body)) {
       display: none;
-    }
-
-    .mk-texture {
-      z-index: 0;
     }
   }
 

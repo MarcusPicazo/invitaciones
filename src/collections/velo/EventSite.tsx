@@ -115,7 +115,9 @@ const VARIABLE_PAIRS = new Set(['editorial', 'romantica']);
 const STORY_PIN_MAX = 6;
 
 /** Tramos de la portada, en pantallas: lo que tarda en crecer y en encogerse. */
-const GROW = { from: 0.06, to: 1.1 };
+const GROW = { from: 0.14, to: 1.1 };
+/** Pantallas de scroll en las que el velo de la portada termina de levantarse. */
+const LIFT = 0.17;
 const SHRINK = 0.72;
 const HERO_LENGTH = 1.7;
 
@@ -228,6 +230,7 @@ export default function EventSite(props: PieceProps) {
       box.style.removeProperty('transform');
       box.style.removeProperty('clip-path');
       zone.style.removeProperty('--vl-bleed');
+      zone.style.removeProperty('--vl-lift');
       delete zone.dataset.cover;
       return;
     }
@@ -249,7 +252,11 @@ export default function EventSite(props: PieceProps) {
       '--vl-bleed',
       (clamp((grow - 0.86) * 8) * clamp(1 - shrink * 5)).toFixed(3),
     );
-    zone.dataset.cover = state.shrink >= 1 ? 'gone' : shrink > 0 ? 'pip' : 'grow';
+    // En reposo (arriba del todo) la foto espera bajo su velo; al primer gesto se descubre.
+    const scrolled = state.grow * HERO_LENGTH;
+    zone.style.setProperty('--vl-lift', clamp(scrolled / LIFT).toFixed(3));
+    zone.dataset.cover =
+      state.shrink >= 1 ? 'gone' : shrink > 0 ? 'pip' : scrolled > 0.004 ? 'grow' : 'rest';
   };
 
   const onGrow: PinnedHandler = (progress, { pinned }) => {

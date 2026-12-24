@@ -8,14 +8,14 @@ anterior. Papel, seda y pintura; nada más.
 
 ## Vocabulario
 
-| Pieza del vocabulario       | En esta colección                                                                                                                                                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Elemento persistente (R4)   | **El velo**: una franja de seda con pliegues (`VeilRibbon`, SVG propio) que viaja, gira y cambia de tamaño en cada capítulo                                                                                         |
-| Transición entre capítulos  | `brush` · `scrub` · variación propia (`Cut`): cinco brochazos curvos que van y vienen, con punta redonda y cerdas secas (`clip-path: path()`), una aguada clara que se adelanta y el título del capítulo ya pintado |
-| Textura de fondo            | `paper` (fibras) en tinta al 10 %, una capa fija a la pantalla; `ink` (aguada) dentro de cada brochazo                                                                                                              |
-| Curvas propias              | `seda` (0.22, 0.82, 0.14, 1): todo lo que flota o se posa · `caída` (0.6, 0, 0.12, 1): tela que cae o se levanta con peso · `brocha` (0.76, 0.02, 0.32, 1): ataque rápido y final seco, para lo que se pinta        |
-| Piel de la cuenta regresiva | `pages`: hojas de papel de un calendario de taco, ladeadas; los días son la cifra gigante                                                                                                                           |
-| Tipografía gigante          | La de títulos del par elegido (Bodoni Moda por defecto), peso `[400, 700]` con eje variable; fecha en tres renglones de cifras a todo el ancho                                                                      |
+| Pieza del vocabulario       | En esta colección                                                                                                                                                                                                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Elemento persistente (R4)   | **El velo**: una franja de seda con pliegues (`VeilRibbon`, SVG propio) que viaja, gira y cambia de tamaño en cada capítulo                                                                                                                                                                      |
+| Transición entre capítulos  | `brush` · `scrub` · variación propia (`Cut`): cinco brochazos curvos que van y vienen y suben desde el pie de la pantalla, con punta de cerdas desiguales (`clip-path: path()`), una aguada clara que se adelanta y, ya pintado dentro, el título del capítulo con su cifra enorme en línea fina |
+| Textura de fondo            | `grain` en tinta al 9 %: una sola capa fija a la pantalla, por encima de todo (como grano de película), igual en cada capítulo y en cada brochazo                                                                                                                                                |
+| Curvas propias              | `seda` (0.22, 0.82, 0.14, 1): todo lo que flota o se posa · `caída` (0.6, 0, 0.12, 1): tela que cae o se levanta con peso · `brocha` (0.76, 0.02, 0.32, 1): ataque rápido y final seco, para lo que se pinta                                                                                     |
+| Piel de la cuenta regresiva | `pages`: hojas de papel de un calendario de taco, ladeadas; los días son la cifra gigante                                                                                                                                                                                                        |
+| Tipografía gigante          | La de títulos del par elegido (Bodoni Moda por defecto), peso `[400, 700]` con eje variable; fecha en tres renglones de cifras a todo el ancho                                                                                                                                                   |
 
 Colores de capítulo (los cuatro salen de la paleta): **marfil** (`base`), **lino** (`soft`),
 **tinta** (`ink`, el capítulo oscuro) y **pintura** (el acento rebajado con marfil).
@@ -39,12 +39,12 @@ Cinco escenas con scroll propio (1, 2, 3, 4 y 5) y dos momentos a pantalla compl
 
 | Capítulo (`data-chapter`) | Posición (x, y en %) | Escala | Giro | Opacidad | Qué cuenta                                     |
 | ------------------------- | -------------------- | ------ | ---- | -------- | ---------------------------------------------- |
-| `cover`                   | 86, 40               | 1      | 82°  | 0.9      | Cuelga a la derecha, recién levantado          |
+| `cover`                   | 88, 42               | 1      | 82°  | 0.9      | Cuelga a la derecha, recién levantado          |
 | `letter`                  | 50, 9                | 1.1    | −4°  | 0.85     | Cruza por arriba, como un dosel sobre la carta |
 | `day`                     | 50, 56               | 1.5    | −24° | 0.3      | Atraviesa en diagonal detrás de la cifra       |
-| `place`                   | 8, 50                | 0.9    | 96°  | 0        | Se retira: la imagen ocupa todo                |
-| `rsvp`                    | 16, 30               | 1.2    | 74°  | 0.8      | Baja por la izquierda hacia la tarjeta         |
-| `more`                    | 50, 84               | 1.3    | 6°   | 0.4      | Se posa abajo, horizontal                      |
+| `place`                   | 6, 50                | 0.9    | 96°  | 0        | Se retira: la imagen ocupa todo                |
+| `rsvp`                    | 14, 30               | 1.2    | 74°  | 0.8      | Baja por la izquierda hacia la tarjeta         |
+| `more`                    | 50, 14               | 1.3    | 6°   | 0.4      | Se tiende arriba, horizontal                   |
 
 **Momentos a pantalla completa (R3):**
 
@@ -62,7 +62,7 @@ Siete escenas con scroll propio (1, 2, 3, 4, 5, 6 y 8) y tres momentos a pantall
 
 | #   | Escena / capítulo                             | Tramo de scroll                  | Qué se transforma con el scroll                                                                                                                                                             | Módulos                         | Composición                                                                          | Energía    | Transición de salida |
 | --- | --------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------ | ---------- | -------------------- |
-| 1   | Portada: **la foto crece a sangre** (`cover`) | 1.6 pantallas, fijada            | La foto de portada (bajo su velo, que se levanta al cargar) empieza como una ventana ladeada que pisa los nombres y crece hasta ocupar toda la pantalla; queda una etiqueta con los nombres | `Pinned`, `MediaFrame`          | Nombres a la izquierda, ventana abajo a la derecha, solapada; luego imagen a sangre  | pico       | (la foto se encoge)  |
+| 1   | Portada: **la foto crece a sangre** (`cover`) | 1.6 pantallas, fijada            | La foto de portada espera en una ventana ladeada, bajo su velo; con el primer gesto el velo se levanta y la ventana crece hasta ocupar toda la pantalla; queda una etiqueta con los nombres | `Pinned`, `MediaFrame`          | Nombres a la izquierda, ventana abajo a la derecha, solapada; luego imagen a sangre  | pico       | (la foto se encoge)  |
 | 2   | **El video se encoge a miniatura** (`date`)   | primera pantalla de la escena 3  | La misma foto o video se encoge desde toda la pantalla hasta una miniatura en la esquina y ahí se queda mientras se lee la fecha y la cuenta regresiva                                      | `Pinned` (avance)               | Miniatura abajo a la derecha; el texto de la escena nunca ocupa esa esquina          | pico       | —                    |
 | 3   | **La fecha gigante** y la cuenta (`date`)     | 2.4 pantallas, fijada            | Las tres cifras de la fecha entran cada una por un lado y se arman; después se recogen arriba y sube la cuenta regresiva en hojas de papel                                                  | `Pinned`, `Countdown` (`pages`) | Cifras a sangre a la izquierda; cuenta centrada a la izquierda, días gigantes        | pico       | `brush` → lino       |
 | 4   | Dónde y cuándo (`venues`)                     | flujo con avance, una por sede   | Cada sede tiene su ventana en arco: se abre al acercarse (máscara) y el paisaje de adentro se desplaza en tres capas                                                                        | avance propio                   | Dos planchas desiguales: la primera con el arco a la derecha, la segunda al revés    | pausa      | `brush` → tinta      |
@@ -88,7 +88,7 @@ cuenta regresiva lejos de la portada, se pinta como capítulo propio (oscuro) en
 | `countdown` | 50, 50               | 1.5    | −22° | 0.3      | (solo si la cuenta va aparte) En diagonal  |
 | `venues`    | 88, 50               | 1      | 98°  | 0.85     | Cuelga a la derecha                        |
 | `story`     | 50, 10               | 1.3    | 3°   | 0.35     | Dosel sobre la galería                     |
-| `schedule`  | 90, 55               | 0.9    | 80°  | 0.8      | Paralelo al hilo                           |
+| `schedule`  | 98, 55               | 0.9    | 80°  | 0.8      | Paralelo al hilo                           |
 | `dressCode` | 50, 52               | 1.7    | −14° | 0.55     | Tela extendida detrás de la frase          |
 | `lodging`   | 10, 50               | 1      | 94°  | 0.8      | A la izquierda (el texto va a la derecha)  |
 | `gifts`     | 50, 12               | 1.1    | −3°  | 0.8      | Arriba, como moño                          |
@@ -181,9 +181,10 @@ sobre la última pantalla del capítulo anterior.
 
 ## Rendimiento
 
-- JavaScript inicial por pieza ≤ 200 KB; LCP ≤ 2.5 s: el LCP son los nombres (texto en el
-  HTML, visibles desde el primer pintado en línea fina; solo ganan peso). La portada de la
-  página se pinta con la imagen ya cargada bajo su velo.
+- JavaScript inicial por pieza ≤ 200 KB; LCP ≤ 2.5 s. En la invitación el LCP es la llegada
+  (texto). En la página es la frase de entrada, que está en el HTML desde el primer pintado:
+  la foto de portada espera bajo su velo y no se pinta hasta el primer gesto de scroll, así
+  una imagen que llega después nunca retrasa el primer pintado.
 - Solo `transform`, `opacity` y `clip-path`. Las escenas fijadas se mueven con una variable
   (`--p`) que escribe `Pinned`; los avances propios usan el reloj único (`onVisibleTick`) y
   solo mientras se ven. El parallax de capas se apaga en `suave`; todo se apaga en `minimo`.
@@ -195,7 +196,8 @@ sobre la última pantalla del capítulo anterior.
    despacio hasta que los nombres se abren y la fecha llena la pantalla.
 2. **Invitación, el lugar:** el brochazo que pinta el capítulo, la ventana en arco que se
    abre hasta ocupar todo y el cambio de la capilla a la recepción.
-3. **Página, la portada:** la foto que crece a sangre, se encoge a la esquina y acompaña
+3. **Página, la portada:** el velo que se levanta de la ventana al primer gesto, la foto
+   que crece a sangre, se encoge a la esquina y acompaña
    mientras se arma la fecha y cae la cuenta regresiva.
 4. **Página, la historia:** los tres cuadros pasando de lado en oscuro, con el año gigante
    cruzando por detrás.

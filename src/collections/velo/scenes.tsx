@@ -54,7 +54,11 @@ export function Veil({ states }: { states: Readonly<Record<string, PersistentSta
   );
 }
 
-/** El papel: una sola capa de fibras, fija a la pantalla, detrás de todo. */
+/**
+ * El papel: una sola capa de grano fija a la pantalla, por encima de todo (como
+ * el grano de una película): así la superficie es la misma en cada capítulo y
+ * en cada brochazo. No recibe toques.
+ */
 export function Paper() {
   return (
     <div className="vl-paperfix" aria-hidden="true">
@@ -143,7 +147,6 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
     >
       <span ref={washRef} className="vl-cut-wash" aria-hidden="true" />
       <div ref={paintRef} className={`vl-cut-paint vl-t-${to}`} data-align={align}>
-        <Texture kind="grain" color="var(--vl-c-ink)" opacity={0.09} seed={7} />
         {children ? (
           <div className="vl-cut-body">
             {mark ? (

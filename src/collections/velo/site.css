@@ -88,12 +88,12 @@
       repeating-linear-gradient(
         98deg,
         transparent 0 3rem,
-        rgb(255 255 255 / 0.6) 5rem,
-        transparent 7rem,
-        rgb(0 0 0 / 0.03) 9rem,
-        transparent 11rem
+        rgb(255 255 255 / 0.85) 4.4rem,
+        transparent 6rem,
+        color-mix(in srgb, var(--vl-accent2) 26%, transparent) 8rem,
+        transparent 10rem
       ),
-      linear-gradient(165deg, var(--vl-paper), var(--vl-bg) 45%, var(--vl-soft));
+      linear-gradient(165deg, var(--vl-paper), var(--vl-c-soft) 55%, var(--vl-paper));
     pointer-events: none;
     /* Sin JavaScript, el velo se levanta solo a los cuatro segundos. */
     animation: vl-unveil 1.7s var(--vl-caida) 4s both;
@@ -771,15 +771,15 @@
     }
 
     .vl-cover {
-      --wx: 27%;
-      --wy: 17.5%;
+      --wx: 26%;
+      --wy: 17%;
 
       position: absolute;
       inset: 0 0 auto;
       max-width: none;
       height: 100lvh;
       overflow: visible;
-      transform: translate3d(calc((0.6 - var(--fx)) * 100%), calc((1.23 - var(--fy)) * 100%), 0)
+      transform: translate3d(calc((0.63 - var(--fx)) * 100%), calc((0.755 - var(--fy)) * 100%), 0)
         rotate(3deg);
       clip-path: inset(
         calc(var(--fy) * 100% - var(--wy)) calc(100% - var(--fx) * 100% - var(--wx))
@@ -793,6 +793,43 @@
     .vl-cover .mk-media__body {
       height: 100%;
       aspect-ratio: auto !important;
+    }
+
+    /*
+     * En reposo la ventana está bajo su velo y la foto todavía no se pinta: lo
+     * primero que se ve al cargar es tipografía (el LCP es texto, no una imagen
+     * que llega después). El velo se levanta con el primer gesto de scroll
+     * (`--vl-lift`, que escribe la pieza) y entonces la foto ya está ahí.
+     */
+    .vl-cover-veil {
+      --u: var(--vl-lift, 0);
+
+      inset: calc(var(--fy) * 100% - var(--wy) - 1px)
+        calc(100% - var(--fx) * 100% - var(--wx) - 1px)
+        calc(100% - var(--fy) * 100% - var(--wy) - 1px) calc(var(--fx) * 100% - var(--wx) - 1px);
+      animation: none !important;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc((1 - var(--u)) * 100%),
+        66% calc((1 - var(--u)) * 106%),
+        33% calc((1 - var(--u)) * 114%),
+        0 calc((1 - var(--u)) * 124%)
+      );
+    }
+
+    &[data-cover='rest'] .vl-cover .mk-media {
+      visibility: hidden;
+    }
+
+    /* Si JavaScript no llega a tomar la portada en 6 s, se descubre sola. */
+    &:not([data-cover]) .vl-cover .mk-media {
+      animation: vl-cover-late 0.01s linear 6s both;
+    }
+
+    &:not([data-cover]) .vl-cover-veil {
+      animation: vl-unveil 1.7s var(--vl-caida) 6s both !important;
+      clip-path: none;
     }
 
     /* A sangre, el rótulo de muestra baja para no quedar bajo los controles. */
@@ -851,7 +888,7 @@
         height: 100%;
         min-height: 0;
         align-content: start;
-        padding-top: max(5.5rem, 11svh);
+        padding-top: max(4.6rem, 9svh);
         opacity: clamp(0, calc((0.8 - var(--p)) * 8), 1);
       }
     }
@@ -1037,6 +1074,16 @@
     .vl-plate:nth-child(even) .vl-plate-arch {
       justify-self: start;
     }
+  }
+}
+
+@keyframes vl-cover-late {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
   }
 }
 
