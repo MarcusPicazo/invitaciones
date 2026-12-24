@@ -307,7 +307,6 @@
           calc((1 - var(--o)) * 16svh) calc((1 - var(--o)) * 14vw) calc((1 - var(--o)) * 38svh)
             calc((1 - var(--o)) * 14vw)
         );
-        will-change: clip-path;
       }
 
       .vl-last-layer[data-depth='subject'] {

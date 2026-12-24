@@ -191,9 +191,13 @@ export const WIDE = 960;
  * La ventana del primer pintado. Estos números están también en `site.css`
  * (así la portada ya está en su sitio antes de que llegue JavaScript):
  * media ventana en % de la pantalla, dónde queda su centro y cuánto se ladea.
+ *
+ * En celular la ventana espera justo bajo el pie de la pantalla: lo primero que
+ * se pinta es tipografía (el LCP son los nombres, no una imagen) y la foto
+ * sube y crece en cuanto el invitado empieza a bajar.
  */
 export const WINDOW = {
-  narrow: { halfX: 27, halfY: 17.5, centerX: 0.62, centerY: 0.7, rotate: 3 },
+  narrow: { halfX: 27, halfY: 17.5, centerX: 0.6, centerY: 1.23, rotate: 3 },
   wide: { halfX: 13.5, halfY: 30, centerX: 0.74, centerY: 0.52, rotate: 2 },
 } as const;
 

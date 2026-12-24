@@ -8,12 +8,14 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from 'react';
 
 import type { EventView } from '../_contract/event-view';
 import type { Translator } from '../_contract/text';
 import { onVisibleTick } from '../_runtime/motion-kit/clock';
 import { Countdown } from '../_runtime/motion-kit/Countdown';
+import { Curtain, type CurtainHandle } from '../_runtime/motion-kit/Curtain';
 import { clamp } from '../_runtime/motion-kit/easings';
 import { useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
 import { Persistent, type PersistentState } from '../_runtime/motion-kit/Persistent';
@@ -21,8 +23,9 @@ import { SceneTransition } from '../_runtime/motion-kit/SceneTransition';
 import { Texture } from '../_runtime/motion-kit/Texture';
 
 import { Stroke, VeilRibbon } from './art';
+import { brushMask } from './brush';
 import { brushPath } from './motion';
-import { numericDate } from './shared';
+import { numericDate, useSettled } from './shared';
 
 /**
  * Las escenas que comparten las tres piezas de Velo: el velo que viaja, el
@@ -154,6 +157,31 @@ export function Cut({ to, from, hold = false, id, align = 'left', mark, children
         ) : null}
       </div>
     </SceneTransition>
+  );
+}
+
+// ── La cortina de pincelada (saltos del índice) ───────────────────────────────
+
+/**
+ * La cortina de pincelada, montada un instante después de hidratar (ver
+ * `useSettled`). Vive en su propio componente para que esa espera no vuelva a
+ * pintar toda la pieza.
+ */
+export function BrushCurtain({
+  curtainRef,
+  className,
+  children,
+}: {
+  curtainRef: RefObject<CurtainHandle | null>;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const settled = useSettled();
+  if (!settled) return null;
+  return (
+    <Curtain ref={curtainRef} variant="mask" mask={brushMask} className={className}>
+      {children}
+    </Curtain>
   );
 }
 

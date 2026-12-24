@@ -16,7 +16,7 @@ import type { MediaItem } from '../_contract/schema';
 import type { PieceProps } from '../_contract/types';
 import { PieceRoot } from '../_runtime';
 import { BigWord } from '../_runtime/motion-kit/BigWord';
-import { Curtain, useCurtain } from '../_runtime/motion-kit/Curtain';
+import { useCurtain } from '../_runtime/motion-kit/Curtain';
 import { clamp } from '../_runtime/motion-kit/easings';
 import { MediaFrame } from '../_runtime/motion-kit/MediaFrame';
 import type { MediaItem as FrameMedia } from '../_runtime/motion-kit/mediaFrame.logic';
@@ -25,12 +25,11 @@ import { MotionLevelProvider, motionFromProps } from '../_runtime/motion-kit/Mot
 import { Pinned, type PinnedHandler } from '../_runtime/motion-kit/Pinned';
 
 import { CoverArt, Monogram, PlaceArt, StoryArt } from './art';
-import { brushMask } from './brush';
 import { fontClassName } from './fonts';
 import { manifest } from './manifest';
 import { getTranslator } from './messages';
 import { coverPose, poseStyle, safeFocal } from './motion';
-import { BigDate, Cut, Dial, Paper, Scrub, Veil, type Tone } from './scenes';
+import { BigDate, BrushCurtain, Cut, Dial, Paper, Scrub, Veil, type Tone } from './scenes';
 import {
   ChapterHead,
   initialsOf,
@@ -39,7 +38,6 @@ import {
   MotionSwitch,
   Names,
   numericDate,
-  useSettled,
   useVeloMotion,
 } from './shared';
 
@@ -143,7 +141,6 @@ export default function EventSite(props: PieceProps) {
   const coverRef = useRef<HTMLDivElement>(null);
   const { ref: curtainRef, play: playCurtain } = useCurtain();
   const [indexOpen, setIndexOpen] = useState(false);
-  const settled = useSettled();
   const initials = initialsOf(view);
   const { story, schedule, dressCode, lodging, gifts, notes, closing, countdown } = data.sections;
 
@@ -695,6 +692,9 @@ export default function EventSite(props: PieceProps) {
                 {view.text(data.place) ? (
                   <p className="vl-hero-place">{view.text(data.place)}</p>
                 ) : null}
+                {view.text(data.site.intro) ? (
+                  <p className="vl-hero-intro">{view.text(data.site.intro)}</p>
+                ) : null}
                 <p className="vl-scroll" aria-hidden="true">
                   {t('common.scroll')}
                 </p>
@@ -714,9 +714,6 @@ export default function EventSite(props: PieceProps) {
                   {view.date({ weekday: 'long' })}
                   <span>{view.time(data.time)}</span>
                 </p>
-                {view.text(data.site.intro) ? (
-                  <p className="vl-date-intro">{view.text(data.site.intro)}</p>
-                ) : null}
               </div>
               {countInDate ? (
                 <div id="vl-countdown" className="vl-date-count" tabIndex={-1}>
@@ -800,11 +797,9 @@ export default function EventSite(props: PieceProps) {
           </nav>
         ) : null}
 
-        {settled ? (
-          <Curtain ref={curtainRef} variant="mask" mask={brushMask} className="vl-curtain">
-            <Monogram initials={initials} />
-          </Curtain>
-        ) : null}
+        <BrushCurtain curtainRef={curtainRef} className="vl-curtain">
+          <Monogram initials={initials} />
+        </BrushCurtain>
       </MotionLevelProvider>
     </PieceRoot>
   );

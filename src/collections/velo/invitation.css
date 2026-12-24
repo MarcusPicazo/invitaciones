@@ -89,7 +89,6 @@
 
     position: absolute;
     inset: 0;
-    will-change: clip-path;
     clip-path: polygon(
       0 0,
       100% 0,
@@ -381,7 +380,6 @@
 
     span {
       transform: translate3d(calc((0.92 - var(--v, 0.5) * 2.1) * 100vw), 0, 0);
-      will-change: transform;
     }
   }
 
@@ -511,7 +509,6 @@
       25% calc((1 - var(--u)) * 116%),
       0 calc((1 - var(--u)) * 124%)
     );
-    will-change: clip-path;
   }
 
   .vl-card:focus-within .vl-card-veil {
@@ -675,7 +672,6 @@
       }
 
       .vl-name {
-        will-change: transform;
         opacity: calc(1 - var(--e) * 1.12);
       }
 
@@ -706,7 +702,6 @@
         opacity: var(--q);
         transform: translate3d(calc((1 - var(--q)) * -52vw), 0, 0) scale(calc(0.7 + var(--q) * 0.3));
         transform-origin: 0 50%;
-        will-change: transform;
       }
 
       .vl-bigdate-n[data-mid] {
@@ -761,7 +756,6 @@
             calc((1 - var(--o)) * 15vw) round calc((1 - var(--o)) * 50vw)
             calc((1 - var(--o)) * 50vw) 0 0
         );
-        will-change: clip-path;
       }
 
       .vl-place-view {
