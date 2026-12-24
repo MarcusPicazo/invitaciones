@@ -141,34 +141,103 @@ const PLACEMENTS: readonly ClusterPlacement[] = [
   { art: 'near', corner: 'br', layer: 5, depth: 1 },
 ];
 
-/** Las cinco capas de follaje. Decorativas: el contenedor lleva `aria-hidden`. */
+/** Hacia dónde se aparta cada mata: hacia su propia esquina. */
+const AWAY: Record<Corner, readonly [number, number]> = {
+  tl: [-1, -1],
+  tr: [1, -1],
+  bl: [-1, 1],
+  br: [1, 1],
+};
+
+/**
+ * Los cinco dibujos de follaje, una sola vez por pieza (tallos y hojas aparte).
+ * Las matas del fondo y los bordes de cada capítulo los citan con `<use>`, que
+ * es quien lleva el color: el HTML no repite los trazos.
+ */
+export function FoliageDefs() {
+  return (
+    <svg className="jn-defs" width="0" height="0" focusable="false" aria-hidden="true">
+      <defs>
+        {Object.entries(BUILT).flatMap(([name, art]) => [
+          <symbol key={`${name}-s`} id={`jn-${name}-s`} viewBox="0 0 400 400" overflow="visible">
+            <path d={art.stem} />
+          </symbol>,
+          <symbol key={`${name}-l`} id={`jn-${name}-l`} viewBox="0 0 400 400" overflow="visible">
+            <path d={art.leaves} />
+          </symbol>,
+        ])}
+      </defs>
+    </svg>
+  );
+}
+
+/**
+ * Las cinco capas de follaje. Decorativas: el contenedor lleva `aria-hidden`.
+ * Cada mata lleva su profundidad (`--jn-d`) y su rumbo (`--jn-sx`, `--jn-sy`):
+ * con eso el CSS las aparta siguiendo el avance `--p` de la portada.
+ */
 export function Foliage() {
   return (
     <>
       {PLACEMENTS.map((placement) => {
-        const art = BUILT[placement.art];
-        if (!art) return null;
+        const [sx, sy] = AWAY[placement.corner];
         return (
           <div
             key={`${placement.art}-${placement.corner}`}
             className="jn-cluster"
             data-corner={placement.corner}
             data-layer={placement.layer}
-            data-depth={placement.depth}
+            style={{ '--jn-d': placement.depth, '--jn-sx': sx, '--jn-sy': sy } as CSSProperties}
           >
             <div
               className="jn-cluster__tilt mk-tilt__layer"
               style={{ '--mk-depth': placement.depth } as CSSProperties}
             >
               <svg viewBox="0 0 400 400" focusable="false">
-                <path className="jn-stem" d={art.stem} />
-                <path className="jn-leaves" d={art.leaves} />
+                <use className="jn-stem" href={`#jn-${placement.art}-s`} />
+                <use className="jn-leaves" href={`#jn-${placement.art}-l`} />
               </svg>
             </div>
           </div>
         );
       })}
     </>
+  );
+}
+
+/** Una mata en la esquina de un capítulo: la misma botánica, quieta y en sombra. */
+export function Edge({
+  art,
+  corner,
+  layer = 2,
+}: {
+  art: keyof typeof CLUSTERS;
+  corner: Corner;
+  layer?: 1 | 2 | 3 | 4 | 5;
+}) {
+  return (
+    <svg
+      className="jn-edge"
+      data-corner={corner}
+      data-layer={layer}
+      viewBox="0 0 400 400"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <use className="jn-stem" href={`#jn-${art}-s`} />
+      <use className="jn-leaves" href={`#jn-${art}-l`} />
+    </svg>
+  );
+}
+
+/** La luciérnaga guía: un punto de luz con halo y una estela corta. */
+export function Firefly() {
+  return (
+    <span className="jn-fly">
+      <span className="jn-fly__halo" />
+      <span className="jn-fly__tail" />
+      <span className="jn-fly__core" />
+    </span>
   );
 }
 
@@ -292,10 +361,20 @@ export function Lantern({ className }: { className?: string }) {
   );
 }
 
-/** Guirnalda de focos: se enciende conforme se llega a la recepción. */
-export function StringLights({ className }: { className?: string }) {
-  const bulbs = Array.from({ length: 11 }, (_, index) => {
-    const t = index / 10;
+/**
+ * Guirnalda de focos del claro. Cada foco lleva su turno (`--jn-bulb`) y el
+ * total (`--jn-bulbs`): el CSS los enciende uno por uno con el avance `--p`.
+ */
+export function StringLights({
+  className,
+  bulbs: count = 11,
+}: {
+  className?: string;
+  bulbs?: number;
+}) {
+  const last = count - 1;
+  const bulbs = Array.from({ length: count }, (_, index) => {
+    const t = index / last;
     const x = 10 + t * 380;
     // Dos catenarias que se encuentran en el centro.
     const sag = t < 0.5 ? Math.sin(t * 2 * Math.PI) : Math.sin((t - 0.5) * 2 * Math.PI);
@@ -308,6 +387,7 @@ export function StringLights({ className }: { className?: string }) {
       preserveAspectRatio="xMidYMin meet"
       focusable="false"
       aria-hidden="true"
+      style={{ '--jn-bulbs': count } as CSSProperties}
     >
       <path className="jn-lights__wire" d="M10 10Q105 62 200 10Q295 62 390 10" />
       {bulbs.map((bulb, index) => (
@@ -316,6 +396,103 @@ export function StringLights({ className }: { className?: string }) {
           <circle className="jn-lights__bulb" cx={bulb.x} cy={bulb.y + 6} r="3.4" />
         </g>
       ))}
+    </svg>
+  );
+}
+
+// ── Cuenta regresiva: el enjambre ───────────────────────────────────────────
+
+/** Sesenta luciérnagas en un anillo irregular: el centro queda libre para la cifra. */
+const SWARM = (() => {
+  const random = seeded(606);
+  return Array.from({ length: 60 }, (_, index) => {
+    const angle = (index / 60) * Math.PI * 2 + (random() - 0.5) * 0.5;
+    const reach = 0.62 + random() * 0.38;
+    return {
+      x: Math.round(200 + Math.cos(angle) * 190 * reach),
+      y: Math.round(250 + Math.sin(angle) * 240 * reach),
+      r: Number((2.4 + random() * 3.4).toFixed(1)),
+    };
+  });
+})();
+
+/**
+ * Adorno de la cuenta regresiva: se encienden tantas luciérnagas como segundos
+ * le quedan al minuto (`--jn-lit`, que escribe la escena).
+ */
+export function Swarm() {
+  return (
+    <svg className="jn-swarm" viewBox="0 0 400 500" focusable="false" aria-hidden="true">
+      {SWARM.map((fly, index) => (
+        <g key={index} style={{ '--i': index } as CSSProperties}>
+          <circle className="jn-swarm__halo" cx={fly.x} cy={fly.y} r={fly.r * 3.4} />
+          <circle className="jn-swarm__fly" cx={fly.x} cy={fly.y} r={fly.r} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ── El camino: sendero a sangre con un farol por lugar ──────────────────────
+
+const PATH_PLANTS = thicket([
+  { from: [-20, 800], to: [120, 470], bend: 60, leaves: 10, size: 120, girth: 0.3, seed: 201 },
+  { from: [420, 800], to: [300, 520], bend: -50, leaves: 9, size: 110, girth: 0.3, seed: 202 },
+  {
+    from: [-20, 560],
+    to: [90, 330],
+    bend: -30,
+    leaves: 8,
+    size: 70,
+    girth: 0.2,
+    spread: 0.6,
+    seed: 203,
+  },
+  {
+    from: [420, 500],
+    to: [320, 300],
+    bend: 30,
+    leaves: 8,
+    size: 64,
+    girth: 0.2,
+    spread: 0.6,
+    seed: 204,
+  },
+]);
+
+/** Dónde cuelga el farol `index` de `count`: zigzag que se aleja hacia el claro. */
+export function lanternSpot(index: number, count: number): { x: number; y: number; scale: number } {
+  const t = count <= 1 ? 0.5 : index / (count - 1);
+  return {
+    x: index % 2 === 0 ? 30 : 68,
+    y: Math.round(52 - t * 24),
+    scale: Number((1 - t * 0.34).toFixed(2)),
+  };
+}
+
+/**
+ * El sendero: el resplandor de la recepción al fondo, el camino que sube en
+ * zigzag y las matas de los lados. Los faroles los pone la escena encima.
+ */
+export function PathArt() {
+  return (
+    <svg
+      className="jn-trail"
+      viewBox="0 0 400 800"
+      preserveAspectRatio="xMidYMid slice"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        className="jn-trail__way"
+        d="M200 800C150 700 90 640 130 560S300 470 270 380S150 300 200 210"
+      />
+      <path
+        className="jn-trail__dots"
+        d="M200 800C150 700 90 640 130 560S300 470 270 380S150 300 200 210"
+      />
+      <path className="jn-trail__stem" d={PATH_PLANTS.stem} />
+      <path className="jn-trail__leaves" d={PATH_PLANTS.leaves} />
     </svg>
   );
 }

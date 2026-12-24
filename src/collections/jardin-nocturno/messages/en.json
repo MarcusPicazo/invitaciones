@@ -17,7 +17,8 @@
   },
   "hero": {
     "scroll": "Walk into the garden",
-    "at": "{date} · {time}"
+    "at": "{date} · {time}",
+    "dayAt": "{weekday}, {time}"
   },
   "invitation": {
     "greeting": "Dear {name},",
@@ -27,15 +28,19 @@
     },
     "siteLink": "See all the details",
     "albumLink": "Peek at the album",
-    "linksTitle": "There is more along the path"
+    "linksTitle": "There is more along the path.",
+    "letter": "Your invitation",
+    "card": "For you"
   },
   "countdown": {
-    "title": "Until the lights come on",
+    "title": "until the lights come on",
     "days": "days",
     "hours": "hours",
     "minutes": "minutes",
     "seconds": "seconds",
-    "done": "Tonight is the night"
+    "done": "Tonight is the night",
+    "touch": "Touch the night. They scatter, then drift back.",
+    "card": "The wait"
   },
   "venues": {
     "title": "The path",
@@ -82,7 +87,10 @@
     "title": "Good to know"
   },
   "closing": {
-    "title": "See you in the garden"
+    "title": "See you in the garden",
+    "word": "See you",
+    "tail": "in the garden",
+    "card": "The clearing"
   },
   "rsvp": {
     "title": "Will you join us?",
@@ -104,7 +112,9 @@
       "other": "Thank you! {count} seats are waiting for you."
     },
     "doneNo": "Thank you for letting us know. We'll miss you.",
-    "edit": "Change my answer"
+    "edit": "Change my answer",
+    "word": "Coming?",
+    "tail": "we saved you a seat"
   },
   "site": {
     "invitationLink": "Back to my invitation",
@@ -114,7 +124,7 @@
   "album": {
     "label": "Album",
     "title": "The night, in pictures",
-    "intro": "The album opens on the night of the wedding, and every guest will be able to add their photos. Until then, these are sample images.",
+    "intro": "The album opens on the wedding night. Every guest adds their photos. Until then, these are samples.",
     "sample": "Sample image",
     "photo": "Sample image {number} of {total}",
     "count": {
@@ -122,6 +132,11 @@
       "other": "{count} sample images"
     },
     "siteLink": "See the celebration",
-    "invitationLink": "Back to my invitation"
+    "invitationLink": "Back to my invitation",
+    "word": "The night",
+    "tail": "in pictures",
+    "scroll": "Come see them",
+    "ribbon": "One by one",
+    "last": "Bring your light."
   }
 }

@@ -1,10 +1,14 @@
 'use client';
 
 import {
+  createContext,
+  Fragment,
   useCallback,
+  useContext,
   useEffect,
-  useImperativeHandle,
+  useMemo,
   useRef,
+  useState,
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
@@ -17,57 +21,99 @@ import { locales, localeNames } from '@/i18n/locales';
 import type { EventView } from '../_contract/event-view';
 import type { EventData } from '../_contract/schema';
 import type { Translator } from '../_contract/text';
-import { pad, useCountdown } from '../_runtime';
+import { useCountdown } from '../_runtime';
+import { BigWord } from '../_runtime/motion-kit/BigWord';
+import { Countdown as KitCountdown } from '../_runtime/motion-kit/Countdown';
 import { Curtain, type CurtainHandle, type CurtainMask } from '../_runtime/motion-kit/Curtain';
 import { getKitTranslator } from '../_runtime/motion-kit/messages';
 import { MotionToggle, useMotionLevel } from '../_runtime/motion-kit/MotionLevel';
 import { Particles, type ParticlesHandle } from '../_runtime/motion-kit/Particles';
+import { Persistent, type PersistentState } from '../_runtime/motion-kit/Persistent';
+import { Pinned } from '../_runtime/motion-kit/Pinned';
+import { SceneTransition } from '../_runtime/motion-kit/SceneTransition';
+import { Texture } from '../_runtime/motion-kit/Texture';
 import { useTilt } from '../_runtime/motion-kit/Tilt';
 
-import { Foliage, Lantern, Sprig } from './art';
+import {
+  Edge,
+  Firefly,
+  Foliage,
+  FoliageDefs,
+  Lantern,
+  lanternSpot,
+  Moon,
+  PathArt,
+  Sprig,
+  StringLights,
+  Swarm,
+} from './art';
 import { leafOutline } from './foliage';
+import { useAwake } from './motion';
 
 import '../_runtime/motion-kit/kit.css';
 
 /**
  * Partes que comparten la invitación, la página del evento y el álbum de
- * Jardín Nocturno. Nada lleva texto fijo: todo sale de `messages/*.json`, de
- * los textos de la biblioteca o de los datos del evento.
+ * Jardín Nocturno: el jardín de la portada, las luciérnagas, la guía, la hoja
+ * que separa capítulos y las escenas comunes. Nada lleva texto fijo: todo sale
+ * de `messages/*.json`, de los textos de la biblioteca o de los datos del evento.
  */
 
-// ── El jardín: fondo fijo con cinco capas, luz y luciérnagas ────────────────
+/**
+ * Una marca al final de la escena: con ella `Pinned` escribe `data-step` en
+ * cuanto JavaScript la arma, y el CSS sabe que ya puede partir del estado
+ * inicial (si no llega, todo se queda en el estado final y se lee).
+ */
+export const ARMED: readonly number[] = [1];
 
-export interface GardenHandle {
+// ── Tonos de la noche: cada capítulo cambia de color ────────────────────────
+
+export type Tone = 'night' | 'moss' | 'ink' | 'dusk' | 'ember';
+
+const CYCLE: readonly Tone[] = ['moss', 'night', 'dusk', 'ink'];
+
+/** Tono del capítulo que ocupa el lugar `index` (el 0 es la portada). */
+export const toneAt = (index: number): Tone =>
+  index <= 0 ? 'night' : (CYCLE[(index - 1) % CYCLE.length] ?? 'moss');
+
+const toneColor = (tone: Tone) => `var(--jn-t-${tone})`;
+
+// ── Luciérnagas: lienzo por delante de toda la pieza ────────────────────────
+
+export interface FliesHandle {
   /** Ráfaga de luciérnagas desde un punto de la ventana (en píxeles). */
   burst: (clientX: number, clientY: number) => void;
 }
 
+const FliesContext = createContext<FliesHandle>({ burst: () => {} });
+
+/** Para que una escena pida una ráfaga (la cuenta regresiva, la confirmación). */
+export const useFlies = () => useContext(FliesContext);
+
 const FIREFLY_COLORS = ['var(--jn-glow)', 'var(--jn-gold)'] as const;
 
 /**
- * Fondo de toda la pieza. Es decorativo (`aria-hidden`) y no recibe toques: las
- * luciérnagas escuchan el dedo desde la ventana, huyen y vuelven a su lugar.
- * En nivel `cine` las capas siguen también la inclinación del teléfono (o el
- * mouse). En modo ligero y en `minimo` no hay lienzo.
+ * Las luciérnagas de toda la pieza: un lienzo fijo por delante del contenido
+ * que no recibe toques (escuchan el dedo desde la ventana, huyen y vuelven).
+ * El lienzo llega con el primer gesto o a los pocos segundos: mientras tanto,
+ * la portada ya tiene las suyas en CSS. En modo ligero y en `minimo` no existe.
  */
-export function Garden({
+export function Fireflies({
   lite,
-  awake,
-  ref,
+  hold = false,
+  children,
 }: {
   lite: boolean;
-  /** `false`: el jardín espera quieto (sin lienzo ni vaivén) hasta que toque. */
-  awake: boolean;
-  ref?: Ref<GardenHandle>;
+  /** `true`: todavía no (la apertura de la invitación sigue en pantalla). */
+  hold?: boolean;
+  children: ReactNode;
 }) {
   const level = useMotionLevel();
-  const gardenRef = useRef<HTMLDivElement>(null);
-  const bloomRef = useRef<HTMLDivElement>(null);
+  const awake = useAwake(level !== 'minimo' && !lite && !hold, 9000);
   const particles = useRef<ParticlesHandle>(null);
-  useTilt(gardenRef, { max: 16, smoothing: 0.08, disabled: lite || !awake });
+  const bloomRef = useRef<HTMLDivElement>(null);
 
-  useImperativeHandle(
-    ref,
+  const handle = useMemo<FliesHandle>(
     () => ({
       burst: (clientX, clientY) =>
         particles.current?.burst(clientX / window.innerWidth, clientY / window.innerHeight),
@@ -75,11 +121,10 @@ export function Garden({
     [],
   );
 
-  // Donde se toca, el jardín se ilumina un momento (y las luciérnagas se apartan).
+  // Donde se toca, la noche se ilumina un momento (y las luciérnagas se apartan).
   useEffect(() => {
     const bloom = bloomRef.current;
-    if (!bloom || !awake || level === 'minimo' || lite || typeof bloom.animate !== 'function')
-      return;
+    if (!bloom || !awake || typeof bloom.animate !== 'function') return;
     const onDown = (event: PointerEvent) => {
       const at = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       bloom.animate(
@@ -88,38 +133,171 @@ export function Garden({
           { opacity: 0.5, transform: `${at} scale(0.8)`, offset: 0.22 },
           { opacity: 0, transform: `${at} scale(1.25)` },
         ],
-        { duration: level === 'cine' ? 1500 : 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+        { duration: level === 'cine' ? 1500 : 900, easing: 'cubic-bezier(0.1, 0.7, 0.1, 1)' },
       );
     };
     window.addEventListener('pointerdown', onDown, { passive: true });
     return () => window.removeEventListener('pointerdown', onDown);
-  }, [awake, level, lite]);
+  }, [awake, level]);
 
   return (
-    <div
-      ref={gardenRef}
-      className="jn-garden"
-      data-awake={awake ? '' : undefined}
-      aria-hidden="true"
-    >
+    <FliesContext.Provider value={handle}>
+      {children}
+      <Texture kind="grain" color="var(--jn-glow)" opacity={0.1} className="jn-grain" />
+      {awake ? (
+        <div className="jn-flies" aria-hidden="true">
+          <Particles
+            ref={particles}
+            kind="fireflies"
+            count={38}
+            colors={FIREFLY_COLORS}
+            interactive
+          />
+          <div ref={bloomRef} className="jn-flies__bloom" />
+        </div>
+      ) : null}
+    </FliesContext.Provider>
+  );
+}
+
+// ── El jardín de la portada: cinco capas, luna y luz ────────────────────────
+
+const CSS_FLIES = Array.from({ length: 9 }, (_, index) => index);
+
+/**
+ * Fondo de la portada. Es decorativo (`aria-hidden`). Las cinco capas se
+ * apartan con el scroll (lo hace el CSS con el avance `--p` de la escena) y, en
+ * nivel `cine`, siguen la inclinación del teléfono o el mouse. Se mece y tiene
+ * luciérnagas desde el primer pintado, sin esperar a JavaScript.
+ */
+export function Garden({ lite }: { lite: boolean }) {
+  const level = useMotionLevel();
+  const gardenRef = useRef<HTMLDivElement>(null);
+  useTilt(gardenRef, { max: 16, smoothing: 0.08, disabled: lite || level !== 'cine' });
+  return (
+    <div ref={gardenRef} className="jn-garden" aria-hidden="true">
+      <FoliageDefs />
       <div className="jn-garden__glow" />
       <Foliage />
-      {lite || !awake ? null : (
-        <Particles
-          ref={particles}
-          kind="fireflies"
-          count={42}
-          colors={FIREFLY_COLORS}
-          interactive
-          className="jn-garden__flies"
-        />
-      )}
-      <div ref={bloomRef} className="jn-garden__bloom" />
+      <div className="jn-garden__sparks">
+        {CSS_FLIES.map((index) => (
+          <i key={index} style={{ '--i': index } as CSSProperties} />
+        ))}
+      </div>
     </div>
   );
 }
 
-// ── Transición propia: cortina con forma de hoja ────────────────────────────
+// ── La luciérnaga guía (elemento persistente) ───────────────────────────────
+
+/**
+ * La guía viaja por delante del contenido y cambia de estado en cada capítulo
+ * (`data-chapter`). Va como primer hijo de `<main>`.
+ */
+export function Guide({ states }: { states: Readonly<Record<string, PersistentState>> }) {
+  return (
+    <Persistent states={states} layer="front" className="jn-guide" safe={{ top: 10, bottom: 12 }}>
+      <Firefly />
+    </Persistent>
+  );
+}
+
+// ── Transición propia: la hoja ──────────────────────────────────────────────
+
+const ORIGINS: readonly (readonly [number, number])[] = [
+  [0.18, 0.82],
+  [0.84, 0.3],
+  [0.5, 0.12],
+  [0.22, 0.4],
+  [0.8, 0.78],
+];
+
+/**
+ * Entre dos capítulos: una hoja crece girando hasta cubrir la pantalla con el
+ * tono del capítulo que entra. `index` reparte el origen para que no nazca
+ * siempre del mismo sitio; `play` la hace correr sola (capítulos cortos). Dentro
+ * lleva el rótulo del capítulo, como el cartel de un acto.
+ */
+export function Leaf({
+  to,
+  from,
+  index = 0,
+  play = false,
+  title,
+}: {
+  to: Tone;
+  from: Tone;
+  index?: number;
+  play?: boolean;
+  /** Rótulo del capítulo que entra: se descubre dentro de la hoja (decorativo). */
+  title?: string;
+}) {
+  const origin = ORIGINS[index % ORIGINS.length] ?? ORIGINS[0];
+  return (
+    <SceneTransition
+      preset="leaf"
+      mode={play ? 'play' : 'scrub'}
+      travel={play ? 0.45 : 0.7}
+      duration={0.75}
+      to={toneColor(to)}
+      from={toneColor(from)}
+      accent="var(--jn-leaf)"
+      origin={origin as [number, number]}
+      className="jn-leaf"
+    >
+      {title ? (
+        <div
+          className="jn-card"
+          aria-hidden="true"
+          data-side={index % 2 === 0 ? 'left' : 'right'}
+          data-size={title.length > 12 ? 'long' : title.length > 7 ? 'medium' : 'short'}
+        >
+          <Edge art="line" corner={index % 2 === 0 ? 'br' : 'bl'} layer={3} />
+          <p>{title}</p>
+          <Sprig />
+        </div>
+      ) : null}
+    </SceneTransition>
+  );
+}
+
+// ── Capítulos ──────────────────────────────────────────────────────────────
+
+type EdgeSpec = Parameters<typeof Edge>[0];
+
+interface ChapterProps {
+  /** Nombre del capítulo: `data-chapter` (lo lee la guía) y `data-section`. */
+  id: string;
+  tone: Tone;
+  className?: string;
+  /** Id del título que nombra la sección, o un nombre accesible directo. */
+  labelledBy?: string;
+  label?: string;
+  /** Matas en las esquinas (decorativas). */
+  edges?: readonly EdgeSpec[];
+  children: ReactNode;
+}
+
+/** Un capítulo: su tono de noche y sus matas en los bordes. */
+export function Chapter({ id, tone, className, labelledBy, label, edges, children }: ChapterProps) {
+  return (
+    <section
+      className={className ? `jn-ch ${className}` : 'jn-ch'}
+      data-chapter={id}
+      data-section={id}
+      data-tone={tone}
+      aria-labelledby={labelledBy}
+      aria-label={label}
+    >
+      {edges?.map((edge) => (
+        <Edge key={`${edge.art}-${edge.corner}`} {...edge} />
+      ))}
+      {children}
+    </section>
+  );
+}
+
+// ── Transición entre piezas: cortina con forma de hoja ──────────────────────
 
 const LEAF_MASK: CurtainMask = { kind: 'shape', points: leafOutline(14) };
 
@@ -166,7 +344,7 @@ export function LeafCurtain({ ref }: { ref: Ref<CurtainHandle> }) {
   );
 }
 
-// ── Controles fijos: idioma, animaciones y sonido ───────────────────────────
+// ── Controles: idioma, animaciones y sonido ─────────────────────────────────
 
 interface ControlsProps {
   data: EventData;
@@ -211,7 +389,7 @@ export function Controls({ data, locale, onLocaleChange, play, label, children }
   );
 }
 
-// ── Nombres ────────────────────────────────────────────────────────────────
+// ── Nombres y textos escritos con luz ───────────────────────────────────────
 
 /** Renglones del título: con dos protagonistas, un nombre por renglón y el "&" en medio. */
 export function nameLines(view: EventView, and: string): { text: string; amp?: boolean }[] {
@@ -259,117 +437,38 @@ export function Names({ view, and, as = 'h1', className, ref }: NamesProps) {
   );
 }
 
-// ── Secciones ──────────────────────────────────────────────────────────────
-
-interface SectionProps {
-  /** Id de la sección (el de `sections` del manifiesto en la página del evento). */
-  id: string;
-  title?: string;
-  lead?: string;
-  className?: string;
-  children: ReactNode;
-}
-
-/** Una sección con su ramita, su título y su contenido. */
-export function Section({ id, title, lead, className, children }: SectionProps) {
-  const headingId = `jn-${id}-title`;
+/**
+ * Un renglón que la luciérnaga escribe con el scroll: el CSS lo descubre de
+ * izquierda a derecha con `--jn-w` (0 → 1) y lleva la luz en la punta.
+ */
+export function Written({ children }: { children: string }) {
   return (
-    <section
-      className={className ? `jn-section ${className}` : 'jn-section'}
-      data-section={id}
-      aria-labelledby={title ? headingId : undefined}
-    >
-      {title ? (
-        <header className="jn-section__head">
-          <Sprig />
-          {lead ? (
-            <p className="jn-label" data-rise="">
-              {lead}
-            </p>
-          ) : null}
-          <h2 id={headingId} className="jn-title">
-            <span data-lift="">{title}</span>
-          </h2>
-        </header>
-      ) : null}
-      {children}
-    </section>
+    <span className="jn-written">
+      <span className="jn-written__ink">{children}</span>
+      <span className="jn-written__pen" aria-hidden="true" />
+    </span>
   );
 }
 
-export function Countdown({ view, t }: { view: EventView; t: Translator }) {
-  const left = useCountdown(view.startsAtMs);
-  if (left?.done) {
-    return (
-      <p className="jn-count-done" data-rise="">
-        {t('countdown.done')}
-      </p>
-    );
-  }
-  const units = [
-    ['days', left ? view.number(left.days) : '--'],
-    ['hours', left ? pad(left.hours) : '--'],
-    ['minutes', left ? pad(left.minutes) : '--'],
-    ['seconds', left ? pad(left.seconds) : '--'],
-  ] as const;
+/**
+ * Texto que la luz va encendiendo palabra por palabra. El texto está entero y
+ * con su color desde el primer pintado: lo que cambia es un velo sobre cada
+ * palabra (`--i` de `--n`), que el CSS retira con el avance de la escena.
+ */
+export function Lit({ text }: { text: string }) {
+  const words = text.split(/\s+/).filter(Boolean);
   return (
-    // El contador cambia cada segundo: no se anuncia a lectores de pantalla en cada tic.
-    <dl className="jn-count" aria-label={t('countdown.title')} data-rise="">
-      {units.map(([unit, value]) => (
-        <div key={unit} className="jn-count__unit">
-          <dd>{value}</dd>
-          <dt>{t(`countdown.${unit}`)}</dt>
-        </div>
+    <span className="jn-lit" style={{ '--n': words.length } as CSSProperties}>
+      {words.map((word, index) => (
+        <span key={index} style={{ '--i': index } as CSSProperties}>
+          {word}{' '}
+        </span>
       ))}
-    </dl>
+    </span>
   );
 }
 
-/** El recorrido de la noche: cada lugar es un farol sobre el sendero. */
-export function Venues({ data, view, t }: { data: EventData; view: EventView; t: Translator }) {
-  if (data.venues.length === 0) return null;
-  const note = view.text(data.sections.venues.note);
-  return (
-    <Section
-      id="venues"
-      title={view.text(data.sections.venues.heading) || t('venues.title')}
-      lead={t('venues.lead')}
-    >
-      <ol className="jn-path">
-        {data.venues.map((venue) => (
-          <li key={venue.id} className="jn-stop" data-rise="">
-            <Lantern />
-            <div className="jn-stop__body">
-              <p className="jn-label">{t(`venues.${venue.kind}`)}</p>
-              <h3 className="jn-stop__name">{venue.name}</h3>
-              {venue.time ? <p className="jn-stop__time">{view.time(venue.time)}</p> : null}
-              {venue.address ? <p className="jn-stop__address">{venue.address}</p> : null}
-              {view.text(venue.note) ? (
-                <p className="jn-stop__note">{view.text(venue.note)}</p>
-              ) : null}
-              {venue.mapUrl ? (
-                <a
-                  className="jn-link"
-                  href={venue.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('venues.mapOf', { name: venue.name })}
-                >
-                  {t('venues.map')}
-                </a>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ol>
-      {note ? (
-        <p className="jn-text jn-text--center" data-rise="">
-          {note}
-        </p>
-      ) : null}
-    </Section>
-  );
-}
+// ── Escena: la portada entre las ramas ──────────────────────────────────────
 
 /** Fecha y hora del evento como se acostumbra en el idioma. */
 export function eventDateLine(view: EventView, data: EventData, t: Translator): string {
@@ -377,4 +476,344 @@ export function eventDateLine(view: EventView, data: EventData, t: Translator): 
     date: view.date({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
     time: view.time(data.time),
   });
+}
+
+interface HeroSceneProps {
+  view: EventView;
+  data: EventData;
+  t: Translator;
+  lite: boolean;
+  /** Línea pequeña sobre los nombres. */
+  tagline: string;
+  /** La palabra o cifra gigante del claro y su remate en cursiva. */
+  big: { text: string; flourish?: string; label?: string; ratio?: number };
+  /** Pantallas que dura fijada. */
+  length?: number;
+  namesRef?: Ref<HTMLHeadingElement>;
+  /** Invita a bajar (solo donde hay más abajo). */
+  hint?: string;
+}
+
+/**
+ * La portada. Fijada: las cinco capas de follaje se abren con el scroll, los
+ * nombres se quedan atrás y en el claro aparece la cifra gigante. En flujo
+ * normal (`minimo`), los nombres y la cifra van uno debajo del otro.
+ */
+export function HeroScene({
+  view,
+  data,
+  t,
+  lite,
+  tagline,
+  big,
+  length = 1.5,
+  namesRef,
+  hint,
+}: HeroSceneProps) {
+  const [open, setOpen] = useState(false);
+  const place = view.text(data.place);
+  return (
+    <Pinned
+      as="header"
+      length={length}
+      marks={[0.56]}
+      smooth={0.1}
+      chapter="hero"
+      className="jn-hero"
+      onStep={(step) => setOpen(step >= 1)}
+    >
+      <Garden lite={lite} />
+      <div className="jn-hero__front">
+        <Moon />
+        <p className="jn-label jn-hero__tagline">{tagline}</p>
+        <Names ref={namesRef} view={view} and={t('common.and')} />
+        <p className="jn-hero__date">{eventDateLine(view, data, t)}</p>
+        {place ? <p className="jn-hero__place">{place}</p> : null}
+        {hint ? (
+          <p className="jn-hero__scroll" aria-hidden="true">
+            <span>{hint}</span>
+          </p>
+        ) : null}
+      </div>
+      <div className="jn-hero__clearing">
+        <BigWord
+          text={big.text}
+          flourish={big.flourish}
+          label={big.label}
+          weight={[300, 600]}
+          ratio={big.ratio}
+          when={open}
+          className="jn-bigword"
+        />
+      </div>
+    </Pinned>
+  );
+}
+
+/** La fecha en cifras para el claro ("13/11/27") y el día con la hora como remate. */
+export function bigDate(view: EventView, data: EventData, t: Translator) {
+  return {
+    text: view.date({ day: '2-digit', month: '2-digit', year: '2-digit' }).replace(/\//g, '.'),
+    flourish: t('hero.dayAt', {
+      weekday: view.date({ weekday: 'long' }),
+      time: view.time(data.time),
+    }),
+    label: eventDateLine(view, data, t),
+    // Las cifras de la familia son angostas: la fecha puede ir más grande.
+    ratio: 0.84,
+  };
+}
+
+// ── Escena: la cuenta regresiva entre luciérnagas ───────────────────────────
+
+/**
+ * Piel propia sobre `Countdown`: la cifra de días, gigante, dentro de un
+ * enjambre de sesenta luciérnagas. Cada segundo se apaga una; al minuto vuelven.
+ * Al llegar a la escena, las del lienzo se arremolinan (y huyen del dedo).
+ */
+export function CountScene({ view, t, tone }: { view: EventView; t: Translator; tone: Tone }) {
+  const left = useCountdown(view.startsAtMs);
+  const flies = useFlies();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        const box = element.getBoundingClientRect();
+        // Debajo de la cifra: no la tapan.
+        flies.burst(box.left + box.width / 2, box.bottom + 40);
+        observer.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [flies]);
+
+  return (
+    <Chapter
+      id="countdown"
+      tone={tone}
+      className="jn-count"
+      label={t('countdown.title')}
+      edges={[{ art: 'fern', corner: 'bl', layer: 2 }]}
+    >
+      <div
+        ref={ref}
+        className="jn-count__scene"
+        style={{ '--jn-lit': left && !left.done ? left.seconds : 60 } as CSSProperties}
+      >
+        <Swarm />
+        <KitCountdown
+          target={view.startsAtMs}
+          skin="constellation"
+          labels={{
+            days: t('countdown.days'),
+            hours: t('countdown.hours'),
+            minutes: t('countdown.minutes'),
+            seconds: t('countdown.seconds'),
+            done: t('countdown.done'),
+          }}
+        />
+      </div>
+      <p className="jn-count__lead" data-rise="">
+        {t('countdown.title')}
+      </p>
+      <p className="jn-count__touch" data-rise="">
+        {t('countdown.touch')}
+      </p>
+    </Chapter>
+  );
+}
+
+// ── Escena: el camino hacia la luz ──────────────────────────────────────────
+
+/**
+ * El recorrido de la noche, fijado: se sube por un sendero a sangre, cada
+ * lugar enciende su farol al llegar y la luz cálida del fondo crece hacia la
+ * recepción. En flujo normal, los faroles van encendidos y los lugares en lista.
+ */
+export function PathScene({
+  data,
+  view,
+  t,
+  tone,
+}: {
+  data: EventData;
+  view: EventView;
+  t: Translator;
+  tone: Tone;
+}) {
+  const count = data.venues.length;
+  const [active, setActive] = useState(0);
+  const marks = useMemo(
+    () => Array.from({ length: Math.max(0, count - 1) }, (_, index) => (index + 1) / count),
+    [count],
+  );
+  if (count === 0) return null;
+  const note = view.text(data.sections.venues.note);
+  const title = view.text(data.sections.venues.heading) || t('venues.title');
+  return (
+    <Chapter id="venues" tone={tone} className="jn-path" labelledBy="jn-venues-title">
+      <Pinned
+        as="div"
+        className="jn-path__pin"
+        length={Math.min(4, Math.max(1.2, count * 0.9))}
+        marks={marks.length > 0 ? marks : ARMED}
+        onStep={(step, { pinned }) => setActive(pinned ? Math.min(step, count - 1) : -1)}
+      >
+        <div
+          className="jn-path__stage"
+          style={{ '--n': count, '--jn-on': active < 0 ? count : active + 1 } as CSSProperties}
+        >
+          <div className="jn-path__warm" aria-hidden="true" />
+          <div className="jn-path__art" aria-hidden="true">
+            <div className="jn-path__glow" />
+            <PathArt />
+            {data.venues.map((venue, index) => {
+              const spot = lanternSpot(index, count);
+              return (
+                <div
+                  key={venue.id}
+                  className="jn-path__lantern"
+                  data-on={active < 0 || index <= active ? '' : undefined}
+                  style={
+                    {
+                      '--x': spot.x,
+                      '--y': spot.y,
+                      '--s': spot.scale,
+                    } as CSSProperties
+                  }
+                >
+                  <Lantern />
+                </div>
+              );
+            })}
+          </div>
+          <header className="jn-path__head">
+            <p className="jn-label">{t('venues.lead')}</p>
+            <h2 id="jn-venues-title" className="jn-path__title">
+              {title}
+            </h2>
+          </header>
+          <ol className="jn-path__stops">
+            {data.venues.map((venue, index) => (
+              <li
+                key={venue.id}
+                className="jn-stop"
+                data-active={active < 0 || index === active ? '' : undefined}
+                data-side={index % 2 === 0 ? 'left' : 'right'}
+              >
+                <p className="jn-stop__kind">
+                  <span className="jn-label">{t(`venues.${venue.kind}`)}</span>
+                  {venue.time ? (
+                    <span className="jn-stop__time">{view.time(venue.time)}</span>
+                  ) : null}
+                </p>
+                <h3 className="jn-stop__name">{venue.name}</h3>
+                {venue.address ? <p className="jn-stop__address">{venue.address}</p> : null}
+                {view.text(venue.note) ? (
+                  <p className="jn-stop__note">{view.text(venue.note)}</p>
+                ) : null}
+                {venue.mapUrl ? (
+                  <a
+                    className="jn-link"
+                    href={venue.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('venues.mapOf', { name: venue.name })}
+                  >
+                    {t('venues.map')}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Pinned>
+      {note ? <p className="jn-path__note">{note}</p> : null}
+    </Chapter>
+  );
+}
+
+// ── Escena: la cinta de láminas ─────────────────────────────────────────────
+
+/**
+ * Cinta horizontal a sangre: las láminas, de tamaños y giros distintos, cruzan
+ * la pantalla con el scroll. En flujo normal es un carrusel nativo (se desliza
+ * con el dedo o con el teclado).
+ */
+export function Ribbon({
+  items,
+  label,
+  children,
+}: {
+  items: readonly ReactNode[];
+  label: string;
+  /** Título de la escena: se queda quieto mientras pasa la cinta. */
+  children?: ReactNode;
+}) {
+  return (
+    <Pinned
+      as="div"
+      length={Math.min(3.4, Math.max(1.4, items.length * 0.42))}
+      marks={ARMED}
+      className="jn-ribbon"
+    >
+      {children}
+      <div className="jn-ribbon__window" role="group" aria-label={label} tabIndex={0}>
+        <ul className="jn-ribbon__track">
+          {items.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </Pinned>
+  );
+}
+
+/** La guirnalda del claro (re-exportada para las escenas de cada pieza). */
+export { StringLights };
+
+// ── El orden de la pieza: capítulos con su hoja en medio ────────────────────
+
+export interface ChapterSpec {
+  id: string;
+  render: (tone: Tone) => ReactNode;
+  /** Tono fijo (el claro final siempre es cálido). Si falta, se reparte por posición. */
+  tone?: Tone;
+  /** Capítulo corto: la hoja que lo trae corre sola en lugar de ir pegada al scroll. */
+  play?: boolean;
+  /** Rótulo que se descubre dentro de la hoja. */
+  card?: string;
+}
+
+/**
+ * Pinta los capítulos que quedaron (después de la portada) y pone una hoja
+ * entre cada par: ningún cambio de capítulo se queda sin transición, aunque el
+ * anfitrión apague o reordene secciones.
+ */
+export function sequence(chapters: readonly (ChapterSpec | null)[]): ReactNode[] {
+  const list = chapters.filter((chapter): chapter is ChapterSpec => chapter !== null);
+  const out: ReactNode[] = [];
+  let previous: Tone = 'night';
+  list.forEach((chapter, index) => {
+    const tone = chapter.tone ?? toneAt(index + 1);
+    out.push(
+      <Leaf
+        key={`leaf-${chapter.id}`}
+        from={previous}
+        to={tone}
+        index={index}
+        play={chapter.play}
+        title={chapter.card}
+      />,
+      <Fragment key={chapter.id}>{chapter.render(tone)}</Fragment>,
+    );
+    previous = tone;
+  });
+  return out;
 }
