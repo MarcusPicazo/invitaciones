@@ -22,6 +22,7 @@ import { getTranslator } from './messages';
 import { useEntrances, useKitMotion, usePreloadClock } from './motion';
 import { Rsvp } from './Rsvp';
 import {
+  BigYear,
   Confetti,
   Controls,
   Countdown,
@@ -273,6 +274,7 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
               }
             >
               <div className="pr-story pr-story--name">
+                <BigYear year={info.year} />
                 <p className="pr-label">{tagline}</p>
                 <Graduate info={info} />
                 {info.degree ? <p className="pr-story__line">{info.degree}</p> : null}
@@ -311,9 +313,7 @@ function InvitationBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement 
           </header>
         ) : (
           <header className="pr-hero" data-section="hero">
-            <p className="pr-hero__year" aria-hidden="true">
-              {info.year}
-            </p>
+            <BigYear year={info.year} />
             <div className="pr-hero__text">
               <p className="pr-label pr-hero__tagline">{tagline}</p>
               <Graduate info={info} />

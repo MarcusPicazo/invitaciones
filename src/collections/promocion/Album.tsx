@@ -17,6 +17,7 @@ import { manifest } from './manifest';
 import { getTranslator } from './messages';
 import { useEntrances, useKitMotion } from './motion';
 import {
+  BigYear,
   Controls,
   eventDateLine,
   Graduate,
@@ -85,9 +86,7 @@ function AlbumBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | nul
 
       <main className="pr-main">
         <header className="pr-hero pr-hero--album" data-section="hero">
-          <p className="pr-hero__year" aria-hidden="true">
-            {info.year}
-          </p>
+          <BigYear year={info.year} />
           <div className="pr-hero__text">
             <p className="pr-label pr-hero__tagline">{t('album.label')}</p>
             <Graduate info={info} />

@@ -23,6 +23,7 @@ import { manifest } from './manifest';
 import { getTranslator } from './messages';
 import { useEntrances, useKitMotion } from './motion';
 import {
+  BigYear,
   Controls,
   Countdown,
   eventDateLine,
@@ -141,9 +142,7 @@ function SiteBody(props: PieceProps & { rootRef: RefObject<HTMLDivElement | null
   const sections: Record<string, () => ReactNode> = {
     hero: () => (
       <header key="hero" className="pr-hero pr-hero--site" data-section="hero">
-        <p className="pr-hero__year" aria-hidden="true">
-          {info.year}
-        </p>
+        <BigYear year={info.year} />
         <div className="pr-portrait">
           <MediaFrame
             media={portrait}

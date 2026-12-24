@@ -2,8 +2,10 @@
 
 import {
   useCallback,
+  useEffect,
   useImperativeHandle,
   useRef,
+  useState,
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
@@ -93,6 +95,20 @@ export function Graduate({ info, as = 'h1', className }: GraduateProps) {
   );
 }
 
+/**
+ * El año de la generación, enorme y en contorno, detrás de la portada. En
+ * celular va en dos renglones ("20" / "27"); en escritorio, en uno. Decorativo:
+ * el año ya se lee en "Generación 2027".
+ */
+export function BigYear({ year }: { year: string }) {
+  return (
+    <p className="pr-hero__year" aria-hidden="true">
+      <span>{year.slice(0, -2)}</span>
+      <span>{year.slice(-2)}</span>
+    </p>
+  );
+}
+
 // ── Confeti ─────────────────────────────────────────────────────────────────
 
 export interface ConfettiHandle {
@@ -102,24 +118,59 @@ export interface ConfettiHandle {
 
 const CONFETTI_COLORS = ['var(--pr-accent)', 'var(--pr-paper)', 'var(--pr-second)'] as const;
 
+/** Cuánto vive el lienzo después de la última ráfaga (el confeti dura menos de 3 s). */
+const CONFETTI_LIFE_MS = 4200;
+
 /**
- * Capa fija de confeti: decorativa, sin toques, y vacía hasta que algo la
- * dispara (el birrete en lo más alto, la confirmación). En `minimo` y en modo
- * ligero no hay lienzo.
+ * Capa fija de confeti: decorativa y sin toques. El lienzo solo existe mientras
+ * hay confeti en el aire: se monta con la ráfaga (el birrete en lo más alto, la
+ * confirmación) y se retira al caer el último papel, para no gastar cuadros.
+ * En `minimo` y en modo ligero (`on` en `false`) nunca hay lienzo.
  */
 export function Confetti({ on, ref }: { on: boolean; ref?: Ref<ConfettiHandle> }) {
   const particles = useRef<ParticlesHandle>(null);
+  const pending = useRef<{ x: number; y: number }[]>([]);
+  const timer = useRef<number | undefined>(undefined);
+  const [active, setActive] = useState(false);
+
+  const flush = useCallback(() => {
+    const canvas = particles.current;
+    // Sin lienzo todavía, las ráfagas esperan a que se monte.
+    if (!canvas) return;
+    for (const point of pending.current.splice(0)) canvas.burst(point.x, point.y);
+  }, []);
+
   useImperativeHandle(
     ref,
     () => ({
-      burst: (clientX, clientY) =>
-        particles.current?.burst(clientX / window.innerWidth, clientY / window.innerHeight),
+      burst: (clientX, clientY) => {
+        if (!on) return;
+        pending.current.push({ x: clientX / window.innerWidth, y: clientY / window.innerHeight });
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setActive(false), CONFETTI_LIFE_MS);
+        setActive(true);
+        // Si el lienzo ya estaba, sale de inmediato; si no, al montarse (efecto de abajo).
+        flush();
+      },
     }),
-    [],
+    [on, flush],
   );
+
+  // El lienzo recién montado ya tiene su motor: aquí salen las ráfagas pendientes.
+  // (Un instante después: en desarrollo React monta dos veces y el primer motor se descarta.)
+  useEffect(() => {
+    if (!active) return;
+    const wait = window.setTimeout(flush, 40);
+    return () => window.clearTimeout(wait);
+  }, [active, flush]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   return (
     <div className="pr-confetti" aria-hidden="true">
-      {on ? <Particles ref={particles} kind="confetti" count={0} colors={CONFETTI_COLORS} /> : null}
+      {on && active ? (
+        <Particles ref={particles} kind="confetti" count={0} colors={CONFETTI_COLORS} />
+      ) : null}
     </div>
   );
 }

@@ -106,6 +106,21 @@
 
   /* ── Apertura: los años corren ─────────────────────────────────────────── */
 
+  /* Al final, la apertura se retira con el barrido diagonal de la colección. */
+  .pr-intro[data-phase='opening'] {
+    --pr-wipe: clamp(0, (var(--mk-intro-progress, 0) - 0.82) * 5.6, 1);
+    clip-path: polygon(
+      calc(var(--pr-wipe) * 150%) 0,
+      100% 0,
+      100% 100%,
+      calc(var(--pr-wipe) * 150% - 50%) 100%
+    );
+  }
+
+  .pr-intro[data-phase='gate'] .pr-opening {
+    opacity: 0;
+  }
+
   .pr-opening {
     position: absolute;
     inset: 0;
@@ -210,7 +225,7 @@
     font-weight: 800;
     text-align: center;
     text-transform: uppercase;
-    animation: pr-fade 0.4s linear both;
+    animation: pr-flash 2.8s linear both;
   }
 
   .pr-tossing {
@@ -409,14 +424,20 @@
     --mk-stories-radius: 0px;
     --mk-stories-bg: var(--pr-night);
     --mk-stories-ink: var(--pr-paper);
-    --mk-stories-bar: var(--pr-accent);
+    --mk-stories-bar: var(--pr-paper);
     width: 100%;
     height: 100svh;
     min-height: 34rem;
     aspect-ratio: auto;
   }
 
+  /* La barra de progreso baja para no encimarse con los controles fijos. */
+  .pr-stories .mk-stories__bars {
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px);
+  }
+
   .pr-story {
+    position: relative;
     display: grid;
     align-content: end;
     gap: 0.9rem;
@@ -428,6 +449,12 @@
   }
 
   .pr-story--date,
+  .pr-story--place,
+  .pr-story--you {
+    align-content: center;
+  }
+
+  .pr-story--date,
   .pr-story--you {
     background: var(--pr-fill);
     color: var(--pr-on-fill);
@@ -436,6 +463,15 @@
     .pr-story__hint {
       color: var(--pr-on-fill);
     }
+  }
+
+  .pr-story > :not(.pr-hero__year) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pr-story .pr-hero__year {
+    top: 7rem;
   }
 
   .pr-story__huge {
@@ -478,7 +514,8 @@
   &[data-level='minimo'],
   &[data-lite='true'] {
     .pr-toss__cap .pr-cap,
-    .pr-gate__bar::after {
+    .pr-gate__bar::after,
+    .pr-toss__done {
       animation: none;
     }
   }
@@ -517,9 +554,14 @@
   }
 }
 
-@keyframes pr-fade {
-  from {
+@keyframes pr-flash {
+  0%,
+  100% {
     opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
   }
 }
 
@@ -528,7 +570,8 @@
   .cl-promocion[data-motion='reduced']
 )[data-piece='invitation'] {
   .pr-toss__cap .pr-cap,
-  .pr-gate__bar::after {
+  .pr-gate__bar::after,
+  .pr-toss__done {
     animation: none !important;
   }
 }
