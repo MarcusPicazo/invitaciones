@@ -43,4 +43,24 @@ describe('Neón Dulce · stickers', () => {
       expect(Math.hypot(dx, dy)).toBeGreaterThan(40);
     }
   });
+
+  it('un sticker lanzado no vuelve a tapar la lámina secreta', () => {
+    // Tablero de celular: la lámina va al centro y los stickers caben a los lados.
+    const phone = { left: 0, top: 0, width: 358, height: 448 };
+    const secret = { left: 118, top: 148, width: 122, height: 152 };
+    // Como un `DOMRect`: sus medidas viven en el prototipo, no en el objeto.
+    const big = Object.create({ left: 123, top: 168, width: 112, height: 112 }) as {
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+    };
+    for (let step = 0; step < 50; step += 1) {
+      const { dx, dy } = tossDelta(big, phone, (step * 0.137) % 1, (step * 0.291) % 1, secret);
+      const landed = { left: big.left + dx, top: big.top + dy, width: 112, height: 112 };
+      expect(Math.hypot(dx, dy)).toBeGreaterThan(40);
+      expect(overlap(landed, secret)).toBeLessThanOrEqual(0.12);
+      expect(clampDelta(big, phone, dx, dy)).toEqual({ dx, dy });
+    }
+  });
 });

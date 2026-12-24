@@ -52,16 +52,45 @@ export function uncovered(secret: Box, stickers: readonly Box[], tolerance = 0.1
 
 /**
  * A dónde cae un sticker lanzado con un toque: un punto del tablero elegido con
- * dos números al azar (0–1). Si cae muy cerca de donde estaba, va al lado contrario.
+ * dos números al azar (0–1). Se prueban varios puntos y gana el primero que cae
+ * lejos de donde estaba y sin tapar `avoid` (la lámina secreta): así, lanzar
+ * stickers siempre termina por descubrirla. Si ninguno sirve, el que menos tape.
  */
-export function tossDelta(box: Box, bounds: Box, randomX: number, randomY: number): Delta {
+export function tossDelta(
+  box: Box,
+  bounds: Box,
+  randomX: number,
+  randomY: number,
+  avoid?: Box,
+  tolerance = 0.12,
+): Delta {
   const roomX = Math.max(0, bounds.width - box.width);
   const roomY = Math.max(0, bounds.height - box.height);
-  const target = (x: number, y: number): Delta => ({
-    dx: bounds.left + x * roomX - box.left,
-    dy: bounds.top + y * roomY - box.top,
-  });
-  const first = target(randomX, randomY);
-  const near = Math.hypot(first.dx, first.dy) < Math.min(bounds.width, bounds.height) * 0.3;
-  return near ? target((randomX + 0.5) % 1, (randomY + 0.5) % 1) : first;
+  const reach = Math.min(bounds.width, bounds.height) * 0.3;
+  let best: Delta = { dx: 0, dy: 0 };
+  let bestScore = Number.POSITIVE_INFINITY;
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    const x = (randomX + attempt * 0.381966) % 1;
+    const y = (randomY + attempt * 0.618034) % 1;
+    const delta = {
+      dx: bounds.left + x * roomX - box.left,
+      dy: bounds.top + y * roomY - box.top,
+    };
+    // Campo por campo: `box` puede ser un `DOMRect`, que no se copia con `...`.
+    const landed = {
+      left: box.left + delta.dx,
+      top: box.top + delta.dy,
+      width: box.width,
+      height: box.height,
+    };
+    const covers = avoid ? overlap(landed, avoid) : 0;
+    const near = Math.hypot(delta.dx, delta.dy) < reach;
+    if (covers <= tolerance && !near) return delta;
+    const score = covers + (near ? 1 : 0);
+    if (score < bestScore) {
+      best = delta;
+      bestScore = score;
+    }
+  }
+  return best;
 }

@@ -64,6 +64,7 @@ export function Stickers({ t, lite }: { t: Translator; lite: boolean }) {
   /** El dedo que ya estaba sobre un sticker cuando llegó el arrastre. */
   const pressed = useRef<{ target: HTMLElement; event: PointerEvent } | null>(null);
   const draggedAt = useRef(0);
+  const tossedAt = useRef(0);
   const foundRef = useRef(false);
   const [found, setFound] = useState(false);
 
@@ -117,19 +118,26 @@ export function Stickers({ t, lite }: { t: Translator; lite: boolean }) {
     [check],
   );
 
-  const toss = (sticker: HTMLElement) => {
-    const board = boardRef.current;
-    // El clic que cierra un arrastre no cuenta como toque.
-    if (!board || performance.now() - draggedAt.current < 250) return;
-    const delta = tossDelta(
-      sticker.getBoundingClientRect(),
-      board.getBoundingClientRect(),
-      Math.random(),
-      Math.random(),
-    );
-    playCue('pop');
-    move(sticker, delta.dx, delta.dy, true);
-  };
+  const toss = useCallback(
+    (sticker: HTMLElement) => {
+      const board = boardRef.current;
+      const now = performance.now();
+      // El clic que cierra un arrastre no cuenta como toque, y un mismo toque
+      // puede llegar dos veces (el clic del navegador y el aviso del arrastre).
+      if (!board || now - draggedAt.current < 250 || now - tossedAt.current < 300) return;
+      tossedAt.current = now;
+      const delta = tossDelta(
+        sticker.getBoundingClientRect(),
+        board.getBoundingClientRect(),
+        Math.random(),
+        Math.random(),
+        secretRef.current?.getBoundingClientRect(),
+      );
+      playCue('pop');
+      move(sticker, delta.dx, delta.dy, true);
+    },
+    [move, playCue],
+  );
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const arrow = ARROWS[event.key];
@@ -206,6 +214,13 @@ export function Stickers({ t, lite }: { t: Translator; lite: boolean }) {
             check();
           },
           onThrowComplete: check,
+          // En pantallas táctiles el arrastre se queda con el toque: él avisa del "clic".
+          // Se lanza un instante después, cuando el arrastre ya soltó el sticker.
+          onClick: () => {
+            window.setTimeout(() => {
+              if (alive) toss(sticker);
+            }, 0);
+          },
         });
         return draggable;
       });
@@ -220,7 +235,7 @@ export function Stickers({ t, lite }: { t: Translator; lite: boolean }) {
       for (const draggable of created) draggable.kill();
       tools.current = null;
     };
-  }, [level, lite, check]);
+  }, [level, lite, check, toss]);
 
   return (
     <div className="nd-board-wrap" data-rise="">
