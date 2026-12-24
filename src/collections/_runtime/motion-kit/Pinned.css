@@ -1,0 +1,64 @@
+/*
+ * Pinned · escena fijada con `position: sticky` que expone su avance.
+ *
+ * Variables que la colección puede fijar en `.mk-pinned`:
+ *   --mk-pinned-screen   alto de una "pantalla" (100svh)
+ * Variables que escribe el módulo: --p (0 → 1) y --mk-pinned-length.
+ *
+ * El alto se reserva por CSS desde el primer pintado (sin salto de maquetación).
+ * No se fija (y `--p` vale 1: estado final) en nivel `minimo`, con movimiento
+ * reducido, sin JavaScript, en pantallas muy bajas ni cuando un antepasado
+ * impide `sticky` (`data-pin='flow'`): ahí el contenido va en flujo normal.
+ */
+.mk-pinned {
+  --p: 1;
+
+  position: relative;
+}
+
+.mk-pinned__stage {
+  position: relative;
+}
+
+.mk-pinned__snap {
+  display: none;
+}
+
+/* `500px` es `PINNED_MIN_HEIGHT` en `pinned.logic.ts`. */
+@media (scripting: enabled) and (min-height: 500px) {
+  .mk-pinned[data-pinned]:not([data-pin='flow']):not(:root[data-motion='reduced'] *) {
+    --p: 0;
+
+    height: calc((var(--mk-pinned-length, 2) + 1) * var(--mk-pinned-screen, 100svh));
+
+    > .mk-pinned__stage {
+      position: sticky;
+      top: 0;
+      height: var(--mk-pinned-screen, 100svh);
+      overflow: clip;
+    }
+  }
+}
+
+/*
+ * Aterrizaje opcional en celular (`snap`): el navegador se detiene solo en el
+ * principio de cada tramo. `proximity` no secuestra el scroll: solo ayuda si
+ * el dedo suelta cerca.
+ */
+@media (scripting: enabled) and (min-height: 500px) and (pointer: coarse) and (max-width: 767px) {
+  html:has(.mk-pinned[data-pinned][data-snap]:not([data-pin='flow'])):not([data-motion='reduced']) {
+    scroll-snap-type: y proximity;
+  }
+
+  .mk-pinned[data-pinned][data-snap]:not([data-pin='flow']):not(:root[data-motion='reduced'] *)
+    > .mk-pinned__snap {
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(var(--mk-snap-at) * var(--mk-pinned-length, 2) * var(--mk-pinned-screen, 100svh));
+    display: block;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    scroll-snap-align: start;
+  }
+}
