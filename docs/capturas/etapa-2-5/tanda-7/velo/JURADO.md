@@ -127,3 +127,96 @@ Correcciones por escena (por impacto):
 - **Paredes (cuadros 4, 6, 8):** la tira se recorre de lado pero nada lo dice → asomar el
   siguiente cuadro con más decisión o una pista del vocabulario (el velo señalando a la
   derecha), sin texto de instrucciones.
+
+## Ronda 2 · 2026-12-24
+
+Tiras: las mismas doce de `velo/`, regeneradas (las de `album-*-reducido.jpg` no cambiaron).
+
+Capturas propias de la versión nueva en celular (390 × 844, `level=cine`): las tres piezas
+completas (invitación y página cada 0.4 pantallas, álbum cada 0.25), tramos finos de sedes,
+itinerario, hospedaje, regalos y notas, `motion=reduced` en las tres, la página en `es` y el
+envío de la confirmación. En escritorio solo se revisaron las tiras.
+
+Veredicto: **Pasa** (8 o más en los diez criterios de las tres piezas).
+
+Las correcciones de la ronda 1 están hechas y no encontré regresiones en la invitación.
+
+### Comprobación de las correcciones de la ronda 1
+
+| Pieza      | Corrección                                         | Estado | Qué se ve ahora                                                                                                         |
+| ---------- | -------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Página     | Sedes: arcos pequeños                              | Hecha  | Arcos de más de medio ancho, a sangre por un lado, con la hora gigante montada encima (5.5p–6.7p)                       |
+| Página     | Portada antes del primer gesto                     | Hecha  | Ventana con marco y sombra; bajo el velo se adivinan el sol y las dos siluetas (cuadro 1)                               |
+| Página     | Aperturas 03 a 08 iguales                          | Hecha  | 03 y 07 con la cifra enorme detrás del contenido, 05 cortada por el margen, 06 título pequeño; solo 04 y 08 son tarjeta |
+| Página     | Hospedaje, regalos y notas sin scroll propio       | Hecha  | Hospedaje: los nombres entran de lado (14.8p–15.4p). Regalos: escena fijada, la cita se entinta (16.1p–16.7p)           |
+| Página     | Regalos: pila centrada                             | Hecha  | Cita a la izquierda y dos papeles ladeados que se solapan (17.3p)                                                       |
+| Página     | Notas: media pantalla vacía                        | Hecha  | Preguntas grandes en la tipografía de títulos; queda un hueco menor bajo el título (18.4p)                              |
+| Página     | Historia: último cuadro quieto                     | Hecha  | El cuadro de 2026 crece mientras espera (10.4p–11.2p)                                                                   |
+| Página     | Cierre tímido                                      | Hecha  | Monograma grande y mensaje a todo el ancho (20.0p–20.4p); sigue una pantalla de título antes                            |
+| Álbum      | Última foto: tramo vacío, sale de detrás del texto | Hecha  | El cuadro está en su marco desde 4.0p y crece hasta llenar la pantalla; texto y botón llegan al final en un papel       |
+| Álbum      | Última foto deslavada y barra oscura al borde      | Hecha  | A sangre tiene colina oscura y árbol entero; el tronco roza el borde solo un instante mientras crece (4.8p)             |
+| Álbum      | La fiesta: media pantalla negra                    | Hecha  | La pared queda justo bajo el título (2.5p–2.8p)                                                                         |
+| Álbum      | Paredes: nada dice que van de lado                 | Hecha  | La tira se desliza de lado al cruzar la pantalla (1.5p–1.8p)                                                            |
+| Invitación | "The day" pequeño en negro (opcional)              | Hecha  | Título a dos renglones, grande (5.6p–6.0p)                                                                              |
+| Invitación | "Dear The Harlows." (opcional)                     | Hecha  | "Dear Harlows."                                                                                                         |
+| Invitación | Agradecimiento tapado al enviar (opcional)         | Hecha  | La tarjeta conserva su altura; el agradecimiento queda entero                                                           |
+| Invitación | Horas, minutos y segundos en cajitas (opcional)    | Hecha  | Un renglón en cursiva ("09 hours · 20 minutes · 23 seconds"), también en la página                                      |
+| Invitación | Título de confirmación espera solo (opcional)      | Hecha  | La tarjeta asoma antes (11.6p–12.0p)                                                                                    |
+
+### Invitación
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                  |
+| -------------------- | ---- | -------------------------------------------------------------------------------------------------- |
+| 1 Apertura           | 9    | Igual que en la ronda 1: cortina de seda, nombres, fecha que crece al primer gesto                 |
+| 2 Scroll             | 9    | Las cinco escenas siguen intactas                                                                  |
+| 3 Transiciones       | 9    | Brochazo en los cinco cambios (1.6p, 5.6p, 6.8p, 11.2p, 12.4p)                                     |
+| 4 Ritmo              | 8    | "The day" ya llena su pantalla. La carta todavía deja el saludo solo casi una pantalla (2.0p–2.8p) |
+| 5 Composición        | 9    | Fecha gigante y lugar a sangre; cada capítulo con otra alineación                                  |
+| 6 Anti-IA            | 9    | Ya no hay cajitas en la cuenta; ningún punto incumplido                                            |
+| 7 Vocabulario propio | 9    | Seda, papel y pintura en todo                                                                      |
+| 8 Móvil              | 9    | Nada cortado; la confirmación enviada se lee entera                                                |
+| 9 Texto y datos      | 9    | "Dear Harlows." corregido                                                                          |
+| 10 Accesibilidad     | 9    | Versión reducida completa (5.3 pantallas), mismo contenido, nada encimado                          |
+
+### Página del evento
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                                                                |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 Apertura           | 8    | Ya se lee "una foto bajo un velo" (cuadro 1). Sigue siendo una portada pálida hasta el primer gesto                                              |
+| 2 Scroll             | 9    | Nueve escenas: portada, miniatura, fecha y cuenta, arcos, historia, hilo, hospedaje de lado, regalos fijado, cierre                              |
+| 3 Transiciones       | 9    | Brochazo en todos los cambios (4.4p, 6.8p, 11.2p, 12.4p, 14.4p, 15.6p, 18.0p, 18.9p, 20.8p)                                                      |
+| 4 Ritmo              | 8    | La segunda mitad ya tiene relieve (vestimenta, hospedaje, regalos, cierre). Quedan dos pantallas de solo título (04 y 08)                        |
+| 5 Composición        | 8    | Tres momentos a pantalla completa; sedes y regalos ya tienen composición propia                                                                  |
+| 6 Anti-IA            | 8    | Itinerario y notas siguen siendo listas a la izquierda (un punto cada uno, declarado en el guion). Ningún capítulo con dos                       |
+| 7 Vocabulario propio | 9    | Velo, papeles ladeados, hilo, pared de galería                                                                                                   |
+| 8 Móvil              | 8    | Nada cortado en reposo. La cifra en línea fina cruza el texto en itinerario (12.0p) y la segunda pregunta en notas (18.4p): se lee, pero ensucia |
+| 9 Texto y datos      | 9    | Igual de cuidado en los dos idiomas                                                                                                              |
+| 10 Accesibilidad     | 9    | Versión reducida completa (14 pantallas) con los arcos grandes y los nombres de hospedaje en su sitio                                            |
+
+### Álbum
+
+| Criterio             | Nota | Por qué (cuadros)                                                                                            |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------ |
+| 1 Apertura           | 8    | Nombres, anillo y "The album" gigante                                                                        |
+| 2 Scroll             | 8    | Anillo que gira y crece, paredes que se deslizan al cruzar, última foto que crece desde su marco (4.0p–5.0p) |
+| 3 Transiciones       | 9    | Brochazo con título gigante en los cuatro cambios                                                            |
+| 4 Ritmo              | 8    | Sin tramos vacíos; el final ya es un pico                                                                    |
+| 5 Composición        | 8    | Anillo a sangre, títulos gigantes con otra alineación, foto final a sangre con su papel                      |
+| 6 Anti-IA            | 8    | Sin incumplimientos                                                                                          |
+| 7 Vocabulario propio | 9    | Pared de galería, seda y brochazo                                                                            |
+| 8 Móvil              | 8    | Nada cortado. El cuadro final en su marco es casi blanco hasta que crece (4.0p–4.5p)                         |
+| 9 Texto y datos      | 8    | Poco texto y con voz                                                                                         |
+| 10 Accesibilidad     | 9    | Versión reducida completa                                                                                    |
+
+### Mejoras opcionales
+
+- **Página · Itinerario y notas (12.0p, 18.4p):** la cifra en línea fina pasa por encima del
+  texto → bajarle la opacidad o correrla para que no cruce renglones.
+- **Álbum · Última foto en su marco (4.0p–4.5p):** el cuadro es casi blanco (cielo y casa
+  claros) y parece vacío → encuadre inicial con la colina y el árbol a la vista.
+- **Página · Cierre (19.0p–19.8p):** una pantalla de título antes del mensaje → que el
+  monograma ya asome en esa pantalla.
+- **Página · Portada (cuadro 1):** la foto bajo el velo es muy pálida → un poco más de
+  contraste en las siluetas.
+- **Invitación · La carta (2.0p–2.8p):** el saludo queda solo casi una pantalla → que el
+  mensaje empiece a entintarse antes.
